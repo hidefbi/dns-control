@@ -1,11 +1,10 @@
 plugins {
     id 'com.android.test'
-    id 'org.jetbrains.kotlin.android'
 }
 
 android {
-    namespace 'com.celzero.bravedns.benchmark'
-    compileSdk 36
+    namespace = 'com.celzero.bravedns.benchmark'
+    compileSdk = 36
 
     defaultConfig {
         minSdk 23

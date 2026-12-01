@@ -573,6 +573,9 @@ internal constructor(
     }
 
     // true when a network other than the vpn has a global ipv6 address (2000::/3)
+    // allNetworks is deprecated with no replacement for listing every network,
+    // the callback api is async and this check is sync
+    @Suppress("DEPRECATION")
     private fun hasGlobalIpv6(): Boolean {
         return try {
             val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

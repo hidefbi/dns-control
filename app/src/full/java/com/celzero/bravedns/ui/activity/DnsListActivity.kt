@@ -213,9 +213,6 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
                 b.initialRethinkDns.setTextColor(textColor)
                 b.abbrRethinkDns.setTextColor(textColor)
             }
-            else -> {
-                // no-op
-            }
         }
     }
 

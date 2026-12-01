@@ -47,10 +47,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
 
 object FirewallManager : KoinComponent {
 
@@ -330,7 +330,7 @@ object FirewallManager : KoinComponent {
     private val tempAllowCache: Cache<Int, Long> = CacheBuilder.newBuilder()
         .maximumSize(10_000)
         // Hard upper bound; real expiry is based on stored expiryEpochMs.
-        .expireAfterWrite(60, TimeUnit.MINUTES)
+        .expireAfterWrite(Duration.ofMinutes(60))
         .removalListener(
             RemovalListener<Int, Long> { notification ->
                 val uid = notification.key ?: return@RemovalListener

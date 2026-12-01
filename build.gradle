@@ -9,7 +9,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.1'
+        classpath 'com.android.tools.build:gradle:9.5.3'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -23,7 +23,9 @@ allprojects {
         google()
         mavenCentral()
         // a few deps are hosted on jitpack, public, no auth needed
-        maven { url 'https://jitpack.io' }
+        maven {
+            url = 'https://jitpack.io'
+        }
     }
 }
 

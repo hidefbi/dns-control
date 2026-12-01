@@ -1,7 +1,6 @@
 plugins {
     id 'com.android.application'
     id 'com.google.devtools.ksp'
-    id 'kotlin-android'
     // to generate BOM in CycloneDX format
     // ./gradlew cyclonedxBom
     // id 'org.cyclonedx.bom' version '3.2.4'
@@ -40,7 +39,7 @@ def gitVersion = {
         logger.info("git version lookup failed, falling back: $ex.message")
     }
     // fallback: use the VERSION_CODE from gradle.properties (or env) as a stand-in versionName
-    def code = System.getenv("VERSION_CODE") ?: project.properties['VERSION_CODE']
+    def code = System.getenv("VERSION_CODE") ?: project.findProperty('VERSION_CODE')
     return "v0.0.${code ?: '0'}-nogit"
 }()
 
@@ -57,7 +56,7 @@ def getVersionCode = {
         logger.info("missing env version code: $ex.message")
     }
     if (code == 0) {
-        code = project.properties['VERSION_CODE'] as Integer
+        code = project.findProperty('VERSION_CODE') as Integer
         logger.info("project properties version code: $code")
     }
     return code
@@ -101,7 +100,7 @@ android {
     // build.gradle), which only understands the plain property form below.
     compileSdk 37
     // https://developer.android.com/studio/build/configure-app-module
-    namespace 'com.celzero.bravedns'
+    namespace = 'com.celzero.bravedns'
 
     defaultConfig {
         // Own application ID so this fork installs alongside, and is listed separately from,
@@ -128,7 +127,7 @@ android {
     splits.abi {
         if (!shouldSplit) {
             println('universal apk only (splits disabled)')
-            enable false
+            enable = false
         } else {
             println('split apks and universal apk (splits enabled)')
             enable true
@@ -145,20 +144,12 @@ android {
             'x86'        : 8,
             'x86_64'     : 9
     ]
-    android.applicationVariants.configureEach { variant ->
-        variant.outputs.configureEach { output ->
-            def abi = output.getFilter(com.android.build.OutputFile.ABI)
-            if (abi != null) {
-                // ABI-specific output: assign the correct per-ABI version code
-                // eg for arm64-v8a: 3 * 10000000 + versionCode
-                def v = 673
-                output.versionCodeOverride = v
-            } else {
-                // universal APK: plain app version code
-                def v = appVersionCode
-                output.versionCodeOverride = v
-            }
-        }
+    // the universal apk gets its version code from the flavor above (same value).
+    // per-abi version codes used applicationVariants.outputs.versionCodeOverride,
+    // which AGP 9 removed. not ported yet, so split builds stop here instead of
+    // shipping the wrong codes.
+    if (shouldSplit) {
+        throw new GradleException("-PshouldSplit=true: per-abi version codes are not migrated to androidComponents yet")
     }
 
     signingConfigs {
@@ -180,11 +171,11 @@ android {
             // modified as part of #352, now webview is removed from app, flipping back
             // the setting to true
             minifyEnabled true
-            shrinkResources true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             ndk {
                 // Use SYMBOL_TABLE to reduce native symbol file size.
-                debugSymbolLevel 'SYMBOL_TABLE'
+                debugSymbolLevel = 'SYMBOL_TABLE'
             }
         }
         leakCanary {
@@ -195,7 +186,7 @@ android {
             // archive.is/y8uCB
             applicationIdSuffix ".alpha"
             minifyEnabled true
-            shrinkResources true
+            shrinkResources = true
             resValue "string", "app_name", "DNS Control(α)"
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -203,29 +194,23 @@ android {
              // for testing release build with debug signing config
             initWith buildTypes.release
             minifyEnabled true
-            shrinkResources true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             ndk {
                 // Use SYMBOL_TABLE to reduce native symbol file size.
-                debugSymbolLevel 'SYMBOL_TABLE'
+                debugSymbolLevel = 'SYMBOL_TABLE'
             }
         }
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-        freeCompilerArgs += [
-            '-Xwarning-level=SENSELESS_COMPARISON:disabled'
-        ]
-    }
-
     buildFeatures {
-        viewBinding true
-        buildConfig true
+        viewBinding = true
+        resValues = true
+        buildConfig = true
     }
 
     compileOptions {
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
@@ -235,7 +220,11 @@ android {
     packaging {
         resources.excludes += "META-INF/INDEX.LIST"
         // xray-core is run as an executable from nativeLibraryDir, which needs the .so extracted
-        jniLibs { useLegacyPackaging = true }
+        jniLibs {
+            useLegacyPackaging = true
+            // prebuilt go libs, the strip step can't process them and falls back to packaging as-is
+            keepDebugSymbols += ['**/libgojni.so', '**/libxray.so']
+        }
     }
 
     flavorDimensions = ["releaseChannel", "releaseType"]
@@ -259,7 +248,7 @@ android {
         }
     }
     lint {
-        abortOnError true
+        abortOnError = true
     }
 }
 
@@ -447,3 +436,10 @@ tasks.register('buildXrayCore') {
 
 android.sourceSets.main.jniLibs.srcDir(xrayOutDir)
 tasks.matching { it.name ==~ /merge.*Full.*JniLibFolders/ }.configureEach { dependsOn 'buildXrayCore' }
+
+// built-in kotlin (AGP 9) replaces kotlinOptions
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add('-Xwarning-level=SENSELESS_COMPARISON:disabled')
+    }
+}
