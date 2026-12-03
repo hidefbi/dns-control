@@ -15,6 +15,8 @@ JOBS=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
 NDK=${ANDROID_NDK_HOME:-}
 [ -n "$NDK" ] || { echo "ANDROID_NDK_HOME is not set" >&2; exit 1; }
+NDK_HAVE=$(sed -n 's/^Pkg.Revision = //p' "$NDK/source.properties" 2>/dev/null || true)
+[ "$NDK_HAVE" = "$NDK_VERSION" ] || { echo "need ndk $NDK_VERSION, found ${NDK_HAVE:-none}" >&2; exit 1; }
 
 case "$(uname -s)" in
     Darwin) HOSTTAG=darwin-x86_64 ;;

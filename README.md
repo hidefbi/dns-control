@@ -53,14 +53,18 @@ Without an ODoH relay, the target can see your IP address, and the app shows a w
 - Android 6.0 (API 23) or later.
 - Android Studio, or a JDK and the Android SDK.
 - Go 1.26, for Xray-core.
-- The Android NDK, for tor. Set `ANDROID_NDK_HOME` or `ndk.dir` in `local.properties`.
+- Go 1.27.3, for firestack.
+- The Android NDK 28.2.13676358, for tor and firestack. Set `ANDROID_NDK_HOME` or `ndk.dir` in
+  `local.properties`. The build stops if the version is different.
 - For tor: make.
 - Network on the first build, for firestack and the tor, zlib, OpenSSL and libevent sources (see below).
 
 ## Building
 
-firestack is pulled from JitPack (`com.github.hidefbi:firestack`), so there is
-nothing to build first. Just run:
+firestack is built from source. `firestack/build-firestack.sh` fetches the pinned commit
+(see `firestack/SOURCES`), checks the sha256 and runs the firestack Makefile. It needs
+Go 1.27.3 on PATH and the Android NDK. The Go modules are checked against `go.sum`, so
+the first build needs network. Then run:
 
 ```
 ./gradlew :app:assembleFdroidFullDebug

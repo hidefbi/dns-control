@@ -321,8 +321,8 @@ dependencies {
     fullImplementation 'com.github.kirich1409:viewbindingpropertydelegate:1.5.9'
     fullImplementation 'com.github.kirich1409:viewbindingpropertydelegate-noreflection:1.5.9'
 
-    // firestack, built by jitpack from hidefbi/firestack
-    implementation 'com.github.hidefbi:firestack:26727b7@aar'
+    // firestack, built from source by firestack/build-firestack.sh (see firestack/SOURCES)
+    implementation 'com.hidefbi:firestack:26727b7'
 
     // Work manager
     implementation('androidx.work:work-runtime-ktx:2.11.2') {
@@ -442,6 +442,87 @@ def torSrcDir = rootProject.file('tor')
 def torWorkDir = layout.buildDirectory.dir('tor-work').get().asFile
 def torLocalProps = rootProject.file('local.properties')
 
+// same NDK lookup for all the native builds: env, then local.properties
+def resolveNdkHome = { File localProps ->
+    def ndk = System.getenv('ANDROID_NDK_HOME')
+    if (!ndk) {
+        def lp = new Properties()
+        if (localProps.exists()) localProps.withInputStream { lp.load(it) }
+        ndk = lp.getProperty('ndk.dir')
+        if (!ndk && lp.getProperty('sdk.dir')) {
+            def versions = new File(lp.getProperty('sdk.dir'), 'ndk').listFiles()
+            ndk = versions?.findAll { it.isDirectory() }?.max { it.name }?.absolutePath
+        }
+    }
+    return ndk
+}
+
+def firestackSrcDir = rootProject.file('firestack')
+def firestackOutDir = layout.buildDirectory.dir('generated/firestack').get().asFile
+def firestackWorkDir = layout.buildDirectory.dir('firestack-work').get().asFile
+def firestackRepoDir = layout.buildDirectory.dir('generated/firestack-repo').get().asFile
+
+tasks.register('buildFirestack') {
+    def src = firestackSrcDir
+    def outDir = firestackOutDir
+    def work = firestackWorkDir
+    def repo = firestackRepoDir
+    def localProps = rootProject.file('local.properties')
+    inputs.dir(src)
+    outputs.dir(outDir)
+    outputs.dir(repo)
+    doLast {
+        def ndk = resolveNdkHome(localProps)
+        if (!ndk) {
+            throw new GradleException('Set ANDROID_NDK_HOME or ndk.dir in local.properties to build firestack.')
+        }
+        def sdk = System.getenv('ANDROID_HOME')
+        if (!sdk && localProps.exists()) {
+            def lp = new Properties()
+            localProps.withInputStream { lp.load(it) }
+            sdk = lp.getProperty('sdk.dir')
+        }
+        if (!sdk) {
+            throw new GradleException('Set ANDROID_HOME or sdk.dir in local.properties to build firestack.')
+        }
+
+        def pb = new ProcessBuilder(new File(src, 'build-firestack.sh').absolutePath)
+        pb.directory(src)
+        pb.redirectErrorStream(true)
+        def env = pb.environment()
+        env.put('ANDROID_NDK_HOME', ndk)
+        env.put('ANDROID_HOME', sdk)
+        env.put('FS_OUT', outDir.absolutePath)
+        env.put('FS_WORK', work.absolutePath)
+        def proc = pb.start()
+        def log = proc.inputStream.text
+        if (proc.waitFor() != 0) {
+            throw new GradleException("firestack build failed:\n${log}")
+        }
+
+        // local maven layout, so the AAR can be a normal dependency without flatDir
+        def artDir = new File(repo, 'com/hidefbi/firestack/26727b7')
+        artDir.mkdirs()
+        def aar = new File(artDir, 'firestack-26727b7.aar')
+        aar.bytes = new File(outDir, 'firestack.aar').bytes
+        new File(artDir, 'firestack-26727b7.pom').text = '''<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.hidefbi</groupId>
+    <artifactId>firestack</artifactId>
+    <version>26727b7</version>
+    <packaging>aar</packaging>
+</project>
+'''
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'buildFirestack' }
+
+repositories {
+    maven { url = firestackRepoDir.toURI() }
+}
+
 tasks.register('buildTor') {
     def src = torSrcDir
     def outDir = torOutDir
@@ -450,16 +531,7 @@ tasks.register('buildTor') {
     inputs.dir(src)
     outputs.dir(outDir)
     doLast {
-        def ndk = System.getenv('ANDROID_NDK_HOME')
-        if (!ndk) {
-            def lp = new Properties()
-            if (localProps.exists()) localProps.withInputStream { lp.load(it) }
-            ndk = lp.getProperty('ndk.dir')
-            if (!ndk && lp.getProperty('sdk.dir')) {
-                def versions = new File(lp.getProperty('sdk.dir'), 'ndk').listFiles()
-                ndk = versions?.findAll { it.isDirectory() }?.max { it.name }?.absolutePath
-            }
-        }
+        def ndk = resolveNdkHome(localProps)
         if (!ndk) {
             throw new GradleException('Set ANDROID_NDK_HOME or ndk.dir in local.properties to build tor.')
         }

@@ -35,9 +35,11 @@ Modifications in this fork (summary):
 - Added a built-in Tor option. tor runs as a local process and is used as a local
   SOCKS5 proxy on 127.0.0.1:9151.
 
-firestack (networking library):
-- The Go source in firestack/ comes from celzero/firestack, licensed under
-  MPL-2.0 (see firestack/LICENSE). It is modified for the lockdown DNS routing.
+firestack (networking library, bundled in the APK):
+- Source: https://github.com/hidefbi/firestack, commit 26727b7 (see firestack/SOURCES).
+  It is based on celzero/firestack and modified for the lockdown DNS routing.
+- Licensed under the Mozilla Public License 2.0 (MPL-2.0). The license is in the firestack repo.
+- Built from that source at build time with gomobile.
 
 Xray-core (libxray.so, bundled in the APK):
 - Source: https://github.com/XTLS/Xray-core, release v26.7.28, commit
