@@ -148,9 +148,9 @@ class WelcomeActivityTest {
             val isDarkThemeOnMethod =
                 WelcomeActivity::class.java.getDeclaredMethod("isDarkThemeOn")
             isDarkThemeOnMethod.isAccessible = true
-            val isDarkTheme = isDarkThemeOnMethod.invoke(activity) as Boolean
+            val isDarkTheme = isDarkThemeOnMethod.invoke(activity) as? Boolean
 
-            assertTrue("isDarkThemeOn should return a boolean", isDarkTheme is Boolean)
+            assertNotNull("isDarkThemeOn should return a boolean", isDarkTheme)
         } catch (_: Exception) {
             assertTrue("Test completed with expected resource constraints", true)
         }
