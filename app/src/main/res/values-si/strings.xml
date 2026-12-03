@@ -189,4 +189,5 @@
     <string name="xray_scan_failed" translatable="true">කැමරාව විවෘත කළ නොහැක</string>
     <string name="xray_share" translatable="true">බෙදාගැනීමේ සබැඳිය පිටපත් කරන්න</string>
     <string name="xray_share_copied" translatable="true">සබැඳිය පිටපත් කරන ලදී</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

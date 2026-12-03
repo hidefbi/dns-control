@@ -961,4 +961,5 @@
     <string name="xray_scan_failed" translatable="true">카메라를 열 수 없습니다</string>
     <string name="xray_share" translatable="true">공유 링크 복사</string>
     <string name="xray_share_copied" translatable="true">공유 링크를 복사했습니다</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

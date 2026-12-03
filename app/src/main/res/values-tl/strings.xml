@@ -181,4 +181,5 @@
     <string name="xray_scan_failed" translatable="true">Hindi mabuksan ang camera</string>
     <string name="xray_share" translatable="true">Kopyahin ang share link</string>
     <string name="xray_share_copied" translatable="true">Nakopya ang link</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

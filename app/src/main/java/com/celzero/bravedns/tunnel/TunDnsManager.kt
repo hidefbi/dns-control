@@ -657,6 +657,10 @@ object TunDnsManager: KoinComponent {
             val id = proxyIdBuilder(ProxyManager.ID_HTTP_BASE, proxyFallback)
             logd("(onQuery-pid)customHttp enabled, return $id, global-proxy-lockdown? $isGlobalProxyLockdown")
             id
+        } else if (appConfig.isTorProxyEnabled()) {
+            val id = proxyIdBuilder(ProxyManager.ID_TOR_BASE, proxyFallback)
+            logd("(onQuery-pid)tor enabled, return $id, global-proxy-lockdown? $isGlobalProxyLockdown")
+            id
         } else if (appConfig.isOrbotProxyEnabled()) {
             val id = proxyIdBuilder(ProxyManager.ID_ORBOT_BASE, proxyFallback)
             logd("(onQuery-pid)orbot enabled, return $id, global-proxy-lockdown? $isGlobalProxyLockdown")

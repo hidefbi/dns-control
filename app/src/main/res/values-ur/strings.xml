@@ -98,4 +98,5 @@
     <string name="xray_scan_failed" translatable="true">کیمرہ نہیں کھل سکا</string>
     <string name="xray_share" translatable="true">شیئر لنک کاپی کریں</string>
     <string name="xray_share_copied" translatable="true">شیئر لنک کاپی ہو گیا</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -18,7 +18,7 @@ which apps can reach the network.
 - **Presets**: Quad9 and Cloudflare to start with. Add your own anytime.
 - **Blocklists**: optional on-device lists for ads, trackers, malware and phishing.
 - **Per-app firewall**, plus custom domain and IP rules.
-- **Proxies**: SOCKS5, HTTP, Orbot (Tor) and WireGuard. WireGuard configs can be
+- **Proxies**: SOCKS5, HTTP, Orbot (Tor), built-in Tor and WireGuard. WireGuard configs can be
   imported from a file or pasted text.
 - **Xray**: VLESS (REALITY or TLS), Trojan and Shadowsocks 2022. Xray runs on the
   device as a local SOCKS5 proxy.

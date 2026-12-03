@@ -119,4 +119,5 @@
     <string name="xray_scan_failed" translatable="true">Kamerani ochib boʻlmadi</string>
     <string name="xray_share" translatable="true">Ulashish havolasini nusxalash</string>
     <string name="xray_share_copied" translatable="true">Havola nusxalandi</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

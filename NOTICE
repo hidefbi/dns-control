@@ -32,6 +32,8 @@ Modifications in this fork (summary):
   Existing rows are encrypted when the database opens.
 - Blocklist downloads have size limits per file and per set.
 - Removed the log line that printed WireGuard configs on import.
+- Added a built-in Tor option. tor runs as a local process and is used as a local
+  SOCKS5 proxy on 127.0.0.1:9151.
 
 firestack (networking library):
 - The Go source in firestack/ comes from celzero/firestack, licensed under

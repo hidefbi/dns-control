@@ -68,4 +68,5 @@
     <string name="xray_scan_failed" translatable="true">เปิดกล้องไม่ได้</string>
     <string name="xray_share" translatable="true">คัดลอกลิงก์แชร์</string>
     <string name="xray_share_copied" translatable="true">คัดลอกลิงก์แล้ว</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

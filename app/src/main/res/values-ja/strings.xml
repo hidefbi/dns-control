@@ -531,4 +531,5 @@
     <string name="xray_scan_failed" translatable="true">カメラを開けませんでした</string>
     <string name="xray_share" translatable="true">共有リンクをコピー</string>
     <string name="xray_share_copied" translatable="true">共有リンクをコピーしました</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -35,6 +35,7 @@ object ProxyManager : KoinComponent {
     private val appConfig: AppConfig by inject()
 
     const val ID_ORBOT_BASE = "ORBOT"
+    const val ID_TOR_BASE = "TOR"
     const val ID_WG_BASE = "wg"
     const val ID_TCP_BASE = "TCP"
     const val ID_S5_BASE = "S5"
@@ -312,6 +313,7 @@ object ProxyManager : KoinComponent {
         if (pid == ID_NONE || pid == "") return false
         // RpnWin ("wgyrpn") also starts with the wg prefix; exclude it so RPN ids are rejected
         return pid.startsWith(ID_ORBOT_BASE) ||
+            pid.startsWith(ID_TOR_BASE) ||
             (pid.startsWith(ID_WG_BASE) && !pid.startsWith(Backend.RpnWin)) ||
             pid.startsWith(ID_TCP_BASE) ||
             pid.startsWith(ID_S5_BASE) ||
@@ -350,6 +352,7 @@ object ProxyManager : KoinComponent {
 
         return pid.startsWith(ID_WG_BASE) ||
                 pid.startsWith(ID_ORBOT_BASE) ||
+                pid.startsWith(ID_TOR_BASE) ||
                 pid.startsWith(ID_S5_BASE) ||
                 pid.startsWith(ID_HTTP_BASE)
     }
@@ -372,6 +375,7 @@ object ProxyManager : KoinComponent {
 
             when {
                 appConfig.isOrbotProxyEnabled() -> add(ID_ORBOT_BASE)
+                appConfig.isTorProxyEnabled() -> add(ID_TOR_BASE)
                 appConfig.isCustomSocks5Enabled() -> add(ID_S5_BASE)
                 appConfig.isCustomHttpProxyEnabled() -> add(ID_HTTP_BASE)
             }

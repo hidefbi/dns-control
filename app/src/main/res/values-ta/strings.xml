@@ -888,4 +888,5 @@
     <string name="xray_scan_failed" translatable="true">கேமராவைத் திறக்க முடியவில்லை</string>
     <string name="xray_share" translatable="true">பகிர்வு இணைப்பை நகலெடு</string>
     <string name="xray_share_copied" translatable="true">இணைப்பு நகலெடுக்கப்பட்டது</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

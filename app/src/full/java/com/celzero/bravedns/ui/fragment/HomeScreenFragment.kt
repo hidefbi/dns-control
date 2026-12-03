@@ -1819,7 +1819,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             } else if (appConfig.isOrbotProxyEnabled() && isPrivateDnsActive(requireContext())) {
                 statusId = R.string.status_protected_with_tor_private_dns
                 colorId = fetchTextColor(R.color.primaryLightColorText)
-            } else if (appConfig.isOrbotProxyEnabled()) {
+            } else if (appConfig.isOrbotProxyEnabled() || appConfig.isTorProxyEnabled()) {
                 statusId = R.string.status_protected_with_tor
             } else if (
                 (appConfig.isCustomSocks5Enabled() && appConfig.isCustomHttpProxyEnabled()) &&

@@ -208,11 +208,16 @@ internal constructor(
         HTTPS,
         SOCKS5,
         ORBOT,
+        TOR,
         TCP,
         WIREGUARD;
 
         fun isTunProxyOrbot(): Boolean {
             return this == ORBOT
+        }
+
+        fun isTunProxyTor(): Boolean {
+            return this == TOR
         }
 
         fun isTunProxyWireguard(): Boolean {
@@ -227,6 +232,7 @@ internal constructor(
         NONE,
         CUSTOM,
         ORBOT,
+        TOR,
         TCP,
         WIREGUARD;
 
@@ -242,12 +248,17 @@ internal constructor(
             return ORBOT.name == name
         }
 
+        fun isProxyProviderTor(): Boolean {
+            return TOR.name == name
+        }
+
         companion object {
             fun getProxyProvider(name: String): ProxyProvider {
                 return when (name) {
                     WIREGUARD.name -> WIREGUARD
                     CUSTOM.name -> CUSTOM
                     ORBOT.name -> ORBOT
+                    TOR.name -> TOR
                     TCP.name -> TCP
                     else -> NONE
                 }
@@ -984,6 +995,10 @@ internal constructor(
             return TunProxyMode.ORBOT
         }
 
+        if (ProxyProvider.TOR.name == provider) {
+            return TunProxyMode.TOR
+        }
+
         when (type) {
             ProxyType.HTTP.name -> {
                 return TunProxyMode.HTTPS
@@ -1018,6 +1033,7 @@ internal constructor(
             return ID_WG_BASE + id
         }
         if (isCustomSocks5Enabled()) return ProxyManager.ID_S5_BASE
+        if (isTorProxyEnabled()) return ProxyManager.ID_TOR_BASE
         return ""
     }
 
@@ -1081,6 +1097,21 @@ internal constructor(
         val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
         return canEnableProxy() &&
             (proxyProvider.isProxyProviderNone() || proxyProvider.isProxyProviderOrbot())
+    }
+
+    fun isTorProxyEnabled(): Boolean {
+        val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
+        return proxyProvider.isProxyProviderTor()
+    }
+
+    fun canEnableTorProxy(): Boolean {
+        val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
+        return canEnableProxy() &&
+            (proxyProvider.isProxyProviderNone() || proxyProvider.isProxyProviderTor())
+    }
+
+    fun enableTorProxy() {
+        setProxy(ProxyType.SOCKS5, ProxyProvider.TOR)
     }
 
     suspend fun getConnectedSocks5Proxy(): ProxyEndpoint? {

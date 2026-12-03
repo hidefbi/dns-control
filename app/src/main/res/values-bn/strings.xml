@@ -628,4 +628,5 @@
     <string name="xray_scan_failed" translatable="true">ক্যামেরা খোলা যায়নি</string>
     <string name="xray_share" translatable="true">শেয়ার লিংক কপি করুন</string>
     <string name="xray_share_copied" translatable="true">শেয়ার লিংক কপি হয়েছে</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -922,4 +922,5 @@
     <string name="xray_scan_failed" translatable="true">Не вдалося відкрити камеру</string>
     <string name="xray_share" translatable="true">Копіювати посилання</string>
     <string name="xray_share_copied" translatable="true">Посилання скопійовано</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -940,4 +940,5 @@
     <string name="xray_scan_failed" translatable="true">Camera nu a putut fi deschisă</string>
     <string name="xray_share" translatable="true">Copiază linkul de partajare</string>
     <string name="xray_share_copied" translatable="true">Link copiat</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

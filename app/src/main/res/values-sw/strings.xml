@@ -96,4 +96,5 @@
     <string name="xray_scan_failed" translatable="true">Imeshindikana kufungua kamera</string>
     <string name="xray_share" translatable="true">Nakili kiungo cha kushiriki</string>
     <string name="xray_share_copied" translatable="true">Kiungo kimenakiliwa</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

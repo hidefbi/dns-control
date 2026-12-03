@@ -68,4 +68,5 @@
     <string name="xray_scan_failed" translatable="true">Camera ne mæg beon ġeopenod</string>
     <string name="xray_share" translatable="true">Cōp hlinc</string>
     <string name="xray_share_copied" translatable="true">Hlinc gecopod</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -979,4 +979,5 @@
     <string name="xray_scan_failed" translatable="true">无法打开相机</string>
     <string name="xray_share" translatable="true">复制分享链接</string>
     <string name="xray_share_copied" translatable="true">分享链接已复制</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

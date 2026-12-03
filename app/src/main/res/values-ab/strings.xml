@@ -859,4 +859,5 @@
     <string name="xray_scan_failed" translatable="true">Камера ачара ацәажәара алҭакыр</string>
     <string name="xray_share" translatable="true">Ахатә сылсы ахь ҭаҳәара</string>
     <string name="xray_share_copied" translatable="true">Сылсы ахь ҭаҳәара ҳаҭыр</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

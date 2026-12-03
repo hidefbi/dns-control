@@ -960,4 +960,5 @@
     <string name="xray_scan_failed" translatable="true">No se pudo abrir la cámara</string>
     <string name="xray_share" translatable="true">Copiar enlace</string>
     <string name="xray_share_copied" translatable="true">Enlace copiado</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

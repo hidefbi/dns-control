@@ -47,6 +47,7 @@ import com.celzero.bravedns.service.GlobalProxyHandler
 import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.service.ProxyManager
 import com.celzero.bravedns.service.ProxyManager.ID_WG_BASE
+import com.celzero.bravedns.service.TorRunner
 import com.celzero.bravedns.service.WireguardManager
 import com.celzero.bravedns.ui.activity.AntiCensorshipActivity
 import com.celzero.bravedns.ui.activity.AppLockActivity
@@ -827,6 +828,8 @@ class GoVpnAdapter : KoinComponent {
             val id =
                 if (tunProxyMode.isTunProxyOrbot()) {
                     ProxyManager.ID_ORBOT_BASE
+                } else if (tunProxyMode.isTunProxyTor()) {
+                    ProxyManager.ID_TOR_BASE
                 } else {
                     ProxyManager.ID_S5_BASE
                 }
@@ -1083,6 +1086,11 @@ class GoVpnAdapter : KoinComponent {
     private suspend fun setSocks5TunnelModeIfNeeded(tunProxyMode: AppConfig.TunProxyMode) {
         val socksEnabled = AppConfig.ProxyType.of(appConfig.getProxyType()).isSocks5Enabled()
         if (!socksEnabled) return
+
+        if (tunProxyMode.isTunProxyTor()) {
+            setSocks5Proxy(tunProxyMode, null, null, TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT)
+            return
+        }
 
         val socks5: ProxyEndpoint? =
             if (tunProxyMode.isTunProxyOrbot()) {

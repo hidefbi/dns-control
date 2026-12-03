@@ -291,4 +291,5 @@
     <string name="xray_scan_failed" translatable="true">Камерата не можа да се отвори</string>
     <string name="xray_share" translatable="true">Копиране на връзката</string>
     <string name="xray_share_copied" translatable="true">Връзката е копирана</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

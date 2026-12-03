@@ -88,4 +88,5 @@
     <string name="xray_scan_failed" translatable="true">Kameran kunde inte öppnas</string>
     <string name="xray_share" translatable="true">Kopiera delningslänk</string>
     <string name="xray_share_copied" translatable="true">Länken kopierad</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

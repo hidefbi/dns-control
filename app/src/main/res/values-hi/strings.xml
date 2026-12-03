@@ -815,4 +815,5 @@
     <string name="xray_scan_failed" translatable="true">कैमरा नहीं खुल सका</string>
     <string name="xray_share" translatable="true">शेयर लिंक कॉपी करें</string>
     <string name="xray_share_copied" translatable="true">शेयर लिंक कॉपी हुआ</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

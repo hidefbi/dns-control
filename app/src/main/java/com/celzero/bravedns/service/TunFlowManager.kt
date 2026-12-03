@@ -1170,6 +1170,18 @@ object TunFlowManager : KoinComponent {
             }
         }
 
+        if (appConfig.isTorProxyEnabled()) {
+            logd("flow/upstream: tor proxy is enabled, $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
+            return persistAndConstructFlowResponse(
+                ctx,
+                connTracker,
+                ProxyManager.ID_TOR_BASE,
+                connId,
+                uid,
+                forUpstreamAnswer
+            )
+        }
+
         // chose socks5 proxy over http proxy
         if (appConfig.isCustomSocks5Enabled()) {
             val endpoint = appConfig.getSocks5ProxyDetails()
@@ -1264,7 +1276,8 @@ object TunFlowManager : KoinComponent {
             !appConfig.isCustomSocks5Enabled() &&
             !appConfig.isCustomHttpProxyEnabled() &&
             !appConfig.isDnsProxyActive() &&
-            !appConfig.isOrbotProxyEnabled()
+            !appConfig.isOrbotProxyEnabled() &&
+            !appConfig.isTorProxyEnabled()
         ) {
             return false
         }

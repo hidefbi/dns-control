@@ -99,4 +99,5 @@
     <string name="xray_scan_failed" translatable="true">دوربین باز نشد</string>
     <string name="xray_share" translatable="true">کپی لینک اشتراک</string>
     <string name="xray_share_copied" translatable="true">لینک اشتراک کپی شد</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

@@ -567,6 +567,9 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
                 AppConfig.ProxyProvider.TCP -> {
                     R.string.orbot_socks5
                 }
+                AppConfig.ProxyProvider.TOR -> {
+                    R.string.lbl_builtin_tor
+                }
                 AppConfig.ProxyProvider.CUSTOM -> {
                     val type = AppConfig.ProxyType.of(proxyType)
                     when (type) {

@@ -805,4 +805,5 @@
     <string name="xray_scan_failed" translatable="true">Камера није могла да се отвори</string>
     <string name="xray_share" translatable="true">Копирај линк за дељење</string>
     <string name="xray_share_copied" translatable="true">Линк је копиран</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

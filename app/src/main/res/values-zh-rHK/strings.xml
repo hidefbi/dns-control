@@ -814,4 +814,5 @@
     <string name="xray_scan_failed" translatable="true">無法開啟相機</string>
     <string name="xray_share" translatable="true">複製分享連結</string>
     <string name="xray_share_copied" translatable="true">分享連結已複製</string>
+    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
 </resources>

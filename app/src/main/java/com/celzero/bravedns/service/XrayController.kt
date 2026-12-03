@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -173,7 +174,7 @@ class XrayController(
         // the proxy provider is a single setting. Pointing the SOCKS5 slot at xray would overwrite
         // a WireGuard or Orbot selection, so refuse to start instead of silently replacing it.
         val provider = AppConfig.ProxyProvider.getProxyProvider(appConfig.getProxyProvider())
-        if (provider == AppConfig.ProxyProvider.WIREGUARD || provider == AppConfig.ProxyProvider.ORBOT) {
+        if (provider == AppConfig.ProxyProvider.WIREGUARD || provider == AppConfig.ProxyProvider.ORBOT || provider == AppConfig.ProxyProvider.TOR) {
             return Result.failure(IllegalStateException(context.getString(R.string.xray_err_provider)))
         }
 

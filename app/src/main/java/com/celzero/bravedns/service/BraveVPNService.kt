@@ -1110,6 +1110,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             GlobalProxyHandler.start(vpnScope)
 
             startOrbotAsyncIfNeeded()
+            startTorAsyncIfNeeded()
 
             val isNewVpn = connectionMonitor.onVpnStart(this)
 
@@ -1233,6 +1234,17 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (!appConfig.isOrbotProxyEnabled()) return
 
         io("startOrbot") { orbotHelper.startOrbot(appConfig.getProxyType()) }
+    }
+
+    private fun startTorAsyncIfNeeded() {
+        if (!appConfig.isTorProxyEnabled()) return
+
+        io("startTor") {
+            val started = TorRunner(applicationContext).start()
+            if (started.isFailure) {
+                Logger.w(LOG_TAG_VPN, "tor did not start: ${started.exceptionOrNull()?.message}")
+            }
+        }
     }
 
     private fun unobserveAppInfos() {
@@ -1662,6 +1674,11 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 vpnAdapter?.setCustomProxy(tunProxyMode)
             }
 
+            AppConfig.ProxyProvider.TOR -> {
+                // built-in tor is a local socks5 endpoint, nothing to set up beyond the adapter
+                vpnAdapter?.setCustomProxy(tunProxyMode)
+            }
+
             AppConfig.ProxyProvider.CUSTOM -> {
                 // custom either means socks5 or http proxy
                 // socks5 proxy requires app to be excluded from vpn, so restart vpn
@@ -1719,6 +1736,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
             vpnAdapter?.closeTun()
             vpnAdapter = null
+            TorRunner(applicationContext).stop()
             Logger.i(LOG_TAG_VPN, "stop vpn adapter")
         }
 
