@@ -440,20 +440,25 @@ tasks.register('buildXrayCore') {
 def torOutDir = layout.buildDirectory.dir('generated/tor').get().asFile
 def torSrcDir = rootProject.file('tor')
 def torWorkDir = layout.buildDirectory.dir('tor-work').get().asFile
+def torLocalProps = rootProject.file('local.properties')
 
 tasks.register('buildTor') {
     def src = torSrcDir
     def outDir = torOutDir
     def work = torWorkDir
+    def localProps = torLocalProps
     inputs.dir(src)
     outputs.dir(outDir)
     doLast {
         def ndk = System.getenv('ANDROID_NDK_HOME')
         if (!ndk) {
             def lp = new Properties()
-            def lpf = rootProject.file('local.properties')
-            if (lpf.exists()) lpf.withInputStream { lp.load(it) }
+            if (localProps.exists()) localProps.withInputStream { lp.load(it) }
             ndk = lp.getProperty('ndk.dir')
+            if (!ndk && lp.getProperty('sdk.dir')) {
+                def versions = new File(lp.getProperty('sdk.dir'), 'ndk').listFiles()
+                ndk = versions?.findAll { it.isDirectory() }?.max { it.name }?.absolutePath
+            }
         }
         if (!ndk) {
             throw new GradleException('Set ANDROID_NDK_HOME or ndk.dir in local.properties to build tor.')
