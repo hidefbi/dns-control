@@ -66,7 +66,7 @@ class AppInfoActivityUnitTest {
         }
 
         // Add the package info to the shadow package manager
-        shadowPackageManager.addPackage(mockPackageInfo)
+        shadowPackageManager.installPackage(mockPackageInfo)
         println("$testTag: Added test package: ${mockPackageInfo.packageName} with UID: ${mockPackageInfo.applicationInfo?.uid}")
         
         println("$testTag: Test setup completed successfully")

@@ -478,6 +478,12 @@ android.sourceSets.main.jniLibs.srcDir(xrayOutDir)
 android.sourceSets.main.jniLibs.srcDir(torOutDir)
 tasks.matching { it.name ==~ /merge.*Full.*JniLibFolders/ }.configureEach { dependsOn 'buildXrayCore', 'buildTor' }
 
+// mockito's agent appends to the bootstrap classpath, which turns class data sharing off
+// with a warning on every test run. turning it off here does the same without the noise.
+tasks.withType(Test).configureEach {
+    jvmArgs '-Xshare:off'
+}
+
 // built-in kotlin (AGP 9) replaces kotlinOptions
 kotlin {
     compilerOptions {
