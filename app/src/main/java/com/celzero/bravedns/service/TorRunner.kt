@@ -37,6 +37,9 @@ class TorRunner(private val context: Context) {
 
         @Volatile private var process: Process? = null
 
+        // last bootstrap percent seen from the running tor, 0 when not running
+        @Volatile var bootstrapPercent: Int = 0
+
         fun isRunning(): Boolean = process?.isAlive == true
 
         fun parseBootstrap(line: String): Int? {
@@ -70,6 +73,7 @@ class TorRunner(private val context: Context) {
         if (!binary.exists() || !binary.canExecute()) {
             return Result.failure(IllegalStateException("tor binary not found"))
         }
+        bootstrapPercent = 0
         return try {
             val rc = File(dir, TORRC_NAME)
             rc.writeText(torrc(dir.absolutePath))
@@ -92,6 +96,7 @@ class TorRunner(private val context: Context) {
     fun stop() {
         val proc = process ?: return
         process = null
+        bootstrapPercent = 0
         proc.destroy()
         Thread {
                 if (!proc.waitFor(STOP_GRACE_MS, TimeUnit.MILLISECONDS)) proc.destroyForcibly()
@@ -106,7 +111,10 @@ class TorRunner(private val context: Context) {
         Thread {
                 try {
                     proc.inputStream.bufferedReader().forEachLine { line ->
-                        parseBootstrap(line)?.let { onBootstrap?.invoke(it) }
+                        parseBootstrap(line)?.let {
+                            bootstrapPercent = it
+                            onBootstrap?.invoke(it)
+                        }
                     }
                 } catch (e: Exception) {
                     // the stream closes with the process
@@ -130,6 +138,7 @@ class TorRunner(private val context: Context) {
                 synchronized(this@TorRunner) {
                     if (process === proc) {
                         process = null
+                        bootstrapPercent = 0
                         unexpected = true
                     }
                 }

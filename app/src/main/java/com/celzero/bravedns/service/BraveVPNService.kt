@@ -1653,6 +1653,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val tunProxyMode = appConfig.getTunProxyMode()
         val proxy = AppConfig.ProxyProvider.getProxyProvider(appConfig.getProxyProvider())
         Logger.i(LOG_TAG_VPN, "handle proxy change, proxy: $proxy, mode: $tunProxyMode")
+        // tor only runs while it is the selected proxy
+        if (!appConfig.isTorProxyEnabled()) TorRunner(applicationContext).stop()
         when (proxy) {
             AppConfig.ProxyProvider.NONE -> {
                 // no-op
@@ -1675,7 +1677,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             AppConfig.ProxyProvider.TOR -> {
-                // built-in tor is a local socks5 endpoint, nothing to set up beyond the adapter
+                // built-in tor is a local socks5 endpoint, start it if the tunnel is up
+                startTorAsyncIfNeeded()
                 vpnAdapter?.setCustomProxy(tunProxyMode)
             }
 

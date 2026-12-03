@@ -1114,6 +1114,10 @@ internal constructor(
         setProxy(ProxyType.SOCKS5, ProxyProvider.TOR)
     }
 
+    fun disableTorProxy() {
+        if (isTorProxyEnabled()) removeAllProxies()
+    }
+
     suspend fun getConnectedSocks5Proxy(): ProxyEndpoint? {
         return proxyEndpointRepository.getConnectedSocks5Proxy()
     }

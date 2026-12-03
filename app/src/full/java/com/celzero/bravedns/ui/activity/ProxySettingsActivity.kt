@@ -56,6 +56,7 @@ import com.celzero.bravedns.service.EventLogger
 import com.celzero.bravedns.service.FirewallManager
 import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.service.ProxyManager
+import com.celzero.bravedns.service.TorRunner
 import com.celzero.bravedns.service.VpnController
 import com.celzero.bravedns.service.WireguardManager
 import com.celzero.bravedns.service.WireguardManager.WG_UPTIME_THRESHOLD
@@ -78,6 +79,8 @@ import com.celzero.firestack.backend.Backend
 import com.celzero.firestack.backend.RouterStats
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
@@ -89,6 +92,7 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
     private val persistentState by inject<PersistentState>()
     private val appConfig by inject<AppConfig>()
     private val orbotHelper by inject<OrbotHelper>()
+    private var torPollJob: Job? = null
     private val eventLogger by inject<EventLogger>()
     private val rdb by inject<RefreshDatabase>()
     private lateinit var animation: Animation
@@ -138,11 +142,19 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         animation.duration = ANIMATION_DURATION
     }
 
+    override fun onPause() {
+        super.onPause()
+        torPollJob?.cancel()
+        torPollJob = null
+    }
+
     override fun onResume() {
         super.onResume()
         refreshOrbotUi()
         handleProxyUi()
         displayWireguardUi()
+        refreshTorUi()
+        startTorPolling()
     }
 
     private fun initView() {
@@ -238,6 +250,12 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                     uiCtx { showSocks5ProxyDialog(endpoint, appNames, app) }
                 }
             }
+        }
+
+        b.torContainer.setOnClickListener { toggleTorDetails() }
+
+        b.torSwitch.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
+            onTorSwitchChanged(checked)
         }
 
         b.settingsActivityOrbotImg.setOnClickListener { handleOrbotUiEvent() }
@@ -433,6 +451,89 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 openOrbotBottomSheet()
             }
         }
+    }
+
+    private fun toggleTorDetails() {
+        val expanded = b.torDetails.visibility == View.VISIBLE
+        b.torDetails.visibility = if (expanded) View.GONE else View.VISIBLE
+    }
+
+    private fun onTorSwitchChanged(checked: Boolean) {
+        // refreshTorUi() sets the switch to match the saved state, ignore that echo
+        if (checked == appConfig.isTorProxyEnabled()) return
+
+        if (persistentState.wgGlobalLockdown) {
+            showToastUiCentered(
+                this,
+                getString(R.string.lockdown_check_setting_disabled),
+                Toast.LENGTH_SHORT,
+            )
+            refreshTorUi()
+            return
+        }
+
+        if (!checked) {
+            appConfig.disableTorProxy()
+            logEvent("Built-in Tor disabled", "disabled built-in tor proxy")
+            refreshTorUi()
+            return
+        }
+
+        if (appConfig.getBraveMode().isDnsMode()) {
+            refreshTorUi()
+            return
+        }
+
+        if (!VpnController.hasTunnel()) {
+            showToastUiCentered(this, getString(R.string.tor_novpn_error), Toast.LENGTH_SHORT)
+            refreshTorUi()
+            return
+        }
+
+        if (!appConfig.canEnableTorProxy()) {
+            val s = persistentState.proxyProvider.lowercase().replaceFirstChar(Char::titlecase)
+            showToastUiCentered(
+                this,
+                getString(R.string.settings_socks5_disabled_error, s),
+                Toast.LENGTH_SHORT,
+            )
+            refreshTorUi()
+            return
+        }
+
+        appConfig.enableTorProxy()
+        logEvent("Built-in Tor enabled", "enabled built-in tor proxy")
+        refreshTorUi()
+    }
+
+    private fun startTorPolling() {
+        torPollJob?.cancel()
+        torPollJob = lifecycleScope.launch {
+            while (isActive) {
+                refreshTorUi()
+                kotlinx.coroutines.delay(1000L)
+            }
+        }
+    }
+
+    private fun refreshTorUi() {
+        val isOn = appConfig.isTorProxyEnabled()
+        val isRunning = TorRunner.isRunning()
+        val pct = TorRunner.bootstrapPercent
+
+        b.torSwitch.isChecked = isOn
+        b.torSwitch.isEnabled =
+            !persistentState.wgGlobalLockdown && (isOn || appConfig.canEnableTorProxy())
+        b.torStatusDesc.text =
+            when {
+                !isOn -> getString(R.string.tor_status_off)
+                !isRunning -> getString(R.string.tor_status_stopped)
+                pct >= 100 -> getString(R.string.tor_status_on)
+                else -> getString(R.string.tor_status_connecting, pct)
+            }
+        b.torProgress.progress = if (isOn) pct.coerceIn(0, 100) else 0
+        b.torSocksInfo.text =
+            getString(R.string.tor_socks_info, TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT)
     }
 
     private fun openWireguardActivity() {
