@@ -33,7 +33,31 @@ export CPPFLAGS="-I$PREFIX/include"
 export LDFLAGS="-pie -L$PREFIX/lib"
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 
-fetch() {
+sha256_of() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$1" | cut -d' ' -f1
+    else
+        shasum -a 256 "$1" | cut -d' ' -f1
+    fi
+}
+
+fetch_tar() {
+    name=$1; url=$2; want=$3
+    tarball=$WORK/dl/$(basename "$url")
+    dir=$WORK/src/$name
+    mkdir -p "$WORK/dl"
+    [ -f "$tarball" ] || curl -fsSL -o "$tarball" "$url"
+    if [ "$(sha256_of "$tarball")" != "$want" ]; then
+        rm -f "$tarball"
+        echo "$name: sha256 mismatch" >&2
+        exit 1
+    fi
+    rm -rf "$dir"
+    mkdir -p "$dir"
+    tar -xzf "$tarball" -C "$dir" --strip-components=1
+}
+
+fetch_git() {
     name=$1; url=$2; commit=$3
     dir=$WORK/src/$name
     if [ ! -d "$dir/.git" ]; then
@@ -53,7 +77,7 @@ fixlib() {
 }
 
 build_zlib() {
-    fetch zlib "$ZLIB_REPO" "$ZLIB_COMMIT"
+    fetch_tar zlib "$ZLIB_URL" "$ZLIB_SHA256"
     cd "$WORK/src/zlib"
     CHOST=$HOST CC="$TCC" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" \
         ./configure --prefix="$PREFIX" --static
@@ -63,7 +87,7 @@ build_zlib() {
 }
 
 build_openssl() {
-    fetch openssl "$OPENSSL_REPO" "$OPENSSL_COMMIT"
+    fetch_tar openssl "$OPENSSL_URL" "$OPENSSL_SHA256"
     cd "$WORK/src/openssl"
     ./Configure android-arm64 -D__ANDROID_API__=$API no-shared no-tests no-ssl3 no-dtls \
         --prefix="$PREFIX" --openssldir="$PREFIX/ssl" --libdir=lib
@@ -73,9 +97,8 @@ build_openssl() {
 }
 
 build_libevent() {
-    fetch libevent "$LIBEVENT_REPO" "$LIBEVENT_COMMIT"
+    fetch_tar libevent "$LIBEVENT_URL" "$LIBEVENT_SHA256"
     cd "$WORK/src/libevent"
-    ./autogen.sh
     ./configure --host=$HOST --prefix="$PREFIX" --disable-shared --enable-static \
         --with-pic --disable-samples --disable-libevent-regress --disable-debug-mode \
         --enable-openssl CC="$TCC" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib"
@@ -85,7 +108,7 @@ build_libevent() {
 }
 
 build_tor() {
-    fetch tor "$TOR_REPO" "$TOR_COMMIT"
+    fetch_git tor "$TOR_REPO" "$TOR_COMMIT"
     cd "$WORK/src/tor"
     sh autogen.sh
     ./configure --host=$HOST --prefix="$PREFIX" --enable-static-tor \
@@ -116,8 +139,8 @@ stage() {
 }
 
 mkdir -p "$WORK/src" "$PREFIX"
-stage zlib build_zlib "$ZLIB_COMMIT"
-stage openssl build_openssl "$OPENSSL_COMMIT"
-stage libevent build_libevent "$LIBEVENT_COMMIT"
+stage zlib build_zlib "$ZLIB_SHA256"
+stage openssl build_openssl "$OPENSSL_SHA256"
+stage libevent build_libevent "$LIBEVENT_SHA256"
 stage tor build_tor "$TOR_COMMIT"
 echo "built $OUT/libtor.so"

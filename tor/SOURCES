@@ -1,8 +1,8 @@
 TOR_REPO=https://github.com/torproject/tor.git
 TOR_COMMIT=7c1601fb6edd780ffef386936217ede9531c26e6
-LIBEVENT_REPO=https://github.com/libevent/libevent.git
-LIBEVENT_COMMIT=5df3037d10556bfcb675bc73e516978b75fc7bc7
-OPENSSL_REPO=https://github.com/openssl/openssl.git
-OPENSSL_COMMIT=938b2b47eb2a7c2d12fd0f23aa14b560249883ca
-ZLIB_REPO=https://github.com/madler/zlib.git
-ZLIB_COMMIT=da607da739fa6047df13e66a2af6b8bec7c2a498
+LIBEVENT_URL=https://github.com/libevent/libevent/releases/download/release-2.1.12-stable/libevent-2.1.12-stable.tar.gz
+LIBEVENT_SHA256=92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb
+OPENSSL_URL=https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+OPENSSL_SHA256=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
+ZLIB_URL=https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz
+ZLIB_SHA256=bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16

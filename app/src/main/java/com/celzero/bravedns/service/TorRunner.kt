@@ -1,0 +1,143 @@
+/*
+ * Copyright 2026 hidefbi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.celzero.bravedns.service
+
+import android.content.Context
+import com.celzero.bravedns.util.Logger
+import com.celzero.bravedns.util.Logger.LOG_TAG_PROXY
+import java.io.File
+import java.util.concurrent.TimeUnit
+
+// Runs the tor binary packaged as libtor.so and exposes its local SOCKS5 port.
+// The log output is only read for bootstrap progress and is never kept.
+class TorRunner(private val context: Context) {
+
+    companion object {
+        private const val BINARY_NAME = "libtor.so"
+        private const val DIR_NAME = "tor"
+        private const val TORRC_NAME = "torrc"
+        private const val STOP_GRACE_MS = 3000L
+        private val BOOTSTRAP = Regex("Bootstrapped (\\d{1,3})%")
+
+        const val SOCKS_HOST = "127.0.0.1"
+        const val SOCKS_PORT = 9151
+
+        @Volatile private var process: Process? = null
+
+        fun isRunning(): Boolean = process?.isAlive == true
+
+        fun parseBootstrap(line: String): Int? {
+            val pct = BOOTSTRAP.find(line)?.groupValues?.get(1)?.toIntOrNull() ?: return null
+            return pct.takeIf { it in 0..100 }
+        }
+
+        fun torrc(dataDir: String): String {
+            return listOf(
+                    "SocksPort $SOCKS_HOST:$SOCKS_PORT",
+                    "DataDirectory $dataDir",
+                    "ClientOnly 1",
+                    "AvoidDiskWrites 1",
+                    "SafeLogging 1",
+                    "Log notice stdout"
+                )
+                .joinToString(separator = "\n", postfix = "\n")
+        }
+    }
+
+    @Volatile var onBootstrap: ((Int) -> Unit)? = null
+    @Volatile var onUnexpectedExit: ((Int) -> Unit)? = null
+
+    private val dir: File by lazy { File(context.filesDir, DIR_NAME).apply { mkdirs() } }
+    private val binary: File
+        get() = File(context.applicationInfo.nativeLibraryDir, BINARY_NAME)
+
+    @Synchronized
+    fun start(): Result<Unit> {
+        if (isRunning()) return Result.success(Unit)
+        if (!binary.exists() || !binary.canExecute()) {
+            return Result.failure(IllegalStateException("tor binary not found"))
+        }
+        return try {
+            val rc = File(dir, TORRC_NAME)
+            rc.writeText(torrc(dir.absolutePath))
+            val started =
+                ProcessBuilder(binary.absolutePath, "-f", rc.absolutePath)
+                    .directory(dir)
+                    .redirectErrorStream(true)
+                    .start()
+            process = started
+            readOutput(started)
+            watchExit(started)
+            Logger.i(LOG_TAG_PROXY, "tor started")
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    @Synchronized
+    fun stop() {
+        val proc = process ?: return
+        process = null
+        proc.destroy()
+        Thread {
+                if (!proc.waitFor(STOP_GRACE_MS, TimeUnit.MILLISECONDS)) proc.destroyForcibly()
+            }
+            .apply {
+                isDaemon = true
+                start()
+            }
+    }
+
+    private fun readOutput(proc: Process) {
+        Thread {
+                try {
+                    proc.inputStream.bufferedReader().forEachLine { line ->
+                        parseBootstrap(line)?.let { onBootstrap?.invoke(it) }
+                    }
+                } catch (e: Exception) {
+                    // the stream closes with the process
+                }
+            }
+            .apply {
+                isDaemon = true
+                start()
+            }
+    }
+
+    private fun watchExit(proc: Process) {
+        Thread {
+                val code =
+                    try {
+                        proc.waitFor()
+                    } catch (e: InterruptedException) {
+                        -1
+                    }
+                var unexpected = false
+                synchronized(this@TorRunner) {
+                    if (process === proc) {
+                        process = null
+                        unexpected = true
+                    }
+                }
+                if (unexpected) onUnexpectedExit?.invoke(code)
+            }
+            .apply {
+                isDaemon = true
+                start()
+            }
+    }
+}

@@ -70,8 +70,8 @@ The build also compiles Xray-core from the `xray-core/` directory (v26.7.28, see
 `xray-core/SOURCE`). It uses the vendored Go modules, so no network access is needed
 for that part.
 
-It also builds tor 0.4.7.13 with zlib, OpenSSL and libevent. The sources are cloned
-from GitHub at the commits pinned in `tor/SOURCES`, so the first build needs network.
+It also builds tor 0.4.7.13 with zlib, OpenSSL and libevent. zlib, OpenSSL and libevent
+are downloaded from GitHub and checked against the sha256 in `tor/SOURCES`. tor is cloned at the pinned commit, so the first build needs network.
 It takes a while. To build only tor, run `tor/build-tor.sh` with `ANDROID_NDK_HOME` set.
 
 Run the unit tests with:
