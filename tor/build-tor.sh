@@ -57,18 +57,6 @@ fetch_tar() {
     tar -xzf "$tarball" -C "$dir" --strip-components=1
 }
 
-fetch_git() {
-    name=$1; url=$2; commit=$3
-    dir=$WORK/src/$name
-    if [ ! -d "$dir/.git" ]; then
-        rm -rf "$dir"
-        git clone -q "$url" "$dir"
-    fi
-    git -C "$dir" reset -q --hard "$commit"
-    git -C "$dir" clean -fdxq
-    [ "$(git -C "$dir" rev-parse HEAD)" = "$commit" ] || { echo "$name: commit mismatch" >&2; exit 1; }
-}
-
 fixlib() {
     if [ -d "$PREFIX/lib64" ] && [ ! -e "$PREFIX/lib" ]; then
         ln -s lib64 "$PREFIX/lib"
@@ -108,9 +96,8 @@ build_libevent() {
 }
 
 build_tor() {
-    fetch_git tor "$TOR_REPO" "$TOR_COMMIT"
+    fetch_tar tor "$TOR_URL" "$TOR_SHA256"
     cd "$WORK/src/tor"
-    sh autogen.sh
     ./configure --host=$HOST --prefix="$PREFIX" --enable-static-tor \
         --with-libevent-dir="$PREFIX" --with-openssl-dir="$PREFIX" --with-zlib-dir="$PREFIX" \
         --disable-asciidoc --disable-manpage --disable-html-manual --disable-unittests \
@@ -142,5 +129,5 @@ mkdir -p "$WORK/src" "$PREFIX"
 stage zlib build_zlib "$ZLIB_SHA256"
 stage openssl build_openssl "$OPENSSL_SHA256"
 stage libevent build_libevent "$LIBEVENT_SHA256"
-stage tor build_tor "$TOR_COMMIT"
+stage tor build_tor "$TOR_SHA256"
 echo "built $OUT/libtor.so"

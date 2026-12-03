@@ -54,8 +54,8 @@ Without an ODoH relay, the target can see your IP address, and the app shows a w
 - Android Studio, or a JDK and the Android SDK.
 - Go 1.26, for Xray-core.
 - The Android NDK, for tor. Set `ANDROID_NDK_HOME` or `ndk.dir` in `local.properties`.
-- For tor: autoconf, automake, libtool, pkg-config, make and git.
-- Network on the first build, for firestack and the tor sources (see below).
+- For tor: make.
+- Network on the first build, for firestack and the tor, zlib, OpenSSL and libevent sources (see below).
 
 ## Building
 
@@ -71,7 +71,7 @@ The build also compiles Xray-core from the `xray-core/` directory (v26.7.28, see
 for that part.
 
 It also builds tor 0.4.7.13 with zlib, OpenSSL and libevent. zlib, OpenSSL and libevent
-are downloaded from GitHub and checked against the sha256 in `tor/SOURCES`. tor is cloned at the pinned commit, so the first build needs network.
+are downloaded and checked against the sha256 in `tor/SOURCES`. tor comes from the official release tarball on dist.torproject.org, so the first build needs network.
 It takes a while. To build only tor, run `tor/build-tor.sh` with `ANDROID_NDK_HOME` set.
 
 Run the unit tests with:

@@ -1,5 +1,5 @@
-TOR_REPO=https://github.com/torproject/tor.git
-TOR_COMMIT=7c1601fb6edd780ffef386936217ede9531c26e6
+TOR_URL=https://dist.torproject.org/tor-0.4.7.13.tar.gz
+TOR_SHA256=2079172cce034556f110048e26083ce9bea751f3154b0ad2809751815b11ea9d
 LIBEVENT_URL=https://github.com/libevent/libevent/releases/download/release-2.1.12-stable/libevent-2.1.12-stable.tar.gz
 LIBEVENT_SHA256=92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb
 OPENSSL_URL=https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
