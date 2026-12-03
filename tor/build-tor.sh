@@ -78,7 +78,7 @@ build_libevent() {
     ./autogen.sh
     ./configure --host=$HOST --prefix="$PREFIX" --disable-shared --enable-static \
         --with-pic --disable-samples --disable-libevent-regress --disable-debug-mode \
-        --enable-openssl CC="$TCC"
+        --enable-openssl CC="$TCC" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib"
     make -j"$JOBS"
     make install
     fixlib
@@ -93,7 +93,7 @@ build_tor() {
         --disable-asciidoc --disable-manpage --disable-html-manual --disable-unittests \
         --disable-system-torrc --disable-tool-name-check --disable-module-dirauth \
         --disable-seccomp --disable-systemd --disable-lzma --disable-zstd --disable-libscrypt \
-        CC="$TCC"
+        CC="$TCC" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" LIBS="-ldl"
     make -j"$JOBS" src/app/tor
     mkdir -p "$OUT"
     cp src/app/tor "$OUT/libtor.so"
