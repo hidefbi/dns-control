@@ -145,8 +145,6 @@ class Constants {
         // changing this requires changes in RethinkDnsEndpointDao file
         const val MISSING_UID = -2000
 
-        // label for rethinkdns plus doh endpoint
-
         // constants used as part of intent to load the viewpager's screen
         const val VIEW_PAGER_SCREEN_TO_LOAD = "view_pager_screen"
 
