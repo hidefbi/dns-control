@@ -968,9 +968,13 @@
     <string name="tor_status_connecting" translatable="true">연결 중, %1$d%%</string>
     <string name="tor_status_on" translatable="true">Tor를 통해 연결됨</string>
     <string name="tor_socks_info" translatable="true">로컬 SOCKS5 주소: %1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">브리지 사용 (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">이 빌드에서는 아직 브리지를 지원하지 않습니다.</string>
+    <string name="tor_bridges_title" translatable="true">브리지 사용</string>
+    <string name="tor_bridges_desc" translatable="true">한 줄에 브리지 하나씩 입력하세요. vanilla, obfs4, webtunnel을 지원합니다. VPN을 껐다가 다시 켜야 적용됩니다.</string>
     <string name="tor_newnym_title" translatable="true">새 회로</string>
     <string name="tor_novpn_error" translatable="true">내장 Tor를 켜기 전에 VPN을 먼저 켜세요.</string>
     <string name="tor_trademark_note" translatable="true">Tor는 The Tor Project, Inc.의 등록 상표입니다.</string>
+    <string name="tor_bridge_lines_hint" translatable="true">브리지 줄 (한 줄에 하나)</string>
+    <string name="tor_bridge_invalid" translatable="true">잘못된 브리지 줄: %1$s</string>
+    <string name="tor_bridge_empty" translatable="true">유효한 브리지 줄을 하나 이상 입력하세요.</string>
+    <string name="tor_bridge_saved" translatable="true">브리지를 저장했습니다. VPN을 껐다가 다시 켜야 적용됩니다.</string>
 </resources>

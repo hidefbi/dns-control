@@ -956,9 +956,13 @@
     <string name="tor_status_connecting" translatable="true">Connexion en cours, %1$d%%</string>
     <string name="tor_status_on" translatable="true">Connecté via Tor</string>
     <string name="tor_socks_info" translatable="true">SOCKS5 local sur %1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">Utiliser des ponts (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">La prise en charge des ponts n\'est pas encore disponible dans cette version.</string>
+    <string name="tor_bridges_title" translatable="true">Utiliser des ponts</string>
+    <string name="tor_bridges_desc" translatable="true">Un pont par ligne. Prend en charge vanilla, obfs4 et webtunnel. Désactivez puis réactivez le VPN pour appliquer.</string>
     <string name="tor_newnym_title" translatable="true">Nouveau circuit</string>
     <string name="tor_novpn_error" translatable="true">Activez le VPN avant d\'activer Tor intégré.</string>
     <string name="tor_trademark_note" translatable="true">Tor est une marque déposée de The Tor Project, Inc.</string>
+    <string name="tor_bridge_lines_hint" translatable="true">Lignes de ponts, une par ligne</string>
+    <string name="tor_bridge_invalid" translatable="true">Ligne de pont invalide : %1$s</string>
+    <string name="tor_bridge_empty" translatable="true">Saisissez au moins une ligne de pont valide.</string>
+    <string name="tor_bridge_saved" translatable="true">Ponts enregistrés. Désactivez puis réactivez le VPN pour appliquer.</string>
 </resources>

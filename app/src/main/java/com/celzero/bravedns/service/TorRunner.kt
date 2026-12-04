@@ -47,8 +47,13 @@ class TorRunner(private val context: Context) {
             return pct.takeIf { it in 0..100 }
         }
 
-        fun torrc(dataDir: String): String {
-            return listOf(
+        fun torrc(
+            dataDir: String,
+            bridges: List<String> = emptyList(),
+            transports: Map<String, String> = emptyMap()
+        ): String {
+            val base =
+                listOf(
                     "SocksPort $SOCKS_HOST:$SOCKS_PORT",
                     "DataDirectory $dataDir",
                     "ClientOnly 1",
@@ -56,7 +61,15 @@ class TorRunner(private val context: Context) {
                     "SafeLogging 1",
                     "Log notice stdout"
                 )
-                .joinToString(separator = "\n", postfix = "\n")
+            val bridgeLines =
+                if (bridges.isEmpty()) {
+                    emptyList()
+                } else {
+                    listOf("UseBridges 1") +
+                        transports.map { (name, path) -> "ClientTransportPlugin $name exec $path" } +
+                        bridges.map { "Bridge $it" }
+                }
+            return (base + bridgeLines).joinToString(separator = "\n", postfix = "\n")
         }
     }
 
@@ -67,16 +80,33 @@ class TorRunner(private val context: Context) {
     private val binary: File
         get() = File(context.applicationInfo.nativeLibraryDir, BINARY_NAME)
 
+    // pluggable transport binaries that exist in this build, by transport name
+    private fun transportBinaries(): Map<String, String> {
+        val libDir = context.applicationInfo.nativeLibraryDir
+        return TorBridge.PT_LIBS.mapNotNull { (name, lib) ->
+            val f = File(libDir, lib)
+            if (f.exists() && f.canExecute()) name to f.absolutePath else null
+        }.toMap()
+    }
+
     @Synchronized
-    fun start(): Result<Unit> {
+    fun start(bridges: List<String> = emptyList()): Result<Unit> {
         if (isRunning()) return Result.success(Unit)
         if (!binary.exists() || !binary.canExecute()) {
             return Result.failure(IllegalStateException("tor binary not found"))
         }
+        val used = TorBridge.transportsOf(bridges)
+        val transports = transportBinaries()
+        val missing = used - transports.keys
+        if (missing.isNotEmpty()) {
+            return Result.failure(
+                IllegalStateException("no pluggable transport in this build: ${missing.joinToString()}")
+            )
+        }
         bootstrapPercent = 0
         return try {
             val rc = File(dir, TORRC_NAME)
-            rc.writeText(torrc(dir.absolutePath))
+            rc.writeText(torrc(dir.absolutePath, bridges, transports.filterKeys { it in used }))
             val started =
                 ProcessBuilder(binary.absolutePath, "-f", rc.absolutePath)
                     .directory(dir)

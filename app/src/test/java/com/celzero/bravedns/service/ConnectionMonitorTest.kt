@@ -616,7 +616,7 @@ class ConnectionMonitorTest {
         val transportCallback = monitor.transportCallback()
         assertNotNull(transportCallback)
         // pre-S callback
-        assertTrue(transportCallback is ConnectivityManager.NetworkCallback)
+        assertTrue(ConnectivityManager.NetworkCallback::class.java.isInstance(transportCallback))
     }
 
     @Test
@@ -625,7 +625,7 @@ class ConnectionMonitorTest {
         val monitor = newMonitor()
         val transportCallback = monitor.transportCallback()
         assertNotNull(transportCallback)
-        assertTrue(transportCallback is ConnectivityManager.NetworkCallback)
+        assertTrue(ConnectivityManager.NetworkCallback::class.java.isInstance(transportCallback))
     }
 
     @Test

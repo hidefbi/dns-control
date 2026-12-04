@@ -360,8 +360,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:enabled="false" />
+                            android:layout_centerVertical="true" />
                     </RelativeLayout>
 
                     <androidx.appcompat.widget.AppCompatTextView
@@ -369,6 +368,26 @@
                         android:layout_height="wrap_content"
                         android:text="@string/tor_bridges_desc"
                         android:textSize="@dimen/default_font_text_view" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/tor_bridge_lines"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="top|start"
+                        android:hint="@string/tor_bridge_lines_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textNoSuggestions"
+                        android:minLines="3"
+                        android:textSize="@dimen/default_font_text_view" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/tor_bridge_save_button"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/lbl_save" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/tor_newnym_button"

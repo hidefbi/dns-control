@@ -821,9 +821,13 @@
     <string name="tor_status_connecting" translatable="true">連線中，%1$d%%</string>
     <string name="tor_status_on" translatable="true">已透過 Tor 連線</string>
     <string name="tor_socks_info" translatable="true">本機 SOCKS5 地址：%1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">使用橋接 (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">此版本暫不支援橋接。</string>
+    <string name="tor_bridges_title" translatable="true">使用網橋</string>
+    <string name="tor_bridges_desc" translatable="true">每行一個網橋。支援 vanilla、obfs4 同 webtunnel。關閉再開啟 VPN 後生效。</string>
     <string name="tor_newnym_title" translatable="true">新建電路</string>
     <string name="tor_novpn_error" translatable="true">請先開啟 VPN，再啟用內置 Tor。</string>
     <string name="tor_trademark_note" translatable="true">Tor 是 The Tor Project, Inc. 的註冊商標。</string>
+    <string name="tor_bridge_lines_hint" translatable="true">網橋行，每行一個</string>
+    <string name="tor_bridge_invalid" translatable="true">無效嘅網橋行：%1$s</string>
+    <string name="tor_bridge_empty" translatable="true">請先填入至少一個有效嘅網橋行。</string>
+    <string name="tor_bridge_saved" translatable="true">網橋已儲存。關閉再開啟 VPN 後生效。</string>
 </resources>

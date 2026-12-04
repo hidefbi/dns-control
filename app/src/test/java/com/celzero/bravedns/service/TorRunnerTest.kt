@@ -31,6 +31,27 @@ class TorRunnerTest {
     }
 
     @Test
+    fun torrcAddsBridgesAndTransportsWhenSet() {
+        val bridge = "obfs4 192.0.2.20:443 ABCDEF0123456789ABCDEF0123456789ABCDEF01 cert=AAAA iat-mode=0"
+        val rc =
+            TorRunner.torrc(
+                "/data/tor",
+                listOf(bridge),
+                mapOf("obfs4" to "/lib/libobfs4proxy.so")
+            )
+        assertTrue(rc.contains("UseBridges 1"))
+        assertTrue(rc.contains("ClientTransportPlugin obfs4 exec /lib/libobfs4proxy.so"))
+        assertTrue(rc.contains("Bridge $bridge"))
+    }
+
+    @Test
+    fun torrcHasNoBridgesByDefault() {
+        val rc = TorRunner.torrc("/data/tor")
+        assertFalse(rc.contains("UseBridges"))
+        assertFalse(rc.contains("Bridge "))
+    }
+
+    @Test
     fun torrcHasLocalSocksOnly() {
         val rc = TorRunner.torrc("/data/tor")
         assertTrue(rc.contains("SocksPort 127.0.0.1:9151"))

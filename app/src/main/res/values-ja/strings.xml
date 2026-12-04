@@ -538,9 +538,13 @@
     <string name="tor_status_connecting" translatable="true">接続中 %1$d%%</string>
     <string name="tor_status_on" translatable="true">Tor 経由で接続中</string>
     <string name="tor_socks_info" translatable="true">ローカル SOCKS5: %1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">ブリッジを使用 (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">このバージョンではブリッジに対応していません。</string>
+    <string name="tor_bridges_title" translatable="true">ブリッジを使用</string>
+    <string name="tor_bridges_desc" translatable="true">1行に1つブリッジを入力します。vanilla、obfs4、webtunnel に対応しています。VPN をオフにしてから再びオンにすると反映されます。</string>
     <string name="tor_newnym_title" translatable="true">新しい回線</string>
     <string name="tor_novpn_error" translatable="true">内蔵 Tor を有効にする前に VPN をオンにしてください。</string>
     <string name="tor_trademark_note" translatable="true">Tor は The Tor Project, Inc. の登録商標です。</string>
+    <string name="tor_bridge_lines_hint" translatable="true">ブリッジ行（1行に1つ）</string>
+    <string name="tor_bridge_invalid" translatable="true">無効なブリッジ行: %1$s</string>
+    <string name="tor_bridge_empty" translatable="true">有効なブリッジ行を少なくとも1つ入力してください。</string>
+    <string name="tor_bridge_saved" translatable="true">ブリッジを保存しました。VPN をオフにしてから再びオンにすると反映されます。</string>
 </resources>

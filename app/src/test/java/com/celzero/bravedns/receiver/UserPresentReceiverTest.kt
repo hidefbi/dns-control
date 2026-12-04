@@ -60,7 +60,7 @@ class UserPresentReceiverTest {
     fun `receiver class should extend BroadcastReceiver`() {
         // Test that the receiver extends the correct base class
         assertTrue("UserPresentReceiver should be a BroadcastReceiver", 
-                  receiver is android.content.BroadcastReceiver)
+                  android.content.BroadcastReceiver::class.java.isInstance(receiver))
     }
 
     @Test

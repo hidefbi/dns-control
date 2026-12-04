@@ -56,6 +56,7 @@ import com.celzero.bravedns.service.EventLogger
 import com.celzero.bravedns.service.FirewallManager
 import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.service.ProxyManager
+import com.celzero.bravedns.service.TorBridge
 import com.celzero.bravedns.service.TorRunner
 import com.celzero.bravedns.service.VpnController
 import com.celzero.bravedns.service.WireguardManager
@@ -154,6 +155,7 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         handleProxyUi()
         displayWireguardUi()
         refreshTorUi()
+        refreshBridgeUi()
         startTorPolling()
     }
 
@@ -253,6 +255,11 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         }
 
         b.torContainer.setOnClickListener { toggleTorDetails() }
+        b.torBridgesSwitch.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
+            onBridgeSwitchChanged(checked)
+        }
+        b.torBridgeSaveButton.setOnClickListener { saveBridgeLines() }
+        b.torBridgeLines.setText(persistentState.torBridgeLines)
 
         b.torSwitch.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
             onTorSwitchChanged(checked)
@@ -451,6 +458,42 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 openOrbotBottomSheet()
             }
         }
+    }
+
+    private fun onBridgeSwitchChanged(checked: Boolean) {
+        // refreshBridgeUi() sets the switch to match the saved state, ignore that echo
+        if (checked == persistentState.torBridgeEnabled) return
+        if (checked && TorBridge.parse(persistentState.torBridgeLines).valid.isEmpty()) {
+            showToastUiCentered(this, getString(R.string.tor_bridge_empty), Toast.LENGTH_SHORT)
+            refreshBridgeUi()
+            return
+        }
+        persistentState.torBridgeEnabled = checked
+        logEvent(
+            "Tor bridges ${if (checked) "enabled" else "disabled"}",
+            "tor bridges ${if (checked) "on" else "off"}"
+        )
+        showToastUiCentered(this, getString(R.string.tor_bridge_saved), Toast.LENGTH_SHORT)
+        refreshBridgeUi()
+    }
+
+    private fun saveBridgeLines() {
+        val parsed = TorBridge.parse(b.torBridgeLines.text.toString())
+        val bad = parsed.invalid.firstOrNull()
+        if (bad != null) {
+            showToastUiCentered(this, getString(R.string.tor_bridge_invalid, bad), Toast.LENGTH_LONG)
+            return
+        }
+        persistentState.torBridgeLines = parsed.valid.joinToString("\n")
+        if (parsed.valid.isEmpty()) persistentState.torBridgeEnabled = false
+        b.torBridgeLines.setText(persistentState.torBridgeLines)
+        showToastUiCentered(this, getString(R.string.tor_bridge_saved), Toast.LENGTH_SHORT)
+        refreshBridgeUi()
+    }
+
+    private fun refreshBridgeUi() {
+        b.torBridgesSwitch.isChecked = persistentState.torBridgeEnabled
+        b.torBridgesSwitch.isEnabled = !persistentState.wgGlobalLockdown
     }
 
     private fun toggleTorDetails() {

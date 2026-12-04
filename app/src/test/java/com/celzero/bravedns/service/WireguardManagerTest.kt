@@ -440,7 +440,7 @@ class WireguardManagerTest : KoinTest {
         try {
             val result = WireguardManager.canEnableProxy()
             // The method should return a boolean value without throwing exceptions
-            assertTrue("canEnableProxy should return a boolean value", result is Boolean)
+            assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully")
         } catch (e: Exception) {
             fail("canEnableProxy() should not throw exception: ${e.message}")
@@ -834,7 +834,7 @@ class WireguardManagerTest : KoinTest {
         try {
             val result = WireguardManager.canEnableProxy()
             // The method should return a boolean value without throwing exceptions
-            assertTrue("canEnableProxy should return a boolean value", result is Boolean)
+            assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully and returned boolean")
         } catch (e: Exception) {
             fail("canEnableProxy() should not throw exception: ${e.message}")
@@ -850,7 +850,7 @@ class WireguardManagerTest : KoinTest {
         try {
             val result = WireguardManager.canEnableProxy()
             // The method should return a boolean value without throwing exceptions
-            assertTrue("canEnableProxy should return a boolean value", result is Boolean)
+            assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully and returned boolean")
         } catch (e: Exception) {
             fail("canEnableProxy() should not throw exception: ${e.message}")

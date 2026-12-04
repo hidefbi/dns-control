@@ -1240,7 +1240,9 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (!appConfig.isTorProxyEnabled()) return
 
         io("startTor") {
-            val started = TorRunner(applicationContext).start()
+            val bridges =
+                TorBridge.activeLines(persistentState.torBridgeEnabled, persistentState.torBridgeLines)
+            val started = TorRunner(applicationContext).start(bridges)
             if (started.isFailure) {
                 Logger.w(LOG_TAG_VPN, "tor did not start: ${started.exceptionOrNull()?.message}")
             }

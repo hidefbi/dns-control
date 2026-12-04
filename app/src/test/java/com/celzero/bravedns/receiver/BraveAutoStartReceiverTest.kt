@@ -72,14 +72,14 @@ class BraveAutoStartReceiverTest {
     fun `receiver class should extend BroadcastReceiver`() {
         // Test that the receiver extends the correct base class
         assertTrue("BraveAutoStartReceiver should be a BroadcastReceiver", 
-                  receiver is android.content.BroadcastReceiver)
+                  android.content.BroadcastReceiver::class.java.isInstance(receiver))
     }
 
     @Test
     fun `receiver should implement KoinComponent`() {
         // Test that the receiver implements KoinComponent for dependency injection
         assertTrue("BraveAutoStartReceiver should implement KoinComponent", 
-                  receiver is org.koin.core.component.KoinComponent)
+                  org.koin.core.component.KoinComponent::class.java.isInstance(receiver))
     }
 
     @Test
