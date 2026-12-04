@@ -339,6 +339,16 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             )
         }
 
+        b.fhsCardTorLl.setOnClickListener {
+            Logger.v(LOG_TAG_UI, "$TAG: click event on tor card")
+            startActivity(ScreenType.PROXY)
+            logEvent(
+                EventType.UI_NAVIGATION,
+                "HomeScreen: Tor card clicked",
+                "Navigating to ProxySettingsActivity from HomeScreenFragment"
+            )
+        }
+
         setupXrayCard()
 
 
@@ -416,6 +426,64 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             getString(if (running) R.string.xray_chip_on else R.string.xray_chip_off)
     }
 
+    private fun renderTorCard() {
+        b.fhsCardTorState.text = getString(
+            if (appConfig.isTorProxyEnabled()) R.string.tor_status_on else R.string.tor_status_off
+        )
+    }
+
+    private fun renderFeatureSwitches() {
+        b.fhsCardDnsSwitch.setOnCheckedChangeListener(null)
+        b.fhsCardDnsSwitch.isChecked = appConfig.getBraveMode().isDnsActive()
+        b.fhsCardDnsSwitch.setOnCheckedChangeListener { _, checked -> onDnsSwitchChanged(checked) }
+
+        b.fhsCardProxySwitch.setOnCheckedChangeListener(null)
+        b.fhsCardProxySwitch.isChecked = appConfig.isProxyEnabled()
+        b.fhsCardProxySwitch.isEnabled = appConfig.canEnableProxy() || appConfig.isProxyEnabled()
+        b.fhsCardProxySwitch.setOnCheckedChangeListener { _, checked -> onProxySwitchChanged(checked) }
+
+        b.fhsCardTorSwitch.setOnCheckedChangeListener(null)
+        b.fhsCardTorSwitch.isChecked = appConfig.isTorProxyEnabled()
+        b.fhsCardTorSwitch.isEnabled = appConfig.canEnableTorProxy() || appConfig.isTorProxyEnabled()
+        b.fhsCardTorSwitch.setOnCheckedChangeListener { _, checked -> onTorSwitchChanged(checked) }
+    }
+
+    private fun onDnsSwitchChanged(checked: Boolean) {
+        val mode = if (checked) AppConfig.BraveMode.DNS_FIREWALL else AppConfig.BraveMode.FIREWALL
+        appConfig.changeBraveMode(mode.mode)
+        renderFeatureSwitches()
+    }
+
+    private fun onProxySwitchChanged(checked: Boolean) {
+        if (checked) {
+            // a proxy needs its own settings first, so the switch goes back to off
+            renderFeatureSwitches()
+            startActivity(ScreenType.PROXY)
+            return
+        }
+        appConfig.removeAllProxies()
+        renderFeatureSwitches()
+    }
+
+    private fun onTorSwitchChanged(checked: Boolean) {
+        if (checked && !isVpnActivated) {
+            android.widget.Toast.makeText(
+                requireContext(),
+                R.string.tor_novpn_error,
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+            renderFeatureSwitches()
+            return
+        }
+        if (checked) {
+            appConfig.enableTorProxy()
+        } else {
+            appConfig.disableTorProxy()
+        }
+        renderFeatureSwitches()
+        renderTorCard()
+    }
+
     private fun onXraySwitchChanged(checked: Boolean) {
         // xray runs only while the VPN is up, the same way the other proxies do
         if (checked && !VpnController.hasTunnel()) {
@@ -452,6 +520,8 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private fun updateCardsUi() {
         renderXrayCard()
+        renderTorCard()
+        renderFeatureSwitches()
         if (isVpnActivated) {
             showActiveCards()
         } else {
