@@ -69,3 +69,8 @@ Third-party data:
 Third-party libraries are used under their own licenses as declared in their
 respective packages (including AndroidX, Material Components, Kotlin, Koin,
 Gson, Guava and others).
+
+Pluggable transports (built from source at build time, see pt/):
+- obfs4proxy (lyrebird) obfs4proxy-0.0.14-tor2, commit b9e04fd9e241b0530e05511ec6895e698a25575f.
+  BSD 2-clause, Copyright (c) 2014 Yawning Angel.
+- webtunnel v0.0.7, commit 11334a222c1beeb45759d436b7aef963a10600b2. MIT, Copyright 2022 The Tor Project.

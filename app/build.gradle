@@ -567,3 +567,34 @@ kotlin {
         freeCompilerArgs.add('-Xwarning-level=SENSELESS_COMPARISON:disabled')
     }
 }
+
+// Pluggable transports for the obfs4 and webtunnel bridges. Pure Go, built from the pinned
+// commits in pt/SOURCES by pt/build-pt.sh, packaged as libobfs4proxy.so and libwebtunnel.so.
+// Only the fdroid flavor ships them.
+def ptOutDir = layout.buildDirectory.dir('generated/pt').get().asFile
+def ptSrcDir = rootProject.file('pt')
+def ptWorkDir = layout.buildDirectory.dir('pt-work').get().asFile
+
+tasks.register('buildPluggableTransports') {
+    def src = ptSrcDir
+    def outDir = ptOutDir
+    def work = ptWorkDir
+    inputs.dir(src)
+    outputs.dir(outDir)
+    doLast {
+        def pb = new ProcessBuilder(new File(src, 'build-pt.sh').absolutePath)
+        pb.directory(src)
+        pb.redirectErrorStream(true)
+        def env = pb.environment()
+        env.put('PT_OUT', new File(outDir, 'arm64-v8a').absolutePath)
+        env.put('PT_WORK', work.absolutePath)
+        def proc = pb.start()
+        def log = proc.inputStream.text
+        if (proc.waitFor() != 0) {
+            throw new GradleException("pluggable transport build failed:\n${log}")
+        }
+    }
+}
+
+android.sourceSets.fdroid.jniLibs.srcDir(ptOutDir)
+tasks.matching { it.name ==~ /merge.*Fdroid.*JniLibFolders/ }.configureEach { dependsOn 'buildPluggableTransports' }

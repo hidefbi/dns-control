@@ -1,0 +1,6 @@
+LYREBIRD_URL=https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird.git
+LYREBIRD_TAG=obfs4proxy-0.0.14-tor2
+LYREBIRD_COMMIT=b9e04fd9e241b0530e05511ec6895e698a25575f
+WEBTUNNEL_URL=https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel.git
+WEBTUNNEL_TAG=v0.0.7
+WEBTUNNEL_COMMIT=11334a222c1beeb45759d436b7aef963a10600b2

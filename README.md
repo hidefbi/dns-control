@@ -106,3 +106,9 @@ The blocklist host is looked up with the system DNS, not a built-in resolver.
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Pluggable transports
+
+obfs4 and webtunnel bridges need their binaries in the build. `pt/build-pt.sh` builds them
+from the commits pinned in `pt/SOURCES`. Needs Go (1.18 or newer). The first build needs
+network for the Go modules.
