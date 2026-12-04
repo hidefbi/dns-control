@@ -22,10 +22,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        // a few deps are hosted on jitpack, public, no auth needed
-        maven {
-            url = 'https://jitpack.io'
-        }
     }
 }
 
