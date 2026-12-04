@@ -100,6 +100,7 @@ DNS queries go only to the resolver you select. The app talks to the blocklist
 host (`hidefbi.github.io`) to check for and download blocklist sets, and to
 `api.github.com` only when you check for app updates. The update check sends no
 device identifier.
+The blocklist host is looked up with the system DNS, not a built-in resolver.
 
 ## License
 

@@ -16,8 +16,6 @@
  */
 package com.celzero.bravedns.customdownloader
 
-import android.content.Context
-import com.celzero.bravedns.R
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_OKHTTP
 import com.celzero.bravedns.RethinkDnsApplication.Companion.DEBUG
@@ -26,18 +24,10 @@ import com.celzero.bravedns.util.Daemons
 import com.celzero.bravedns.util.Utilities
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import okhttp3.Dns
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
-import okhttp3.dnsoverhttps.DnsOverHttps
 import retrofit2.Retrofit
-import org.koin.core.context.GlobalContext
-import java.net.InetAddress
-import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
-import kotlin.enums.enumEntries
-import androidx.core.net.toUri
 
 class RetrofitManager {
 
@@ -51,14 +41,6 @@ class RetrofitManager {
         private const val CONNECT_TIMEOUT_MINUTES = 1L
         private const val READ_TIMEOUT_MINUTES = 20L
         private const val WRITE_TIMEOUT_MINUTES = 5L
-
-        enum class OkHttpDnsType {
-            DEFAULT,
-            CLOUDFLARE,
-            GOOGLE,
-            SYSTEM_DNS,
-            FALLBACK_DNS
-        }
 
         // Single-thread dispatcher dedicated to fire-and-forget log I/O so that
         // log writes never block OkHttp's network threads.
@@ -96,13 +78,13 @@ class RetrofitManager {
             response
         }
 
-        fun getBlocklistBaseBuilder(isRinRActive: Boolean): Retrofit.Builder {
+        fun getBlocklistBaseBuilder(): Retrofit.Builder {
             return Retrofit.Builder()
                 .baseUrl(Constants.DOWNLOAD_BASE_URL + "/")
-                .client(okHttpClient(isRinRActive))
+                .client(okHttpClient())
         }
 
-        fun okHttpClient(isRinRActive: Boolean): OkHttpClient {
+        fun okHttpClient(): OkHttpClient {
             val b = OkHttpClient.Builder()
             b.connectTimeout(CONNECT_TIMEOUT_MINUTES, TimeUnit.MINUTES)
             b.readTimeout(READ_TIMEOUT_MINUTES, TimeUnit.MINUTES)
@@ -111,156 +93,7 @@ class RetrofitManager {
             // Always active: captures cf-ray header; never logs
             // request headers (cid / did / sessionToken stay out of logs).
             b.addInterceptor(rayIdInterceptor)
-            // If unset, the system-wide default DNS will be used.
-            // no need to add custom dns if rinr is not active, as the connections will be routed
-            // through the default dns
-            if (!isRinRActive) {
-                customDns(b.build())?.let { b.dns(it) }
-            }
             return b.build()
-        }
-
-        // Attempts DNS providers in priority order: Quad9 → Cloudflare → Google → System.
-        // If a provider fails to construct or resolve, the next is tried transparently at runtime.
-        private fun customDns(bootstrapClient: OkHttpClient): Dns? {
-            val providers = mutableListOf<Dns>()
-            enumEntries<OkHttpDnsType>().forEach {
-                try {
-                    val dns = when (it) {
-                        OkHttpDnsType.DEFAULT -> DnsOverHttps.Builder()
-                            .client(bootstrapClient)
-                            .url("https://dns.quad9.net/dns-query".toHttpUrl())
-                            .bootstrapDnsHosts(
-                                getByIp("9.9.9.9"),
-                                getByIp("149.112.112.112"),
-                                getByIp("2620:fe::9"),
-                                getByIp("2620:fe::fe")
-                            )
-                            .includeIPv6(true)
-                            .build()
-                        OkHttpDnsType.CLOUDFLARE -> DnsOverHttps.Builder()
-                            .client(bootstrapClient)
-                            .url("https://cloudflare-dns.com/dns-query".toHttpUrl())
-                            .bootstrapDnsHosts(
-                                getByIp("1.1.1.1"),
-                                getByIp("1.0.0.1"),
-                                getByIp("2606:4700:4700::1111"),
-                                getByIp("2606:4700:4700::1001")
-                            )
-                            .includeIPv6(true)
-                            .build()
-                        OkHttpDnsType.GOOGLE -> DnsOverHttps.Builder()
-                            .client(bootstrapClient)
-                            .url("https://dns.google/dns-query".toHttpUrl())
-                            .bootstrapDnsHosts(
-                                getByIp("8.8.8.8"),
-                                getByIp("8.8.4.4"),
-                                getByIp("2001:4860:4860:0:0:0:0:8888"),
-                                getByIp("2001:4860:4860:0:0:0:0:8844")
-                            )
-                            .includeIPv6(true)
-                            .build()
-                        OkHttpDnsType.SYSTEM_DNS -> Dns.SYSTEM
-                        OkHttpDnsType.FALLBACK_DNS -> null
-                    }
-                    dns?.let { providers.add(it) }
-                } catch (e: Exception) {
-                    Logger.crash(Logger.LOG_TAG_DOWNLOAD, "err; custom dns: ${e.message}", e)
-                }
-            }
-            return if (providers.isEmpty()) null else FallbackDns(providers)
-        }
-
-        private fun getByIp(ip: String): InetAddress {
-            return try {
-                InetAddress.getByName(ip)
-            } catch (e: Exception) {
-                Logger.e(Logger.LOG_TAG_DOWNLOAD, "err while getting ip address: ${e.message}", e)
-                throw e
-            }
-        }
-
-        // The custom DNS resolver. For hosts with pinned IPs (dl/svc.rethinkdns.com from
-        // R.array.urls / R.array.ips) those IPs are placed first in the returned list, ahead of
-        // the provider-cascade result; OkHttp (with retryOnConnectionFailure(true)) connects to
-        // the pinned IPs first and only falls back to the resolved addresses if a pinned IP fails
-        // at the socket layer. For non-pinned hosts this behaves as a plain provider cascade.
-        private class FallbackDns(private val providers: List<Dns>) : Dns {
-            override fun lookup(hostname: String): List<InetAddress> {
-                val pinnedIps = pinnedHosts[hostname] ?: emptyList()
-                for (provider in providers) {
-                    try {
-                        val result = provider.lookup(hostname)
-                        if (result.isNotEmpty()) {
-                            return pinnedIps + result
-                        }
-                    } catch (_: Exception) {
-                    }
-                }
-                if (pinnedIps.isNotEmpty()) return pinnedIps
-                throw UnknownHostException(
-                    "All DNS providers failed for $hostname"
-                )
-            }
-        }
-
-        /**
-         * Hostname -> pinned IP addresses, read once from R.array.urls / R.array.ips -- the same
-         * table that backs GoVpnAdapter.getIpString. Matched by exact host so that, e.g.,
-         * dl.rethinkdns.com does not collide with basic.rethinkdns.com. Empty when the table
-         * cannot be read or Koin is not yet up (in which case OkHttp simply resolves normally).
-         */
-        private val pinnedHosts: Map<String, List<InetAddress>> by lazy { readPinnedHosts() }
-
-        private fun readPinnedHosts(): Map<String, List<InetAddress>> {
-            val ctx: Context = try {
-                GlobalContext.get().get<Context>()
-            } catch (e: Exception) {
-                Logger.e(
-                    Logger.LOG_TAG_DOWNLOAD,
-                    "err; koin context unavailable, skip host pinning: ${e.message}",
-                    e
-                )
-                return emptyMap()
-            }
-            val urls: Array<String>
-            val ips: Array<String>
-            try {
-                urls = ctx.resources.getStringArray(R.array.urls)
-                ips = ctx.resources.getStringArray(R.array.ips)
-            } catch (e: Exception) {
-                Logger.e(Logger.LOG_TAG_DOWNLOAD, "err; reading server table: ${e.message}", e)
-                return emptyMap()
-            }
-            if (urls.size != ips.size) {
-                // Mismatched arrays would misalign host<->IP; bail out rather than guess.
-                Logger.e(
-                    Logger.LOG_TAG_DOWNLOAD,
-                    "err; urls (${urls.size}) / ips (${ips.size}) length mismatch; skip host pinning"
-                )
-                return emptyMap()
-            }
-            val out = mutableMapOf<String, List<InetAddress>>()
-            for (i in urls.indices) {
-                val host = urls[i].toUri().host ?: continue
-                if (host.isEmpty() || out.containsKey(host)) continue
-                // getByName does NOT perform a lookup for literal IP strings; it parses them
-                // directly (same assumption the existing getByIp helper relies on). Skip any
-                // malformed entry instead of failing the whole table.
-                val parsed = ips[i].split(',').mapNotNull { token ->
-                    val t = token.trim()
-                    if (t.isEmpty()) return@mapNotNull null
-                    try {
-                        // If a literal IP address is supplied, only the validity of the address
-                        // format is checked.
-                        InetAddress.getByName(t)
-                    } catch (_: Exception) {
-                        null
-                    }
-                }
-                if (parsed.isNotEmpty()) out[host] = parsed
-            }
-            return out
         }
     }
 }

@@ -114,14 +114,10 @@ class Constants {
                 OnDeviceBlocklistsMetadata("index.json.sig", ONDEVICE_BLOCKLIST_FILE_INDEX_SIG)
             )
 
-        // url to download the rethinkdns apk file
-
         // base-url for rethinkdns
         const val RETHINK_BASE_URL_SKY = "https://sky.rethinkdns.com/"
         const val RETHINK_BASE_URL_MAX = "https://max.rethinkdns.com/"
 
-
-        // rethinkdns sponsor link
 
         // base-url for rethinkdns
         const val RETHINKDNS_DOMAIN = "rethinkdns.com"

@@ -310,7 +310,7 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
         try {
             // create okhttp client with base url
             val retrofit =
-                getBlocklistBaseBuilder(persistentState.routeRethinkInRethink).build().create(IBlocklistDownload::class.java)
+                getBlocklistBaseBuilder().build().create(IBlocklistDownload::class.java)
             Logger.i(LOG_TAG_DOWNLOAD, "Downloading file: $filePath, urlPath: $urlPath")
             val response = retrofit.downloadLocalBlocklistFile(urlPath, persistentState.appVersion, "")
             if (response?.isSuccessful == true) {

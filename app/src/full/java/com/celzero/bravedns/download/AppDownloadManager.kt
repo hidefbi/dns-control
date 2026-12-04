@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -91,7 +92,7 @@ class AppDownloadManager(
     suspend fun isDownloadRequired(type: DownloadType) {
         downloadRequired.postValue(DownloadManagerStatus.IN_PROGRESS)
         val ts = getCurrentBlocklistTimestamp(type)
-        val response = checkBlocklistUpdate(ts, persistentState.appVersion, retryCount = 0, persistentState.routeRethinkInRethink)
+        val response = checkBlocklistUpdate(ts, persistentState.appVersion, retryCount = 0)
         // if received response for update is null
         if (response == null) {
             Logger.w(
@@ -202,7 +203,7 @@ class AppDownloadManager(
             return DownloadManagerStatus.FAILURE
         }
 
-        val response = checkBlocklistUpdate(currentTs, persistentState.appVersion, retryCount = 0, persistentState.routeRethinkInRethink)
+        val response = checkBlocklistUpdate(currentTs, persistentState.appVersion, retryCount = 0)
         // if received response for update is null
         if (response == null) {
             Logger.w(
@@ -250,7 +251,7 @@ class AppDownloadManager(
         val downloadIds = LongArray(ONDEVICE_BLOCKLISTS_ADM.count())
         ONDEVICE_BLOCKLISTS_ADM.forEachIndexed { i, it ->
             val fileName = it.filename
-            // url: https://dl.rethinkdns.com/update/blocklists?tstamp=1696197375609&vcode=33
+            // url: <download host>/blocklists
             Logger.d(LOG_TAG_DOWNLOAD, "v: ($timestamp), f: $fileName, u: $it.url")
             downloadIds[i] = enqueueDownload(it.url, fileName, timestamp.toString())
             if (downloadIds[i] == INVALID_DOWNLOAD_ID) {

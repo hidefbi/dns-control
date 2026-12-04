@@ -277,7 +277,7 @@ class GoVpnAdapterTest : KoinTest {
     fun `companion replaceHostWithIp keeps path and preserves http scheme`() {
         assertEquals(
             "http://172.67.70.254/",
-            GoVpnAdapter.replaceHostWithIp("http://basic.rethinkdns.com/", "172.67.70.254,104.26.14.30")
+            GoVpnAdapter.replaceHostWithIp("http://example.com/", "172.67.70.254,104.26.14.30")
         )
     }
 

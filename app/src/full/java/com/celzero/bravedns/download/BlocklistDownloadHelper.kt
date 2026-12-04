@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -155,12 +156,11 @@ class BlocklistDownloadHelper {
         suspend fun checkBlocklistUpdate(
             timestamp: Long,
             vcode: Int,
-            retryCount: Int,
-            isRinRActive: Boolean
+            retryCount: Int
         ): BlocklistUpdateServerResponse? {
             try {
                 val retrofit =
-                    RetrofitManager.getBlocklistBaseBuilder(isRinRActive)
+                    RetrofitManager.getBlocklistBaseBuilder()
                         .addConverterFactory(GsonConverterFactory.create())
                         .build()
                 val retrofitInterface = retrofit.create(IBlocklistDownload::class.java)
@@ -183,7 +183,7 @@ class BlocklistDownloadHelper {
             logi("downloadAvailabilityCheck: failed, returning null, $retryCount")
             return if (isRetryRequired(retryCount)) {
                 logi("retrying the downloadAvailabilityCheck")
-                checkBlocklistUpdate(timestamp, vcode, retryCount + 1, isRinRActive)
+                checkBlocklistUpdate(timestamp, vcode, retryCount + 1)
             } else {
                 logi("retry count exceeded, returning null")
                 null

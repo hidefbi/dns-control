@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,8 +53,7 @@ class BlocklistUpdateCheckJob(val context: Context, workerParameters: WorkerPara
             BlocklistDownloadHelper.checkBlocklistUpdate(
                 timestamp,
                 persistentState.appVersion,
-                retryCount = 0,
-                persistentState.routeRethinkInRethink
+                retryCount = 0
             ) ?: return
 
         val updatableTs = BlocklistDownloadHelper.getDownloadableTimestamp(response)
