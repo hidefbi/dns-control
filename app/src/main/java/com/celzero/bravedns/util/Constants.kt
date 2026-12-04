@@ -54,9 +54,6 @@ class Constants {
         // TODO: have two different response versions for blocklist update and app update
         const val UPDATE_CHECK_RESPONSE_VERSION = 1
 
-        // the version value for rethink stamp generation
-        const val RETHINK_STAMP_VERSION = 1
-
         // meta data for on-device blocklist
         data class OnDeviceBlocklistsMetadata(val url: String, val filename: String)
 
@@ -113,14 +110,6 @@ class Constants {
                 OnDeviceBlocklistsMetadata("index.json", ONDEVICE_BLOCKLIST_FILE_INDEX),
                 OnDeviceBlocklistsMetadata("index.json.sig", ONDEVICE_BLOCKLIST_FILE_INDEX_SIG)
             )
-
-        // base-url for rethinkdns
-        const val RETHINK_BASE_URL_SKY = "https://sky.rethinkdns.com/"
-        const val RETHINK_BASE_URL_MAX = "https://max.rethinkdns.com/"
-
-
-        // base-url for rethinkdns
-        const val RETHINKDNS_DOMAIN = "rethinkdns.com"
 
         // json object constants received as part of update check
         // FIXME: Avoid usage of these parameters, map to POJO instead
@@ -240,9 +229,6 @@ class Constants {
 
         const val TIME_FORMAT_2 = "yy.MM (dd)"
         const val TIME_FORMAT_4 = "dd/MM/yy, HH:mm:ss"
-        // max endpoint
-        const val MAX_ENDPOINT = "max"
-
         // The UID used to be generic uid used to block IP addresses which are intended to
         // block for all the applications.
         const val UID_EVERYBODY = -1000
@@ -259,11 +245,6 @@ class Constants {
             val url: String,
             val type: String
         )
-
-        const val BLOCK_FREE_DNS_MAX = "https://max.rethinkdns.com/dns-query"
-        const val BLOCK_FREE_DNS_SKY = "https://sky.rethinkdns.com/dns-query"
-
-        const val BLOCK_FREE_DNS_ZERO = "https://zero.rethinkdns.com/dns-query"
 
         // all preset dns entries removed per user request — this list intentionally left
         // empty so the "quick pick" screen shows nothing but the custom-DNS entry option.

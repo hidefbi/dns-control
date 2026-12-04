@@ -979,16 +979,16 @@
     <string name="xray_scan_failed" translatable="true">无法打开相机</string>
     <string name="xray_share" translatable="true">复制分享链接</string>
     <string name="xray_share_copied" translatable="true">分享链接已复制</string>
-    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
-    <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
-    <string name="tor_status_off" translatable="true">Off</string>
-    <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
-    <string name="tor_status_connecting" translatable="true">Connecting, %1$d%%</string>
-    <string name="tor_status_on" translatable="true">Connected through Tor</string>
-    <string name="tor_socks_info" translatable="true">Local SOCKS5 at %1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">Use bridges (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">Bridge support is not in this build yet.</string>
-    <string name="tor_newnym_title" translatable="true">New circuit</string>
-    <string name="tor_novpn_error" translatable="true">Turn the VPN on before enabling built-in Tor.</string>
-    <string name="tor_trademark_note" translatable="true">Tor is a registered trademark of The Tor Project, Inc.</string>
+    <string name="lbl_builtin_tor" translatable="true">内置 Tor</string>
+    <string name="tor_desc" translatable="true">通过内置的 Tor 客户端转发流量，无需 Orbot。</string>
+    <string name="tor_status_off" translatable="true">关闭</string>
+    <string name="tor_status_stopped" translatable="true">未运行。开启 VPN 后启动 Tor。</string>
+    <string name="tor_status_connecting" translatable="true">连接中，%1$d%%</string>
+    <string name="tor_status_on" translatable="true">已通过 Tor 连接</string>
+    <string name="tor_socks_info" translatable="true">本地 SOCKS5 地址：%1$s:%2$d</string>
+    <string name="tor_bridges_title" translatable="true">使用网桥 (obfs4)</string>
+    <string name="tor_bridges_desc" translatable="true">此版本暂不支持网桥。</string>
+    <string name="tor_newnym_title" translatable="true">新建电路</string>
+    <string name="tor_novpn_error" translatable="true">请先开启 VPN，再启用内置 Tor。</string>
+    <string name="tor_trademark_note" translatable="true">Tor 是 The Tor Project, Inc. 的注册商标。</string>
 </resources>

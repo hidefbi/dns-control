@@ -958,16 +958,16 @@
     <string name="xray_scan_failed" translatable="true">Kamera konnte nicht geöffnet werden</string>
     <string name="xray_share" translatable="true">Teilen-Link kopieren</string>
     <string name="xray_share_copied" translatable="true">Link kopiert</string>
-    <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
-    <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
-    <string name="tor_status_off" translatable="true">Off</string>
-    <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
-    <string name="tor_status_connecting" translatable="true">Connecting, %1$d%%</string>
-    <string name="tor_status_on" translatable="true">Connected through Tor</string>
-    <string name="tor_socks_info" translatable="true">Local SOCKS5 at %1$s:%2$d</string>
-    <string name="tor_bridges_title" translatable="true">Use bridges (obfs4)</string>
-    <string name="tor_bridges_desc" translatable="true">Bridge support is not in this build yet.</string>
-    <string name="tor_newnym_title" translatable="true">New circuit</string>
-    <string name="tor_novpn_error" translatable="true">Turn the VPN on before enabling built-in Tor.</string>
-    <string name="tor_trademark_note" translatable="true">Tor is a registered trademark of The Tor Project, Inc.</string>
+    <string name="lbl_builtin_tor" translatable="true">Integriertes Tor</string>
+    <string name="tor_desc" translatable="true">Leitet den Datenverkehr über einen integrierten Tor-Client. Orbot wird nicht benötigt.</string>
+    <string name="tor_status_off" translatable="true">Aus</string>
+    <string name="tor_status_stopped" translatable="true">Nicht aktiv. Schalte das VPN ein, um Tor zu starten.</string>
+    <string name="tor_status_connecting" translatable="true">Verbindung läuft, %1$d%%</string>
+    <string name="tor_status_on" translatable="true">Über Tor verbunden</string>
+    <string name="tor_socks_info" translatable="true">Lokaler SOCKS5 unter %1$s:%2$d</string>
+    <string name="tor_bridges_title" translatable="true">Bridges verwenden (obfs4)</string>
+    <string name="tor_bridges_desc" translatable="true">Bridge-Unterstützung ist in diesem Build noch nicht enthalten.</string>
+    <string name="tor_newnym_title" translatable="true">Neuer Schaltkreis</string>
+    <string name="tor_novpn_error" translatable="true">Schalte das VPN ein, bevor du integriertes Tor aktivierst.</string>
+    <string name="tor_trademark_note" translatable="true">Tor ist eine eingetragene Marke von The Tor Project, Inc.</string>
 </resources>

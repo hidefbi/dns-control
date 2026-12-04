@@ -54,7 +54,6 @@ import com.celzero.bravedns.service.VpnController
 import com.celzero.bravedns.ui.bottomsheet.RethinkPlusFilterBottomSheet
 import com.celzero.bravedns.util.Constants
 import com.celzero.bravedns.util.Constants.Companion.DEAD_PACK
-import com.celzero.bravedns.util.Constants.Companion.RETHINK_STAMP_VERSION
 import com.celzero.bravedns.util.UIUtils
 import com.celzero.bravedns.util.UIUtils.fetchToggleBtnColors
 import com.celzero.bravedns.util.UIUtils.htmlToSpannedText
@@ -71,7 +70,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import java.util.regex.Pattern
 
 class RethinkBlocklistFragment :
     Fragment(R.layout.fragment_rethink_blocklist), SearchView.OnQueryTextListener {
@@ -134,17 +132,6 @@ class RethinkBlocklistFragment :
         fun getSelectedFileTags(): Set<Int> {
             return selectedFileTags.value ?: emptySet()
         }
-
-        // base64 stamp: appears as a URL path segment, e.g. https://max.rethinkdns.com/1:IAAgAA==
-        // anchored with / before and end-of-string/. / ? / # after so it can't match mid-path
-        private val BASE64_STAMP_REGEX =
-            Pattern.compile("/1:([A-Za-z0-9+/=]+)(?:[.?#]|$)")
-
-        // base32 stamp: appears as a subdomain prefix, e.g. //1-acaabaa.max.rethinkdns.com
-        // or 1-acaabaa.max.rethinkdns.com (bare); an optional subdomain (max/sky) sits
-        // between the stamp and .rethinkdns.com
-        private val BASE32_STAMP_REGEX =
-            Pattern.compile("(?:^|//)1-([a-z2-7]+)(?:\\.[^/]+)?\\.rethinkdns\\.com")
     }
 
     override fun onCreateView(
@@ -589,54 +576,13 @@ class RethinkBlocklistFragment :
     }
 
     override fun onQueryTextSubmit(query: String): Boolean {
-        if (isRethinkStampSearch(query)) {
-            return false
-        }
         addQueryToFilters(query)
         return false
     }
 
     override fun onQueryTextChange(query: String): Boolean {
-        if (isRethinkStampSearch(query)) {
-            return false
-        }
         addQueryToFilters(query)
         return false
-    }
-
-    private fun isRethinkStampSearch(t: String): Boolean {
-        Logger.vv(LOG_TAG_UI, "isRethinkStampSearch: $t")
-        // do not proceed if rethinkdns.com is not available
-        if (!t.contains(Constants.RETHINKDNS_DOMAIN)) {
-            Logger.d(LOG_TAG_UI, "rethinkdns.com is not available")
-            return false
-        }
-
-        val stamp = extractStamp(t) ?: return false
-
-        io { processSelectedFileTags(stamp) }
-        showToastUiCentered(requireContext(), "Blocklists restored", Toast.LENGTH_SHORT)
-        return true
-    }
-
-    private fun extractStamp(t: String): String? {
-        Logger.vv(LOG_TAG_UI, "extractStamp: $t")
-        // format 1: https://max.rethinkdns.com/1:IAAgAA== (base64 after ":")
-        // format 2: //1-acaabaa.max.rethinkdns.com (base32 after "-")
-        val base64Match = BASE64_STAMP_REGEX.matcher(t)
-        if (base64Match.find()) {
-            Logger.d(LOG_TAG_UI, "extract base64 stamp: ${base64Match.group(1)}")
-            return "$RETHINK_STAMP_VERSION:${base64Match.group(1)}"
-        }
-
-        val base32Match = BASE32_STAMP_REGEX.matcher(t)
-        if (base32Match.find()) {
-            Logger.d(LOG_TAG_UI, "extract base32 stamp: ${base32Match.group(1)}")
-            return "$RETHINK_STAMP_VERSION-${base32Match.group(1)}"
-        }
-
-        Logger.d(LOG_TAG_UI, "extract stamp failed for $t")
-        return null
     }
 
     fun filterObserver(): MutableLiveData<Filters> {
