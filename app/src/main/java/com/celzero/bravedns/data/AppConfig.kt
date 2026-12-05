@@ -40,7 +40,6 @@ import com.celzero.bravedns.database.ODoHEndpoint
 import com.celzero.bravedns.database.ODoHEndpointRepository
 import com.celzero.bravedns.database.ProxyEndpoint
 import com.celzero.bravedns.database.ProxyEndpointRepository
-import com.celzero.bravedns.database.RethinkDnsEndpointRepository
 import com.celzero.bravedns.database.Severity
 import com.celzero.bravedns.service.EventLogger
 import com.celzero.bravedns.service.PersistentState
@@ -57,7 +56,6 @@ import com.celzero.firestack.settings.Settings
 class AppConfig
 internal constructor(
     private val context: Context,
-    private val rethinkDnsEndpointRepository: RethinkDnsEndpointRepository,
     private val dnsProxyEndpointRepository: DnsProxyEndpointRepository,
     private val doHEndpointRepository: DoHEndpointRepository,
     private val dnsCryptEndpointRepository: DnsCryptEndpointRepository,
@@ -518,9 +516,21 @@ internal constructor(
             dt == DnsType.ODOH)
     }
 
-    fun changeBraveMode(braveMode: Int) {
+    // built-in Tor only carries TCP through SOCKS5, so DNS has to stay on the VPN side
+    fun changeBraveMode(braveMode: Int): Boolean {
+        if (isTorProxyEnabled() && braveMode != BraveMode.DNS_FIREWALL.mode) {
+            return false
+        }
         persistentState.braveMode = braveMode
         braveModeObserver.postValue(braveMode)
+        return true
+    }
+
+    // returns true when the saved mode was corrected to dns + firewall for built-in tor
+    fun ensureTorBraveMode(): Boolean {
+        if (!isTorProxyEnabled() || getBraveMode().isDnsFirewallMode()) return false
+        changeBraveMode(BraveMode.DNS_FIREWALL.mode)
+        return true
     }
 
     fun getBraveMode(): BraveMode {
@@ -790,10 +800,6 @@ internal constructor(
         return dnsCryptEndpointRepository.getConnectedCount() >= 1
     }
 
-    suspend fun isAppWiseDnsEnabled(uid: Int): Boolean {
-        return rethinkDnsEndpointRepository.isAppWiseDnsEnabled(uid)
-    }
-
     private suspend fun removeConnectionStatus() {
         when (getDnsType()) {
             DnsType.DOH -> {
@@ -813,10 +819,6 @@ internal constructor(
                 dnsProxyEndpointRepository.removeConnectionStatus()
             }
         }
-    }
-
-    suspend fun removeAppWiseDns(uid: Int) {
-        rethinkDnsEndpointRepository.removeAppWiseDns(uid)
     }
 
     suspend fun insertDnscryptRelayEndpoint(endpoint: DnsCryptRelayEndpoint) {
@@ -1088,7 +1090,8 @@ internal constructor(
 
     fun canEnableTorProxy(): Boolean {
         val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
-        return canEnableProxy() &&
+        return getBraveMode().isDnsFirewallMode() &&
+            canEnableProxy() &&
             (proxyProvider.isProxyProviderNone() || proxyProvider.isProxyProviderTor())
     }
 

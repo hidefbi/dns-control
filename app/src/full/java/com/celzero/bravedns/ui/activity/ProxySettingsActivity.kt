@@ -564,7 +564,8 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             return
         }
 
-        if (appConfig.getBraveMode().isDnsMode()) {
+        if (!appConfig.getBraveMode().isDnsFirewallMode()) {
+            showToastUiCentered(this, getString(R.string.tor_mode_locked), Toast.LENGTH_SHORT)
             refreshTorUi()
             return
         }

@@ -955,6 +955,8 @@
     <string name="tor_bridges_desc" translatable="true">Un pont par ligne. Prend en charge vanilla, obfs4 et webtunnel. Désactivez puis réactivez le VPN pour appliquer.</string>
     <string name="tor_newnym_title" translatable="true">Nouveau circuit</string>
     <string name="tor_novpn_error" translatable="true">Activez le VPN avant d\'activer Tor intégré.</string>
+    <string name="tor_mode_locked" translatable="true">Le Tor intégré nécessite le mode DNS + pare-feu.</string>
+    <string name="tor_mode_forced" translatable="true">Le Tor intégré nécessite le mode DNS + pare-feu, le mode a donc été changé.</string>
     <string name="tor_trademark_note" translatable="true">Tor est une marque déposée de The Tor Project, Inc.</string>
     <string name="tor_bridge_lines_hint" translatable="true">Lignes de ponts, une par ligne</string>
     <string name="tor_bridge_invalid" translatable="true">Ligne de pont invalide : %1$s</string>

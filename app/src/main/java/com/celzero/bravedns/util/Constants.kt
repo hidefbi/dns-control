@@ -127,7 +127,6 @@ class Constants {
         const val PRIMARY_USER = 0
 
         // missing uid, used when the uid is undermined. see ConnectionTracer#getUidQ()
-        // changing this requires changes in RethinkDnsEndpointDao file
         const val MISSING_UID = -2000
 
         // constants used as part of intent to load the viewpager's screen

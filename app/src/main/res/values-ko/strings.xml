@@ -968,6 +968,8 @@
     <string name="tor_bridges_desc" translatable="true">한 줄에 브리지 하나씩 입력하세요. vanilla, obfs4, webtunnel을 지원합니다. VPN을 껐다가 다시 켜야 적용됩니다.</string>
     <string name="tor_newnym_title" translatable="true">새 회로</string>
     <string name="tor_novpn_error" translatable="true">내장 Tor를 켜기 전에 VPN을 먼저 켜세요.</string>
+    <string name="tor_mode_locked" translatable="true">내장 Tor에는 DNS + 방화벽 모드가 필요합니다.</string>
+    <string name="tor_mode_forced" translatable="true">내장 Tor에는 DNS + 방화벽 모드가 필요하여 모드를 전환했습니다.</string>
     <string name="tor_trademark_note" translatable="true">Tor는 The Tor Project, Inc.의 등록 상표입니다.</string>
     <string name="tor_bridge_lines_hint" translatable="true">브리지 줄 (한 줄에 하나)</string>
     <string name="tor_bridge_invalid" translatable="true">잘못된 브리지 줄: %1$s</string>

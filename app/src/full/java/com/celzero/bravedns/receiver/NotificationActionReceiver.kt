@@ -135,6 +135,14 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
     }
 
     private fun dnsMode(context: Context) {
+        if (appConfig.isTorProxyEnabled()) {
+            Utilities.showToastUiCentered(
+                context,
+                context.getString(R.string.tor_mode_locked),
+                Toast.LENGTH_SHORT
+            )
+            return
+        }
         if (appConfig.isProxyEnabled()) {
             Utilities.showToastUiCentered(
                 context,

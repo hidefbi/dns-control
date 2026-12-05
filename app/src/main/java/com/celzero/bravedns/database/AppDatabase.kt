@@ -39,7 +39,6 @@ import com.celzero.bravedns.util.Constants
         DnsCryptRelayEndpoint::class,
         ProxyEndpoint::class,
         CustomDomain::class,
-        RethinkDnsEndpoint::class,
         RethinkLocalFileTag::class,
         LocalBlocklistPacksMap::class,
         WgConfigFiles::class,
@@ -48,7 +47,7 @@ import com.celzero.bravedns.util.Constants
         ODoHEndpoint::class,
         WgHopMap::class,
     ],
-    version = 39,
+    version = 40,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -152,6 +151,7 @@ abstract class AppDatabase : RoomDatabase() {
                 .addMigrations(MIGRATION_36_37)
                 .addMigrations(MIGRATION_37_38)
                 .addMigrations(MIGRATION_38_39)
+                .addMigrations(MIGRATION_39_40)
                 .build()
         }
 
@@ -1385,6 +1385,14 @@ abstract class AppDatabase : RoomDatabase() {
                 }
             }
 
+        val MIGRATION_39_40: Migration =
+            object : Migration(39, 40) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("DROP TABLE IF EXISTS RethinkDnsEndpoint")
+                    Logger.i(LOG_TAG_APP_DB, "MIGRATION_39_40: dropped unused RethinkDnsEndpoint table")
+                }
+            }
+
         private fun purgeTombstonedRows(db: SupportSQLiteDatabase) {
             db.execSQL("DELETE FROM AppInfo WHERE tombstoneTs > 0")
             db.execSQL("DELETE FROM CustomIp WHERE uid < -1000")
@@ -1511,8 +1519,6 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun customIpEndpointDao(): CustomIpDao
 
-    abstract fun rethinkEndpointDao(): RethinkDnsEndpointDao
-
     abstract fun rethinkLocalFileTagDao(): RethinkLocalFileTagDao
 
     abstract fun localBlocklistPacksMapDao(): LocalBlocklistPacksMapDao
@@ -1547,8 +1553,6 @@ abstract class AppDatabase : RoomDatabase() {
     fun customDomainRepository() = CustomDomainRepository(customDomainEndpointDAO())
 
     fun customIpRepository() = CustomIpRepository(customIpEndpointDao())
-
-    fun rethinkEndpointRepository() = RethinkDnsEndpointRepository(rethinkEndpointDao())
 
     fun rethinkLocalFileTagRepository() = RethinkLocalFileTagRepository(rethinkLocalFileTagDao())
 

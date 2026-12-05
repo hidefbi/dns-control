@@ -877,6 +877,8 @@
     <string name="tor_bridges_desc" translatable="true">每行一個橋接。支援 vanilla、obfs4 和 webtunnel。關閉再開啟 VPN 後生效。</string>
     <string name="tor_newnym_title" translatable="true">新建電路</string>
     <string name="tor_novpn_error" translatable="true">請先開啟 VPN，再啟用內建 Tor。</string>
+    <string name="tor_mode_locked" translatable="true">內建 Tor 需要 DNS + 防火牆模式。</string>
+    <string name="tor_mode_forced" translatable="true">內建 Tor 需要 DNS + 防火牆模式，已自動切換。</string>
     <string name="tor_trademark_note" translatable="true">Tor 是 The Tor Project, Inc. 的註冊商標。</string>
     <string name="tor_bridge_lines_hint" translatable="true">橋接行，每行一個</string>
     <string name="tor_bridge_invalid" translatable="true">無效的橋接行：%1$s</string>

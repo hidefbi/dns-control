@@ -688,6 +688,10 @@ object TunDnsManager: KoinComponent {
     }
 
     private fun getTransportIdToBypass(id: Pair<String, String>, isLockdown: Boolean): Pair<String, String> {
+        // built-in tor has no direct path, a bypass would send lookups outside the tor tunnel
+        if (appConfig.isTorProxyEnabled()) {
+            return id
+        }
         // add already used transport id's as secondary transport id (both tid, tidsec)
         val secTransport = listOf(id.first, id.second)
             .filter { it.isNotBlank() }

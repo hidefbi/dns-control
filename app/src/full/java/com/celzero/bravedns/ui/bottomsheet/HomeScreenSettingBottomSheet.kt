@@ -362,7 +362,20 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun modifyBraveMode(braveMode: Int) {
-        io { appConfig.changeBraveMode(braveMode) }
+        io {
+            val changed = appConfig.changeBraveMode(braveMode)
+            if (!changed) {
+                ui {
+                    if (isAdded) {
+                        Utilities.showToastUiCentered(
+                            requireContext(),
+                            getString(R.string.tor_mode_locked),
+                            Toast.LENGTH_SHORT
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun getConnectionStatus(): String {

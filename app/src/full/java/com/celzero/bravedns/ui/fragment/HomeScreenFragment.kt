@@ -474,7 +474,13 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private fun onDnsSwitchChanged(checked: Boolean) {
         val mode = if (checked) AppConfig.BraveMode.DNS_FIREWALL else AppConfig.BraveMode.FIREWALL
-        appConfig.changeBraveMode(mode.mode)
+        if (!appConfig.changeBraveMode(mode.mode)) {
+            android.widget.Toast.makeText(
+                requireContext(),
+                R.string.tor_mode_locked,
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+        }
         renderFeatureSwitches()
     }
 
@@ -500,6 +506,15 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             return
         }
         if (checked) {
+            if (!appConfig.getBraveMode().isDnsFirewallMode()) {
+                android.widget.Toast.makeText(
+                    requireContext(),
+                    R.string.tor_mode_locked,
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+                renderFeatureSwitches()
+                return
+            }
             appConfig.enableTorProxy()
         } else {
             appConfig.disableTorProxy()

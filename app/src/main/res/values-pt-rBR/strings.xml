@@ -935,6 +935,8 @@
     <string name="tor_bridges_desc" translatable="true">One bridge per line. Supports vanilla, obfs4 and webtunnel. Turn the VPN off and on to apply.</string>
     <string name="tor_newnym_title" translatable="true">New circuit</string>
     <string name="tor_novpn_error" translatable="true">Turn the VPN on before enabling built-in Tor.</string>
+    <string name="tor_mode_locked" translatable="true">Built-in Tor needs DNS + firewall mode.</string>
+    <string name="tor_mode_forced" translatable="true">Built-in Tor needs DNS + firewall mode, so the mode was switched.</string>
     <string name="tor_trademark_note" translatable="true">Tor is a registered trademark of The Tor Project, Inc.</string>
     <string name="tor_bridge_lines_hint" translatable="true">Bridge lines, one per line</string>
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
