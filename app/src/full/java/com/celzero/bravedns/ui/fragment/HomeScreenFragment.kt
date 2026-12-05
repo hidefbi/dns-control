@@ -445,15 +445,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun renderFeatureSwitches() {
-        b.fhsCardDnsSwitch.setOnCheckedChangeListener(null)
-        b.fhsCardDnsSwitch.isChecked = appConfig.getBraveMode().isDnsActive()
-        b.fhsCardDnsSwitch.setOnCheckedChangeListener { _, checked -> onDnsSwitchChanged(checked) }
-
-        b.fhsCardProxySwitch.setOnCheckedChangeListener(null)
-        b.fhsCardProxySwitch.isChecked = appConfig.isProxyEnabled()
-        b.fhsCardProxySwitch.isEnabled = appConfig.canEnableProxy() || appConfig.isProxyEnabled()
-        b.fhsCardProxySwitch.setOnCheckedChangeListener { _, checked -> onProxySwitchChanged(checked) }
-
         b.fhsCardTorSwitch.setOnCheckedChangeListener(null)
         b.fhsCardTorSwitch.isChecked = appConfig.isTorProxyEnabled()
         b.fhsCardTorSwitch.isEnabled = appConfig.canEnableTorProxy() || appConfig.isTorProxyEnabled()
@@ -461,38 +452,13 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         renderRunningCount()
     }
 
-    /** Subtitle under the title: how many of the four feature switches are on. */
+    /** Subtitle under the title: how many of the feature switches (xray, tor) are on. */
     private fun renderRunningCount() {
         val running = if (!isVpnActivated) 0 else listOf(
-            b.fhsCardDnsSwitch,
-            b.fhsCardProxySwitch,
             b.fhsCardXraySwitch,
             b.fhsCardTorSwitch
         ).count { it.isChecked }
         b.fhsRunningCount.text = getString(R.string.home_running_features, running)
-    }
-
-    private fun onDnsSwitchChanged(checked: Boolean) {
-        val mode = if (checked) AppConfig.BraveMode.DNS_FIREWALL else AppConfig.BraveMode.FIREWALL
-        if (!appConfig.changeBraveMode(mode.mode)) {
-            android.widget.Toast.makeText(
-                requireContext(),
-                R.string.tor_mode_locked,
-                android.widget.Toast.LENGTH_SHORT
-            ).show()
-        }
-        renderFeatureSwitches()
-    }
-
-    private fun onProxySwitchChanged(checked: Boolean) {
-        if (checked) {
-            // a proxy needs its own settings first, so the switch goes back to off
-            renderFeatureSwitches()
-            startActivity(ScreenType.PROXY)
-            return
-        }
-        appConfig.removeAllProxies()
-        renderFeatureSwitches()
     }
 
     private fun onTorSwitchChanged(checked: Boolean) {

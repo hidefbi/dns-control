@@ -71,6 +71,7 @@
 
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/fhs_card_dns_ll"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_margin="5dp"
@@ -114,11 +115,6 @@
                                         android:layout_height="0dp"
                                         android:layout_weight="1" />
 
-                                    <com.google.android.material.materialswitch.MaterialSwitch
-                                        android:id="@+id/fhs_card_dns_switch"
-                                        style="@style/CustomWidget.Material3.CompoundButton.MaterialSwitch"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
                                 </LinearLayout>
 
                                 <androidx.appcompat.widget.AppCompatTextView
@@ -190,6 +186,7 @@
 
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/fhs_card_proxy_ll"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_margin="5dp"
@@ -232,11 +229,6 @@
                                         android:layout_height="0dp"
                                         android:layout_weight="1" />
 
-                                    <com.google.android.material.materialswitch.MaterialSwitch
-                                        android:id="@+id/fhs_card_proxy_switch"
-                                        style="@style/CustomWidget.Material3.CompoundButton.MaterialSwitch"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
                                 </LinearLayout>
 
                                 <androidx.appcompat.widget.AppCompatTextView

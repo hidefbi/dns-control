@@ -39,17 +39,20 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.celzero.bravedns.BuildConfig
+import com.celzero.bravedns.customdownloader.TorRoute
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_APP_UPDATE
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
 
 object AppUpdateChecker {
 
@@ -95,15 +98,14 @@ object AppUpdateChecker {
     /** Blocking call; run on a background dispatcher. */
     fun checkLatest(): CheckResult {
         return try {
-            val conn = open(LATEST_RELEASE_URL, "application/vnd.github+json")
-            try {
-                val code = conn.responseCode
-                if (code != HttpURLConnection.HTTP_OK) {
-                    return CheckResult.Failed("HTTP $code")
+            open(LATEST_RELEASE_URL, "application/vnd.github+json").use { resp ->
+                if (!resp.isSuccessful) {
+                    return CheckResult.Failed("HTTP ${resp.code}")
                 }
-                parseRelease(readText(conn.inputStream, MAX_JSON_BYTES), BuildConfig.BASE_VERSION_CODE)
-            } finally {
-                conn.disconnect()
+                parseRelease(
+                    readText(resp.body.byteStream(), MAX_JSON_BYTES),
+                    BuildConfig.BASE_VERSION_CODE
+                )
             }
         } catch (e: Exception) {
             Logger.w(LOG_TAG_APP_UPDATE, "update check failed: ${e.javaClass.simpleName}")
@@ -215,21 +217,28 @@ object AppUpdateChecker {
         )
     }
 
-    private fun open(url: String, accept: String): HttpURLConnection {
-        val conn = URL(url).openConnection() as HttpURLConnection
-        conn.connectTimeout = CONNECT_TIMEOUT_MS
-        conn.readTimeout = READ_TIMEOUT_MS
-        conn.instanceFollowRedirects = true
-        conn.setRequestProperty("Accept", accept)
-        conn.setRequestProperty("User-Agent", "DNS-Control/${BuildConfig.BASE_VERSION_CODE}")
-        return conn
+    private fun open(url: String, accept: String): Response {
+        val request = Request.Builder()
+            .url(url)
+            .header("Accept", accept)
+            .header("User-Agent", "DNS-Control/${BuildConfig.BASE_VERSION_CODE}")
+            .build()
+        return newClient().newCall(request).execute()
+    }
+
+    private fun newClient(): OkHttpClient {
+        val b = OkHttpClient.Builder()
+        b.connectTimeout(CONNECT_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
+        b.readTimeout(READ_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
+        // follows the built-in tor setting, the same as blocklist downloads
+        TorRoute.applyTo(b)
+        return b.build()
     }
 
     private fun fetchExpectedSha256(release: Release): String? {
-        val conn = open(release.checksumsUrl, "text/plain")
-        try {
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
-            val text = readText(conn.inputStream, MAX_CHECKSUM_BYTES)
+        open(release.checksumsUrl, "text/plain").use { resp ->
+            if (!resp.isSuccessful) return null
+            val text = readText(resp.body.byteStream(), MAX_CHECKSUM_BYTES)
             for (line in text.lineSequence()) {
                 val parts = line.trim().split(Regex("\\s+"))
                 if (parts.size >= 2 && parts.last().removePrefix("*") == release.apkAssetName) {
@@ -238,8 +247,6 @@ object AppUpdateChecker {
                 }
             }
             return null
-        } finally {
-            conn.disconnect()
         }
     }
 
@@ -249,15 +256,15 @@ object AppUpdateChecker {
         shouldStop: () -> Boolean,
         onProgress: (Int) -> Unit
     ) {
-        val conn = open(url, "application/octet-stream")
-        try {
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) {
-                throw IOException("HTTP ${conn.responseCode}")
+        open(url, "application/octet-stream").use { resp ->
+            if (!resp.isSuccessful) {
+                throw IOException("HTTP ${resp.code}")
             }
-            val total = conn.contentLengthLong
+            val body = resp.body
+            val total = body.contentLength()
             var read = 0L
             var lastPercent = -1
-            conn.inputStream.use { input ->
+            body.byteStream().use { input ->
                 FileOutputStream(target).use { out ->
                     val buffer = ByteArray(BUFFER_SIZE)
                     while (true) {
@@ -277,8 +284,6 @@ object AppUpdateChecker {
                     }
                 }
             }
-        } finally {
-            conn.disconnect()
         }
     }
 
