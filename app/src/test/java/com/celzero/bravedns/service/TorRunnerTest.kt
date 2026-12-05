@@ -27,7 +27,7 @@ class TorRunnerTest {
     fun bootstrapPercentIsParsed() {
         assertEquals(100, TorRunner.parseBootstrap("Bootstrapped 100% (done): Done"))
         assertEquals(5, TorRunner.parseBootstrap("Bootstrapped 5% (conn): Connecting to a relay"))
-        assertNull(TorRunner.parseBootstrap("Opening Socks listener on 127.0.0.1:9151"))
+        assertNull(TorRunner.parseBootstrap("Opening Socks listener on unix:/data/tor/tor.sock"))
     }
 
     @Test
@@ -52,9 +52,10 @@ class TorRunnerTest {
     }
 
     @Test
-    fun torrcHasLocalSocksOnly() {
+    fun torrcListensOnUnixSocketOnly() {
         val rc = TorRunner.torrc("/data/tor")
-        assertTrue(rc.contains("SocksPort 127.0.0.1:9151"))
+        assertTrue(rc.contains("SocksPort unix:/data/tor/tor.sock"))
+        assertFalse(rc.contains("SocksPort 127"))
         assertTrue(rc.contains("Schedulers KISTLite,Vanilla"))
         assertTrue(rc.contains("DataDirectory /data/tor"))
         assertFalse(rc.contains("ControlPort"))

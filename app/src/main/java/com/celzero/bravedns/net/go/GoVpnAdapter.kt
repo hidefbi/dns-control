@@ -48,6 +48,7 @@ import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.service.ProxyManager
 import com.celzero.bravedns.service.ProxyManager.ID_WG_BASE
 import com.celzero.bravedns.service.TorRunner
+import com.celzero.bravedns.service.TorSocksGate
 import com.celzero.bravedns.service.WireguardManager
 import com.celzero.bravedns.ui.activity.AntiCensorshipActivity
 import com.celzero.bravedns.ui.activity.AppLockActivity
@@ -971,7 +972,8 @@ class GoVpnAdapter : KoinComponent {
         if (!socksEnabled) return
 
         if (tunProxyMode.isTunProxyTor()) {
-            setSocks5Proxy(tunProxyMode, null, null, TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT)
+            val gate = TorSocksGate.shared.endpoint(TorRunner.socketFile(context)) ?: return
+            setSocks5Proxy(tunProxyMode, gate.user, gate.password, gate.host, gate.port)
             return
         }
 

@@ -19,8 +19,6 @@ package com.celzero.bravedns.ui.activity
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_PROXY
 import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -265,7 +263,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         }
         b.torBridgeSaveButton.setOnClickListener { saveBridgeLines() }
         b.torBridgesHeader.setOnClickListener { toggleBridgesDetails() }
-        b.torSocksCopy.setOnClickListener { copySocksAddress() }
         b.torBridgeLines.setText(persistentState.torBridgeLines)
 
         b.torSwitch.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
@@ -536,13 +533,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         chevron.animate().rotation(if (expand) 180f else 0f).setDuration(200).start()
     }
 
-    private fun copySocksAddress() {
-        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-        val addr = "${TorRunner.SOCKS_HOST}:${TorRunner.SOCKS_PORT}"
-        clipboard.setPrimaryClip(ClipData.newPlainText("tor socks5", addr))
-        showToastUiCentered(this, getString(R.string.tor_socks_copied), Toast.LENGTH_SHORT)
-    }
-
     private fun onTorSwitchChanged(checked: Boolean) {
         // refreshTorUi() sets the switch to match the saved state, ignore that echo
         if (checked == appConfig.isTorProxyEnabled()) return
@@ -618,8 +608,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 else -> getString(R.string.tor_status_connecting, pct)
             }
         b.torProgress.progress = if (isOn) pct.coerceIn(0, 100) else 0
-        b.torSocksInfo.text =
-            getString(R.string.tor_socks_info, TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT)
     }
 
     private fun openWireguardActivity() {

@@ -15,31 +15,35 @@
  */
 package com.celzero.bravedns.customdownloader
 
+import android.content.Context
 import com.celzero.bravedns.data.AppConfig
 import com.celzero.bravedns.service.TorRunner
-import okhttp3.Dns
-import okhttp3.OkHttpClient
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import com.celzero.bravedns.service.TorSocksGate
 import java.io.DataInputStream
 import java.io.IOException
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.Socket
-import java.net.UnknownHostException
+import java.net.SocketAddress
+import javax.net.SocketFactory
+import okhttp3.Dns
+import okhttp3.OkHttpClient
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
+// app requests go through built-in tor only while tor is on, names are sent to tor unresolved
 object TorRoute : KoinComponent {
 
     private val appConfig by inject<AppConfig>()
+    private val context by inject<Context>()
 
-    private const val CONNECT_TIMEOUT_MS = 15_000
-    private const val IO_TIMEOUT_MS = 30_000
-    private const val SOCKS_VERSION = 0x05
-    private const val CMD_RESOLVE = 0xF0
-    private const val ATYP_IPV4 = 0x01
-    private const val ATYP_DOMAIN = 0x03
-    private const val ATYP_IPV6 = 0x04
+    private const val SOCKS_VER = 5
+    private const val AUTH_USERPASS = 2
+    private const val CMD_CONNECT = 1
+    private const val ATYP_IPV4 = 1
+    private const val ATYP_DOMAIN = 3
+    private const val ATYP_IPV6 = 4
 
     fun isActive(): Boolean {
         return appConfig.isTorProxyEnabled()
@@ -47,69 +51,115 @@ object TorRoute : KoinComponent {
 
     fun applyTo(b: OkHttpClient.Builder) {
         if (!isActive()) return
-        b.proxy(
-            Proxy(
-                Proxy.Type.SOCKS,
-                InetSocketAddress(TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT)
-            )
-        )
-        b.dns(TorDns)
+        val gate = TorSocksGate.shared.endpoint(TorRunner.socketFile(context))
+        b.proxy(Proxy.NO_PROXY)
+        b.dns(NoLocalDns)
+        b.socketFactory(TorSocketFactory(gate))
     }
 
-    private object TorDns : Dns {
+    // hands the hostname back as is, so nothing is looked up locally
+    private object NoLocalDns : Dns {
         override fun lookup(hostname: String): List<InetAddress> {
-            if (isIpLiteral(hostname)) return InetAddress.getAllByName(hostname).toList()
-            return listOf(resolve(hostname))
+            return listOf(InetAddress.getByAddress(hostname, ByteArray(4)))
         }
     }
 
-    private fun isIpLiteral(host: String): Boolean {
-        return host.contains(':') || host.all { it.isDigit() || it == '.' }
+    private class TorSocketFactory(private val gate: TorSocksGate.Endpoint?) : SocketFactory() {
+        override fun createSocket(): Socket {
+            val ep = gate ?: throw IOException("tor gate unavailable")
+            return TorSocket(ep)
+        }
+
+        override fun createSocket(host: String, port: Int): Socket {
+            throw UnsupportedOperationException()
+        }
+
+        override fun createSocket(
+            host: String,
+            port: Int,
+            localHost: InetAddress?,
+            localPort: Int
+        ): Socket {
+            throw UnsupportedOperationException()
+        }
+
+        override fun createSocket(host: InetAddress, port: Int): Socket {
+            throw UnsupportedOperationException()
+        }
+
+        override fun createSocket(
+            host: InetAddress,
+            port: Int,
+            localHost: InetAddress?,
+            localPort: Int
+        ): Socket {
+            throw UnsupportedOperationException()
+        }
     }
 
-    /** Asks tor to resolve [host] over its SOCKS port; the answer never comes from local DNS. */
-    private fun resolve(host: String): InetAddress {
-        val name = host.toByteArray(Charsets.US_ASCII)
-        if (name.isEmpty() || name.size > 255) throw UnknownHostException(host)
+    private class TorSocket(private val gate: TorSocksGate.Endpoint) : Socket() {
 
-        Socket().use { s ->
-            s.soTimeout = IO_TIMEOUT_MS
-            s.connect(
-                InetSocketAddress(TorRunner.SOCKS_HOST, TorRunner.SOCKS_PORT),
-                CONNECT_TIMEOUT_MS
+        override fun connect(endpoint: SocketAddress, timeout: Int) {
+            val target = endpoint as? InetSocketAddress ?: throw IOException("unsupported address")
+            super.connect(InetSocketAddress(gate.host, gate.port), timeout)
+            try {
+                if (timeout > 0) soTimeout = timeout
+                handshake(target.hostString, target.port)
+                soTimeout = 0
+            } catch (e: IOException) {
+                close()
+                throw e
+            }
+        }
+
+        private fun handshake(host: String, port: Int) {
+            val inp = DataInputStream(getInputStream())
+            val out = getOutputStream()
+
+            out.write(byteArrayOf(SOCKS_VER.toByte(), 1, AUTH_USERPASS.toByte()))
+            out.flush()
+            val method = ByteArray(2)
+            inp.readFully(method)
+            if (method[1].toInt() != AUTH_USERPASS) throw IOException("gate refused login")
+
+            val user = gate.user.toByteArray()
+            val pass = gate.password.toByteArray()
+            out.write(
+                byteArrayOf(1, user.size.toByte()) + user + byteArrayOf(pass.size.toByte()) + pass
             )
-            val out = s.getOutputStream()
-            val inp = DataInputStream(s.getInputStream())
-
-            // no auth
-            out.write(byteArrayOf(SOCKS_VERSION.toByte(), 1, 0))
             out.flush()
-            val greeting = ByteArray(2).also { inp.readFully(it) }
-            if (greeting[0].toInt() != SOCKS_VERSION || greeting[1].toInt() != 0) {
-                throw IOException("socks greeting refused")
-            }
+            val auth = ByteArray(2)
+            inp.readFully(auth)
+            if (auth[1].toInt() != 0) throw IOException("gate refused login")
 
-            val request = byteArrayOf(
-                SOCKS_VERSION.toByte(),
-                CMD_RESOLVE.toByte(),
-                0,
-                ATYP_DOMAIN.toByte(),
-                name.size.toByte()
-            ) + name + byteArrayOf(0, 0)
-            out.write(request)
+            val (atyp, addr) = addressOf(host)
+            out.write(
+                byteArrayOf(SOCKS_VER.toByte(), CMD_CONNECT.toByte(), 0, atyp.toByte()) +
+                    addr +
+                    byteArrayOf((port shr 8).toByte(), port.toByte())
+            )
             out.flush()
+            val head = ByteArray(4)
+            inp.readFully(head)
+            if (head[1].toInt() != 0) throw IOException("tor could not connect")
+            val bound =
+                when (head[3].toInt()) {
+                    ATYP_IPV4 -> 4
+                    ATYP_IPV6 -> 16
+                    ATYP_DOMAIN -> inp.readUnsignedByte()
+                    else -> throw IOException("bad reply from tor")
+                }
+            inp.readFully(ByteArray(bound + 2))
+        }
 
-            val head = ByteArray(4).also { inp.readFully(it) }
-            if (head[1].toInt() != 0) throw UnknownHostException(host)
-            val addrLen = when (head[3].toInt()) {
-                ATYP_IPV4 -> 4
-                ATYP_IPV6 -> 16
-                else -> throw IOException("socks reply type unexpected")
+        private fun addressOf(host: String): Pair<Int, ByteArray> {
+            if (host.isNotEmpty() && (host.contains(':') || host.all { it.isDigit() || it == '.' })) {
+                val ip = InetAddress.getByName(host).address
+                return Pair(if (ip.size == 4) ATYP_IPV4 else ATYP_IPV6, ip)
             }
-            val addr = ByteArray(addrLen).also { inp.readFully(it) }
-            ByteArray(2).also { inp.readFully(it) }
-            // keep hostname for tls sni
-            return InetAddress.getByAddress(host, addr)
+            val name = host.toByteArray(Charsets.US_ASCII)
+            if (name.isEmpty() || name.size > 255) throw IOException("bad host name")
+            return Pair(ATYP_DOMAIN, byteArrayOf(name.size.toByte()) + name)
         }
     }
 }

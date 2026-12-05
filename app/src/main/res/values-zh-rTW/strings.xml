@@ -872,7 +872,6 @@
     <string name="tor_status_stopped" translatable="true">未執行。開啟 VPN 後啟動 Tor。</string>
     <string name="tor_status_connecting" translatable="true">連線中，%1$d%%</string>
     <string name="tor_status_on" translatable="true">已透過 Tor 連線</string>
-    <string name="tor_socks_info" translatable="true">本機 SOCKS5 位址：%1$s:%2$d</string>
     <string name="tor_bridges_title" translatable="true">使用橋接</string>
     <string name="tor_bridges_desc" translatable="true">每行一個橋接。支援 vanilla、obfs4 和 webtunnel。關閉再開啟 VPN 後生效。</string>
     <string name="tor_newnym_title" translatable="true">新建電路</string>
@@ -885,7 +884,6 @@
     <string name="tor_bridge_empty" translatable="true">請先填入至少一個有效的橋接行。</string>
     <string name="tor_bridge_saved" translatable="true">橋接已儲存。關閉再開啟 VPN 後生效。</string>
     <string name="lbl_copy" translatable="true">複製</string>
-    <string name="tor_socks_copied" translatable="true">已複製 SOCKS5 位址。</string>
     <string name="orbot_open_settings" translatable="true">開啟 Orbot 設定</string>
     <string name="tor_bridges_summary_on" translatable="true">已開啟，%1$d 個網橋</string>
 </resources>

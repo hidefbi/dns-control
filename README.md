@@ -21,6 +21,7 @@ which apps can reach the network.
 - **Proxies**: SOCKS5, HTTP, Orbot (Tor), built-in Tor and WireGuard. WireGuard configs can be
   imported from a file or pasted text. Built-in Tor can use bridges: vanilla, obfs4 and
   webtunnel. obfs4 and webtunnel need their pluggable transport binaries in the build.
+  Built-in Tor listens only on a local socket, so other apps can't use it.
   Built-in Tor needs DNS + firewall mode, and it turns off the app's own traffic routing.
   While built-in Tor is on, the app's blocklist downloads and update checks also go through Tor.
 - **Xray**: VLESS (REALITY or TLS), Trojan and Shadowsocks 2022. Xray runs on the

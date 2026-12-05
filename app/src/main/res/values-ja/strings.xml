@@ -533,7 +533,6 @@
     <string name="tor_status_stopped" translatable="true">停止中です。VPN をオンにすると Tor が起動します。</string>
     <string name="tor_status_connecting" translatable="true">接続中 %1$d%%</string>
     <string name="tor_status_on" translatable="true">Tor 経由で接続中</string>
-    <string name="tor_socks_info" translatable="true">ローカル SOCKS5: %1$s:%2$d</string>
     <string name="tor_bridges_title" translatable="true">ブリッジを使用</string>
     <string name="tor_bridges_desc" translatable="true">1行に1つブリッジを入力します。vanilla、obfs4、webtunnel に対応しています。VPN をオフにしてから再びオンにすると反映されます。</string>
     <string name="tor_newnym_title" translatable="true">新しい回線</string>
@@ -546,7 +545,6 @@
     <string name="tor_bridge_empty" translatable="true">有効なブリッジ行を少なくとも1つ入力してください。</string>
     <string name="tor_bridge_saved" translatable="true">ブリッジを保存しました。VPN をオフにしてから再びオンにすると反映されます。</string>
     <string name="lbl_copy" translatable="true">コピー</string>
-    <string name="tor_socks_copied" translatable="true">SOCKS5 アドレスをコピーしました。</string>
     <string name="orbot_open_settings" translatable="true">Orbot の設定を開く</string>
     <string name="tor_bridges_summary_on" translatable="true">有効、ブリッジ %1$d 件</string>
 </resources>

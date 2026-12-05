@@ -980,7 +980,6 @@
     <string name="tor_status_stopped" translatable="true">未运行。开启 VPN 后启动 Tor。</string>
     <string name="tor_status_connecting" translatable="true">连接中，%1$d%%</string>
     <string name="tor_status_on" translatable="true">已通过 Tor 连接</string>
-    <string name="tor_socks_info" translatable="true">本地 SOCKS5 地址：%1$s:%2$d</string>
     <string name="tor_bridges_title" translatable="true">使用网桥</string>
     <string name="tor_bridges_desc" translatable="true">每行一个网桥。支持 vanilla、obfs4 和 webtunnel。关闭再开启 VPN 后生效。</string>
     <string name="tor_newnym_title" translatable="true">新建电路</string>
@@ -993,7 +992,6 @@
     <string name="tor_bridge_empty" translatable="true">请先填入至少一个有效的网桥行。</string>
     <string name="tor_bridge_saved" translatable="true">网桥已保存。关闭再开启 VPN 后生效。</string>
     <string name="lbl_copy" translatable="true">复制</string>
-    <string name="tor_socks_copied" translatable="true">已复制 SOCKS5 地址。</string>
     <string name="orbot_open_settings" translatable="true">打开 Orbot 设置</string>
     <string name="tor_bridges_summary_on" translatable="true">已开启，%1$d 个网桥</string>
 </resources>

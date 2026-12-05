@@ -359,29 +359,6 @@
                         android:text="@string/tor_desc"
                         android:textSize="@dimen/default_font_text_view" />
 
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp">
-
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:id="@+id/tor_socks_info"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_centerVertical="true"
-                            android:layout_toStartOf="@id/tor_socks_copy"
-                            android:textSize="@dimen/default_font_text_view" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/tor_socks_copy"
-                            style="@style/Widget.Material3.Button.TextButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:text="@string/lbl_copy" />
-                    </RelativeLayout>
 
                     <ProgressBar
                         android:id="@+id/tor_progress"

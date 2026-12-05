@@ -959,7 +959,6 @@
     <string name="tor_status_stopped" translatable="true">Nicht aktiv. Schalte das VPN ein, um Tor zu starten.</string>
     <string name="tor_status_connecting" translatable="true">Verbindung läuft, %1$d%%</string>
     <string name="tor_status_on" translatable="true">Über Tor verbunden</string>
-    <string name="tor_socks_info" translatable="true">Lokaler SOCKS5 unter %1$s:%2$d</string>
     <string name="tor_bridges_title" translatable="true">Bridges verwenden</string>
     <string name="tor_bridges_desc" translatable="true">Eine Bridge pro Zeile. Unterstützt vanilla, obfs4 und webtunnel. Schalte das VPN aus und wieder ein, damit die Änderung wirksam wird.</string>
     <string name="tor_newnym_title" translatable="true">Neuer Schaltkreis</string>
@@ -972,7 +971,6 @@
     <string name="tor_bridge_empty" translatable="true">Gib mindestens eine gültige Bridge-Zeile ein.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges gespeichert. Schalte das VPN aus und wieder ein, damit sie wirksam werden.</string>
     <string name="lbl_copy" translatable="true">Kopieren</string>
-    <string name="tor_socks_copied" translatable="true">SOCKS5-Adresse kopiert.</string>
     <string name="orbot_open_settings" translatable="true">Orbot-Einstellungen öffnen</string>
     <string name="tor_bridges_summary_on" translatable="true">An, %1$d Bridges</string>
 </resources>

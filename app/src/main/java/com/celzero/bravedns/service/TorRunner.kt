@@ -32,8 +32,9 @@ class TorRunner(private val context: Context) {
         private const val STOP_GRACE_MS = 3000L
         private val BOOTSTRAP = Regex("Bootstrapped (\\d{1,3})%")
 
-        const val SOCKS_HOST = "127.0.0.1"
-        const val SOCKS_PORT = 9151
+        const val SOCKET_NAME = "tor.sock"
+
+        fun socketFile(context: Context): File = File(File(context.filesDir, DIR_NAME), SOCKET_NAME)
 
         @Volatile private var process: Process? = null
 
@@ -54,7 +55,7 @@ class TorRunner(private val context: Context) {
         ): String {
             val base =
                 listOf(
-                    "SocksPort $SOCKS_HOST:$SOCKS_PORT",
+                    "SocksPort unix:$dataDir/$SOCKET_NAME",
                     "DataDirectory $dataDir",
                     "ClientOnly 1",
                     "Schedulers KISTLite,Vanilla",
@@ -106,6 +107,7 @@ class TorRunner(private val context: Context) {
         }
         bootstrapPercent = 0
         return try {
+            File(dir, SOCKET_NAME).delete()
             val rc = File(dir, TORRC_NAME)
             rc.writeText(torrc(dir.absolutePath, bridges, transports.filterKeys { it in used }))
             val started =
