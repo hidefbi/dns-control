@@ -313,8 +313,6 @@
     <string name="settings_notification_dialog_option_1">\nPausa / Parar (por defecto):\nMuestra dos botones, para pausar y detener rápidamente DNS Control.</string>
     <string name="settings_notification_dialog_option_3">\nNinguno:\nNo muestra ningún botón.\n</string>
     <string name="firewall_card_status_active">%1$s aplicaciones</string>
-    <string name="dns_card_latency_inactive">Activar el modo DNS.</string>
-    <string name="apps_card_ips_count">%1$s Regla(s) de IP y puerto</string>
     <string name="hsf_start_btn_state">iniciar</string>
     <string name="hsf_stop_btn_state">detener</string>
     <string name="hsf_uptime" translatable="false">(activo %1$s; protos: %2$s; tipo: %3$s)</string>
@@ -325,7 +323,6 @@
     <string name="hsf_pause_vpn_failure">No se puede pausar: DNS Control no está activo</string>
     <string name="dc_custom_dns_radio">DNS personalizado</string>
     <string name="hsf_exclude_error">La exclusión no es posible en el modo bloqueo de VPN</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_entries">%1$s entradas »</string>
     <string name="dc_dns_leaks_heading">Evitar las fugas de DNS</string>
     <string name="dc_check_update_desc">Comprueba las actualizaciones de la lista de bloqueo una vez cada <i>%1$d</i> días</string>
@@ -411,7 +408,6 @@
     <string name="lbl_advanced">Avanzado</string>
     <string name="rt_list_simple_btn_txt">Simple</string>
     <string name="bsrf_sub_group_heading">Subgrupo</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="rsv_blocklist_count_text" description="This label will appear in DNS Control configure simple view screen which shows number of blocklists for each category">%1$s listas de bloqueo</string>
     <string name="notif_dialog_pause_dialog_negative">Descartar</string>
     <string name="notif_dialog_pause_dialog_message">Aplicación pausada, reanudar para continuar</string>
@@ -429,7 +425,6 @@
     <string name="txt_home">Inicio</string>
     <string name="settings_dns_proxy_dialog_app_desc" translatable="false">La aplicación seleccionada se excluirá de la VPN para permitir que realice conexiones proxy en su nombre.</string>
     <string name="firewall_status_blocked">bloqueadas</string>
-    <string name="firewall_card_text_inactive">Activar el modo cortafuegos.</string>
     <string name="orbot_bs_status_3">Reenviando %1$s a Orbot, Proxy HTTP también configurado.</string>
     <string name="settings_dns_proxy_dialog_app">Aplicación</string>
     <string name="settings_socks5_heading">Configurar el proxy SOCKS5</string>
@@ -570,14 +565,12 @@
     <string name="lbl_configure" translatable="true">Configurar</string>
     <string name="bypass_dns_firewall" translatable="true">Omitir DNS y cortafuegos</string>
     <string name="settings_general_customize" translatable="true">Personalizar</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s regla(s) de dominio</string>
     <string name="cd_dns_alg_desc" translatable="true">Asignar una IP única por solicitud DNS.</string>
     <string name="firewall_rule_dns_blocked" translatable="true">DNS bloqueado</string>
     <string name="firewall_rule_domain_blocked_univ" translatable="true">Dominio (Univ)</string>
     <string name="firewall_rule_bypass_dns_firewall_desc" translatable="true"><![CDATA[Se permitió esta conexión porque la <i>aplicación de origen</i> está configurada para <i>omitir las reglas de DNS y cortafuegos</i>.<br><br> Para modificarlo, ve a la pantalla <i>Cortafuegos específico de la aplicación</i>.]]></string>
     <string name="settings_default_dns_heading" translatable="true">Elegir DNS alternativo</string>
     <string name="settings_default_dns_desc" translatable="true">En raras ocasiones, cuando no se puede determinar el DNS preferido por el usuario, se utiliza el DNS alternativo.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s regla(s) global(es)</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">omite las reglas de dns y cortafuegos</string>
     <string name="fapps_bypass_dns_firewall_dialog_title" translatable="true">Omitir aplicaciones</string>
     <string name="firewall_rule_bypass_dns_firewall" translatable="true">Aplicación omitida</string>
@@ -961,6 +954,8 @@
     <string name="xray_share" translatable="true">Copiar enlace</string>
     <string name="xray_share_copied" translatable="true">Enlace copiado</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -976,4 +971,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

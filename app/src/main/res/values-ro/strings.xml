@@ -327,7 +327,6 @@
     <string name="firewall_status_bypass_dns_firewall" translatable="true">ocolesc regulile dns și firewall</string>
     <string name="firewall_status_block_unmetered" translatable="true">blocate în rețelele necontorizate (wifi)</string>
     <string name="firewall_card_status_active" translatable="true">%1$s aplicații</string>
-    <string name="firewall_card_text_inactive" translatable="true">Activează modul Firewall.</string>
     <string name="firewall_status_block_metered" translatable="true">blocate în rețelele contorizate (mobile)</string>
     <string name="hs_biometeric_title" translatable="true">Deblochează DNS Control</string>
     <string name="hs_biometeric_desc" translatable="true">Folosește autentificarea biometrică pentru a debloca DNS Control</string>
@@ -351,10 +350,6 @@
     <string name="settings_socks_forwarding_desc" translatable="true">Înaintare la %1$s:%2$s, %3$s</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Setat de sistem</string>
     <string name="settings_biometric_desc" translatable="true">Securizează aplicația prin blocarea ecranului</string>
-    <string name="dns_card_latency_inactive" translatable="true">Activează modul DNS.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s reguli generale</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s reguli pe domeniu</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s reguli pe IP &amp; Port</string>
     <string name="hsf_downtime" translatable="true">(inactiv de %1$s)</string>
     <string name="logs_card_duration" translatable="true">de: %1$s</string>
     <string name="hsf_vpn_prepare_failure" translatable="true">Permisiunea de creare a VPN nu a fost acordată sau există o altă aplicație în modul VPN permanent.</string>
@@ -364,7 +359,6 @@
     <string name="battery_optimization_dialog_heading" translatable="true">Dezactivare %1$s</string>
     <string name="dc_block_heading" translatable="true">Reguli</string>
     <string name="dc_custom_dns_radio" translatable="true">DNS personalizat</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_entries" translatable="true">%1$s intrări »</string>
     <string name="dc_local_block_heading" translatable="true">Liste de blocat de pe dispozitiv</string>
     <string name="hsf_pause_vpn_failure" translatable="true">DNS Control nu poate fi pus în pauză deoarece e inactiv</string>
@@ -941,6 +935,8 @@
     <string name="xray_share" translatable="true">Copiază linkul de partajare</string>
     <string name="xray_share_copied" translatable="true">Link copiat</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -956,4 +952,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

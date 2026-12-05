@@ -39,7 +39,6 @@
     <string name="fapps_bypass_dns_firewall_dialog_message" translatable="true">Malagpasan ba ang universal DNS &amp; firewall na mga patakaran para sa mga <i>nakalista</i> na mga apps?</string>
     <string name="firewall_rule_bypass_universal_ip" translatable="true">Na-bypass ang IP</string>
     <string name="firewall_status_whitelisted" translatable="true">nakakalusot sa pangkalahatang mga patakaran ng firewall</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s (mga) patakaran ng universal</string>
     <string name="fapps_firewall_filter_bypass_universal" translatable="true">Nalampasan</string>
     <string name="fapps_info_bypass_msg" translatable="true">Iwasan ang mga patakaran ng Universal na firewall.</string>
     <string name="fapps_bypass_block_dialog_message" translatable="true">Mag-bypass ng universal firewall rules para sa <i>naka-lista</i> na mga apps?</string>
@@ -182,6 +181,8 @@
     <string name="xray_share" translatable="true">Kopyahin ang share link</string>
     <string name="xray_share_copied" translatable="true">Nakopya ang link</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -197,4 +198,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

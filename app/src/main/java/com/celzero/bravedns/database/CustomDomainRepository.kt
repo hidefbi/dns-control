@@ -65,6 +65,10 @@ class CustomDomainRepository(private val customDomainDAO: CustomDomainDAO) {
         return customDomainDAO.getAppWiseDomainRulesCount(Constants.UID_EVERYBODY)
     }
 
+    fun getUniversalDomainRulesCountByStatus(status: Int): LiveData<Int> {
+        return customDomainDAO.getUniversalDomainRulesCountByStatus(status)
+    }
+
     fun updateUid(uid: Int, newUid: Int) {
         customDomainDAO.updateUid(uid, newUid)
     }

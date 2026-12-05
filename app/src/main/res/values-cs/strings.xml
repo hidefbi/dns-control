@@ -164,7 +164,6 @@
     <string name="crypt_relay_france" translatable="true">Anonymizovaný DNS relay v Paříži, Francie, poskytováno https://cryptostrom.is/.</string>
     <string name="dns_crypt_url_remove_success" translatable="true">DNSCrypt resolver byl smazán.</string>
     <string name="settings_http_proxy_error_text3" translatable="true">Hostname je prázdný</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s IP &amp; Port pravidel</string>
     <string name="fapps_unblock_dialog_title" translatable="true">Povolit aplikace</string>
     <string name="fapps_exclude_block_dialog_message" translatable="true">Vyloučit <i>vybrané</i> aplikace z DNS i Firewallu?</string>
     <string name="notif_channel_download" translatable="true">Upozornění ke stažení</string>
@@ -321,12 +320,8 @@
     <string name="firewall_status_bypass_dns_firewall" translatable="true">obchází dns &amp; firewallová pravidla</string>
     <string name="hs_biometeric_desc" translatable="true">Pro odemknutí DNS Controlu použijte biometrické ověření</string>
     <string name="firewall_card_status_active" translatable="true">%1$s aplikací</string>
-    <string name="firewall_card_text_inactive" translatable="true">Zapněte firewallový režim.</string>
-    <string name="dns_card_latency_inactive" translatable="true">Zapněte režim DNS.</string>
     <string name="logs_card_duration" translatable="true">od %1$s</string>
     <string name="hsf_vpn_dialog_header" translatable="true">Pozor!</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s univerzálních pravidel</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s doménových pravidel</string>
     <string name="hsf_downtime" translatable="true">(neaktivní od %1$s)</string>
     <string name="hsf_vpn_prepare_failure" translatable="true">Chybí oprávnění VPN nebo jiná aplikace běží v režimu Always-on VPN.</string>
     <string name="hsf_notification_permission_failure" translatable="true">Povolte přístup k oznámením v Nastavení</string>
@@ -337,7 +332,6 @@
     <string name="restrict_dialog_message" translatable="true"><i>%1$s</i> může vést ke ztrátě konektivity. Změňte nastavení, abyste DNS Controlu povolili používat data a další prostředky na pozadí.</string>
     <string name="dc_block_heading" translatable="true">pravidla</string>
     <string name="dc_custom_dns_radio" translatable="true">Vlastní DNS</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_local_block_heading" translatable="true">Blokovací seznamy v zařízení</string>
     <string name="dc_local_block_desc_1" translatable="true">Vyberte si z 195+ blokovacích seznamů. Klepnutím stáhněte nebo upravte seznamy.</string>
     <string name="dc_custom_block_heading" translatable="true">Doménová pravidla</string>
@@ -810,6 +804,8 @@
     <string name="xray_share" translatable="true">Kopírovat sdílený odkaz</string>
     <string name="xray_share_copied" translatable="true">Odkaz zkopírován</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -825,4 +821,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

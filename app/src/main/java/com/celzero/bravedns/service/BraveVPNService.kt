@@ -1376,10 +1376,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                             addTransport()
                         }
 
-                        AppConfig.DnsType.RETHINK_REMOTE -> {
-                            addTransport()
-                        }
-
                         AppConfig.DnsType.DOT -> {
                             addTransport()
                         }

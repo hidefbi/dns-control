@@ -324,7 +324,6 @@
     <string name="rt_filter_desc_subgroups"><![CDATA[Zeige <u>%1$s</u> Blocklisten in Gruppe: %2$s und Untergruppe: %3$s]]></string>
     <string name="bsrf_sub_group_heading">Untergruppe</string>
     <string name="bsrf_clear_filter">Leeren</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="dc_doh" translatable="false">DNS über HTTPS</string>
     <string name="dc_dns_crypt" translatable="false">DNSCrypt</string>
     <string name="dc_dns_proxy" translatable="false">DNS-Proxy</string>
@@ -388,7 +387,6 @@
     <string name="lbbs_configure">Konfigurieren</string>
     <string name="rsv_blocklist_count_text" description="This label will appear in DNS Control configure simple view screen which shows number of blocklists for each category">%1$s Blocklisten</string>
     <string name="hsf_vpn_dialog_message">DNS Control benötigt die Berechtigung, ein lokales VPN einzurichten, um die DNS-Anfragen des Geräts zu verschlüsseln, einen Netzwerkmonitor zu implementieren und Firewall-Regeln durchzusetzen.\n\nDNS Control sammelt keine Informationen und spioniert dich in keiner Weise aus.</string>
-    <string name="firewall_card_text_inactive">Firewall-Modus aktivieren.</string>
     <string name="hsf_vpn_dialog_header">Achtung!</string>
     <string name="hsf_vpn_prepare_failure">Entweder fehlt die VPN-Berechtigung oder eine andere Anwendung befindet sich im Always-on-VPN-Modus.</string>
     <string name="lbl_proceed">Fortfahren</string>
@@ -398,8 +396,6 @@
     <string name="firewall_status_blocked">blockiert</string>
     <string name="firewall_status_unknown">unbekannt</string>
     <string name="firewall_card_status_active">%1$s Apps</string>
-    <string name="dns_card_latency_inactive">DNS-Modus aktivieren.</string>
-    <string name="apps_card_ips_count">%1$s IP- und Port-Regel(n)</string>
     <string name="hsf_start_btn_state">Start</string>
     <string name="hsf_stop_btn_state">Stopp</string>
     <string name="hsf_uptime" translatable="false">(aktiv %1$s; Prototypen: %2$s; Typ: %3$s)</string>
@@ -462,7 +458,6 @@
     <string name="univ_view_blocked_ip">IP- &amp; Port-Regeln</string>
     <string name="cd_dns_proxy_error_text_3">Ungültiger Port</string>
     <string name="dc_custom_dns_radio">Benutzerdefiniertes DNS</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_entries">%1$s Einträge »</string>
     <string name="dc_local_block_desc_1">Wähle aus über 195 Blocklisten. Tippe hier, um Blocklisten herunterzuladen oder zu konfigurieren.</string>
     <string name="dc_local_block_heading">Geräteinterne Sperrlisten</string>
@@ -571,7 +566,6 @@
     <string name="bypass_dns_firewall" translatable="true">DNS &amp; Firewall umgehen</string>
     <string name="settings_general_customize" translatable="true">Anpassen</string>
     <string name="settings_default_dns_heading" translatable="true">Fallback-DNS auswählen</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s universelle Regel(n)</string>
     <string name="cd_dns_alg_heading" translatable="true">Erweiterte DNS-Filterung (experimentell)</string>
     <string name="fapps_bypass_dns_firewall_dialog_title" translatable="true">Apps umgehen</string>
     <string name="firewall_rule_dns_blocked" translatable="true">DNS blockiert</string>
@@ -588,7 +582,6 @@
     <string name="dc_setting_dns_cache_desc" translatable="true">Anfragen bündeln, Antworten zwischenspeichern, robuste Fehlerbehandlung</string>
     <string name="firewall_rule_domain_blocked_univ_desc" translatable="true"><![CDATA[Diese Verbindung wurde blockiert, da die <i>Domain</i> in den universellen Domain-Regeln als blockiert festgelegt ist.<br><br> Um dieses Verhalten zu ändern, gehe zum Tab <i>DNS konfigurieren</i>.]]></string>
     <string name="ada_app_status_bypass_dns_firewall" translatable="true">wird universelle DNS- &amp; Firewall-Regeln umgehen</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s Domain-Regel(n)</string>
     <string name="cd_dns_alg_desc" translatable="true">Einzigartige IP für jede DNS-Anfrage verwenden.</string>
     <string name="firewall_rule_domain_blocked_univ" translatable="true">Domäne (Univ)</string>
     <string name="firewall_rule_bypass_dns_firewall_desc" translatable="true"><![CDATA[Diese Verbindung wurde zugelassen, da für die <i>Quell-App</i> die Option <i>DNS- und Firewall-Regeln umgehen</i> aktiviert ist.<br><br> Um dies zu ändern, rufe den Bildschirm <i>App-spezifische Firewall</i> auf.]]></string>
@@ -959,6 +952,8 @@
     <string name="xray_share" translatable="true">Teilen-Link kopieren</string>
     <string name="xray_share_copied" translatable="true">Link kopiert</string>
     <string name="lbl_builtin_tor" translatable="true">Integriertes Tor</string>
+    <string name="home_running_features" translatable="true">%d Funktionen aktiv</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blockiert %1$s · Erlaubt %2$s</string>
     <string name="tor_desc" translatable="true">Leitet den Datenverkehr über einen integrierten Tor-Client. Orbot wird nicht benötigt.</string>
     <string name="tor_status_off" translatable="true">Aus</string>
     <string name="tor_status_stopped" translatable="true">Nicht aktiv. Schalte das VPN ein, um Tor zu starten.</string>
@@ -974,4 +969,8 @@
     <string name="tor_bridge_invalid" translatable="true">Ungültige Bridge-Zeile: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Gib mindestens eine gültige Bridge-Zeile ein.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges gespeichert. Schalte das VPN aus und wieder ein, damit sie wirksam werden.</string>
+    <string name="lbl_copy" translatable="true">Kopieren</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5-Adresse kopiert.</string>
+    <string name="orbot_open_settings" translatable="true">Orbot-Einstellungen öffnen</string>
+    <string name="tor_bridges_summary_on" translatable="true">An, %1$d Bridges</string>
 </resources>

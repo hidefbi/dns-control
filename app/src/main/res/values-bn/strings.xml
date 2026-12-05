@@ -42,7 +42,6 @@
     <string name="settings_socks5_dialog_hint_port">Port</string>
     <string name="firewall_status_excluded">dns এবং ফায়ারওয়াল থেকে বাদ</string>
     <string name="firewall_status_unknown">অজানা</string>
-    <string name="firewall_card_text_inactive">ফায়ারওয়াল মোড সক্ষম করুন।</string>
     <string name="lbl_proceed">আরম্ভ করুন</string>
     <string name="hsf_pause_vpn_failure">বিরতি দেওয়া যাবে না: রিথিঙ্কডিএনএস সক্রিয় নয়</string>
     <string name="about_mail_to_string">mailto:</string>
@@ -57,8 +56,6 @@
     <string name="orbot_download_link_website" translatable="false">https://github.com/guardianproject/orbot/releases</string>
     <string name="settings_theme_desc">গাঢ়/হালকা থিম</string>
     <string name="settings_socks5_dialog_hint_password">পাসওয়ার্ড (ঐচ্ছিক)</string>
-    <string name="dns_card_latency_inactive">DNS মোড সক্ষম করুন।</string>
-    <string name="apps_card_ips_count">%1$s আইপি এবং পোর্টের নিয়ম</string>
     <string name="dc_custom_block_heading">পৃথক ডোমেনের অনুমতি দিন বা অস্বীকার করুন</string>
     <string name="about_version_install_source" translatable="false">v%1$s (%2$s)</string>
     <string name="univ_ip_delete_individual_toast">%1$s মুছে ফেলা হয়েছে।</string>
@@ -203,7 +200,6 @@
     <string name="settings_dns_proxy_dialog_hostname">হোস্ট নাম</string>
     <string name="settings_theme_dialog_themes_4">সত্যিকারের কালো</string>
     <string name="settings_notification_desc2">DNS / DNS + ফায়ারওয়াল</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="about_mail_subject">[DNS Control]:</string>
     <string name="cd_dns_crypt_name">DNSCrypt %1$s</string>
     <string name="univ_firewall_rule_3">উৎস অ্যাপ অজানা হলে ব্লক করুন</string>
@@ -629,6 +625,8 @@
     <string name="xray_share" translatable="true">শেয়ার লিংক কপি করুন</string>
     <string name="xray_share_copied" translatable="true">শেয়ার লিংক কপি হয়েছে</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -644,4 +642,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

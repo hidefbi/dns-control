@@ -56,6 +56,10 @@ class CustomIpRepository(private val customIpDao: CustomIpDao) {
         return customIpDao.getCustomIpsLiveData()
     }
 
+    fun getUniversalIpRulesCountByStatus(status: Int): LiveData<Int> {
+        return customIpDao.getUniversalIpRulesCountByStatus(status)
+    }
+
     suspend fun deleteAllAppsRules() {
         customIpDao.deleteAllAppsRules()
     }

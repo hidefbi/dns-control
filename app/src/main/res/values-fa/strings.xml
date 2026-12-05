@@ -305,7 +305,6 @@
     <string name="settings_notification_dialog_option_2" translatable="true">\n\nDNS / DNS + دیوارهٔ آتش:\n\nدو دکمه را برای تغییر سریع بین حالت ذخیرهٔ-باتری DNS و حالت عادی DNS + دیوارهٔ آتش نشان می دهد.</string>
     <string name="firewall_status_blocked" translatable="true">مسدود</string>
     <string name="settings_socks_forwarding_default_desc" translatable="true">انتقال اتصالات به SOCKS5 endpoint.</string>
-    <string name="dns_card_latency_inactive" translatable="true">روشن کردن حالت DNS.</string>
     <string name="settings_locale_dialog_title" translatable="true">زبان مورد نظرتان را انتخاب کنید</string>
     <string name="settings_biometeric_heading" translatable="true">فعال کردن قفل برنامه</string>
     <string name="settings_notification_desc1" translatable="true">مکث / توقف (پیش‌فرض)</string>
@@ -316,8 +315,6 @@
     <string name="firewall_status_allow" translatable="true">مجاز</string>
     <string name="firewall_status_unknown" translatable="true">نامشخص</string>
     <string name="hs_biometeric_title" translatable="true">بازکردن DNS Control</string>
-    <string name="firewall_card_text_inactive" translatable="true">روشن کردن حالت دیوارهٔ آتش.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s قاعدهٔ سراسری</string>
     <string name="hsf_downtime" translatable="true">(غیر فعال از %1$s)</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">تنظیم شده توسط System</string>
     <string name="settings_notification_desc2" translatable="true">DNS / DNS + دیوارهٔ آتش</string>
@@ -334,7 +331,6 @@
     <string name="settings_notification_dialog_title" translatable="true">انتخاب اقدام اعلان</string>
     <string name="hs_biometeric_desc" translatable="true">برای باز کردن قفل DNS Control از احراز هویت بیومتریک استفاده کنید</string>
     <string name="dc_check_update_desc" translatable="true">هر <i>%1$d</i> روز یکبار، به‌روزرسانی‌های فهرست مسدودی‌ها را بررسی کنید</string>
-    <string name="rules_card_domain_count" translatable="true">قانون(های) دامنه %1$s</string>
     <string name="dc_dns_leaks_desc" translatable="true">وقتی فعال باشد، DNS Control تمام بسته‌های روی پورت ۵۳ را ضبط کرده و به یک نقطه پایانی دی ان اس تنظیم شده توسط کاربر ارسال می‌کند.</string>
     <string name="dc_dns_leaks_heading" translatable="true">جلوگیری از نشت دی ان اس</string>
     <string name="dc_proxy_dns_heading" translatable="true">هرگز دی ان اس را پروکسی نکنید</string>
@@ -348,7 +344,6 @@
     <string name="battery_optimization_dialog_heading" translatable="true">غیرفعال کردن %1$s</string>
     <string name="restrict_dialog_message" translatable="true"><i>%1$s</i> ممکن است منجر به قطع اتصال شود. تنظیمات را تغییر دهید تا DNS Control در پس‌زمینه از داده‌ها و سایر منابع استفاده کند.</string>
     <string name="dc_block_heading" translatable="true">قوانین</string>
-    <string name="dc_rethink_dns_radio" translatable="true">دی‌ان‌اس DNS Control</string>
     <string name="dc_entries" translatable="true">%1$s ورودی »</string>
     <string name="dc_local_block_heading" translatable="true">لیست‌های مسدود شده روی دستگاه</string>
     <string name="dc_custom_block_heading" translatable="true">قوانین دامنه</string>
@@ -358,7 +353,6 @@
     <string name="firewall_status_whitelisted" translatable="true">قوانین جهانی فایروال را دور می‌زند</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">قوانین دی ان اس و فایروال را دور می‌زند</string>
     <string name="firewall_status_block_unmetered" translatable="true">مسدود شدن در شبکه‌های نامحدود (وای‌فای)</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s قانون(های) آی‌پی و پورت</string>
     <string name="hsf_vpn_dialog_message" translatable="true">DNS Control برای راه‌اندازی VPN محلی جهت رمزگذاری درخواست‌های DNS دستگاه، پیاده‌سازی مانیتور شبکه و اجرای قوانین دیوار‌آتش به مجوز نیاز دارد.\n\nDNS Control هیچ اطلاعاتی را جمع‌آوری نمی‌کند و به هیچ وجه از شما جاسوسی نمی‌کند.</string>
     <string name="lbl_protos" translatable="true">پروتکل‌ها</string>
     <string name="lbl_test" translatable="true">آزمایش</string>
@@ -659,6 +653,8 @@
     <string name="xray_share" translatable="true">کپی لینک اشتراک</string>
     <string name="xray_share_copied" translatable="true">لینک اشتراک کپی شد</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -674,4 +670,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

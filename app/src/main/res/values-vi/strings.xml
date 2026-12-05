@@ -217,8 +217,6 @@
     <string name="hs_biometeric_title" translatable="true">Mở khoá DNS Control</string>
     <string name="hs_biometeric_desc" translatable="true">Sử dụng xác thực sinh trắc học để mở khóa DNS Control</string>
     <string name="firewall_card_status_active" translatable="true">ứng dụng %1$s</string>
-    <string name="dns_card_latency_inactive" translatable="true">Kích hoạt chế độ DNS.</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s Quy tắc IP &amp; Cổng</string>
     <string name="hsf_start_btn_state" translatable="true">bắt đầu</string>
     <string name="hsf_stop_btn_state" translatable="true">dừng</string>
     <string name="hsf_uptime" translatable="false">(hoạt động %1$s; protos: %2$s; gõ: %3$s)</string>
@@ -243,7 +241,6 @@
     <string name="settings_ip_text_ipv6" translatable="true">IPv6</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (mặc định)</string>
     <string name="firewall_status_whitelisted" translatable="true">bỏ qua các quy tắc tường lửa phổ quát</string>
-    <string name="firewall_card_text_inactive" translatable="true">Kích hoạt chế độ tường lửa.</string>
     <string name="lbl_configure" translatable="true">Cấu hình</string>
     <string name="bypass_universal" translatable="true">Bỏ qua Phổ quát</string>
     <string name="bypass_dns_firewall" translatable="true">Bỏ qua DNS &amp; Tường lửa</string>
@@ -270,7 +267,6 @@
     <string name="univ_delete_firewall_dialog_message" translatable="true">Việc xóa các quy tắc này sẽ cho phép bất kỳ ứng dụng nào kết nối với các IP hiện bị chặn.</string>
     <string name="fapps_filter_parent_installed" translatable="true">Đã cài đặt</string>
     <string name="fapps_firewall_filter_excluded" translatable="true">Được loại trừ</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s quy tắc chung</string>
     <string name="dc_custom_dns_radio" translatable="true">DNS tùy chỉnh</string>
     <string name="vpn_profile_error" translatable="true">Không thể khởi chạy cấu hình VPN.</string>
     <string name="cd_custom_dns_proxy_name_default" translatable="true">Proxy</string>
@@ -289,13 +285,11 @@
     <string name="fapps_firewall_filter_isolate" translatable="true">Bị cô lập</string>
     <string name="fapps_filter_filter_heading" translatable="true">Kiểu</string>
     <string name="fapps_info_dialog_positive_btn" translatable="true">Được</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s quy tắc tên miền</string>
     <string name="settings_lock_down_proxy_desc" translatable="true">Không thể thiết lập proxy khi VPN đang chạy ở chế độ chỉ DNS.</string>
     <string name="settings_general_customize" translatable="true">Tuỳ chỉnh</string>
     <string name="hsf_vpn_dialog_message" translatable="true">DNS Control cần có quyền thiết lập VPN cục bộ để mã hoá các yêu cầu DNS, triển khai trình giám sát mạng và thực thi các quy tắc tường lửa.\n\nDNS Control không thu thập thông tin hay theo dõi bạn dưới bất kì hình thức nào.</string>
     <string name="about_mail_bugreport_share_title" translatable="true">Chọn nhà cung cấp email</string>
     <string name="hsf_pause_vpn_failure" translatable="true">Không thể dừng: DNS Control đang không hoạt động</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_block_heading" translatable="true">Các quy tắc</string>
     <string name="dc_entries" translatable="true">%1$s mục »</string>
     <string name="dc_local_block_desc_1" translatable="true">Chọn từ hơn 195 danh sách chặn. Nhấn vào đây để tải xuống hoặc định cấu hình danh sách chặn.</string>
@@ -764,6 +758,8 @@
     <string name="xray_share" translatable="true">Sao chép liên kết chia sẻ</string>
     <string name="xray_share_copied" translatable="true">Đã sao chép liên kết</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -779,4 +775,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

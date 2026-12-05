@@ -339,15 +339,10 @@
     <string name="settings_exclude_proxy_apps_desc" translatable="true">비활성화되면 프록시(SOCKS5, HTTP, DNS) 포워더 앱을 DNS Control의 VPN 터널에서 제외합니다.</string>
     <string name="logs_card_duration" translatable="true">%1$s부터</string>
     <string name="hsf_vpn_dialog_header" translatable="true">주목!</string>
-    <string name="firewall_card_universal_rules" translatable="true">전역 규칙 %1$s개</string>
     <string name="hsf_start_btn_state" translatable="true">시작</string>
     <string name="hsf_vpn_prepare_failure" translatable="true">VPN 권한이 없거나 다른 앱이 Always-on VPN 모드에 있습니다.</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s 도메인 규칙</string>
     <string name="hsf_vpn_dialog_message" translatable="true">DNS Control는 장치의 DNS 요청을 암호화하고, 네트워크 모니터링을 구현하고, 방화벽 규칙을 적용하기 위해 로컬 VPN을 설정하는 권한이 필요합니다.\n\nDNS Control는 정보를 수집하거나 어떤 식으로든 사용자를 염탐하지 않습니다.</string>
     <string name="firewall_card_status_active" translatable="true">%1$s 앱</string>
-    <string name="firewall_card_text_inactive" translatable="true">방화벽 모드를 활성화합니다.</string>
-    <string name="dns_card_latency_inactive" translatable="true">DNS 모드를 활성화합니다.</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s IP 및 포트 규칙</string>
     <string name="hsf_stop_btn_state" translatable="true">중지</string>
     <string name="hsf_downtime" translatable="true">(%1$s 이후 비활성)</string>
     <string name="hsf_notification_permission_failure" translatable="true">설정 화면에서 알림 권한 활성화</string>
@@ -360,7 +355,6 @@
     <string name="dc_entries" translatable="true">%1$s 항목 »</string>
     <string name="dc_proxy_dns_heading" translatable="true">DNS 프록시 사용 안 함</string>
     <string name="cd_custom_dns_proxy_default_app" translatable="true">없음</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="cd_dns_proxy_mode_internal" translatable="true">내부의</string>
     <string name="hsf_pause_vpn_failure" translatable="true">일시 중지할 수 없음: DNS Control가 비활성화되어 있습니다</string>
     <string name="hsf_exclude_error" translatable="true">VPN 락다운 모드에서는 제외할 수 없습니다</string>
@@ -962,6 +956,8 @@
     <string name="xray_share" translatable="true">공유 링크 복사</string>
     <string name="xray_share_copied" translatable="true">공유 링크를 복사했습니다</string>
     <string name="lbl_builtin_tor" translatable="true">내장 Tor</string>
+    <string name="home_running_features" translatable="true">%d개 기능 실행 중</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">차단 %1$s개 허용 %2$s개</string>
     <string name="tor_desc" translatable="true">내장 Tor 클라이언트로 트래픽을 라우팅합니다. Orbot은 필요하지 않습니다.</string>
     <string name="tor_status_off" translatable="true">끄기</string>
     <string name="tor_status_stopped" translatable="true">실행 중이 아닙니다. VPN을 켜면 Tor가 시작됩니다.</string>
@@ -977,4 +973,8 @@
     <string name="tor_bridge_invalid" translatable="true">잘못된 브리지 줄: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">유효한 브리지 줄을 하나 이상 입력하세요.</string>
     <string name="tor_bridge_saved" translatable="true">브리지를 저장했습니다. VPN을 껐다가 다시 켜야 적용됩니다.</string>
+    <string name="lbl_copy" translatable="true">복사</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 주소를 복사했습니다.</string>
+    <string name="orbot_open_settings" translatable="true">Orbot 설정 열기</string>
+    <string name="tor_bridges_summary_on" translatable="true">켜짐, 브리지 %1$d개</string>
 </resources>

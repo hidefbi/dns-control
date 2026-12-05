@@ -166,7 +166,6 @@
     <string name="settings_network_all_networks">使用所有可用網路（實驗性）</string>
     <string name="settings_check_update_heading">檢查應用程式更新</string>
     <string name="settings_check_update_desc">手動檢查 GitHub 上是否有新版本，不會自動下載或安裝。</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="firewall_rule_unknown_desc"><![CDATA[此連線因無法得知<i>來源應用程式</i>而被攔截。<br/><br/>若需更改，請至<i>全局</i>選項卡。]]></string>
     <string name="new_app_bulk_notification_title">注意</string>
     <string name="cd_no_rule_initial">無</string>
@@ -233,7 +232,6 @@
     <string name="category_name_sys_apps">系統應用程式</string>
     <string name="category_name_others">其他</string>
     <string name="ci_dialog_title">新增 IP / 埠規則</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="dc_dns_crypt" translatable="false">DNSCrypt</string>
     <string name="settings_ip_dialog_title">選擇 IP 版本</string>
     <string name="settings_selected_ip_desc" translatable="false">%1$s</string>
@@ -341,9 +339,6 @@
     <string name="firewall_status_blocked">已攔截</string>
     <string name="firewall_status_unknown">未知</string>
     <string name="firewall_card_status_active">%1$s 個應用程式</string>
-    <string name="firewall_card_text_inactive">請啟用防火牆模式。</string>
-    <string name="dns_card_latency_inactive">請啟用 DNS 模式。</string>
-    <string name="apps_card_ips_count">%1$s 項 IP 與埠規則</string>
     <string name="hsf_start_btn_state">啟動</string>
     <string name="hsf_stop_btn_state">停止</string>
     <string name="hsf_uptime" translatable="false">（自%1$s啓動；協定：%2$s；類型：%3$s）</string>
@@ -580,8 +575,6 @@
     <string name="firewall_rule_bypass_dns_firewall" translatable="true">已繞行應用程式</string>
     <string name="firewall_rule_domain_trusted_univ_desc" translatable="true"><![CDATA[此連線因<i>網域</i>被通用網域規則信任而被放行。<br/><br/>若需更改，請移步 <i>DNS 配置</i>選項卡。]]></string>
     <string name="settings_default_dns_heading" translatable="true">選擇後備 DNS</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s 項網域規則</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s 項通用規則</string>
     <string name="cd_dns_alg_desc" translatable="true">為每個 DNS 請求分配唯一 IP 。</string>
     <string name="cd_dns_alg_heading" translatable="true">進階 DNS 過濾（實驗性）</string>
     <string name="firewall_rule_domain_blocked_univ" translatable="true">網域（通用）</string>
@@ -872,6 +865,8 @@
     <string name="xray_share" translatable="true">複製分享連結</string>
     <string name="xray_share_copied" translatable="true">分享連結已複製</string>
     <string name="lbl_builtin_tor" translatable="true">內建 Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">透過內建的 Tor 用戶端轉送流量，不需要 Orbot。</string>
     <string name="tor_status_off" translatable="true">關閉</string>
     <string name="tor_status_stopped" translatable="true">未執行。開啟 VPN 後啟動 Tor。</string>
@@ -887,4 +882,8 @@
     <string name="tor_bridge_invalid" translatable="true">無效的橋接行：%1$s</string>
     <string name="tor_bridge_empty" translatable="true">請先填入至少一個有效的橋接行。</string>
     <string name="tor_bridge_saved" translatable="true">橋接已儲存。關閉再開啟 VPN 後生效。</string>
+    <string name="lbl_copy" translatable="true">複製</string>
+    <string name="tor_socks_copied" translatable="true">已複製 SOCKS5 位址。</string>
+    <string name="orbot_open_settings" translatable="true">開啟 Orbot 設定</string>
+    <string name="tor_bridges_summary_on" translatable="true">已開啟，%1$d 個網橋</string>
 </resources>

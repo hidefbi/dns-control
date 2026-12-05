@@ -76,6 +76,9 @@ interface CustomDomainDAO {
     @Query("select count(*) from CustomDomain where uid != ${Constants.UID_EVERYBODY}")
     fun getAllDomainRulesCount(): LiveData<Int>
 
+    @Query("select count(*) from CustomDomain where uid = ${Constants.UID_EVERYBODY} and status = :status")
+    fun getUniversalDomainRulesCountByStatus(status: Int): LiveData<Int>
+
     @Query("delete from CustomDomain where uid = :uid") fun deleteRulesByUid(uid: Int)
 
     @Query("delete from CustomDomain") fun deleteAllRules()

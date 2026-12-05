@@ -278,11 +278,7 @@
     <string name="firewall_status_bypass_dns_firewall" translatable="true">DNSとファイアウォールルールをバイパスします</string>
     <string name="firewall_status_blocked" translatable="true">ブロック</string>
     <string name="hs_biometeric_desc" translatable="true">DNS Controlのロック解除に生体認証を利用する</string>
-    <string name="firewall_card_text_inactive" translatable="true">ファイアウォールモードを有効にする。</string>
-    <string name="dns_card_latency_inactive" translatable="true">DNS モードを有効にする。</string>
     <string name="orbot_bs_status_2" translatable="true">HTTP プロキシが設定されています (アプリはこれを無視する場合があります)。</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s ドメイン ルール</string>
-    <string name="apps_card_ips_count" translatable="true">%1$sIP とポートの規則</string>
     <string name="settings_orbot_install_desc" translatable="true">Orbotをインストールするには、ここをタップしてください</string>
     <string name="settings_network_all_networks" translatable="true">利用可能なすべてのネットワークを利用する（試験的）</string>
     <string name="settings_app_notification_a13_desc" translatable="true">アプリの通知権限を有効にする</string>
@@ -381,7 +377,6 @@
     <string name="ci_trust_initial" translatable="true">T</string>
     <string name="ci_no_rule_initial" translatable="true">N</string>
     <string name="ci_block" translatable="true">ブロック</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="dc_dns_proxy" translatable="false">DNSプロキシ</string>
     <string name="dc_doh" translatable="false">Dns over HTTPS</string>
     <string name="lbbs_configure" translatable="true">構成</string>
@@ -422,7 +417,6 @@
     <string name="ci_bypass_universal_initial" translatable="true">BU</string>
     <string name="ci_delete" translatable="true">消去</string>
     <string name="rt_filter_hint" translatable="true"><u>すべての</u>ブロックリストを表示</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_block_heading" translatable="true">ルール</string>
     <string name="dc_custom_dns_radio" translatable="true">カスタム DNS</string>
     <string name="lbl_network" translatable="true">ネットワーク</string>
@@ -532,6 +526,8 @@
     <string name="xray_share" translatable="true">共有リンクをコピー</string>
     <string name="xray_share_copied" translatable="true">共有リンクをコピーしました</string>
     <string name="lbl_builtin_tor" translatable="true">内蔵 Tor</string>
+    <string name="home_running_features" translatable="true">%d 件の機能が動作中</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">遮断 %1$s 件 許可 %2$s 件</string>
     <string name="tor_desc" translatable="true">内蔵の Tor クライアントでトラフィックを転送します。Orbot は不要です。</string>
     <string name="tor_status_off" translatable="true">オフ</string>
     <string name="tor_status_stopped" translatable="true">停止中です。VPN をオンにすると Tor が起動します。</string>
@@ -547,4 +543,8 @@
     <string name="tor_bridge_invalid" translatable="true">無効なブリッジ行: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">有効なブリッジ行を少なくとも1つ入力してください。</string>
     <string name="tor_bridge_saved" translatable="true">ブリッジを保存しました。VPN をオフにしてから再びオンにすると反映されます。</string>
+    <string name="lbl_copy" translatable="true">コピー</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 アドレスをコピーしました。</string>
+    <string name="orbot_open_settings" translatable="true">Orbot の設定を開く</string>
+    <string name="tor_bridges_summary_on" translatable="true">有効、ブリッジ %1$d 件</string>
 </resources>

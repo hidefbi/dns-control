@@ -441,6 +441,10 @@ object DomainRulesManager : KoinComponent {
         return db.getUniversalCustomDomainCount()
     }
 
+    fun getUniversalCustomDomainCountByStatus(status: Int): LiveData<Int> {
+        return db.getUniversalDomainRulesCountByStatus(status)
+    }
+
     suspend fun getRulesCountByCC(cc: String): Int {
         return db.getRulesCountByCC(cc)
     }

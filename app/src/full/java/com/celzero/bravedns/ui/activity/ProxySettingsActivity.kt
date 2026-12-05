@@ -19,13 +19,18 @@ package com.celzero.bravedns.ui.activity
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_PROXY
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import android.os.Bundle
 import android.text.format.DateUtils
+import android.transition.AutoTransition
+import android.transition.TransitionManager
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.Animation
 import android.view.animation.RotateAnimation
@@ -259,15 +264,19 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             onBridgeSwitchChanged(checked)
         }
         b.torBridgeSaveButton.setOnClickListener { saveBridgeLines() }
+        b.torBridgesHeader.setOnClickListener { toggleBridgesDetails() }
+        b.torSocksCopy.setOnClickListener { copySocksAddress() }
         b.torBridgeLines.setText(persistentState.torBridgeLines)
 
         b.torSwitch.setOnCheckedChangeListener { _: CompoundButton, checked: Boolean ->
             onTorSwitchChanged(checked)
         }
 
-        b.settingsActivityOrbotImg.setOnClickListener { handleOrbotUiEvent() }
+        b.settingsActivityOrbotImg.setOnClickListener { toggleOrbotDetails() }
 
-        b.settingsActivityOrbotContainer.setOnClickListener { handleOrbotUiEvent() }
+        b.settingsActivityOrbotContainer.setOnClickListener { toggleOrbotDetails() }
+
+        b.orbotActionButton.setOnClickListener { handleOrbotUiEvent() }
 
         b.settingsActivityWireguardContainer.setOnClickListener { openWireguardActivity() }
 
@@ -494,11 +503,44 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
     private fun refreshBridgeUi() {
         b.torBridgesSwitch.isChecked = persistentState.torBridgeEnabled
         b.torBridgesSwitch.isEnabled = !persistentState.wgGlobalLockdown
+        b.torBridgesSummary.text =
+            if (persistentState.torBridgeEnabled) {
+                val count = TorBridge.parse(persistentState.torBridgeLines).valid.size
+                getString(R.string.tor_bridges_summary_on, count)
+            } else {
+                getString(R.string.tor_status_off)
+            }
     }
 
     private fun toggleTorDetails() {
         val expanded = b.torDetails.visibility == View.VISIBLE
-        b.torDetails.visibility = if (expanded) View.GONE else View.VISIBLE
+        animateExpand(b.torDetails, b.torChevron, !expanded)
+    }
+
+    private fun toggleBridgesDetails() {
+        val expanded = b.torBridgesDetails.visibility == View.VISIBLE
+        animateExpand(b.torBridgesDetails, b.torBridgesChevron, !expanded)
+    }
+
+    private fun toggleOrbotDetails() {
+        val expanded = b.orbotDetails.visibility == View.VISIBLE
+        animateExpand(b.orbotDetails, b.settingsActivityOrbotImg, !expanded)
+    }
+
+    // slides the panel open or closed and turns the chevron to match the new state
+    private fun animateExpand(panel: View, chevron: View, expand: Boolean) {
+        (panel.parent as? ViewGroup)?.let {
+            TransitionManager.beginDelayedTransition(it, AutoTransition())
+        }
+        panel.visibility = if (expand) View.VISIBLE else View.GONE
+        chevron.animate().rotation(if (expand) 180f else 0f).setDuration(200).start()
+    }
+
+    private fun copySocksAddress() {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
+        val addr = "${TorRunner.SOCKS_HOST}:${TorRunner.SOCKS_PORT}"
+        clipboard.setPrimaryClip(ClipData.newPlainText("tor socks5", addr))
+        showToastUiCentered(this, getString(R.string.tor_socks_copied), Toast.LENGTH_SHORT)
     }
 
     private fun onTorSwitchChanged(checked: Boolean) {
@@ -817,6 +859,11 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             val isOrbotInstalled = FirewallManager.isOrbotInstalled()
             val isOrbotDns = appConfig.isOrbotDns()
             uiCtx {
+                b.orbotActionButton.text =
+                    getString(
+                        if (isOrbotInstalled) R.string.orbot_open_settings
+                        else R.string.orbot_install_dialog_positive
+                    )
                 if (!isOrbotInstalled) {
                     b.settingsActivityHttpOrbotDesc.text =
                         getString(R.string.settings_orbot_install_desc)

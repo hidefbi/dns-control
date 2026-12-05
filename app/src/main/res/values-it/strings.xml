@@ -266,9 +266,6 @@
     <string name="firewall_status_block_metered">bloccata sulle reti a consumo (dati mobili)</string>
     <string name="firewall_status_unknown">sconosciuto</string>
     <string name="firewall_card_status_active">%1$s app</string>
-    <string name="firewall_card_text_inactive">Abilita la modalità firewall.</string>
-    <string name="dns_card_latency_inactive">Abilita la modalità DNS.</string>
-    <string name="apps_card_ips_count">%1$s regola/e IP e porta/e</string>
     <string name="hsf_start_btn_state">avvia</string>
     <string name="hsf_stop_btn_state">arresta</string>
     <string name="hsf_uptime" translatable="false">(attivo %1$s; proto: %2$s; tipo: %3$s)</string>
@@ -279,7 +276,6 @@
     <string name="hsf_pause_vpn_failure">Impossibile mettere in pausa: DNS Control non è attivo</string>
     <string name="dc_block_heading">regole</string>
     <string name="dc_custom_dns_radio">DNS personalizzato</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_entries">%1$s elementi »</string>
     <string name="dc_local_block_heading">Liste dei filtri sul dispositivo</string>
     <string name="dc_local_block_desc_1">Scegli tra più di 195 liste di filtri. Clicca qui per scaricarle o configurarle.</string>
@@ -494,7 +490,6 @@
     <string name="lbl_advanced">avanzate</string>
     <string name="bsrf_clear_filter">Azzera</string>
     <string name="dc_local_block_enabled">Abilitato</string>
-    <string name="dc_rethink_dns" translatable="false">DNS DNS Control</string>
     <string name="dc_doh" translatable="false">DNS su HTTPS</string>
     <string name="dc_dns_crypt" translatable="false">DNSCrypt</string>
     <string name="dc_dns_proxy" translatable="false">Proxy DNS</string>
@@ -587,10 +582,8 @@
     <string name="firewall_rule_dns_blocked" translatable="true">DNS bloccato</string>
     <string name="dc_setting_dns_cache_heading" translatable="true">Booster DNS</string>
     <string name="settings_allow_lan_desc" translatable="true">Escludere rotte LAN, loopback, multicast e link-local dal tunnel VPN di DNS Control.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s regole universali</string>
     <string name="settings_general_customize" translatable="true">personalizza</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">aggira regole DNS e firewall</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s regole domini(o)</string>
     <string name="cd_dns_alg_desc" translatable="true">Applicare le regole del dominio solo quando le applicazioni si connettono</string>
     <string name="dc_setting_dns_cache_desc" translatable="true">Accorpare le richieste, memorizzare le risposte nella cache, gestire gli errori in modo resiliente</string>
     <string name="lbl_configure" translatable="true">Configura</string>
@@ -815,6 +808,8 @@
     <string name="xray_share" translatable="true">Copia link di condivisione</string>
     <string name="xray_share_copied" translatable="true">Link copiato</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -830,4 +825,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

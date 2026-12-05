@@ -44,12 +44,11 @@ import com.celzero.bravedns.util.Constants
         LocalBlocklistPacksMap::class,
         WgConfigFiles::class,
         ProxyApplicationMapping::class,
-        TcpProxyEndpoint::class,
         DoTEndpoint::class,
         ODoHEndpoint::class,
         WgHopMap::class,
     ],
-    version = 38,
+    version = 39,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -152,6 +151,7 @@ abstract class AppDatabase : RoomDatabase() {
                 .addMigrations(MIGRATION_35_36)
                 .addMigrations(MIGRATION_36_37)
                 .addMigrations(MIGRATION_37_38)
+                .addMigrations(MIGRATION_38_39)
                 .build()
         }
 
@@ -1377,6 +1377,14 @@ abstract class AppDatabase : RoomDatabase() {
                 }
             }
 
+        val MIGRATION_38_39: Migration =
+            object : Migration(38, 39) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL("DROP TABLE IF EXISTS TcpProxyEndpoint")
+                    Logger.i(LOG_TAG_APP_DB, "MIGRATION_38_39: dropped unused TcpProxyEndpoint table")
+                }
+            }
+
         private fun purgeTombstonedRows(db: SupportSQLiteDatabase) {
             db.execSQL("DELETE FROM AppInfo WHERE tombstoneTs > 0")
             db.execSQL("DELETE FROM CustomIp WHERE uid < -1000")
@@ -1513,7 +1521,6 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun wgApplicationMappingDao(): ProxyApplicationMappingDAO
 
-    abstract fun tcpProxyEndpointDao(): TcpProxyDAO
 
     abstract fun dotEndpointDao(): DoTEndpointDAO
 
@@ -1552,7 +1559,6 @@ abstract class AppDatabase : RoomDatabase() {
 
     fun wgApplicationMappingRepository() = ProxyAppMappingRepository(wgApplicationMappingDao())
 
-    fun tcpProxyEndpointRepository() = TcpProxyRepository(tcpProxyEndpointDao())
 
     fun dotEndpointRepository() = DoTEndpointRepository(dotEndpointDao())
 

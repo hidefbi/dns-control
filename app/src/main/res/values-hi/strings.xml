@@ -181,7 +181,6 @@
     <string name="hsf_pause_vpn_failure" translatable="true">रोक नहीं सकते: रीथिंक सक्रिय नहीं है</string>
     <string name="dc_custom_dns_radio" translatable="true">कस्टम DNS</string>
     <string name="dc_entries" translatable="true">%1$s एंट्री</string>
-    <string name="dc_rethink_dns_radio" translatable="true">रीथिंक डीएनएस</string>
     <string name="dc_custom_block_heading" translatable="true">डोमेन नियम</string>
     <string name="dc_dns_leaks_heading" translatable="true">डीएनएस लीक को रोकें</string>
     <string name="dc_check_update_desc" translatable="true">प्रत्येक <i>%1$d</i> दिन में एक बार ब्लॉकलिस्ट अपडेट की जांच करें</string>
@@ -438,9 +437,6 @@
     <string name="settings_dns_proxy_dialog_port_number" translatable="true">पोर्ट संख्या</string>
     <string name="settings_dns_proxy_dialog_username" translatable="true">यूज़रनेम</string>
     <string name="settings_dns_proxy_dialog_positive_btn" translatable="true">रखे</string>
-    <string name="firewall_card_text_inactive" translatable="true">फ़ायरवॉल मोड सक्षम करें।</string>
-    <string name="dns_card_latency_inactive" translatable="true">डीएनएस मोड सक्षम करें।</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s आईपी और पोर्ट नियम</string>
     <string name="hsf_start_btn_state" translatable="true">प्रारंभ</string>
     <string name="hsf_stop_btn_state" translatable="true">बंद करे</string>
     <string name="hsf_downtime" translatable="true">(%1$s के बाद से निष्क्रिय)</string>
@@ -517,7 +513,6 @@
     <string name="lbl_advanced" translatable="true">अत्यधिक (एडवांस)</string>
     <string name="rbl_parental_control" description="The text appears as part of the blocklist setup screen as categories or headlines" translatable="true">अभिभावक नियंत्रण</string>
     <string name="dc_local_block_enabled" translatable="true">सक्षम है</string>
-    <string name="dc_rethink_dns" translatable="false">रीथिंक डीएनएस</string>
     <string name="ssv_see_more" translatable="true">सब दिखाएं</string>
     <string name="settings_notification_desc" translatable="true">रीथिंक सूचना के साथ दिखाने के लिए एक्शन बटन: %1$s</string>
     <string name="settings_notification_dialog_option_1" translatable="true">\nरोकें / बंद करे (डिफ़ॉल्ट):\nरीथिंक तुरंत रोकने और बंद करने के लिए दो बटन दिखाता है।</string>
@@ -562,7 +557,6 @@
     <string name="firewall_rule_block_dns_bypass_desc" translatable="true"><![CDATA[यह कनेक्शन अवरुद्ध कर दिया गया था क्योंकि <i>स्रोत ऐप</i> ने उपयोगकर्ता-पसंदीदा डीएनएस को दरकिनार कर दिया था।<br/><br/> इस व्यवहार को बदलने के लिए <i>यूनीवर्सल</i> टैब पर जाएं।]]></string>
     <string name="lbl_configure" translatable="true">कॉन्फ़िगर</string>
     <string name="settings_general_customize" translatable="true">अनुकूलित</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s यूनीवर्सल नियम</string>
     <string name="cd_dns_alg_heading" translatable="true">एडवांस डीएनएस फिल्टर (प्रायोगिक)</string>
     <string name="fapps_bypass_dns_firewall_dialog_title" translatable="true">बायपास करें ऐप्स</string>
     <string name="firewall_rule_domain_blocked_univ" translatable="true">डोमेन (यूनिव)</string>
@@ -577,7 +571,6 @@
     <string name="settings_default_dns_heading" translatable="true">फॉलबैक डीएनएस चुनें</string>
     <string name="settings_default_dns_desc" translatable="true">कुछ दुर्लभ केस में जब यूज़र का पसंदीदा डीएनएस नहीं पता चलता, तब फॉलबैक डीएनएस का इस्तेमाल होता है।</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">डीएनएस और फायरवॉल नियम को बायपास करें</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s डोमेन नियम</string>
     <string name="fapps_bypass_dns_firewall_dialog_message" translatable="true">यूनीवर्सल डीएनएस और फायरवॉल नियमों को बायपास करे <i>सूचीबद्ध</i> ऐप्स के लिए?</string>
     <string name="cd_dns_alg_desc" translatable="true">हर डीएनएस मांग पे खास आइपी असाइन करे</string>
     <string name="firewall_rule_bypass_dns_firewall" translatable="true">बायपास किए ऐप्स</string>
@@ -816,6 +809,8 @@
     <string name="xray_share" translatable="true">शेयर लिंक कॉपी करें</string>
     <string name="xray_share_copied" translatable="true">शेयर लिंक कॉपी हुआ</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -831,4 +826,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

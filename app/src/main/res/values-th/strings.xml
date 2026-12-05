@@ -250,7 +250,6 @@
     <string name="settings_default_dns_desc" translatable="true">ในกรณีที่หายากที่ไม่สามารถระบุ DNS ที่ผู้ใช้ต้องการได้ จะมีการใช้ DNS สำรองแทน</string>
     <string name="firewall_status_block_metered" translatable="true">บล็อคบนเครือข่ายแบบมิเตอร์ (มือถือ)</string>
     <string name="hs_biometeric_desc" translatable="true">ใช้การตรวจสอบข้อมูลชีวภาพเพื่อปลดล็อก DNS Control</string>
-    <string name="apps_card_ips_count" translatable="true">กฎ IP และพอร์ต %1$s</string>
     <string name="univ_accessibility_dialog_negative" translatable="true">ปฏิเสธ</string>
     <string name="dns_info_neutral" translatable="true">สำเนา</string>
     <string name="dns_proxy_dialog_message" translatable="true">ชื่อแอป: %1$s \n \nที่อยู่ IP: %2$s \n \nหมายเลขพอร์ต: %3$s</string>
@@ -387,7 +386,6 @@
     <string name="orbot_install_dialog_positive" translatable="true">ติดตั้ง</string>
     <string name="orbot_install_dialog_neutral" translatable="true">เว็บไซต์</string>
     <string name="settings_http_proxy_desc" translatable="true">กำลังส่งต่อไปยัง %1$s</string>
-    <string name="firewall_card_text_inactive" translatable="true">เปิดใช้งานโหมดไฟร์วอลล์</string>
     <string name="hsf_stop_btn_state" translatable="true">หยุด</string>
     <string name="cd_dns_crypt_relay_heading" translatable="true">รีเลย์</string>
     <string name="fapps_metered_unblock_dialog_message" translatable="true">อนุญาตการเชื่อมต่อบนเครือข่ายแบบคิดค่าบริการตามปริมาณ (มือถือ) สำหรับแอปที่<i>อยู่ในรายการ</i>หรือไม่?</string>
@@ -438,7 +436,6 @@
     <string name="rt_download" translatable="true">ดาวน์โหลดรายการบล็อค</string>
     <string name="rt_filter_desc_subgroups" translatable="true"><![CDATA[กำลังแสดง <u>%1$s</u> รายการบล็อกในกลุ่ม: %2$s และกลุ่มย่อย: %3$s]]></string>
     <string name="lbbs_configure" translatable="true">การกำหนดค่า</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_entries" translatable="true">%1$s รายการ »</string>
     <string name="fapps_bypass_block_dialog_message" translatable="true">ข้ามกฎไฟร์วอลล์สากลสำหรับแอปที่<i>อยู่ในรายการ</i>หรือไม่?</string>
     <string name="cd_toast_added" translatable="true">เพิ่มโดเมนสำเร็จแล้ว</string>
@@ -541,9 +538,6 @@
     <string name="firewall_status_unknown" translatable="true">ไม่ทราบ</string>
     <string name="hs_biometeric_title" translatable="true">ปลดล็อคความคิดใหม่</string>
     <string name="firewall_card_status_active" translatable="true">แอป %1$s</string>
-    <string name="dns_card_latency_inactive" translatable="true">เปิดใช้งานโหมด DNS</string>
-    <string name="firewall_card_universal_rules" translatable="true">กฎสากล %1$s</string>
-    <string name="rules_card_domain_count" translatable="true">กฎโดเมน %1$s</string>
     <string name="hsf_downtime" translatable="true">(ไม่ได้ใช้งานตั้งแต่ %1$s)</string>
     <string name="logs_card_duration" translatable="true">ตั้งแต่ %1$s</string>
     <string name="hsf_vpn_prepare_failure" translatable="true">ขาดการอนุญาต VPN หรือแอปอื่นอยู่ในโหมดเปิดใช้งาน VPN ตลอดเวลา</string>
@@ -807,6 +801,8 @@
     <string name="xray_share" translatable="true">คัดลอกลิงก์แชร์</string>
     <string name="xray_share_copied" translatable="true">คัดลอกลิงก์แล้ว</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -822,4 +818,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

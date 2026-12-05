@@ -84,6 +84,9 @@ interface CustomIpDao {
     @Query("select count(*) from CustomIp where uid = $UID_EVERYBODY and isActive = 1")
     fun getCustomIpsLiveData(): LiveData<Int>
 
+    @Query("select count(*) from CustomIp where uid = $UID_EVERYBODY and isActive = 1 and status = :status")
+    fun getUniversalIpRulesCountByStatus(status: Int): LiveData<Int>
+
     @Query("select count(*) from CustomIp where uid = :uid and isActive = 1")
     fun getAppWiseIpRulesCount(uid: Int): LiveData<Int>
 

@@ -329,20 +329,15 @@
     <string name="firewall_status_bypass_dns_firewall" translatable="true">עוקף כללי dns וחומת אש</string>
     <string name="hs_biometeric_desc" translatable="true">השתמש באימות ביומטרי כדי לפתוח את DNS Control</string>
     <string name="firewall_card_status_active" translatable="true">%1$s אפליקציות</string>
-    <string name="firewall_card_text_inactive" translatable="true">הפעל מצב חומת אש.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s כלל(ים) אוניברסלי(ים)</string>
     <string name="hsf_downtime" translatable="true">(לא פעיל מאז %1$s)</string>
     <string name="dc_block_heading" translatable="true">כללים</string>
     <string name="dc_entries" translatable="true">%1$s ערכים »</string>
     <string name="dc_local_block_heading" translatable="true">רשימות חסימה במכשיר</string>
     <string name="dc_check_update_desc" translatable="true">בדוק אם יש עדכונים לרשימת החסימה אחת ל-<i>%1$d</i> ימים</string>
-    <string name="dns_card_latency_inactive" translatable="true">הפעל מצב DNS.</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s כלל(י) דומיין</string>
     <string name="settings_custom_downloader_desc" translatable="true">אם מושבת, נעשה שימוש ב-<i>מנהל ההורדות</i> המובנה של אנדרואיד</string>
     <string name="settings_app_notification_a13_desc" translatable="true">אפשר הרשאת התראות עבור האפליקציה</string>
     <string name="settings_notification_dialog_option_1" translatable="true">\n\nהשהיה / עצירה (ברירת מחדל):\n\nמציג שני לחצנים, כדי להשהות ולעצור במהירות את DNS Control.</string>
     <string name="settings_notification_dialog_option_3" translatable="true">\n\nללא:\n\nלא מציג כפתור.\n\n</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s כלל(י) IP ופתחות</string>
     <string name="settings_orbot_desc" translatable="true">Orbot במצב שאינו VPN עם HTTPS/SOCKS5.</string>
     <string name="settings_orbot_notification_content" translatable="true">כשל בהפעלת Tor-as-a-Proxy. יש לפתוח את אפליקציית Orbot כדי להפעיל אותו באופן ידני.</string>
     <string name="settings_orbot_disabled_error" translatable="true">כבה את HTTP(S) ו/או SOCKS5 proxy כדי להמשיך בהגדרת Tor-as-a-Proxy.</string>
@@ -362,7 +357,6 @@
     <string name="battery_optimization_dialog_heading" translatable="true">כבה %1$s</string>
     <string name="restrict_dialog_message" translatable="true"><i>%1$s</i>עלול לגרום לאובדן קישוריות.שנה את ההגדרה כדי לתת לDNS Control להשתמש בנתונים ובעוד משאבים ברקע.</string>
     <string name="dc_custom_dns_radio" translatable="true">DNS מותאם אישית</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_local_block_desc_1" translatable="true">בחר מתוך 195+ רשימות חסימה. לחץ כאן כדי להוריד או להגדיר רשימות חסימה.</string>
     <string name="dc_custom_block_heading" translatable="true">כללי דומיין</string>
     <string name="dc_dns_leaks_heading" translatable="true">מנע דליפות DNS</string>
@@ -677,6 +671,8 @@
     <string name="xray_share" translatable="true">העתקת קישור שיתוף</string>
     <string name="xray_share_copied" translatable="true">הקישור הועתק</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -692,4 +688,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

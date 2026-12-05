@@ -41,6 +41,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
+import com.google.android.material.color.MaterialColors
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.distinctUntilChanged
 import androidx.lifecycle.lifecycleScope
 import by.kirich1409.viewbindingdelegate.viewBinding
@@ -424,11 +426,21 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         val running = XrayRunner.isRunning()
         b.fhsCardXrayStatus.text =
             getString(if (running) R.string.xray_chip_on else R.string.xray_chip_off)
+        renderRunningCount()
     }
 
+    /** Label for a feature card that is not running: inactive when off, stopped when on. */
+    private fun notRunningRes(enabled: Boolean): Int =
+        if (enabled) R.string.lbl_stopped else R.string.lbl_inactive
+
     private fun renderTorCard() {
+        val enabled = appConfig.isTorProxyEnabled()
         b.fhsCardTorState.text = getString(
-            if (appConfig.isTorProxyEnabled()) R.string.tor_status_on else R.string.tor_status_off
+            when {
+                !enabled -> R.string.lbl_inactive
+                !isVpnActivated -> R.string.lbl_stopped
+                else -> R.string.tor_status_on
+            }
         )
     }
 
@@ -446,6 +458,18 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         b.fhsCardTorSwitch.isChecked = appConfig.isTorProxyEnabled()
         b.fhsCardTorSwitch.isEnabled = appConfig.canEnableTorProxy() || appConfig.isTorProxyEnabled()
         b.fhsCardTorSwitch.setOnCheckedChangeListener { _, checked -> onTorSwitchChanged(checked) }
+        renderRunningCount()
+    }
+
+    /** Subtitle under the title: how many of the four feature switches are on. */
+    private fun renderRunningCount() {
+        val running = if (!isVpnActivated) 0 else listOf(
+            b.fhsCardDnsSwitch,
+            b.fhsCardProxySwitch,
+            b.fhsCardXraySwitch,
+            b.fhsCardTorSwitch
+        ).count { it.isChecked }
+        b.fhsRunningCount.text = getString(R.string.home_running_features, running)
     }
 
     private fun onDnsSwitchChanged(checked: Boolean) {
@@ -572,25 +596,21 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         enableProxyCardIfNeeded()
     }
 
+    private var domainBlockRules = 0
+    private var domainTrustRules = 0
+    private var ipBlockRules = 0
+    private var ipTrustRules = 0
+    private val firewallRuleSources = mutableListOf<LiveData<Int>>()
+
     private fun enableFirewallCardIfNeeded() {
         if (appConfig.getBraveMode().isFirewallActive()) {
-            b.fhsCardFirewallUnivRules.visibility = View.GONE
-            b.fhsCardFirewallUnivRulesCount.text =
-                getString(
-                    R.string.firewall_card_universal_rules,
-                    persistentState.getUniversalRulesCount().toString()
-                )
-            b.fhsCardFirewallUnivRulesCount.isSelected = true
-            b.fhsCardFirewallDomainRulesCount.visibility = View.VISIBLE
-            b.fhsCardFirewallIpRulesCount.visibility = View.VISIBLE
-            observeUniversalStates()
-            observeCustomRulesCount()
+            observeFirewallRules()
         } else {
             disableFirewallCard()
-            unobserveUniversalStates()
-            unObserveCustomRulesCount()
+            unobserveFirewallRules()
         }
     }
+
 
     private fun enableAppsCardIfNeeded() {
         // apps screen can be accessible on all app modes.
@@ -1002,37 +1022,38 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         if (view == null || !isAdded) return
 
         Logger.w(LOG_TAG_UI, "$TAG disable proxy card, showing inactive")
-        b.fhsCardProxyCount.text = getString(R.string.lbl_inactive)
-        b.fhsCardOtherProxyCount.visibility = View.VISIBLE
-        b.fhsCardOtherProxyCount.text = getString(R.string.lbl_disabled)
+        b.fhsCardProxyCount.text = getString(notRunningRes(appConfig.isProxyEnabled()))
+        b.fhsCardOtherProxyCount.visibility = View.GONE
     }
 
     private fun disableFirewallCard() {
         if (view == null || !isAdded) return
 
-        b.fhsCardFirewallUnivRules.visibility = View.VISIBLE
-        b.fhsCardFirewallUnivRules.text = getString(R.string.lbl_disabled)
-        b.fhsCardFirewallUnivRulesCount.visibility = View.VISIBLE
-        b.fhsCardFirewallUnivRulesCount.text = getString(R.string.firewall_card_text_inactive)
-        b.fhsCardFirewallDomainRulesCount.visibility = View.GONE
-        b.fhsCardFirewallIpRulesCount.visibility = View.GONE
+        b.fhsCardFirewallSummary.text =
+            getString(notRunningRes(appConfig.getBraveMode().isFirewallActive()))
+        b.fhsCardFirewallSummary.isSelected = true
     }
+
 
     private fun disabledDnsCard() {
         if (view == null || !isAdded) return
 
-        b.fhsCardDnsLatency.text = getString(R.string.dns_card_latency_inactive)
-        b.fhsCardDnsConnectedDns.text = getString(R.string.lbl_disabled)
-        b.fhsCardDnsConnectedDns.isSelected = true
+        b.fhsCardDnsLatency.text = getString(notRunningRes(appConfig.getBraveMode().isDnsActive()))
+        b.fhsCardDnsConnectedDns.visibility = View.GONE
     }
 
     private fun disableAppsCard() {
         if (view == null || !isAdded) return
 
         b.fhsCardAppsStatusRl.visibility = View.GONE
-        b.fhsCardApps.visibility = View.VISIBLE
-        b.fhsCardApps.text = getString(R.string.firewall_card_text_inactive)
+        b.fhsCardAppsStats.visibility = View.VISIBLE
+        b.fhsCardAppsBlockedCount.text = "0"
+        b.fhsCardAppsBypassCount.text = "0"
+        b.fhsCardAppsIsolatedCount.text = "0"
+        b.fhsCardAppsExcludeCount.text = "0"
+        b.fhsCardApps.visibility = View.GONE
     }
+
 
     /**
      * The observers are for the DNS cards, when the mode is set to DNS/DNS+Firewall. The observers
@@ -1124,6 +1145,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         val statusId = UIUtils.getDnsStatusStringRes(dnsStatus)
 
         b.fhsCardDnsConnectedDns.text = getString(statusId).lowercase().capitalizeWords()
+        b.fhsCardDnsConnectedDns.visibility = View.VISIBLE
         b.fhsCardDnsConnectedDns.isSelected = true
     }
 
@@ -1135,37 +1157,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         VpnController.getRegionLiveData().removeObservers(viewLifecycleOwner)
     }
 
-    private fun observeUniversalStates() {
-        persistentState.universalRulesCount.observe(viewLifecycleOwner) {
-            b.fhsCardFirewallUnivRulesCount.text =
-                getString(R.string.firewall_card_universal_rules, it.toString())
-            b.fhsCardFirewallUnivRulesCount.isSelected = true
-        }
-    }
-
-    private fun observeCustomRulesCount() {
-        // observer for ips count
-        IpRulesManager.getCustomIpsLiveData().observe(viewLifecycleOwner) {
-            b.fhsCardFirewallIpRulesCount.text =
-                getString(R.string.apps_card_ips_count, it.toString())
-        }
-
-        DomainRulesManager.getUniversalCustomDomainCount().observe(viewLifecycleOwner) {
-            b.fhsCardFirewallDomainRulesCount.text =
-                getString(R.string.rules_card_domain_count, it.toString())
-        }
-    }
-
-    private fun unObserveCustomRulesCount() {
-        DomainRulesManager.getUniversalCustomDomainCount().removeObservers(viewLifecycleOwner)
-        IpRulesManager.getCustomIpsLiveData().removeObservers(viewLifecycleOwner)
-    }
-
     // remove firewall card related observers
-    private fun unobserveUniversalStates() {
-        persistentState.universalRulesCount.removeObservers(viewLifecycleOwner)
-    }
-
     /**
      * The observers for the firewall card in the home screen, will be calling this method when the
      * VPN is active and the mode is set to either Firewall or DNS+Firewall.
@@ -1204,6 +1196,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
                         b.fhsCardAllowedApps.visibility = View.VISIBLE
                         b.fhsCardAppsStatusRl.visibility = View.VISIBLE
+                        b.fhsCardAppsStats.visibility = View.VISIBLE
                         b.fhsCardAllowedApps.text = allowedApps.toString()
                         b.fhsCardAppsAllApps.text = allApps.toString()
                         b.fhsCardAppsBlockedCount.text = blockedCount.toString()
@@ -1222,6 +1215,52 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 }
             }
         }
+    }
+
+    private fun observeFirewallRules() {
+        unobserveFirewallRules()
+        val domainBlock =
+            DomainRulesManager.getUniversalCustomDomainCountByStatus(DomainRulesManager.Status.BLOCK.id)
+        val domainTrust =
+            DomainRulesManager.getUniversalCustomDomainCountByStatus(DomainRulesManager.Status.TRUST.id)
+        val ipBlock =
+            IpRulesManager.getUniversalCustomIpCountByStatus(IpRulesManager.IpRuleStatus.BLOCK.id)
+        val ipTrust =
+            IpRulesManager.getUniversalCustomIpCountByStatus(IpRulesManager.IpRuleStatus.TRUST.id)
+
+        domainBlock.observe(viewLifecycleOwner) {
+            domainBlockRules = it
+            renderFirewallSummary()
+        }
+        domainTrust.observe(viewLifecycleOwner) {
+            domainTrustRules = it
+            renderFirewallSummary()
+        }
+        ipBlock.observe(viewLifecycleOwner) {
+            ipBlockRules = it
+            renderFirewallSummary()
+        }
+        ipTrust.observe(viewLifecycleOwner) {
+            ipTrustRules = it
+            renderFirewallSummary()
+        }
+        firewallRuleSources.addAll(listOf(domainBlock, domainTrust, ipBlock, ipTrust))
+    }
+
+    private fun unobserveFirewallRules() {
+        firewallRuleSources.forEach { it.removeObservers(viewLifecycleOwner) }
+        firewallRuleSources.clear()
+    }
+
+    private fun renderFirewallSummary() {
+        if (view == null || !isAdded) return
+
+        b.fhsCardFirewallSummary.text = getString(
+            R.string.firewall_card_block_allow_summary,
+            (domainBlockRules + ipBlockRules).toString(),
+            (domainTrustRules + ipTrustRules).toString()
+        )
+        b.fhsCardFirewallSummary.isSelected = true
     }
 
     // unregister all firewall related observers
@@ -1403,7 +1442,11 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 canRethinkBlockItself = false
                 Logger.d(LOG_TAG_UI, "canRethinkBlockItself = false, hiding warning")
                 uiCtx {
-                    b.fhsCardAppsCv.strokeWidth = 0
+                    b.fhsCardAppsCv.strokeColor = MaterialColors.getColor(
+                        b.fhsCardAppsCv,
+                        com.google.android.material.R.attr.colorOutlineVariant
+                    )
+                    b.fhsCardAppsCv.strokeWidth = 1
                     b.fhsCardAppsRethinkWarningTv?.visibility = View.GONE
                 }
             }

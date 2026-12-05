@@ -241,14 +241,14 @@ object TunDnsManager: KoinComponent {
             val anyAppBypass = FirewallManager.isAnyAppBypassesDns()
             logd("onQuery: FirewallManager.isAnyAppBypassesDns for $fqdn")
             if (anyAppBypass) {
-                val opts = makeNsOpts(uid, transportIdsAlg(tid), fqdn, true, isIfaceCellular)
+                val opts = makeNsOpts(uid, tid, fqdn, true, isIfaceCellular)
                 logd("onQuery: makeNsOpts(no-uid-bypass) for $fqdn")
                 return opts
             }
             val domainTrusted = DomainRulesManager.isDomainTrusted(fqdn)
             logd("onQuery: DomainRulesManager.isDomainTrusted for $fqdn")
             if (domainTrusted) {
-                val opts = makeNsOpts(uid, transportIdsAlg(tid), fqdn, true, isIfaceCellular)
+                val opts = makeNsOpts(uid, tid, fqdn, true, isIfaceCellular)
                 logd("onQuery: makeNsOpts(no-uid-trusted) for $fqdn")
                 return opts
             }
@@ -567,33 +567,6 @@ object TunDnsManager: KoinComponent {
 
             "$id:$pids"
         }
-    }
-
-    private fun transportIdsAlg(preferredId: Pair<String, String>): Pair<String, String> {
-        if (!persistentState.enableDnsAlg) {
-            // if dns alg is not enabled, then return the preferred id as it is, no need to append
-            // BlockFree, only alg needs ip address mapping which is why we use BlockFree transport
-            return preferredId
-        }
-        if (persistentState.splitDns) {
-            // case when splitDns is true, then tid will already be appended with Fixed
-            // so no need to append BlockFree again
-            return preferredId // ex: CT+Preferred,Fixed
-        }
-        // case when userPreferredId is Alg, then return BlockFree + tid
-        // tid can be System / ProxyId / Preferred
-        return if (isRethinkDnsEnabled()) {
-            val tr1 = Backend.BlockFree
-            val tr2 = preferredId.first // ideally, it should be Preferred
-            val p = Pair(tr1, tr2)
-            p
-        } else {
-            preferredId
-        }
-    }
-
-    private fun isRethinkDnsEnabled(): Boolean {
-        return appConfig.isRethinkDnsConnected() && !WireguardManager.oneWireGuardEnabled()
     }
 
     private fun canUseDnsCacheOnTransportId(userPreferredId: String): Boolean {

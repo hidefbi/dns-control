@@ -192,17 +192,8 @@ class GoVpnAdapter : KoinComponent {
             AppConfig.DnsType.DNS_PROXY -> {
                 addDnsProxyTransport(Backend.Preferred)
             }
-
-            AppConfig.DnsType.RETHINK_REMOTE -> {
-                // legacy RDNS type, unreachable: getDnsType() maps it to DOH
-            }
         }
 
-        // only in rethink's remote dns, we have block free transport, so need to remove the
-        // block free transport if the selected dns type is not rethink remote, to avoid having
-        // stale block free transport when user switches from rethink remote to other dns type.
-        // for other dns types, the block free transport is not added at all, so no need to remove.
-        removeBlockFreeTransportIfNeeded()
         Logger.v(LOG_TAG_VPN, "$TAG addTransport done")
     }
 
@@ -225,15 +216,6 @@ class GoVpnAdapter : KoinComponent {
             context.getString(R.string.other_dns_list_tab1),
             context.getString(R.string.system_dns_connection_failure)
         )
-    }
-
-    // TODO: remove below method when there is new UI for blockfree transport
-    private suspend fun removeBlockFreeTransportIfNeeded() {
-        if (appConfig.getDnsType() != AppConfig.DnsType.RETHINK_REMOTE) {
-            Logger.i(LOG_TAG_VPN, "$TAG removing block free transport as dns type is not rethink remote")
-            removeResolver(Backend.BlockFree)
-            logEvent(Severity.LOW, "remove block free transport, pref not rethink", "remove block free transport as preferred transport is not rethink, no use of blockfree transport in that case.")
-        }
     }
 
     private suspend fun removeResolver(id: String): Boolean {

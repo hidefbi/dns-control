@@ -166,7 +166,6 @@
     <string name="apps_info_title" translatable="true">Застосунки</string>
     <string name="search_firewall_all_apps" translatable="true"><font size="12">Пошук застосунків за uid, назвою</font></string>
     <string name="app_mode_dns_low_battery" translatable="true">DNS (економія заряду батареї)</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s правил IP та портів</string>
     <string name="fapps_info_dialog_positive_btn" translatable="true">Добре</string>
     <string name="firewall_rule_trusted_domain" translatable="true">Довіряти домену застосунка</string>
     <string name="firewall_rule_block_domain" translatable="true">Домен (Застосунок)</string>
@@ -616,7 +615,6 @@
     <string name="rsv_blocklist_count_text" description="This label will appear in DNS Control configure simple view screen which shows number of blocklists for each category" translatable="true">%1$s блоклисти</string>
     <string name="firewall_status_excluded" translatable="true">виключено з DNS та фаєрвола</string>
     <string name="hs_biometeric_desc" translatable="true">Використовувати біометричну автентифікацію, щоб розблоковувати DNS Control</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_dns_leaks_desc" translatable="true">Якщо ввімкнено, DNS Control захоплює всі пакети на порту 53 і пересилає їх до визначеної користувачем кінцевої точки DNS</string>
     <string name="dns_connected" translatable="true">Під’єднано dns</string>
     <string name="dns_info_neutral" translatable="true">Копіювати</string>
@@ -632,7 +630,6 @@
     <string name="notif_download_content_text" translatable="true">Прогрес завантаження…</string>
     <string name="dc_local_block_enabled" translatable="true">Увімкнено</string>
     <string name="hs_biometeric_title" translatable="true">Розблокувати DNS Control</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s універсальних правил</string>
     <string name="hsf_start_btn_state" translatable="true">почати</string>
     <string name="hsf_stop_btn_state" translatable="true">зупинити</string>
     <string name="ci_no_rule_txt" translatable="true">Немає правил</string>
@@ -650,9 +647,6 @@
     <string name="notif_channel_desc_vpn_notification" translatable="true">Повідомляти, коли DNS Control активний і працює у фоновому режимі</string>
     <string name="firewall_status_allow" translatable="true">дозволяти</string>
     <string name="firewall_status_block_unmetered" translatable="true">заблокувано в WiFi мережах</string>
-    <string name="dns_card_latency_inactive" translatable="true">Увімкнути режим DNS.</string>
-    <string name="firewall_card_text_inactive" translatable="true">Увімкнути режим фаерволу.</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s доменних правил</string>
     <string name="logs_card_duration" translatable="true">за %1$s</string>
     <string name="hsf_downtime" translatable="true">(блоковано за %1$s)</string>
     <string name="hsf_vpn_dialog_header" translatable="true">Уважно!</string>
@@ -923,6 +917,8 @@
     <string name="xray_share" translatable="true">Копіювати посилання</string>
     <string name="xray_share_copied" translatable="true">Посилання скопійовано</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -938,4 +934,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

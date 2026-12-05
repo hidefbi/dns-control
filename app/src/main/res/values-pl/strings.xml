@@ -198,8 +198,6 @@
     <string name="apps_icon_content_desc" translatable="true">Ikona aplikacji</string>
     <string name="firewall_status_blocked" translatable="true">zablokowany</string>
     <string name="firewall_status_unknown" translatable="true">nieznany</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s reguła(y) IP i portów</string>
-    <string name="dns_card_latency_inactive" translatable="true">Włącz tryb DNS.</string>
     <string name="hsf_start_btn_state" translatable="true">rozpocznij</string>
     <string name="hsf_vpn_dialog_header" translatable="true">Uwaga!</string>
     <string name="hsf_downtime" translatable="true">(nieaktywny od %1$s)</string>
@@ -245,10 +243,8 @@
     <string name="settings_biometric_desc" translatable="true">Zabezpiecz tę aplikację za pomocą blokady ekranu</string>
     <string name="settings_default_dns_heading" translatable="true">Wybierz rezerwowy DNS</string>
     <string name="settings_default_dns_desc" translatable="true">W rzadkich przypadkach, gdy nie można było ustalić preferowanego przez użytkownika DNS, używany jest rezerwowy DNS.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s zasada(-y) uniwersalna(-e)</string>
     <string name="firewall_status_excluded" translatable="true">wykluczone z dns i firewalla</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">omija reguły DNS i firewalla</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s reguła(y) domeny</string>
     <string name="dc_check_update_heading" translatable="true">Komunikat o aktualizacji listy bloków</string>
     <string name="fapps_bypass_dns_firewall_dialog_title" translatable="true">Pomiń aplikacje</string>
     <string name="firewall_rule_isolate" translatable="true">Odizoluj</string>
@@ -418,7 +414,6 @@
     <string name="lbl_proceed" translatable="true">Kontynuować</string>
     <string name="hsf_pause_vpn_failure" translatable="true">Nie można wstrzymać: DNS Control nie jest aktywny</string>
     <string name="dc_block_heading" translatable="true">zasady</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_dns_leaks_heading" translatable="true">Zapobieganie wyciekom DNS</string>
     <string name="cd_dns_crypt_name_default" translatable="true">DNSCrypt</string>
     <string name="cd_dns_crypt_name" translatable="true">DNSCrypt %1$s</string>
@@ -543,7 +538,6 @@
     <string name="firewall_rule_exempt_dns_proxied" translatable="true">DNS Proxy</string>
     <string name="firewall_rule_trusted_domain" translatable="true">Zaufana Domena (Aplikacja)</string>
     <string name="firewall_rule_block_domain" translatable="true">Domena (Aplikacja)</string>
-    <string name="firewall_card_text_inactive" translatable="true">Włącz tryb firewalla (zapory).</string>
     <string name="hsf_stop_btn_state" translatable="true">zakończ</string>
     <string name="hsf_uptime" translatable="false">(aktywny od %1$s; protos: %2$s)</string>
     <string name="firewall_rule_bypass_universal_ip_desc" translatable="true"><![CDATA[To połączenie zostało dopuszczone, ponieważ <i>docelowe IP</i> jest ustawione na omijanie wszystkich uniwersalnych reguł firewalla.<br/><br/> Aby zmienić przejdź do <i>Reguł IP<i> w zakładce <i>Uniwersalne</i>.]]></string>
@@ -555,7 +549,6 @@
     <string name="notif_dialog_pause_dialog_positive" translatable="true">Kontynuuj</string>
     <string name="firewall_rule_trusted_domain_desc" translatable="true"><![CDATA[To połączenie zostało dopuszczone, ponieważ domena <i/> jest ustawiona jako Zaufana domena.<br/><br/> Aby to zmienić, przejdź do ekranu <i>App-specific Firewall</i>.]]></string>
     <string name="notif_channel_firewall_alerts" translatable="true">Alerty firewalla</string>
-    <string name="dc_rethink_dns" translatable="false">Przemyśleć DNS</string>
     <string name="bsrf_sub_group_heading" translatable="true">Podgrupa</string>
     <string name="ada_app_isolate" translatable="true">Odizolować</string>
     <string name="ada_app_bypass_univ" translatable="true">Uniwersalne obejście</string>
@@ -807,6 +800,8 @@
     <string name="xray_share" translatable="true">Kopiuj link udostępniania</string>
     <string name="xray_share_copied" translatable="true">Link skopiowany</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -822,4 +817,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

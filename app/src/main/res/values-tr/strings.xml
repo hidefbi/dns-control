@@ -141,7 +141,6 @@
     <string name="ci_no_rule_txt">Kural Yok</string>
     <string name="orbot_download_link_website" translatable="false">https://github.com/guardianproject/orbot/releases</string>
     <string name="dns_proxy_desc_no_app" translatable="false">%1$s:%2$s</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="dns_crypt_relay_remove_dialog_message">DNSCrypt aktarıcısını kayıtlı yapılandırmadan silin.</string>
     <string name="search_custom_domains"><font size="12">Alan adlarını arama</font></string>
     <string name="orbot_bs_status_3">%1$s adresinden Orbot\'a yönlendirme, HTTP Proxy de ayarlandı.</string>
@@ -149,7 +148,6 @@
     <string name="settings_orbot_notification_action">Açık Orbot</string>
     <string name="settings_socks_forwarding_desc">%1$s adresine yönlendirme :%2$s, %3$s</string>
     <string name="firewall_status_allow">izin verildi</string>
-    <string name="dns_card_latency_inactive">DNS modunu etkinleştirin.</string>
     <string name="cd_dnscrypt_relay_heading">Aktarıcılar</string>
     <string name="univ_firewall_rule_2">Kullanılmayan tüm uygulamaları engelleyin</string>
     <string name="univ_firewall_rule_6">Yeni yüklenen uygulamaları varsayılan olarak engelleyin</string>
@@ -239,7 +237,6 @@
     <string name="dns_crypt_relay_remove_success">DNSCrypt Aktarıcısı silindi.</string>
     <string name="settings_orbot_heading">Orbot Kurulumu</string>
     <string name="settings_dns_proxy_dialog_app_desc" translatable="false">Seçilen uygulama, sizin adınıza bağlantıları proxy\'lemesine izin vermek için VPN\'den hariç tutulacaktır.</string>
-    <string name="firewall_card_text_inactive">Güvenlik duvarı modunu etkinleştirin.</string>
     <string name="cd_dns_crypt_resolver_heading">Çözümleyici</string>
     <string name="fapps_firewall_filter_bypass_universal">Bypass edildi</string>
     <string name="fapps_metered_unblock_dialog_title">Ölçülü olarak izin ver</string>
@@ -330,7 +327,6 @@
     <string name="settings_dns_proxy_dialog_port_number">Liman Numarası</string>
     <string name="settings_dns_proxy_dialog_positive_btn">Set</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (deneysel)</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_local_block_heading">Cihaz üzerinde blok listeleri</string>
     <string name="cd_custom_dns_proxy_name_default">Vekil</string>
     <string name="cd_dns_crypt_dialog_name">Ad</string>
@@ -431,7 +427,6 @@
     <string name="firewall_status_block_metered">ölçülü (mobil) ağlarda engellendi</string>
     <string name="settings_network_all_networks_desc">Etkinleştirildiğinde, DNS Control internete bağlanmak için mevcut tüm ağları kullanır. Değilse, Android tarafından <i>aktif</i> olarak kabul edilen ağı kullanır.</string>
     <string name="firewall_status_whitelisted">evrensel güvenlik duvarı kurallarını atlar</string>
-    <string name="apps_card_ips_count">%1$s IP ve Port kuralı</string>
     <string name="hsf_start_btn_state">başlat</string>
     <string name="hsf_vpn_dialog_message">DNS Control, cihazın DNS isteklerini şifrelemek, bir ağ izleyicisi uygulamak ve güvenlik duvarı kurallarını uygulamak için yerel bir VPN kurma iznine ihtiyaç duyar. \n \nDNS Control herhangi bir şekilde bilgi toplamaz veya sizi gözetlemez.</string>
     <string name="dc_check_update_desc">Her <i>%1$d</i> günde bir blok listesi güncellemelerini kontrol edin</string>
@@ -556,13 +551,11 @@
     <string name="quad9_dns_desc" translatable="true">Quad9, DNS sorgularınızı dünya genelindeki güvenli sunucu ağı üzerinden yönlendirir.</string>
     <string name="univ_firewall_heading" translatable="true">Evrensel Güvenlik duvarı kuralları</string>
     <string name="cloudflare_security_dns_desc" translatable="true">Kötü amaçlı içeriği engeller. Cloudflare\'in 1.1.1.2 DNS uç noktasını kullanır.</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s alan adı kuralları</string>
     <string name="firewall_rule_proxied_desc" translatable="true"><![CDATA[Bu bağlantı kullanıcının tercih ettiği Proxy\'ye yönlendirildi. Değiştirmek için <i>Yapılandır</i> ekranından <i>Proxy</i>\'ye gidin.]]></string>
     <string name="lbl_import" translatable="true">İçe Aktar</string>
     <string name="lbl_allowed_ips" translatable="true">İzin Verilen IP\'ler</string>
     <string name="lbl_socks5" translatable="true">SOCKS5</string>
     <string name="bad_config_reason_invalid_number" translatable="true">Geçersiz sayı</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s evrensel kural(lar)</string>
     <string name="lbl_http" translatable="true">HTTP</string>
     <string name="fapps_bypass_dns_firewall_dialog_message" translatable="true"><i>Listelenen</i> uygulamalar için evrensel DNS &amp; güvenlik duvarı kurallarını atlayın?</string>
     <string name="lbl_wireguard" translatable="true">WireGuard</string>
@@ -967,6 +960,8 @@
     <string name="xray_share" translatable="true">Paylaşım bağlantısını kopyala</string>
     <string name="xray_share_copied" translatable="true">Bağlantı kopyalandı</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -982,4 +977,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

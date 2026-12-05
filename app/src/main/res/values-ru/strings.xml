@@ -85,7 +85,6 @@
     <string name="always_on_dialog_stop_message">Для DNS Control включен постоянный VPN. Вы уверены, что хотите остановить DNS Control в любом случае?</string>
     <string name="univ_firewall_dialog_message">Удаление этого правила позволит любому приложению подключаться к этому IP. Вы хотите продолжить?</string>
     <string name="doh_custom_url_remove_success">Конечная точка удалена.</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="doh_custom_url_remove_dialog_message">Удалите конечную точку DNS через Https из сохраненной конфигурации.</string>
     <string name="dns_crypt_url_remove_dialog_message">Удалите резолвер DNSCrypt из сохраненной конфигурации.</string>
     <string name="dns_crypt_relay_remove_dialog_message">Удаление ретрансляции DNSCrypt из сохраненной конфигурации.</string>
@@ -274,7 +273,6 @@
     <string name="rt_dialog_title">Сохранить изменения</string>
     <string name="rt_dialog_message">Вы хотите применить новые настроенные списки блокировки?</string>
     <string name="rt_download_start">Загрузка списков блокировки…</string>
-    <string name="dc_rethink_dns" translatable="false">Переосмыслить DNS</string>
     <string name="lbbs_redownload">Повторная загрузка списков блокировки</string>
     <string name="rt_filter_desc_subgroups"><![CDATA[Показывает <u>%1$s</u> списки блокировки в группе: %2$s и подгруппе: %3$s]]></string>
     <string name="lbbs_enabled">Включено</string>
@@ -296,7 +294,6 @@
     <string name="firewall_status_block_metered">блокируется в сетях с тарификацией (мобильная связь)</string>
     <string name="settings_notification_dialog_option_3">\nНет:\nНе показывает кнопку.\n</string>
     <string name="firewall_status_whitelisted">обходит универсальные правила брандмауэра</string>
-    <string name="firewall_card_text_inactive">Включить режим брандмауэра.</string>
     <string name="firewall_status_block_unmetered">блокируется в сетях без тарификации (wifi)</string>
     <string name="hsf_notification_permission_failure">Включить разрешение на уведомления на экране Настройки</string>
     <string name="dc_custom_block_heading">Правила домена</string>
@@ -389,8 +386,6 @@
     <string name="apps_icon_content_desc">Иконка приложения</string>
     <string name="firewall_status_excluded">исключен из dns и брандмауэра</string>
     <string name="firewall_card_status_active">%1$s приложений</string>
-    <string name="dns_card_latency_inactive">Включить режим DNS.</string>
-    <string name="apps_card_ips_count">%1$s Правил(а) IP и портов</string>
     <string name="hsf_uptime" translatable="false">(активный %1$s; протос: %2$s; тип: %3$s)</string>
     <string name="hsf_downtime">(неактивен с %1$s)</string>
     <string name="hsf_vpn_prepare_failure">Либо отсутствует разрешение VPN, либо другое приложение находится в режиме постоянного VPN.</string>
@@ -571,8 +566,6 @@
     <string name="lbl_configure" translatable="true">Настроить</string>
     <string name="bypass_dns_firewall" translatable="true">обход DNS и брандмауэра</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">обходит правила dns и брандмауэра</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s универсальное(ых) правил(а)</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s правил(а) домена</string>
     <string name="cd_dns_alg_heading" translatable="true">Расширенная фильтрация DNS (экспериментально)</string>
     <string name="firewall_rule_bypass_dns_firewall" translatable="true">Обходимое приложение</string>
     <string name="firewall_rule_domain_trusted_univ" translatable="true">Доверенный домен (Univ)</string>
@@ -937,6 +930,8 @@
     <string name="xray_share" translatable="true">Скопировать ссылку</string>
     <string name="xray_share_copied" translatable="true">Ссылка скопирована</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -952,4 +947,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

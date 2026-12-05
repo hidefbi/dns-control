@@ -23,6 +23,5 @@ class DnsListActivityTest {
         onView(withId(R.id.card_dnscrypt)).check(matches(isDisplayed()))
         onView(withId(R.id.card_dot)).check(matches(isDisplayed()))
         onView(withId(R.id.card_odoh)).check(matches(isDisplayed()))
-        onView(withId(R.id.card_rethink_dns)).check(matches(isDisplayed()))
     }
 }

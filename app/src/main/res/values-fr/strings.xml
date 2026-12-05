@@ -139,15 +139,11 @@
     <string name="firewall_status_whitelisted">contourne les règles du pare-feu global</string>
     <string name="firewall_card_status_active">%1$s applis</string>
     <string name="firewall_status_isolate">confinée</string>
-    <string name="firewall_card_text_inactive">Activez le mode pare-feu.</string>
-    <string name="apps_card_ips_count">%1$s règle(s) IP et port</string>
-    <string name="dns_card_latency_inactive">Activer le mode DNS.</string>
     <string name="hsf_downtime">(inactif depuis %1$s)</string>
     <string name="lbl_proceed">Continuer</string>
     <string name="hsf_vpn_prepare_failure">Soit l’autorisation VPN manque, soit une autre application est en mode VPN permanent.</string>
     <string name="hsf_exclude_error">Exclusion impossible en mode confinement VPN</string>
     <string name="dc_entries">%1$s entrées »</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="firewall_rule_block_app_unmetered_desc"><![CDATA[Une règle de pare-feu définie par l’utilisateur a bloqué cette <i>application</i> lors de la tentative de connexion sur un réseau <i>Sans abonnement</i>.<br/><br/> Pour la modifier, allez dans l’onglet <i>Toutes les applications</i>.]]></string>
     <string name="fapps_info_dialog_message">Empêchez les applications de se connecter à l’Internet. Limiter l’accès à Internet permet d’éviter une utilisation injustifiée des données et d’économiser la batterie.</string>
     <string name="firewall_rule_block_ip_desc"><![CDATA[Une règle de pare-feu définie par l’utilisateur a bloqué <i>l’IP de destination</i>.<br/><br/> Pour la modifier, accédez à l’écran <i>Pare-feu de l’application</i>.]]></string>
@@ -269,7 +265,6 @@
     <string name="rbl_security">Sécurité</string>
     <string name="rt_download">Télécharger les listes de blocage</string>
     <string name="notif_dialog_pause_dialog_title">Application en pause !</string>
-    <string name="dc_rethink_dns" translatable="false">DNS DNS Control</string>
     <string name="fapps_firewall_filter_hint">Montrer toutes les apps</string>
     <string name="univ_firewall_dialog_title">Supprimer la règle IP ?</string>
     <string name="blocklist_update_check_failure">Un problème est survenu. Essayez à nouveau plus tard !</string>
@@ -585,8 +580,6 @@
     <string name="dc_setting_dns_cache_heading" translatable="true">Booster DNS</string>
     <string name="dc_setting_dns_cache_desc" translatable="true">Coalescence des demandes, mise en cache des réponses, traitement résilient des erreurs</string>
     <string name="dc_refresh_toast" translatable="true">Actualisation terminée</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s règle(s) universelle(s)</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s règle(s) de domaine</string>
     <string name="cd_dns_alg_desc" translatable="true">Attribution d\'une IP unique par requête DNS.</string>
     <string name="firewall_rule_domain_trusted_univ" translatable="true">Domaine de confiance (Univ)</string>
     <string name="firewall_rule_bypass_dns_firewall_desc" translatable="true"><![CDATA[Cette connexion a été autorisée car <i>l’application source</i> est configurée pour <i>contourner les règles du pare-feu global</i>.<br/><br/> Pour modifier cela, accédez à l’écran <i>Pare-feu de l’application</i>.]]></string>
@@ -950,6 +943,8 @@
     <string name="xray_share" translatable="true">Copier le lien</string>
     <string name="xray_share_copied" translatable="true">Lien copié</string>
     <string name="lbl_builtin_tor" translatable="true">Tor intégré</string>
+    <string name="home_running_features" translatable="true">%d fonctions actives</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Bloqués %1$s · Autorisés %2$s</string>
     <string name="tor_desc" translatable="true">Fait passer le trafic par un client Tor intégré. Orbot n\'est pas nécessaire.</string>
     <string name="tor_status_off" translatable="true">Désactivé</string>
     <string name="tor_status_stopped" translatable="true">Non lancé. Activez le VPN pour démarrer Tor.</string>
@@ -965,4 +960,8 @@
     <string name="tor_bridge_invalid" translatable="true">Ligne de pont invalide : %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Saisissez au moins une ligne de pont valide.</string>
     <string name="tor_bridge_saved" translatable="true">Ponts enregistrés. Désactivez puis réactivez le VPN pour appliquer.</string>
+    <string name="lbl_copy" translatable="true">Copier</string>
+    <string name="tor_socks_copied" translatable="true">Adresse SOCKS5 copiée.</string>
+    <string name="orbot_open_settings" translatable="true">Ouvrir les paramètres d\'Orbot</string>
+    <string name="tor_bridges_summary_on" translatable="true">Activé, %1$d ponts</string>
 </resources>

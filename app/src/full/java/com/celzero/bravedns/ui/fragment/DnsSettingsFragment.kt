@@ -336,12 +336,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
                     resources.getString(R.string.configure_dns_connected_dns_proxy_status)
                 b.connectedStatusTitle.text = dns
             }
-            AppConfig.DnsType.RETHINK_REMOTE -> {
-                dnsType = resources.getString(R.string.dc_rethink_dns)
-                b.connectedStatusTitleUrl.text =
-                    resources.getString(R.string.configure_dns_connected_doh_status)
-                b.connectedStatusTitle.text = dns
-            }
             AppConfig.DnsType.ODOH -> {
                 dnsType = resources.getString(R.string.lbl_odoh)
                 b.connectedStatusTitleUrl.text = resources.getString(R.string.lbl_odoh)
@@ -353,9 +347,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
 
     private fun getConnectedDnsType(): String {
         return when (appConfig.getDnsType()) {
-            AppConfig.DnsType.RETHINK_REMOTE -> {
-                getString(R.string.dc_rethink_dns)
-            }
             AppConfig.DnsType.DOH -> {
                 resources.getString(R.string.dc_doh)
             }

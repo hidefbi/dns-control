@@ -80,7 +80,6 @@
     <string name="dc_block_heading">Regras</string>
     <string name="settings_ip_text_ipv6">IPv6</string>
     <string name="firewall_status_excluded">excluída de dns e da firewall</string>
-    <string name="firewall_card_text_inactive">Ativar modo firewall.</string>
     <string name="firewall_status_isolate">isolada</string>
     <string name="firewall_status_block_metered">bloqueada em redes limitadas (móveis)</string>
     <string name="hsf_stop_btn_state">parar</string>
@@ -161,8 +160,6 @@
     <string name="firewall_status_blocked">bloqueada</string>
     <string name="firewall_status_unknown">desconhecido</string>
     <string name="firewall_card_status_active">%1$s aplicações</string>
-    <string name="dns_card_latency_inactive">Ativar modo DNS.</string>
-    <string name="apps_card_ips_count">%1$s regra(s) de IP/Portas</string>
     <string name="hsf_start_btn_state">iniciar</string>
     <string name="hsf_uptime" translatable="false">(ativo %1$s; protos: %2$s; tipo: %3$s)</string>
     <string name="hsf_downtime">(inativo desde %1$s)</string>
@@ -250,7 +247,6 @@
     <string name="about_mail_subject">[DNS Control]:</string>
     <string name="about_mail_bugreport_share_title">Selecione a aplicação de e-mail</string>
     <string name="dc_custom_dns_radio">DNS personalizado</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_entries">%1$s entradas »</string>
     <string name="dc_local_block_heading">Listas de bloqueio no dispositivo</string>
     <string name="dc_local_block_desc_1">Escolha entre mais de 195 listas de bloqueio. Clique aqui para descarregar ou configurar listas de bloqueio.</string>
@@ -499,7 +495,6 @@
     <string name="bsrf_sub_group_heading">Subgrupo</string>
     <string name="bsrf_clear_filter">Limpar</string>
     <string name="dc_local_block_enabled">Ativado</string>
-    <string name="dc_rethink_dns" translatable="false">DNS Control</string>
     <string name="dc_doh" translatable="false">DNS sobre HTTPS</string>
     <string name="dc_dns_crypt" translatable="false">DNSCrypt</string>
     <string name="dc_dns_proxy" translatable="false">Proxy DNS</string>
@@ -582,7 +577,6 @@
     <string name="firewall_rule_domain_trusted_univ_desc" translatable="true"><![CDATA[Esta ligação foi permitida porque o <i>domínio</i> está definido como confiável nas regras universais de domínio.<br/><br/>Para alterar este comportamento, aceda ao separador <i>Configurar DNS</i>.]]></string>
     <string name="dc_setting_dns_cache_desc" translatable="true">Solicitações unificadas, respostas em cache, tratamento de erros resiliente</string>
     <string name="firewall_status_bypass_dns_firewall" translatable="true">ignora as regras de DNS e de firewall</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s regra(s) de domínio</string>
     <string name="fapps_bypass_dns_firewall_dialog_title" translatable="true">Ignorar aplicações</string>
     <string name="firewall_rule_domain_trusted_univ" translatable="true">Domínio confiável (universal)</string>
     <string name="ada_app_status_bypass_dns_firewall" translatable="true">irá ignorar o DNS universal e as regras de firewall</string>
@@ -590,7 +584,6 @@
     <string name="dc_refresh_toast" translatable="true">Atualização concluída</string>
     <string name="settings_lock_down_proxy_desc" translatable="true">Não é possível configurar proxies quando a VPN está a funcionar no modo DNS.</string>
     <string name="settings_default_dns_heading" translatable="true">Escolha o DNS de recurso</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s regras universais</string>
     <string name="fapps_bypass_dns_firewall_dialog_message" translatable="true">Ignorar DNS universal e regras de firewall para as aplicações <i>da lista</i>\?</string>
     <string name="firewall_rule_domain_blocked_univ_desc" translatable="true"><![CDATA[Esta ligação foi bloqueada porque o <i>domínio</i> está definido como bloqueado pelas regras universais.<br/><br/>Para alterar este comportamento, aceda ao separador <i>Configurar DNS</i>.]]></string>
     <string name="dc_setting_dns_cache_heading" translatable="true">Reforço de DNS</string>
@@ -896,6 +889,8 @@
     <string name="xray_share" translatable="true">Copiar link de partilha</string>
     <string name="xray_share_copied" translatable="true">Link copiado</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -911,4 +906,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

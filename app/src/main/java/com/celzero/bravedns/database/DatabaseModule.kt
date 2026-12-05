@@ -38,7 +38,6 @@ object DatabaseModule {
         single { get<AppDatabase>().localBlocklistPacksMapDao() }
         single { get<AppDatabase>().wgConfigFilesDAO() }
         single { get<AppDatabase>().wgApplicationMappingDao() }
-        single { get<AppDatabase>().tcpProxyEndpointDao() }
         single { get<AppDatabase>().dotEndpointDao() }
         single { get<AppDatabase>().odohEndpointDao() }
         single { get<AppDatabase>().wgHopMapDao() }
@@ -60,7 +59,6 @@ object DatabaseModule {
         single { get<AppDatabase>().localBlocklistPacksMapRepository() }
         single { get<AppDatabase>().wgConfigFilesRepository() }
         single { get<AppDatabase>().wgApplicationMappingRepository() }
-        single { get<AppDatabase>().tcpProxyEndpointRepository() }
         single { get<AppDatabase>().dotEndpointRepository() }
         single { get<AppDatabase>().odohEndpointRepository() }
         single { get<AppDatabase>().wgHopMapRepository() }

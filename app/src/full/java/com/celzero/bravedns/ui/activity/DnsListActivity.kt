@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -126,7 +127,6 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
         b.cardDnscrypt.strokeWidth = 0
         b.cardDot.strokeWidth = 0
         b.cardOdoh.strokeWidth = 0
-        b.cardRethinkDns.strokeWidth = 0
         b.initialDoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.abbrDoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.initialDnsproxy.setTextColor(fetchColor(this, R.attr.primaryTextColor))
@@ -137,8 +137,6 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
         b.abbrDot.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.initialOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.abbrOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.initialRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.abbrRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
     }
 
     private fun updateSelectedStatus() {
@@ -206,12 +204,6 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
                 b.cardOdoh.strokeWidth = 2
                 b.initialOdoh.setTextColor(textColor)
                 b.abbrOdoh.setTextColor(textColor)
-            }
-            AppConfig.DnsType.RETHINK_REMOTE -> {
-                b.cardRethinkDns.strokeColor = strokeColor
-                b.cardRethinkDns.strokeWidth = 2
-                b.initialRethinkDns.setTextColor(textColor)
-                b.abbrRethinkDns.setTextColor(textColor)
             }
         }
     }

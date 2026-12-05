@@ -253,11 +253,6 @@
     <string name="firewall_status_unknown" translatable="true">непознато</string>
     <string name="hs_biometeric_title" translatable="true">Откључај DNS Control</string>
     <string name="hs_biometeric_desc" translatable="true">Користи биометријску потврду да би сте откључали DNS Control</string>
-    <string name="firewall_card_text_inactive" translatable="true">Омогући мод заштитног зида.</string>
-    <string name="dns_card_latency_inactive" translatable="true">Омогући DNS мод.</string>
-    <string name="firewall_card_universal_rules" translatable="true">%1$s универзалних правила</string>
-    <string name="rules_card_domain_count" translatable="true">%1$s правила домена</string>
-    <string name="apps_card_ips_count" translatable="true">%1$s IP и порт правила</string>
     <string name="hsf_start_btn_state" translatable="true">покрени</string>
     <string name="hsf_downtime" translatable="true">(неактивно од %1$s)</string>
     <string name="logs_card_duration" translatable="true">од %1$s</string>
@@ -269,7 +264,6 @@
     <string name="lbl_battery_optimization" translatable="true">Оптимизација батерије</string>
     <string name="dc_block_heading" translatable="true">правила</string>
     <string name="dc_custom_dns_radio" translatable="true">Прилагођени DNS</string>
-    <string name="dc_rethink_dns_radio" translatable="true">DNS Control</string>
     <string name="dc_entries" translatable="true">%1$s уноси »</string>
     <string name="dc_local_block_heading" translatable="true">Блок листе на уређају</string>
     <string name="dc_local_block_desc_1" translatable="true">Изаберите међу 195+ блок листи. Кликните овде да преузмете или подесите блок листе.</string>
@@ -806,6 +800,8 @@
     <string name="xray_share" translatable="true">Копирај линк за дељење</string>
     <string name="xray_share_copied" translatable="true">Линк је копиран</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -821,4 +817,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

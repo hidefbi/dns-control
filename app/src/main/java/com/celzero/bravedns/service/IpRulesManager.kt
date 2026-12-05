@@ -149,6 +149,10 @@ object IpRulesManager : KoinComponent {
         return db.getCustomIpsLiveData()
     }
 
+    fun getUniversalCustomIpCountByStatus(status: Int): LiveData<Int> {
+        return db.getUniversalIpRulesCountByStatus(status)
+    }
+
     private fun normalize(ipaddr: IPAddress?): String? {
         if (ipaddr == null) return null
         return treeKey(ipaddr.toNormalizedString())

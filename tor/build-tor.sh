@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds a static tor daemon for arm64-v8a from the pinned sources in SOURCES.
 # Output: $TOR_OUT/libtor.so, packaged like libxray.so.
+# Copyright 2026 hidefbi
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -107,6 +108,10 @@ build_tor() {
         --disable-seccomp --disable-systemd --disable-lzma --disable-zstd --disable-libscrypt \
         CC="$TCC" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" LIBS="-ldl"
     make -j"$JOBS" src/app/tor
+    grep -aq "$TOR_VERSION" src/app/tor || {
+        echo "built tor is not $TOR_VERSION" >&2
+        exit 1
+    }
     mkdir -p "$OUT"
     cp src/app/tor "$OUT/libtor.so"
     "$TC/bin/llvm-strip" "$OUT/libtor.so"

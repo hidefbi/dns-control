@@ -57,6 +57,7 @@ class TorRunner(private val context: Context) {
                     "SocksPort $SOCKS_HOST:$SOCKS_PORT",
                     "DataDirectory $dataDir",
                     "ClientOnly 1",
+                    "Schedulers KISTLite,Vanilla",
                     "AvoidDiskWrites 1",
                     "SafeLogging 1",
                     "Log notice stdout"

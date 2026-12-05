@@ -191,7 +191,6 @@
     <string name="dc_local_block_desc_1">Kies uit 185+ blocklists. Klik hier om bloklijsten te downloaden of te configureren.</string>
     <string name="alert_firewall_accessibility_regrant_explanation">DNS Control toegankelijkheidsdienst is gestopt of gecrasht. <i><b>Ga naar Instellingen en Forceer Stop</b></i> DNS Control en start het opnieuw om <i>te gebruiken Blokkeer elke app die niet in gebruik is</i> functie. \n \nDNS Control gebruikt de toegankelijkheidsdienst om bij te houden welke apps in gebruik zijn (voorgrond) versus welke niet in gebruik zijn (achtergrond).</string>
     <string name="firewall_status_unknown">onbekend</string>
-    <string name="apps_card_ips_count">%1$s IP- en poortregels</string>
     <string name="firewall_card_status_active">%1$s apps</string>
     <string name="hsf_vpn_dialog_message">DNS Control heeft toestemming nodig om een lokaal VPN op te zetten om de DNS-verzoeken van het apparaat te versleutelen, een netwerkmonitor te implementeren en firewallregels af te dwingen. \n \nDNS Control verzamelt geen informatie en bespioneert u op geen enkele manier.</string>
     <string name="dc_entries">%1$s inzendingen 🔗</string>
@@ -199,7 +198,6 @@
     <string name="hsf_pause_vpn_failure">Kan niet pauzeren: DNS Control niet actief</string>
     <string name="dc_block_heading">regels</string>
     <string name="dc_custom_dns_radio">Aangepaste DNS</string>
-    <string name="dc_rethink_dns_radio">DNS Control</string>
     <string name="dc_local_block_heading">Blokkeringslijsten op het apparaat</string>
     <string name="univ_firewall_rule_5">Blokkeren wanneer DNS wordt omzeild</string>
     <string name="dc_check_update_desc">Controleer eenmaal per <i>%1$d</i> dagen of de blocklist is bijgewerkt</string>
@@ -277,8 +275,6 @@
     <string name="firewall_status_isolate">lockdown</string>
     <string name="firewall_status_block_metered">geblokkeerd op gedoseerde (mobiele) netwerken</string>
     <string name="firewall_status_blocked">geblokkeerd</string>
-    <string name="firewall_card_text_inactive">Firewall-modus inschakelen.</string>
-    <string name="dns_card_latency_inactive">DNS-modus inschakelen.</string>
     <string name="hsf_start_btn_state">start</string>
     <string name="hsf_stop_btn_state">stoppen</string>
     <string name="hsf_uptime" translatable="false">(actief sinds %1$s; protos: %2$s)</string>
@@ -596,6 +592,8 @@
     <string name="xray_share" translatable="true">Deellink kopiëren</string>
     <string name="xray_share_copied" translatable="true">Link gekopieerd</string>
     <string name="lbl_builtin_tor" translatable="true">Built-in Tor</string>
+    <string name="home_running_features" translatable="true">%d running</string>
+    <string name="firewall_card_block_allow_summary" translatable="true">Blocked %1$s · Allowed %2$s</string>
     <string name="tor_desc" translatable="true">Route traffic through a built-in Tor client. No Orbot needed.</string>
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
@@ -611,4 +609,8 @@
     <string name="tor_bridge_invalid" translatable="true">Invalid bridge line: %1$s</string>
     <string name="tor_bridge_empty" translatable="true">Add at least one valid bridge line.</string>
     <string name="tor_bridge_saved" translatable="true">Bridges saved. Turn the VPN off and on to apply.</string>
+    <string name="lbl_copy" translatable="true">Copy</string>
+    <string name="tor_socks_copied" translatable="true">SOCKS5 address copied.</string>
+    <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
+    <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
 </resources>

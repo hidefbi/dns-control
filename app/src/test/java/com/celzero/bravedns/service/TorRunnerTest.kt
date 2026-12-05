@@ -55,6 +55,7 @@ class TorRunnerTest {
     fun torrcHasLocalSocksOnly() {
         val rc = TorRunner.torrc("/data/tor")
         assertTrue(rc.contains("SocksPort 127.0.0.1:9151"))
+        assertTrue(rc.contains("Schedulers KISTLite,Vanilla"))
         assertTrue(rc.contains("DataDirectory /data/tor"))
         assertFalse(rc.contains("ControlPort"))
     }

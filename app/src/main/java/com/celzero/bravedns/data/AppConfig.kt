@@ -40,7 +40,6 @@ import com.celzero.bravedns.database.ODoHEndpoint
 import com.celzero.bravedns.database.ODoHEndpointRepository
 import com.celzero.bravedns.database.ProxyEndpoint
 import com.celzero.bravedns.database.ProxyEndpointRepository
-import com.celzero.bravedns.database.RethinkDnsEndpoint
 import com.celzero.bravedns.database.RethinkDnsEndpointRepository
 import com.celzero.bravedns.database.Severity
 import com.celzero.bravedns.service.EventLogger
@@ -150,11 +149,9 @@ internal constructor(
     }
 
     enum class DnsType(val type: Int) {
-        // fixme: remove the type RETHINK_REMOTE and merge it with type DOH
         DOH(1),
         DNSCRYPT(2),
         DNS_PROXY(3),
-        RETHINK_REMOTE(4),
         DOT(6),
         ODOH(7);
 
@@ -171,13 +168,14 @@ internal constructor(
             return this == DOH ||
                 this == DNSCRYPT ||
                 this == DNS_PROXY ||
-                this == RETHINK_REMOTE ||
                 this == DOT ||
                 this == ODOH
         }
 
         companion object {
             // legacy id of the removed system dns mode, read as doh and migrated on startup
+            // legacy id of the removed rethink remote mode, read as doh
+            const val LEGACY_RETHINK_REMOTE_TYPE = 4
             const val LEGACY_SYSTEM_DNS_TYPE = 5
 
             fun getDnsType(id: Int): DnsType {
@@ -186,7 +184,7 @@ internal constructor(
                     DNSCRYPT.type -> DNSCRYPT
                     DNS_PROXY.type -> DNS_PROXY
                     // legacy RDNS value: no longer selectable, read as doh
-                    RETHINK_REMOTE.type -> DOH
+                    LEGACY_RETHINK_REMOTE_TYPE -> DOH
                     LEGACY_SYSTEM_DNS_TYPE -> DOH
                     DOT.type -> DOT
                     ODOH.type -> ODOH
@@ -354,7 +352,7 @@ internal constructor(
             DnsType.DNSCRYPT.type -> DnsType.DNSCRYPT
             DnsType.DNS_PROXY.type -> DnsType.DNS_PROXY
             // legacy RDNS value: no longer selectable, read as doh
-            DnsType.RETHINK_REMOTE.type -> DnsType.DOH
+            DnsType.LEGACY_RETHINK_REMOTE_TYPE -> DnsType.DOH
             DnsType.LEGACY_SYSTEM_DNS_TYPE -> DnsType.DOH
             DnsType.DOT.type -> DnsType.DOT
             DnsType.ODOH.type -> DnsType.ODOH
@@ -500,11 +498,6 @@ internal constructor(
                 val url = ip + ":" + endpoint.proxyPort
                 postConnectedDnsName(endpoint.proxyName, url)
             }
-            DnsType.RETHINK_REMOTE -> {
-                val endpoint = getRemoteRethinkEndpoint() ?: return
-
-                postConnectedDnsName(endpoint.name, endpoint.url)
-            }
         }
     }
 
@@ -521,7 +514,6 @@ internal constructor(
         return (dt == DnsType.DOH ||
             dt == DnsType.DNSCRYPT ||
             dt == DnsType.DNS_PROXY ||
-            dt == DnsType.RETHINK_REMOTE ||
             dt == DnsType.DOT ||
             dt == DnsType.ODOH)
     }
@@ -751,10 +743,6 @@ internal constructor(
         return persistentState.defaultDnsUrl
     }
 
-    suspend fun getRemoteRethinkEndpoint(): RethinkDnsEndpoint? {
-        return rethinkDnsEndpointRepository.getConnectedEndpoint()
-    }
-
     /**
      * Fallback used when a conflicting option (system DNS / DNS proxy) has to be turned off:
      * switch to a default DoH endpoint, preferring one that is not RethinkDNS-branded.
@@ -769,16 +757,13 @@ internal constructor(
         handleDoHChanges(endpoint)
     }
 
-    fun isRethinkDnsConnected(): Boolean {
-        return getDnsType() == DnsType.RETHINK_REMOTE
-    }
-
     // moves users off the removed system dns mode, and off the legacy rethink remote mode, onto
     // the built-in quad9 doh resolver. Runs before the tunnel starts; a no-op once a doh resolver
     // is connected, so a user who picked another resolver is never changed.
     suspend fun migrateLegacyDnsToQuad9IfNeeded() {
         val stored = persistentState.dnsType
-        val legacy = stored == DnsType.LEGACY_SYSTEM_DNS_TYPE || stored == DnsType.RETHINK_REMOTE.type
+        val legacy =
+            stored == DnsType.LEGACY_SYSTEM_DNS_TYPE || stored == DnsType.LEGACY_RETHINK_REMOTE_TYPE
         if (legacy) {
             persistentState.dnsType = DnsType.DOH.type
         }
@@ -826,9 +811,6 @@ internal constructor(
             }
             DnsType.DNS_PROXY -> {
                 dnsProxyEndpointRepository.removeConnectionStatus()
-            }
-            DnsType.RETHINK_REMOTE -> {
-                rethinkDnsEndpointRepository.removeConnectionStatus()
             }
         }
     }
