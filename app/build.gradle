@@ -6,6 +6,11 @@ plugins {
     // id 'org.cyclonedx.bom' version '3.2.4'
 }
 
+// pin every resolved dependency; regenerate with ./gradlew :app:dependencies --write-locks
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 // Privacy-hardened fork: Google/Firebase services are never configured.
 // All release channels use the local/no-op error-reporting implementation.
 

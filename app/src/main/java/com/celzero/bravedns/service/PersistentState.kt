@@ -306,7 +306,7 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // previous data usage check timestamp
 
     // route rethink in rethink
-    var routeRethinkInRethink by booleanPref("route_rethink_in_rethink").withDefault<Boolean>(false)
+    var routeRethinkInRethink by booleanPref("route_rethink_in_rethink").withDefault<Boolean>(true)
 
     // run xray-core together with the VPN; started before the tunnel, stopped with it
     var xrayEnabled by booleanPref("xray_enabled").withDefault<Boolean>(false)
