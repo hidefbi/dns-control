@@ -90,7 +90,7 @@ class RetrofitManager {
             b.readTimeout(READ_TIMEOUT_MINUTES, TimeUnit.MINUTES)
             b.writeTimeout(WRITE_TIMEOUT_MINUTES, TimeUnit.MINUTES)
             b.retryOnConnectionFailure(true)
-            // routes blocklist downloads through built-in tor, only while tor is enabled
+            // only while tor is on
             TorRoute.applyTo(b)
             // Always active: captures cf-ray header; never logs
             // request headers (cid / did / sessionToken stay out of logs).

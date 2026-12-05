@@ -852,7 +852,7 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
     }
 
     private fun displayRethinkInRethinkUi() {
-        // built-in tor shares this uid, so routing the app through the vpn would loop tor's traffic
+        // tor shares this uid, keep it out of the tunnel
         val torOn = appConfig.isTorProxyEnabled()
         if (torOn && persistentState.routeRethinkInRethink) {
             persistentState.routeRethinkInRethink = false

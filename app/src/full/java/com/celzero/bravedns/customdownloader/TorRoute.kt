@@ -29,13 +29,6 @@ import java.net.Proxy
 import java.net.Socket
 import java.net.UnknownHostException
 
-/**
- * Sends the app's own requests (blocklist downloads, update checks) through built-in Tor.
- * Only active while built-in Tor is enabled; with Tor off, clients are left as they are.
- *
- * Hostnames are resolved by Tor (SOCKS5 RESOLVE) instead of the local resolver, so a lookup
- * never leaves the device outside the tor circuit. Connections fail when Tor is not running.
- */
 object TorRoute : KoinComponent {
 
     private val appConfig by inject<AppConfig>()
@@ -88,7 +81,7 @@ object TorRoute : KoinComponent {
             val out = s.getOutputStream()
             val inp = DataInputStream(s.getInputStream())
 
-            // no authentication
+            // no auth
             out.write(byteArrayOf(SOCKS_VERSION.toByte(), 1, 0))
             out.flush()
             val greeting = ByteArray(2).also { inp.readFully(it) }
@@ -114,9 +107,8 @@ object TorRoute : KoinComponent {
                 else -> throw IOException("socks reply type unexpected")
             }
             val addr = ByteArray(addrLen).also { inp.readFully(it) }
-            // bound port, not used
             ByteArray(2).also { inp.readFully(it) }
-            // keep the hostname so TLS and the Host header still use it
+            // keep hostname for tls sni
             return InetAddress.getByAddress(host, addr)
         }
     }

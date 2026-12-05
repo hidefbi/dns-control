@@ -516,7 +516,6 @@ internal constructor(
             dt == DnsType.ODOH)
     }
 
-    // built-in Tor only carries TCP through SOCKS5, so DNS has to stay on the VPN side
     fun changeBraveMode(braveMode: Int): Boolean {
         if (isTorProxyEnabled() && braveMode != BraveMode.DNS_FIREWALL.mode) {
             return false
@@ -526,7 +525,6 @@ internal constructor(
         return true
     }
 
-    // returns true when the saved mode was corrected to dns + firewall for built-in tor
     fun ensureTorBraveMode(): Boolean {
         if (!isTorProxyEnabled() || getBraveMode().isDnsFirewallMode()) return false
         changeBraveMode(BraveMode.DNS_FIREWALL.mode)

@@ -550,7 +550,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         // route rethink traffic in rethink based on the user selection
-        // built-in tor shares this uid, so its traffic must stay out of the tunnel
+        // tor shares this uid, keep it out of the tunnel
         if (!persistentState.routeRethinkInRethink || appConfig.isTorProxyEnabled()) {
             Logger.i(LOG_TAG_VPN, "builder: exclude rethink app from builder")
             addDisallowedApplication(builder, this.packageName)

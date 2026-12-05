@@ -688,7 +688,7 @@ object TunDnsManager: KoinComponent {
     }
 
     private fun getTransportIdToBypass(id: Pair<String, String>, isLockdown: Boolean): Pair<String, String> {
-        // built-in tor has no direct path, a bypass would send lookups outside the tor tunnel
+        // no direct dns while tor is on
         if (appConfig.isTorProxyEnabled()) {
             return id
         }

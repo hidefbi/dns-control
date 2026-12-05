@@ -397,6 +397,7 @@ class AppInfoActivityTest {
     }
 
     @Test
+    @Suppress("DEPRECATION")
     fun testMemoryPressureHandling() {
         Logger.d(testTag, "Testing activity behavior under memory pressure")
         val intent = Intent(context, AppInfoActivity::class.java).apply {

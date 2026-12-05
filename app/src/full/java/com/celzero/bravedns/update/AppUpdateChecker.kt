@@ -230,7 +230,7 @@ object AppUpdateChecker {
         val b = OkHttpClient.Builder()
         b.connectTimeout(CONNECT_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
         b.readTimeout(READ_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
-        // follows the built-in tor setting, the same as blocklist downloads
+        // same as blocklist downloads
         TorRoute.applyTo(b)
         return b.build()
     }
