@@ -962,6 +962,7 @@
     <string name="tor_status_off" translatable="true">끄기</string>
     <string name="tor_status_stopped" translatable="true">실행 중이 아닙니다. VPN을 켜면 Tor가 시작됩니다.</string>
     <string name="tor_status_connecting" translatable="true">연결 중, %1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">연결 중</string>
     <string name="tor_status_on" translatable="true">Tor를 통해 연결됨</string>
     <string name="tor_bridges_title" translatable="true">브리지 사용</string>
     <string name="tor_bridges_desc" translatable="true">한 줄에 브리지 하나씩 입력하세요. vanilla, obfs4, webtunnel을 지원합니다. VPN을 껐다가 다시 켜야 적용됩니다.</string>

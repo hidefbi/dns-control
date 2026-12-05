@@ -889,6 +889,7 @@
     <string name="tor_status_off" translatable="true">Off</string>
     <string name="tor_status_stopped" translatable="true">Not running. Turn the VPN on to start Tor.</string>
     <string name="tor_status_connecting" translatable="true">Connecting, %1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">Connecting</string>
     <string name="tor_status_on" translatable="true">Connected through Tor</string>
     <string name="tor_bridges_title" translatable="true">Use bridges</string>
     <string name="tor_bridges_desc" translatable="true">One bridge per line. Supports vanilla, obfs4 and webtunnel. Turn the VPN off and on to apply.</string>

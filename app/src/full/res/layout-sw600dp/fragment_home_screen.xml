@@ -460,6 +460,34 @@
                                         android:marqueeRepeatLimit="marquee_forever"
                                         android:singleLine="true"
                                         android:textSize="16sp" />
+                                    <LinearLayout
+                                        android:id="@+id/fhs_card_tor_progress_row"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="14dp"
+                                        android:layout_marginTop="4dp"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal"
+                                        android:visibility="invisible">
+
+                                        <ProgressBar
+                                            android:id="@+id/fhs_card_tor_progress"
+                                            style="?android:attr/progressBarStyleHorizontal"
+                                            android:layout_width="0dp"
+                                            android:layout_height="3dp"
+                                            android:layout_weight="1"
+                                            android:max="100"
+                                            android:progress="0"
+                                            android:progressBackgroundTint="?attr/colorOutlineVariant"
+                                            android:progressTint="?attr/colorPrimary" />
+
+                                        <androidx.appcompat.widget.AppCompatTextView
+                                            android:id="@+id/fhs_card_tor_percent"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="8dp"
+                                            android:textColor="?android:attr/textColorSecondary"
+                                            android:textSize="12sp" />
+                                    </LinearLayout>
                                 </LinearLayout>
                             </com.google.android.material.card.MaterialCardView>
                         </LinearLayout>

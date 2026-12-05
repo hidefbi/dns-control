@@ -16,6 +16,7 @@
 package com.celzero.bravedns.service
 
 import android.content.Context
+import androidx.lifecycle.MutableLiveData
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_PROXY
 import java.io.File
@@ -40,6 +41,9 @@ class TorRunner(private val context: Context) {
 
         // last bootstrap percent seen from the running tor, 0 when not running
         @Volatile var bootstrapPercent: Int = 0
+
+        // same value as bootstrapPercent, observed by the home screen
+        val bootstrapState = MutableLiveData<Int>(0)
 
         fun isRunning(): Boolean = process?.isAlive == true
 
@@ -106,6 +110,7 @@ class TorRunner(private val context: Context) {
             )
         }
         bootstrapPercent = 0
+        bootstrapState.postValue(0)
         return try {
             File(dir, SOCKET_NAME).delete()
             val rc = File(dir, TORRC_NAME)
@@ -130,6 +135,7 @@ class TorRunner(private val context: Context) {
         val proc = process ?: return
         process = null
         bootstrapPercent = 0
+        bootstrapState.postValue(0)
         proc.destroy()
         Thread {
                 if (!proc.waitFor(STOP_GRACE_MS, TimeUnit.MILLISECONDS)) proc.destroyForcibly()
@@ -146,6 +152,7 @@ class TorRunner(private val context: Context) {
                     proc.inputStream.bufferedReader().forEachLine { line ->
                         parseBootstrap(line)?.let {
                             bootstrapPercent = it
+                            bootstrapState.postValue(it)
                             onBootstrap?.invoke(it)
                         }
                     }
@@ -172,6 +179,7 @@ class TorRunner(private val context: Context) {
                     if (process === proc) {
                         process = null
                         bootstrapPercent = 0
+                        bootstrapState.postValue(0)
                         unexpected = true
                     }
                 }

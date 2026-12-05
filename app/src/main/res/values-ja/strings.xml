@@ -532,6 +532,7 @@
     <string name="tor_status_off" translatable="true">オフ</string>
     <string name="tor_status_stopped" translatable="true">停止中です。VPN をオンにすると Tor が起動します。</string>
     <string name="tor_status_connecting" translatable="true">接続中 %1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">接続中</string>
     <string name="tor_status_on" translatable="true">Tor 経由で接続中</string>
     <string name="tor_bridges_title" translatable="true">ブリッジを使用</string>
     <string name="tor_bridges_desc" translatable="true">1行に1つブリッジを入力します。vanilla、obfs4、webtunnel に対応しています。VPN をオフにしてから再びオンにすると反映されます。</string>

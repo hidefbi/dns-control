@@ -871,6 +871,7 @@
     <string name="tor_status_off" translatable="true">關閉</string>
     <string name="tor_status_stopped" translatable="true">未執行。開啟 VPN 後啟動 Tor。</string>
     <string name="tor_status_connecting" translatable="true">連線中，%1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">連線中</string>
     <string name="tor_status_on" translatable="true">已透過 Tor 連線</string>
     <string name="tor_bridges_title" translatable="true">使用橋接</string>
     <string name="tor_bridges_desc" translatable="true">每行一個橋接。支援 vanilla、obfs4 和 webtunnel。關閉再開啟 VPN 後生效。</string>

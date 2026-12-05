@@ -54,6 +54,7 @@ import com.celzero.bravedns.database.EventType
 import com.celzero.bravedns.database.Severity
 import com.celzero.bravedns.databinding.FragmentHomeScreenBinding
 import com.celzero.bravedns.net.doh.Transaction
+import com.celzero.bravedns.service.TorRunner
 import com.celzero.bravedns.service.DomainRulesManager
 import com.celzero.bravedns.service.EventLogger
 import com.celzero.bravedns.service.FirewallManager
@@ -435,13 +436,23 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private fun renderTorCard() {
         val enabled = appConfig.isTorProxyEnabled()
+        val running = TorRunner.isRunning()
+        val pct = TorRunner.bootstrapPercent
+        val connecting = enabled && isVpnActivated && running && pct < 100
         b.fhsCardTorState.text = getString(
             when {
                 !enabled -> R.string.lbl_inactive
-                !isVpnActivated -> R.string.lbl_stopped
+                !isVpnActivated || !running -> R.string.lbl_stopped
+                connecting -> R.string.tor_status_connecting_short
                 else -> R.string.tor_status_on
             }
         )
+        // the row keeps its height so the grid does not move; only the bar is hidden
+        b.fhsCardTorProgressRow.visibility = if (connecting) View.VISIBLE else View.INVISIBLE
+        if (connecting) {
+            b.fhsCardTorProgress.progress = pct.coerceIn(0, 100)
+            b.fhsCardTorPercent.text = "$pct%"
+        }
     }
 
     private fun renderFeatureSwitches() {
@@ -535,6 +546,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun observeVpnState() {
+        TorRunner.bootstrapState.observe(viewLifecycleOwner) { renderTorCard() }
         persistentState.vpnEnabledLiveData.observe(viewLifecycleOwner) {
             isVpnActivated = it
             updateMainButtonUi()

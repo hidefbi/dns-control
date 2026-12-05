@@ -949,6 +949,7 @@
     <string name="tor_status_off" translatable="true">Désactivé</string>
     <string name="tor_status_stopped" translatable="true">Non lancé. Activez le VPN pour démarrer Tor.</string>
     <string name="tor_status_connecting" translatable="true">Connexion en cours, %1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">Connexion en cours</string>
     <string name="tor_status_on" translatable="true">Connecté via Tor</string>
     <string name="tor_bridges_title" translatable="true">Utiliser des ponts</string>
     <string name="tor_bridges_desc" translatable="true">Un pont par ligne. Prend en charge vanilla, obfs4 et webtunnel. Désactivez puis réactivez le VPN pour appliquer.</string>

@@ -958,6 +958,7 @@
     <string name="tor_status_off" translatable="true">Aus</string>
     <string name="tor_status_stopped" translatable="true">Nicht aktiv. Schalte das VPN ein, um Tor zu starten.</string>
     <string name="tor_status_connecting" translatable="true">Verbindung läuft, %1$d%%</string>
+    <string name="tor_status_connecting_short" translatable="true">Verbindung wird aufgebaut</string>
     <string name="tor_status_on" translatable="true">Über Tor verbunden</string>
     <string name="tor_bridges_title" translatable="true">Bridges verwenden</string>
     <string name="tor_bridges_desc" translatable="true">Eine Bridge pro Zeile. Unterstützt vanilla, obfs4 und webtunnel. Schalte das VPN aus und wieder ein, damit die Änderung wirksam wird.</string>
