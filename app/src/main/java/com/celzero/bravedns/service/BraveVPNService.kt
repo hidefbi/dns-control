@@ -1717,18 +1717,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    /**
-     * calculate ProtocolTranslationMode based on the actual underlying networks
-     * and the user-selected internet protocol preference.
-     *
-     * when protocol translation is enabled:
-     * - ipv4-only underlying network + ipv6 selected : PTMODEFORCE46
-     * - ipv6-only underlying network + ipv4 selected : PTMODEFORCE64
-     * - only one protocol (ipv4/ipv6) + auto / ipv4&ipv6 selected : PTMODEFORCE
-     * - other cases : PTMODEAUTO
-     *
-     * In debug builds, any mode can be forced via advSettingForcePTModeId for testing.
-     */
+    // picks the pt mode from the real underlying networks and the user's ip protocol choice
+    // debug builds can force any pt mode via advSettingForcePTModeId
     private fun calculatePtMode(): AppConfig.ProtoTranslationMode {
         // override: allow forcing any PT mode for testing purposes
         if (DEBUG) {
@@ -1844,24 +1834,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                     mtu()
                 }
                 val nwMtu = mtu()
-                // attempt seamless hand-off as described in VpnService.Builder.establish() docs
-                // call unlink when the mode is relaxed.
-                // In relaxed mode, if lockdown then tunnel will be restarted else only the
-                // update will be called. In all other cases, unlink is invoked in
-                // makeOrUpdateVpnAdapter(). only in this case, it must be called before
-                // establishVpn().
-                // added temporarily for testing because some OnePlus devices remain stuck in
-                // the "connection was refused" state. If this issue occurs in production, we
-                // can ask users to switch to relaxed mode to verify whether it resolves it.
-                //
-                // switching to relaxed mode results in the following:
-                // 1. unlink() is called before establishVpn().
-                // 2. tunFd is detached.
-                // 3. dupTunFd is set to false in the tunnel.
-                // 4. tunnel is restarted in lockdown mode or updated otherwise
-                // update: only when the policy is set to relaxed the app is working as
-                // expected, so always call unlink() before establishVpn() for all policies,
-                // making that behaviour common for all policies
+                // unlink before establishVpn() for every policy, some OnePlus devices got stuck in 'connection was refused' without it
                 withContext(CoroutineName(why) + serializer) {
                     val lockdown = underlyingNetworks?.vpnLockdown ?: isLockdown()
                     if (lockdown) {
@@ -1921,17 +1894,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun notifyConnectionStateChangeIfNeeded() {
-        // Signal that the tunnel has been (re)established. This must fire in every brave
-        // mode (DNS, Firewall, DNS+Firewall): this method is only ever called *after* a
-        // successful adapter create/update (see restartVpn / updateTun), so by this point
-        // VpnController.hasTunnel() is already true.
-        //
-        // Previously this was gated to Firewall mode only. As a result, in DNS and
-        // DNS+Firewall mode the connection-status LiveData was never updated after the
-        // tunnel came up, so observers relying on it (e.g. HomeScreenFragment's shimmer,
-        // which stops only when hasTunnel() is true) were never re-evaluated until the
-        // next onResume() — i.e. the home screen shimmer kept animating until the user
-        // navigated away and back. See HomeScreenFragment.handleShimmer().
+        // signal the tunnel is up in every brave mode, the home shimmer waits on hasTunnel()
+        // see HomeScreenFragment.handleShimmer()
         VpnController.onConnectionStateChanged(State.WORKING)
     }
 
@@ -2120,9 +2084,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    // Lightweight, independent tracking of raw network lifecycle events delivered by
-    // NetworkLifecycleObserver. Intentionally does NOT trigger any VPN orchestration
-    // here (that is ConnectionMonitor's responsibility); this is a passive observer.
+    // passive observer, the vpn orchestration stays in ConnectionMonitor
     override fun onNetworkEvent(
         network: Network,
         eventType: NetworkLifecycleObserver.EventType
@@ -2231,12 +2193,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 reason += "force: $forceRestart, lock: ${curnet?.vpnLockdown}/${networks.vpnLockdown}, "
                 reason += "nwConnect;"
                 vpnRestartTrigger.value = reason
-                // not needed as the refresh is done in go, TODO: remove below code later
-                // only after set links and routes, wg can be refreshed
-                // if (isRoutesChanged) {
-                // Logger.v(LOG_TAG_VPN, "refresh wg after network change")
-                // refreshProxies()
-                // }
             }
         } else {
             // update the network mtu even though no restart is needed
@@ -2327,8 +2283,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val mtuChanged = !useMaxMtu && tunMtu != min(new.minMtu, aux.mtu)
         val mtuChangedReason = "max{$useMaxMtu} tun{$tunMtu} net[${old.minMtu}->${new.minMtu}] aux[${overlayNetworks.mtu}->${aux.mtu}] chg = !useMaxMtu && tunMtu != min(new.minMtu, aux.mtu)"
 
-        // val auxHas4 = aux.has4 || aux.failOpen
-        // val auxHas6 = aux.has6 || aux.failOpen
 
         val (builderHas4, builderHas6) = builderRoutes // current tunnel routes v4/v6?
 
@@ -2356,8 +2310,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         if (new.useActive) {
             cm.activeNetwork?.let { activ ->
-                // val tunWants4 = activHas4 && auxHas4
-                // val tunWants6 = activHas6 && auxHas6
                 val activHas4 = isNetworkSame(new.ipv4Net.firstOrNull()?.network, activ)
                 val activHas6 = isNetworkSame(new.ipv6Net.firstOrNull()?.network, activ)
                 val oldActivHas4 = isNetworkSame(old.ipv4Net.firstOrNull()?.network, activ)
@@ -2376,11 +2328,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 return NetworkChanges(routesChanged, netChanged, mtuChanged, reason)
             } // active network null, fallthrough to check for netChanged
         }
-        // check if ipv6 or ipv4 routes are different in old and new networks
-        // val oldHas6 = old.ipv6Net.isNotEmpty() || tunHas6
-        // val oldHas4 = old.ipv4Net.isNotEmpty() || tunHas4
-        // val newHas6 = new.ipv6Net.isNotEmpty()
-        // val newHas4 = new.ipv4Net.isNotEmpty()
         // val tunWants4 = newHas4 && auxHas4
         // val tunWants6 = newHas6 && auxHas6
         // check if the first networks are different to urge rebinds where necessary (ex: WireGuard)
