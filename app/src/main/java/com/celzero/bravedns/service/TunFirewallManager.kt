@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -110,7 +111,6 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE5
             }
 
-            // if the app is new (ie not tracked by FirewallManager), refresh the db
             if (!FirewallManager.hasUid(uid) && uid != INVALID_UID) {
                 io(params.scope, "addNewApp") { rdb.addNewApp(uid) }
                 if (newAppBlocked(uid)) {
@@ -124,7 +124,6 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE19
             }
 
-            // check for app rules (unmetered, metered connections)
             val appRuleset =
                 appBlocked(
                     params.connInfo,
@@ -143,14 +142,11 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE16
             }
 
-            // getDomainRule() will check rules for all domains (comma separated)
-            // and returns as a pair of domain rule and matched domain
             val dms = if (params.isAlg) params.domains else params.domains?.split(",")?.firstOrNull()
             val dp = DomainRulesManager.getAggregatedDomainRule(dms, uid)
             when (dp.first) {
                 DomainRulesManager.Status.BLOCK -> {
                     logd("firewall($connId): domain blocked, $uid")
-                    // assign the query only if we have a rule as blocked
                     if (!dp.second.isNullOrEmpty()) {
                         params.connInfo.query = dp.second
                     }
@@ -159,7 +155,6 @@ object TunFirewallManager : KoinComponent {
 
                 DomainRulesManager.Status.TRUST -> {
                     logd("firewall($connId): domain trusted, $uid")
-                    // assign the query only if we have a rule as trust
                     if (!dp.second.isNullOrEmpty()) {
                         params.connInfo.query = dp.second
                     }
@@ -167,11 +162,9 @@ object TunFirewallManager : KoinComponent {
                 }
 
                 DomainRulesManager.Status.NONE -> {
-                    // fall-through
                 }
             }
 
-            // IP rules
             var hasTrustedIp = false
             var hasBlockedIp = false
             val ips = if (params.isAlg) params.connInfo.destIP else params.connInfo.destIP.split(",").first()
@@ -188,12 +181,10 @@ object TunFirewallManager : KoinComponent {
                     }
 
                     IpRulesManager.IpRuleStatus.BYPASS_UNIVERSAL -> {
-                        // no-op; pass-through
                         // By-pass universal should be validated after app-firewall rules
                     }
 
                     IpRulesManager.IpRuleStatus.NONE -> {
-                        // no-op; pass-through
                     }
                 }
             }
@@ -203,19 +194,16 @@ object TunFirewallManager : KoinComponent {
                 hasBlockedIp -> return FirewallRuleset.RULE2
             }
 
-            // by-pass dns firewall, go-through app specific ip and domain rules before applying
             if (appStatus.bypassDnsFirewall()) {
                 logd("firewall($connId): bypass dns firewall, $uid")
                 return FirewallRuleset.RULE1H
             }
 
-            // isolate mode
             if (appStatus.isolate()) {
                 logd("firewall($connId): isolate mode, $uid")
                 return FirewallRuleset.RULE1G
             }
 
-            // returns a pair of domain rule and matched domain
             val globalDomainPair = DomainRulesManager.getAggregatedDomainRule(dms, UID_EVERYBODY)
             val globalDomainRule = globalDomainPair.first
             if (!globalDomainPair.second.isNullOrEmpty()) {
@@ -240,7 +228,6 @@ object TunFirewallManager : KoinComponent {
                 }
             }
 
-            // check for global domain allow/block domains
             when (globalDomainRule) {
                 DomainRulesManager.Status.TRUST -> {
                     logd("firewall($connId): global domain trusted, $uid, ${params.connInfo.query}")
@@ -253,14 +240,12 @@ object TunFirewallManager : KoinComponent {
                 }
 
                 else -> {
-                    // fall through
                 }
             }
 
             hasTrustedIp = false
             hasBlockedIp = false
             ips.split(",").forEach { ip ->
-                // should ip rules by-pass or block universal firewall rules
                 when (globalIpRule(ip, params.connInfo.destPort)) {
                     IpRulesManager.IpRuleStatus.BLOCK -> {
                         logd("firewall($connId): global ip blocked, $uid, $ip")
@@ -273,11 +258,9 @@ object TunFirewallManager : KoinComponent {
                     }
 
                     IpRulesManager.IpRuleStatus.TRUST -> {
-                        // no-op; pass-through
                     }
 
                     IpRulesManager.IpRuleStatus.NONE -> {
-                        // no-op; pass-through
                     }
                 }
             }
@@ -292,15 +275,12 @@ object TunFirewallManager : KoinComponent {
             if (params.anyRealIpBlocked) {
                 logd("firewall($connId): dns blocked, $uid, ${params.connInfo.query}")
                 return FirewallRuleset.RULE2G
-            } else {
-                // no-op; pass-through
             }
 
             // apps which are used to forward dns proxy, socks5 or https proxy are handled as spl
             // no need to handle universal firewall rules for these apps
             if (params.isSplApp) {
                 logd("firewall($connId): special app, $uid, ${params.connInfo.query}")
-                // placeholder rule (RULE0) for special app rules
                 return FirewallRuleset.RULE0
             }
 
@@ -311,13 +291,11 @@ object TunFirewallManager : KoinComponent {
                     params.isLockdown,
                     params.connectivityManager
                 )
-            // block all metered connections (Universal firewall setting)
             if (persistentState.getBlockMeteredConnections() && isMetered) {
                 logd("firewall($connId): metered blocked, $uid")
                 return FirewallRuleset.RULE1F
             }
 
-            // block apps when universal lockdown is enabled
             if (universalLockdown()) {
                 logd("firewall($connId): universal lockdown, $uid")
                 return FirewallRuleset.RULE11
@@ -373,7 +351,6 @@ object TunFirewallManager : KoinComponent {
     }
 
     private fun httpBlocked(port: Int): Boolean {
-        // no need to check if the port is not HTTP port
         if (port != KnownPorts.HTTP_PORT) {
             return false
         }
@@ -435,13 +412,11 @@ object TunFirewallManager : KoinComponent {
         if (destIp.isEmpty() || isUnspecifiedIp(destIp)) {
             return IpRulesManager.IpRuleStatus.NONE
         }
-        // is ip:port or ip:* blocked / trusted?
         val statusIpPort = IpRulesManager.hasRule(uid, destIp, destPort)
         if (statusIpPort != IpRulesManager.IpRuleStatus.NONE) {
             logd("firewall: ip-rule for $destIp:$destPort, ${statusIpPort.name}")
-            return statusIpPort // trusted or blocked or bypassed-universal
+            return statusIpPort
         }
-        // is ipv4 addr as ipv6 blocked / trusted?
         if (is4in6FilterRequired()) {
             val addr = try {
                 IPAddressString(destIp).address
@@ -454,7 +429,7 @@ object TunFirewallManager : KoinComponent {
             val statusIpPort4in6 = IpRulesManager.hasRule(uid, ip4str, destPort)
             if (statusIpPort4in6 != IpRulesManager.IpRuleStatus.NONE) {
                 logd("firewall: ip-rule for $destIp:$destPort, 4in6  ${statusIpPort4in6.name}")
-                return statusIpPort4in6 // trusted or blocked or bypassed-universal
+                return statusIpPort4in6
             }
         }
         logd("firewall: ip-rule for $destIp:$destPort, ${statusIpPort.name}")
@@ -576,20 +551,17 @@ object TunFirewallManager : KoinComponent {
 
         val curnet = underlyingNetworks
         val cap =
-            if (dest.isZero || dest.isIPv6) { // wildcard addrs(::80, ::443, etc.) are bound to ipv6
-                // if there are no network to be bound, fallback to active network
+            if (dest.isZero || dest.isIPv6) {
                 if (curnet?.ipv6Net?.isEmpty() == true) {
                     return isActiveIfaceCellular(underlyingNetworks, connectivityManager)
                 }
                 curnet?.ipv6Net?.firstOrNull()?.capabilities
             } else {
-                // if there are no network to be bound, fallback to active network
                 if (curnet?.ipv4Net?.isEmpty() == true) {
                     return isActiveIfaceCellular(underlyingNetworks, connectivityManager)
                 }
                 curnet?.ipv4Net?.firstOrNull()?.capabilities
             }
-        // if there are no network to be bound given a destination IP, fallback to active network
         if (cap == null) {
             Logger.e(LOG_TAG_VPN, "no network to be bound for $dst, use active network")
             return isActiveIfaceCellular(underlyingNetworks, connectivityManager)
@@ -611,21 +583,18 @@ object TunFirewallManager : KoinComponent {
         // TODO: check for all networks instead of just the first one
         val curnet = underlyingNetworks
         val cap =
-            if (dest.isZero || dest.isIPv6) { // wildcard addrs(::80, ::443, etc.) are bound to ipv6
-                // if there are no network to be bound, fallback to active network
+            if (dest.isZero || dest.isIPv6) {
                 if (curnet?.ipv6Net?.isEmpty() == true) {
                     return isActiveIfaceMetered(underlyingNetworks, connectivityManager)
                 }
                 curnet?.ipv6Net?.firstOrNull()?.capabilities
             } else {
-                // if there are no network to be bound, fallback to active network
                 if (curnet?.ipv4Net?.isEmpty() == true) {
                     return isActiveIfaceMetered(underlyingNetworks, connectivityManager)
                 }
                 curnet?.ipv4Net?.firstOrNull()?.capabilities
             }
 
-        // if there are no network to be bound given a destination IP, fallback to active network
         if (cap == null) {
             Logger.e(LOG_TAG_VPN, "no network to be bound for $dst, use active network")
             return isActiveIfaceMetered(underlyingNetworks, connectivityManager)
