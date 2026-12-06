@@ -423,8 +423,7 @@
                                                 android:layout_height="32dp"
                                                 android:layout_gravity="center"
                                                 android:contentDescription="@null"
-                                                android:src="@drawable/ic_home_tor"
-                                                app:tint="?attr/colorOnTertiaryContainer" />
+                                                android:src="@drawable/ic_home_tor" />
                                         </FrameLayout>
 
                                         <View
