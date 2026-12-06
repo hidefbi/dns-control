@@ -42,7 +42,6 @@ class TorRunner(private val context: Context) {
         // last bootstrap percent seen from the running tor, 0 when not running
         @Volatile var bootstrapPercent: Int = 0
 
-        // same value as bootstrapPercent, observed by the home screen
         val bootstrapState = MutableLiveData<Int>(0)
 
         fun isRunning(): Boolean = process?.isAlive == true
@@ -157,7 +156,6 @@ class TorRunner(private val context: Context) {
                         }
                     }
                 } catch (e: Exception) {
-                    // the stream closes with the process
                 }
             }
             .apply {

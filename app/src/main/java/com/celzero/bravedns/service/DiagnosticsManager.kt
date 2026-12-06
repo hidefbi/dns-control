@@ -79,10 +79,8 @@ class DiagnosticsManager(
                 return
             }
 
-            // log the size first
             logd("$TAG; additional info bundle size: ${additionalInfo.size()}")
 
-            // iterate through all keys and values
             for (key in additionalInfo.keySet()) {
                 @Suppress("DEPRECATION")
                 val value = additionalInfo.get(key)
@@ -120,8 +118,6 @@ class DiagnosticsManager(
                 logd( "$TAG; report to vpn service, let it decide on the network stall")
                 listener.maybeNetworkStall()
             }
-        } else {
-            // no-op
         }
     }
 

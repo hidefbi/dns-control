@@ -21,29 +21,6 @@ import com.celzero.bravedns.database.EventSource
 import com.celzero.bravedns.database.EventType
 import com.celzero.bravedns.database.Severity
 
-/**
- * EventLogger is a thread-safe, production-ready logging system for recording debugging events
- * throughout the application. It provides structured logging with automatic purging of old logs.
- *
- * Key features:
- * - Single-threaded execution ensures log ordering is preserved
- * - Non-blocking operations - never blocks UI or other threads
- * - Automatic purging of logs older than configurable days (default: 4 days)
- * - Structured logging with event types, severity levels, and sources
- * - Safe to call from any context: UI, services, workers, managers
- *
- * Usage example:
- * ```
- * eventLogger.log(
- *     type = EventType.VPN_START,
- *     severity = Severity.INFO,
- *     message = "VPN service started",
- *     source = EventSource.VPN,
- *     userAction = true,
- *     details = "Connection established via WireGuard"
- * )
- * ```
- */
 class EventLogger(private val eventDao: EventDao) {
     fun log(type: EventType, severity: Severity = Severity.LOW, message: String, source: EventSource, userAction: Boolean = false, details: String? = null) = Unit
     fun logLow(type: EventType, message: String, source: EventSource, userAction: Boolean = false, details: String? = null) = Unit
