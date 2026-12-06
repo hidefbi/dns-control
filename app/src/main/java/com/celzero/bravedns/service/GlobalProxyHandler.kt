@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,39 +39,17 @@ import org.koin.core.component.inject
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.milliseconds
 
-/**
- * Global proxy handler that keeps the proxies added to the tunnel healthy.
- *
- * Every proxy add to the tunnel (WireGuard from [WireguardManager],
- * and the default S5/HTTP/Orbot adds from
- * [com.celzero.bravedns.net.go.GoVpnAdapter.initResolverProxiesPcap]) is recorded
- * here with the add-time ([SystemClock.elapsedRealtime]) via [track]. A periodic
- * checker (every [INTERVAL_MS]) verifies that each tracked proxy is still present
- * in the tunnel (using [VpnController.hasProxy]) and re-adds the missing ones.
- *
- * Re-add policy:
- *  1. If the proxy was added less than [GRACE_MS] ago, wait for the next iteration.
- *  2. A proxy is re-added at most [MAX_ATTEMPTS] times, with an exponential backoff
- *     of [BACKOFF_BASE_MS] * 2^(attempt-1) between attempts (1, 2, 4, 8, 16 min).
- *
- * The handler is a process-wide singleton so that [WireguardManager] (full source
- * set) and [GoVpnAdapter] can all record adds/removals. Lifecycle
- * (start/stop) is owned by [BraveVPNService].
- */
+// process-wide, GoVpnAdapter and WireguardManager both call track and untrack
 object GlobalProxyHandler : KoinComponent {
 
     private const val TAG = "GlobalProxyHandler"
 
-    // cadence of the periodic checker
     private const val INTERVAL_MS = 2 * 60 * 1000L
 
-    // no re-add attempts within the grace period after an add
     private const val GRACE_MS = 2 * 60 * 1000L
 
-    // maximum number of re-add attempts before giving up on a proxy
     private const val MAX_ATTEMPTS = 5
 
-    // exponential backoff base (1 min): delays of 1, 2, 4, 8, 16 min
     private const val BACKOFF_BASE_MS = 60 * 1000L
 
     private val eventLogger: EventLogger by inject()
@@ -84,30 +63,17 @@ object GlobalProxyHandler : KoinComponent {
 
     @Volatile private var job: Job? = null
 
-    /**
-     * Record an add of [id] to the tunnel (or refresh an existing record). Resets the
-     * attempt budget and the grace period so that a freshly added proxy is not
-     * re-added until [GRACE_MS] has passed.
-     */
     fun track(id: String) {
         proxies[id] = ProxyEntry(SystemClock.elapsedRealtime())
         Logger.vv(LOG_TAG_PROXY, "$TAG track $id, total: ${proxies.size}")
     }
 
-    /**
-     * Remove [id] from the tracked set. Called when the proxy is explicitly removed
-     * from the tunnel (e.g. user disabled the config), so that it is never re-added.
-     */
     fun untrack(id: String) {
         proxies.remove(id)?.let {
             Logger.v(LOG_TAG_PROXY, "$TAG untrack $id, total: ${proxies.size}")
         }
     }
 
-    /**
-     * Start the periodic checker on [scope]. Idempotent; survives tunnel restarts
-     * (restarts re-track via the Go adapter's default proxy adds).
-     */
     fun start(scope: CoroutineScope) {
         if (job?.isActive == true) return
         job = scope.launch(Dispatchers.IO + CoroutineName("global-proxy-handler")) {
@@ -123,19 +89,13 @@ object GlobalProxyHandler : KoinComponent {
         Logger.i(LOG_TAG_PROXY, "$TAG started, tracking: ${proxies.size}")
     }
 
-    /** Stop the periodic checker and forget all tracked proxies. */
-    fun stop() {
+        fun stop() {
         job?.cancel()
         job = null
         proxies.clear()
         Logger.i(LOG_TAG_PROXY, "$TAG stopped")
     }
 
-    /**
-     * One pass of the checker: for each tracked proxy, verify presence in the tunnel
-     * and re-add (with grace period, attempt budget and exponential backoff) when
-     * missing. No-op when the tunnel is not running.
-     */
     suspend fun checkAndReadd() {
         if (!VpnController.hasTunnel()) return
         val now = SystemClock.elapsedRealtime()
@@ -149,10 +109,9 @@ object GlobalProxyHandler : KoinComponent {
     }
 
     private suspend fun processProxy(id: String, entry: ProxyEntry, now: Long) {
-        // (1) freshly added proxy: wait for the next iteration
+        // freshly added, leave it alone for now
         if (now - entry.addedAtElapsed < GRACE_MS) return
 
-        // healthy proxy: reset the attempt budget and carry on monitoring
         if (isProxyPresent(id)) {
             if (entry.attempts != 0) {
                 entry.attempts = 0
@@ -161,7 +120,7 @@ object GlobalProxyHandler : KoinComponent {
             return
         }
 
-        // (2) attempt budget exhausted: give up on this proxy
+        // out of attempts
         if (entry.attempts >= MAX_ATTEMPTS) {
             proxies.remove(id)
             Logger.w(LOG_TAG_PROXY, "$TAG giving up on $id after $MAX_ATTEMPTS attempts")
@@ -176,11 +135,10 @@ object GlobalProxyHandler : KoinComponent {
             return
         }
 
-        // exponential backoff between attempts: 1, 2, 4, 8, 16 min
         val backoffMs = if (entry.attempts == 0) 0L else (BACKOFF_BASE_MS shl (entry.attempts - 1))
         if (now - entry.lastAttemptAtElapsed < backoffMs) return
 
-        // the config may have been deleted/disabled meanwhile: drop instead of re-adding
+        // config may be gone by now, drop instead of re-adding
         if (!isProxyStillWanted(id)) {
             proxies.remove(id)
             Logger.i(LOG_TAG_PROXY, "$TAG proxy no longer wanted, dropped: $id")
@@ -203,7 +161,7 @@ object GlobalProxyHandler : KoinComponent {
                 val proxyId = id.substring(ID_WG_BASE.length).toIntOrNull()
                 proxyId != null && WireguardManager.getConfigById(proxyId) != null
             }
-            // S5/HTTP/Orbot have no persistent config to reconcile against
+            // S5, HTTP and Orbot have no config to check
             else -> true
         }
     }
@@ -219,8 +177,7 @@ object GlobalProxyHandler : KoinComponent {
         }
     }
 
-    /** Debug view of the tracked proxies for bug reports. */
-    fun stats(): String {
+        fun stats(): String {
         val sb = StringBuilder()
         val now = SystemClock.elapsedRealtime()
         sb.append("   Global proxy handler: ${proxies.size} tracked\n")

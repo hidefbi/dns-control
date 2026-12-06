@@ -25,48 +25,23 @@ import android.net.NetworkRequest
 import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.util.Logger.LOG_TAG_CONNECTION
 
-/**
- * A lightweight network observer that forwards raw network lifecycle events for
- * WiFi and Cellular networks to a [NetworkLifecycleObserver.Listener].
- *
- * The observer does no processing of its own: it only reports which network changed,
- * what happened to it, and over which transport (WiFi or Cellular).
- */
 class NetworkLifecycleObserver(
     private val context: Context,
     private val listener: Listener
 ) {
 
-    /**
-     * Custom callback invoked by [NetworkLifecycleObserver] whenever a tracked network
-     * lifecycle event occurs. Receives the [Network] involved and an [EventType]
-     * describing what happened.
-     */
     interface Listener {
         fun onNetworkEvent(network: Network, eventType: EventType)
     }
 
-    /**
-     * The set of network lifecycle events reported by [NetworkLifecycleObserver]. Each
-     * value corresponds to a method on [ConnectivityManager.NetworkCallback].
-     */
     enum class EventType {
-        /** A new network matching the request became available. Maps to onAvailable. */
         NETWORK_ADDED,
-
-        /** The network is no longer available. Maps to onLost. */
         NETWORK_LOST,
-
-        /** The network's capabilities changed. Maps to onCapabilitiesChanged. */
         CAPABILITY_CHANGE,
-
-        /** The network's link properties changed. Maps to onLinkPropertiesChanged. */
         LINK_PROPERTY_CHANGE
     }
 
-    // Transport types are used to filter network requests. Only transport types are required here
-    // (no NET_CAPABILITY_INTERNET) so the observer acts purely on network type. Two requests
-    // are used because transport types within one NetworkRequest are ANDed.
+    // transports inside one NetworkRequest are ANDed, so wifi and cellular need separate requests
     private val wifiNetworkRequest: NetworkRequest =
         NetworkRequest.Builder()
             .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -87,10 +62,6 @@ class NetworkLifecycleObserver(
     @Volatile
     private var stopped: Boolean = false
 
-    /**
-     * Creates a callback for one transport. The transport label is known from the
-     * request the callback is registered with, so no capability lookup is needed.
-     */
     private fun createCallback(transport: String): ConnectivityManager.NetworkCallback {
         Logger.d(LOG_TAG_CONNECTION, "$TAG; createCallback($transport)")
         return object : ConnectivityManager.NetworkCallback() {
@@ -112,9 +83,7 @@ class NetworkLifecycleObserver(
         }
     }
 
-    /** Forwards a callback event to the listener. Drops the event once [stopped]. */
     private fun dispatch(network: Network, eventType: EventType, transport: String) {
-        // Drop callbacks delivered after stop()
         if (stopped) return
         Logger.d(
             LOG_TAG_CONNECTION,
@@ -123,14 +92,6 @@ class NetworkLifecycleObserver(
         listener.onNetworkEvent(network, eventType)
     }
 
-    /**
-     * Registers the network callbacks
-     *
-     * @return true if the Cellular callback registered successfully (WiFi is
-     *         best-effort and may fail), or the observer was already active;
-     *         false if the connectivity manager is unavailable or the Cellular
-     *         registration threw (any successful WiFi callback is rolled back).
-     */
     fun start(): Boolean {
         if (wifiCallback != null || cellularCallback != null) {
             Logger.d(LOG_TAG_CONNECTION, "$TAG; already started, ignoring start()")
@@ -144,13 +105,9 @@ class NetworkLifecycleObserver(
             Logger.w(LOG_TAG_CONNECTION, "$TAG; ConnectivityManager unavailable")
             return false
         }
-        // (Re)enable forwarding before any callback is registered, so that the new
-        // callbacks are not dropped by the stopped-guard in dispatch().
+        // enable forwarding before registering, or the new callbacks get dropped
         stopped = false
-        // WiFi and Cellular are independent transports, so each registration is
-        // attempted independently: a failing WiFi registration no longer prevents
-        // cellular-only observation. The atomic rollback contract is preserved for
-        // the case where WiFi succeeded but Cellular then fails.
+        // wifi failing should not block cellular, but undo wifi if cellular fails
         val wifiCb = createCallback(TRANSPORT_WIFI)
         var wifiRegistered = false
         try {
@@ -162,7 +119,6 @@ class NetworkLifecycleObserver(
             Logger.w(LOG_TAG_CONNECTION, "$TAG; err registering wifi callback", e)
         }
 
-        // Cellular registration is attempted regardless of the WiFi outcome.
         val cellCb = createCallback(TRANSPORT_CELLULAR)
         try {
             manager.registerNetworkCallback(cellularNetworkRequest, cellCb)
@@ -170,8 +126,7 @@ class NetworkLifecycleObserver(
             Logger.i(LOG_TAG_CONNECTION, "$TAG; cellular callback registered")
         } catch (e: Exception) {
             if (wifiRegistered) {
-                // Roll back the WiFi callback so start() stays atomic when Cellular
-                // fails alongside a successful WiFi registration.
+                // keep start() atomic
                 Logger.w(LOG_TAG_CONNECTION, "$TAG; err registering cellular callback, rolling back wifi", e)
                 wifiCallback = null
                 try {
@@ -189,14 +144,8 @@ class NetworkLifecycleObserver(
         return true
     }
 
-    /**
-     * Unregisters the network callbacks if any are active and sets the [stopped] guard
-     * so that any callback delivered after this returns (the framework does not
-     * synchronously cancel in-flight callbacks) is dropped in [dispatch].
-     */
     fun stop() {
-        // Set the guard first: any callback dispatched after this point (including
-        // those already queued on the binder thread) is dropped in dispatch().
+        // framework may still deliver queued callbacks after unregister, the guard drops them
         stopped = true
         val manager = connectivityManager
         val cbs = listOfNotNull(wifiCallback, cellularCallback)
@@ -214,9 +163,7 @@ class NetworkLifecycleObserver(
                 Logger.w(LOG_TAG_CONNECTION, "$TAG; err unregistering callback", e)
             }
         }
-        // Intentionally NOT clearing connectivityManager: it is an app-wide singleton
-        // obtained from applicationContext, so holding it is not a leak, and reusing it
-        // avoids a getSystemService lookup on re-start.
+        // not clearing connectivityManager on purpose, it's an app-wide singleton
     }
 
     companion object {
