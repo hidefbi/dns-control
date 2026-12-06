@@ -294,17 +294,8 @@ object FirewallManager : KoinComponent {
 
         var appInfos: Multimap<Int, AppInfo> = HashMultimap.create()
 
-        // ConcurrentHashMap-backed key set:
-        // - reads (contains) are lock-free volatile reads -> safe on the VPN packet path
-        //   (TunFirewallManager.isAppForeground runs on the Go bridge dispatchers).
-        // - writes (add/clear) are thread-safe, non-blocking and work from both coroutine
-        //   (trackForegroundApp on Dispatchers.IO) and binder (accessibility service) contexts.
-        // - @Volatile is unnecessary: the reference is never reassigned and CHM provides
-        //   its own visibility guarantees for the contents.
-        // A Mutex is the right tool only when both sides are suspendable. Here, one side is a raw
-        // callback thread (accessibility binder) and the other is a non-suspend packet-path
-        // function — a lock-free concurrent collection is the only fit that is both thread-safe
-        // and non-blocking.
+        // lock-free on purpose: read on the packet path, written from coroutines and the accessibility binder
+        // CHM gives the thread safety here, a Mutex won't work since one side is a plain callback thread
         val foregroundUids: MutableSet<Int> = ConcurrentHashMap.newKeySet()
 
         var appInfosLiveData: MutableLiveData<Collection<AppInfo>> = MutableLiveData()
@@ -322,11 +313,7 @@ object FirewallManager : KoinComponent {
         Thread(r, "fw-temp-allow-db").apply { isDaemon = true }
     }
 
-    /**
-     * Cache(uid -> expiryEpochMs).
-     * Note: Guava's variable-expiry API isn't available here; we use a fixed max TTL and treat
-     * the stored value as the real expiry.
-     */
+    // guava's variable expiry isn't available, so the cache uses a fixed ttl and the stored value is the real expiry
     private val tempAllowCache: Cache<Int, Long> = CacheBuilder.newBuilder()
         .maximumSize(10_000)
         // Hard upper bound; real expiry is based on stored expiryEpochMs.
@@ -356,10 +343,8 @@ object FirewallManager : KoinComponent {
 
     private var appContext: Context? = null
 
-    /** Called from Application / Service once to enable WorkManager scheduling. */
     fun initTempAllowScheduler(context: Context) {
         appContext = context.applicationContext
-        // best-effort: ensure any pending expiry work is scheduled based on DB state
         TempAllowExpiryWorker.scheduleNext(context.applicationContext)
     }
 
@@ -398,12 +383,10 @@ object FirewallManager : KoinComponent {
             tempAllowCache.put(ai.uid, expiry)
         }
 
-        // schedule/cancel based on presence
         if (hasAny) scheduleTempAllowExpiryIfPossible() else cancelTempAllowExpiryIfPossible()
     }
 
     suspend fun isUidFirewalled(uid: Int): Boolean {
-        // see if the UID is firewalled in both metered and unmetered
         return connectionStatus(uid) == ConnectionStatus.BOTH
     }
 
@@ -415,12 +398,10 @@ object FirewallManager : KoinComponent {
 
     suspend fun getAllApps(): Set<AppInfoTuple> {
         mutex.withLock {
-            // return all tracked apps
             return appInfos.values().map { AppInfoTuple(it.uid, it.packageName) }.toSet()
         }
     }
 
-    // snapshot of the full AppInfo collection (uid+packageName -> AppInfo)
     suspend fun getAppInfoSnapshot(): Map<Pair<Int, String>, AppInfo> {
         return snapshotAppInfos().associateBy { Pair(it.uid, it.packageName) }
     }
@@ -436,7 +417,6 @@ object FirewallManager : KoinComponent {
                 }
             }
         }
-        // Delete the uninstalled apps from database
         db.deletePackage(uid, packageName)
     }
 
@@ -543,16 +523,13 @@ object FirewallManager : KoinComponent {
         val appInfos = getAppInfos()
         val packageManager = context.packageManager
 
-        // separate apps with and without VPN permission
         val appsWithVpnPermission = mutableListOf<String>()
         val appsWithoutVpnPermission = mutableListOf<String>()
 
         appInfos.forEach { appInfo ->
-            // skip the app itself
             if (appInfo.packageName == RETHINK_PACKAGE) {
                 return@forEach
             }
-            // skip apps which do not have internet permission
             if (!appInfo.hasInternetPermission(packageManager)) {
                 return@forEach
             }
@@ -570,7 +547,6 @@ object FirewallManager : KoinComponent {
             }
         }
 
-        // sort each group alphabetically and combine with the list of apps
         return appsWithVpnPermission.sortedBy { it.lowercase() } +
                appsWithoutVpnPermission.sortedBy { it.lowercase() }
     }
@@ -858,7 +834,6 @@ object FirewallManager : KoinComponent {
         }
         tempAllowCache.invalidate(uid)
 
-        // schedule/cancel based on remaining entries (DB is source of truth)
         scheduleTempAllowExpiryIfPossible()
 
         Logger.i(LOG_TAG_FIREWALL, "Temporary allow reverted for uid: $uid")
@@ -872,7 +847,6 @@ object FirewallManager : KoinComponent {
             return now < cachedExpiry
         }
 
-        // Cache miss: consult DB (source of truth) and warm cache if still valid.
         val ai = try {
             db.getAppInfoByUid(uid)
         } catch (_: Exception) {
@@ -884,7 +858,6 @@ object FirewallManager : KoinComponent {
             return true
         }
 
-        // If DB says expired/disabled, ensure cache doesn't keep it.
         tempAllowCache.invalidate(uid)
         return false
     }
@@ -912,7 +885,6 @@ object FirewallManager : KoinComponent {
         }
     }
 
-    // labels for spinner / toggle ui
     fun getLabel(context: Context): Array<String> {
         return context.resources.getStringArray(R.array.firewall_rules)
     }
@@ -998,7 +970,6 @@ object FirewallManager : KoinComponent {
     }
 
     suspend fun stats(): String {
-        // add count of apps in each firewall status
         val statusCount = HashMap<FirewallStatus, Int>()
         // snapshot under lock to avoid iterator faults from concurrent writes
         mutex.withLock { appInfos.values().toList() }.forEach {
