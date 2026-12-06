@@ -1,5 +1,6 @@
 /*
  * Copyright 2020 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,11 +20,8 @@ class VpnState(requested: Boolean, on: Boolean, connectionState: BraveVPNService
 
     var activationRequested = false
 
-    // Whether the VPN is running.  When this is true a key icon is showing in the status bar.
     var on = false
 
-    // Whether we have a connection to a DOH server, and if so, whether the connection is ready or
-    // has recently been failing.
     var connectionState: BraveVPNService.State? = null
 
     init {

@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,17 +28,14 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
-// should this be replaced with developer.android.com/reference/android/os/CountDownTimer?
 object PauseTimer {
 
-    // default duration for pause state: 15mins
     val DEFAULT_PAUSE_TIME_MS = TimeUnit.MINUTES.toMillis(15)
 
     private val countdownMs: AtomicLong = AtomicLong(DEFAULT_PAUSE_TIME_MS)
     private val pauseCountDownTimer: MutableLiveData<Long> = MutableLiveData()
     private const val COUNT_DOWN_INTERVAL = 1000L
 
-    // increment/decrement value to pause vpn
     val PAUSE_VPN_EXTRA_MILLIS = TimeUnit.MINUTES.toMillis(1)
 
     fun start(durationMs: Long) {

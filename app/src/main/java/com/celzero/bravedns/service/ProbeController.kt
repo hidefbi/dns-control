@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +25,6 @@ class ProbeController(val networkHandle: Long, val nw: Network?): Controller {
 
     override fun bind4(who: String?, addrport: String?, fd: Long) {
         if (networkHandle == -1L || nw == null) {
-            // no need to bind, just protect the fd
             VpnController.protectFdForConnectivityChecks(fd)
             Logger.i(LOG_TAG_CONNECTION, "bind4: no networkHandle or nw, fd: $fd, addr: $addrport")
             return
@@ -35,7 +35,6 @@ class ProbeController(val networkHandle: Long, val nw: Network?): Controller {
 
     override fun bind6(who: String?, addrport: String?, fd: Long) {
         if (networkHandle == -1L || nw == null) {
-            // no need to bind, just protect the fd
             VpnController.protectFdForConnectivityChecks(fd)
             Logger.i(LOG_TAG_CONNECTION, "bind6: no networkHandle or nw, fd: $fd, addr: $addrport")
             return
