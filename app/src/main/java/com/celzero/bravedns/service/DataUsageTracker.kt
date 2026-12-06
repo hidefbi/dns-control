@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,13 +19,7 @@ package com.celzero.bravedns.service
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
-/**
- * In-memory per-app data usage accumulator.
- *
- * Traffic is added when a socket closes (see [TunFlowManager]) and drained periodically by
- * the data usage worker, which persists the totals to the app-info table. Nothing about
- * individual connections is retained here, only byte counters keyed by app uid.
- */
+// only byte counters per uid, no connection data is kept here
 object DataUsageTracker {
 
     private class Counters {
@@ -41,7 +36,6 @@ object DataUsageTracker {
         if (download > 0L) c.download.addAndGet(download)
     }
 
-    /** Returns the bytes accumulated since the last drain, and resets those counters. */
     fun drain(): Map<Int, Pair<Long, Long>> {
         val out = HashMap<Int, Pair<Long, Long>>()
         for ((uid, c) in usage) {

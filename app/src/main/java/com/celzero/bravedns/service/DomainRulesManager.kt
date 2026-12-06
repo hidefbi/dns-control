@@ -520,21 +520,7 @@ object DomainRulesManager : KoinComponent {
         return wcRegex.matcher(url).matches()
     }
 
-    /**
-     * Extracts and validates the host from various input formats
-     * Handles wildcards, URLs with schemas, and plain domains
-     *
-     * @param input The domain input string (e.g., "*.example.com", "https://example.com", "example.com")
-     * @return The extracted host string, or null if invalid
-     *
-     * Supported formats:
-     * - Wildcard domains: *.example.com, *.eu
-     * - URLs with schema: https://www.example.com → example.com
-     * - Plain domains: example.com
-     *
-     * Invalid formats:
-     * - Wildcards with schema: https:// *.example.com
-     */
+    // wildcard without a scheme, URLs and plain domains are fine; wildcard with a scheme is not
     fun extractHost(input: String): String? {
         val trimmedInput = input.trim()
 

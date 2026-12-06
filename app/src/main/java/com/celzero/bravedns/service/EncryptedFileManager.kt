@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,37 +35,17 @@ import java.security.GeneralSecurityException
 import javax.crypto.AEADBadTagException
 import androidx.core.content.edit
 
-/**
- * Critical encryption exceptions that indicate unrecoverable keystore failures.
- * These must be logged to event logs and handled at the call site.
- */
+// unrecoverable keystore failures, callers must log these to event logs
 sealed class EncryptionException(message: String, cause: Throwable? = null) : Exception(message, cause) {
-    /**
-     * The encryption key was permanently invalidated (device lock screen removed, etc.)
-     * Old encrypted data is unreadable. Requires re-encryption with new key.
-     */
+    // old data is unreadable after this, needs re-encryption
     class KeyInvalidated(cause: Throwable) : EncryptionException("Encryption key permanently invalidated", cause)
 
-    /**
-     * Authentication required but not provided (biometric/PIN)
-     * This is usually a device policy issue.
-     */
     class AuthRequired(cause: Throwable) : EncryptionException("User authentication required", cause)
 
-    /**
-     * Decryption failed - data is corrupted or encrypted with different key
-     * This typically means key changed or data corrupted.
-     */
     class DecryptionFailed(cause: Throwable) : EncryptionException("Decryption failed - data corrupted or key mismatch", cause)
 
-    /**
-     * General keystore/crypto failure
-     */
     class KeystoreError(cause: Throwable) : EncryptionException("Keystore operation failed", cause)
 
-    /**
-     * File I/O error during encryption/decryption
-     */
     class IOError(cause: Throwable) : EncryptionException("I/O error during encryption operation", cause)
 }
 
@@ -84,11 +65,8 @@ object EncryptedFileManager : KoinComponent {
     // Inject EventLogger for critical failure logging
     private val eventLogger by inject<EventLogger>()
 
-    /**
-     * Maps raw exceptions to typed EncryptionException with event logging
-     */
     private fun handleCriticalException(e: Exception, operation: String, file: String): EncryptionException {
-        // Missing files are not crypto failures; return an I/O classification without spamming critical events.
+        // a missing file is not a crypto failure, skip the critical event
         if (e is FileNotFoundException) {
             val ex = EncryptionException.IOError(e)
             Logger.w(LOG_TAG, "$operation missing file: $file; ${e.message}")
