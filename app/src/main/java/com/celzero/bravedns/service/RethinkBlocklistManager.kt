@@ -249,13 +249,7 @@ object RethinkBlocklistManager : KoinComponent {
     private fun convertCsvToList(csv: String?): Set<Int> {
         if (csv.isNullOrBlank()) return setOf()
 
-        // Earlier, an empty/blank string was split into [""] which then mapped to 0
-        // via `toIntOrNull() ?: 0`, producing a phantom tag with value 0. That 0
-        // never matches any row in the file-tag tables, so the subsequent
-        // `getSelectedFileTags*()` reads returned an empty set and clobbered the
-        // in-memory selection. Filter blank tokens and drop unparseable ones
-        // instead of substituting 0. See issue: Advanced Mode (Remote DNS) loses
-        // the blocklist selection.
+        // blank tokens must be dropped, not mapped to 0, or the file tag selection gets wiped
         return csv.split(",")
             .asSequence()
             .map { it.trim() }

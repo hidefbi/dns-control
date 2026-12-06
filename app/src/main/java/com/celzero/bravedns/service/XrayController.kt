@@ -32,15 +32,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-/**
- * Runs xray-core together with the VPN.
- *
- * The switch decides whether xray is used. While the VPN is on, switching xray on starts it and
- * points the SOCKS5 slot at it; switching it off stops it. xray takes over the custom SOCKS5 slot
- * only for as long as it runs: the slot's previous contents and the proxy selection are saved
- * first, and handed back when xray stops, including after a crash (the snapshot is persisted).
- * The tunnel is brought up only after xray is listening, and xray and WireGuard cannot run together.
- */
+// xray takes the SOCKS5 slot only while it runs and hands the old one back after, crash included
+// xray and WireGuard can't run together
 class XrayController(
     private val context: Context,
     private val appConfig: AppConfig,
@@ -48,7 +41,6 @@ class XrayController(
 ) {
 
     companion object {
-        /** Name of the SOCKS5 row that xray uses while it runs. */
         const val PROXY_NAME = "XRAY"
 
         // restarts allowed within one window before xray is left down (fail closed)
@@ -73,11 +65,7 @@ class XrayController(
         runner.onUnexpectedExit = { code -> onXrayExited(code) }
     }
 
-    /**
-     * Called before the tunnel carries traffic. Does nothing when the switch is off, apart from
-     * handing back a slot that xray left behind. A failure means the VPN must not start, so
-     * traffic does not silently go direct.
-     */
+    // a failure here must stop the vpn, or traffic silently goes direct
     suspend fun startForVpn(): Result<Unit> =
         lock.withLock {
             withContext(Dispatchers.IO) {
@@ -97,10 +85,6 @@ class XrayController(
             }
         }
 
-    /**
-     * Called when the user flips the switch. While the VPN is on, enabling starts xray right away
-     * and disabling stops it. While the VPN is off, the flag is only saved for the next VPN start.
-     */
     suspend fun setEnabled(enabled: Boolean, vpnOn: Boolean): Result<Unit> =
         lock.withLock {
             withContext(Dispatchers.IO) {
@@ -121,14 +105,10 @@ class XrayController(
             }
         }
 
-    /**
-     * Stops xray and hands the SOCKS5 slot back. Called while the VPN service is being destroyed:
-     * the process is stopped right away, the slot is restored on the controller's own scope.
-     */
+    // called while the service is being destroyed, the slot is restored on the controller's scope
     fun stopNow() {
-        // xray runs only while the vpn runs: the switch is turned off with the vpn, so a later
-        // wireguard start is not blocked by a leftover xray switch. set before the stop so that
-        // no start can see xray on while the slot is being handed back
+        // xray runs only with the vpn, so a leftover switch can't block a later wireguard start
+        // set before the stop, so no start sees xray on while the slot is handed back
         persistentState.xrayEnabled = false
         runner.stop()
         scope.launch {
@@ -138,10 +118,7 @@ class XrayController(
         }
     }
 
-    /**
-     * xray exited on its own while it was switched on. The slot still points at it, so traffic
-     * fails rather than going direct. xray is restarted a few times; after that it stays down.
-     */
+    // the slot still points at xray, so traffic fails instead of going direct
     private fun onXrayExited(code: Int) {
         scope.launch {
             lock.withLock {
@@ -157,7 +134,6 @@ class XrayController(
         }
     }
 
-    /** Resource id of the reason xray cannot run now, or null when it can. */
     fun conflict(): Int? {
         if (persistentState.routeRethinkInRethink) return R.string.xray_rethink_on
         if (appConfig.isWireGuardEnabled()) return R.string.xray_wg_conflict
@@ -216,11 +192,6 @@ class XrayController(
         }
     }
 
-    /**
-     * Points the SOCKS5 slot at xray. The first time, the slot's previous contents and the proxy
-     * selection are saved, so they can be handed back. A slot that is already pointing at xray is
-     * left alone, so a VPN restart does not change the proxy again.
-     */
     private suspend fun takeSlot() {
         if (persistentState.xrayProxySnapshot.isBlank()) {
             saveSnapshot()
