@@ -210,8 +210,6 @@ object TunFlowManager : KoinComponent {
             cm.blockedByRule = proxyRule.ifEmpty { FirewallRuleset.RULE18.id }
             logd("onSocketClosed-flow/postflow: $s, pid: ${s.pid.isNullOrEmpty()}, cm: $cm")
             DataUsageTracker.add(cm.uid, s.tx, s.rx)
-            // the conn-id was added to the active/closable sets in flow(); remove them now
-            // before returning.
             removeTrackedCid(ctx.scope, cm.connId, cm.uid)
             return // no need to proceed further as no need to update the summary
         }
@@ -223,8 +221,7 @@ object TunFlowManager : KoinComponent {
             return
         }
 
-        // note the last time when there is a connection update with download traffic
-        // useful to detect data stalls
+        // last rx time, used to detect data stalls
         if (s.rx > 0) {
             lastRxTrafficTime = elapsedRealtime()
         }
@@ -304,7 +301,6 @@ object TunFlowManager : KoinComponent {
         val rinr = persistentState.routeRethinkInRethink
 
         val ips = realIps?.split(",") ?: emptyList()
-        // take the first non-unspecified ip as the real destination ip
         val fip = ips.firstOrNull { !isUnspecifiedIp(it.trim()) }?.trim()
         // use realIps; as of now, netstack uses the first ip
         // TODO: apply firewall rules on all real ips
@@ -346,7 +342,6 @@ object TunFlowManager : KoinComponent {
             }
         }
 
-        // if `d` is blocked, then at least one of the real ips is unspecified
         val anyRealIpBlocked = !ips.none { isUnspecifiedIp(it.trim()) }
         val connType =
             if (isConnectionMetered(ctx, realDestIp)) {
@@ -406,14 +401,10 @@ object TunFlowManager : KoinComponent {
                     // is not known. override uid with INVALID_UID to force a preflow() call
                     // on Android P and above, the uid for private dns is also DNS.uid (AID_DNS)
                     // which we should not override and let it out as it is
-                    // if (uid == AndroidUidConfig.DNS.uid) { uid = INVALID_UID }
-                    // the above check is disabled in v055y
                     Backend.Base
                     // do not add the trackedCids for dns entries as there will not be any
                     // onSocketClosed event for dns entries
                 } else {
-                    // add to trackedCids, so that the connection can be removed from the list when the
-                    // connection is closed (onSocketClosed), use: ui to show the active connections
                     val key = CidKey(cm.connId, uid)
                     activeCidsMutex.withLock {
                         activeCids.add(key)
@@ -429,9 +420,6 @@ object TunFlowManager : KoinComponent {
         }
 
         if (trapVpnDns) {
-            // see the comment above for the reasoning #trapVpnDns
-            // if (uid == AndroidUidConfig.DNS.uid) { uid = INVALID_UID }
-            // the above check is disabled in v055y
             // android R+, uid will be there for dns request as well
             logd("flow: dns-request, returning ${Backend.Base}, $uid, $connId, $domains")
             return persistAndConstructFlowResponse(ctx, null, Backend.Base, connId, uid)
@@ -526,8 +514,6 @@ object TunFlowManager : KoinComponent {
             return persistAndConstructFlowResponse(ctx, cm, Backend.Block, connId, uid)
         }
 
-        // add to trackedCids, so that the connection can be removed from the list when the
-        // connection is closed (onSocketClosed), use: ui to show the active connections
         val key = CidKey(cm.connId, uid)
         activeCidsMutex.withLock {
             activeCids.add(key)
@@ -565,7 +551,6 @@ object TunFlowManager : KoinComponent {
     }
 
     suspend fun hasCid(ctx: FlowContext, connId: String, uid: Int): Boolean {
-        // get app id from uid
         val uid0 = FirewallManager.appId(uid, ctx.isPrimaryUser)
         val key = CidKey(connId, uid0)
         activeCidsMutex.withLock {
@@ -575,22 +560,8 @@ object TunFlowManager : KoinComponent {
 
     fun getLastRxTrafficTime(): Long = lastRxTrafficTime
 
-    /**
-     * Resets all connection-tracking state owned by this singleton.
-     *
-     * TunFlowManager is a process-wide object, so its mutable state would
-     * otherwise survive a VPN stop->start cycle: stale conn-ids would linger
-     * in activeCids/activeClosableCids (showing phantom "active connections"
-     * in the UI and skewing hasCid), and a stale lastRxTrafficTime would
-     * immediately trip the maybeNetworkStall() 30s data-stall check on the
-     * next session. Must be called from BraveVPNService teardown so every VPN
-     * session begins from a clean slate.
-     *
-     * Safe to call from the main thread: the sets and cache are concurrent, and
-     * by teardown time the Go adapter is already closed so no new flow callbacks
-     * can repopulate them. invalidateAll() fires the removal listener with
-     * RemovalCause.EXPLICIT, which handleExpiredConnMetaData ignores.
-     */
+    // process-wide, so the state has to be cleared on every vpn stop/start or stale conn-ids linger
+    // called from BraveVPNService teardown
     fun clear() {
         activeCids.clear()
         activeClosableCids.clear()
@@ -600,7 +571,6 @@ object TunFlowManager : KoinComponent {
         Logger.i(LOG_TAG_VPN, "$TAG cleared connection-tracking state")
     }
 
-    // this method is called when the device is locked, so no need to check for device lock here
     fun closeTrackedConnsOnDeviceLock(ctx: FlowContext) {
         io(ctx.scope, "devLockCloseConns") {
             val cidsToClose: List<String> = activeClosableCidsMutex.withLock {
@@ -622,14 +592,7 @@ object TunFlowManager : KoinComponent {
         return cm
     }
 
-    /**
-     * Removes a conn-id from the "active connections" tracking sets once the
-     * underlying socket is closed (handlePostflow / onSocketClosed). This must
-     * run for every close path, including the multi-proxy branch where the
-     * summary metadata was cached in trackedConnMetaData; otherwise the conn-id
-     * leaks and shows up as a permanently "active" connection in the UI (and
-     * keeps skewing hasCid / closeTrackedConnsOnDeviceLock).
-     */
+    // must run on every close path, including the multi-proxy branch, or the conn-id stays active forever
     private fun removeTrackedCid(scope: CoroutineScope, connId: String, uid: Int) {
         io(scope, "activeCids") {
             activeCidsMutex.withLock {
@@ -641,10 +604,6 @@ object TunFlowManager : KoinComponent {
         }
     }
 
-    /**
-     *  invoked when the cached connection metadata expires
-     *  remove the connection metadata from trackedConnMetaData when the cached entry expires.
-     */
     fun handleExpiredConnMetaData(notification: RemovalNotification<String, ConnTrackerMetaData>) {
         // handle only the expired connMetaData
         if (notification.cause != RemovalCause.EXPIRED) return
@@ -665,28 +624,13 @@ object TunFlowManager : KoinComponent {
         Logger.d(LOG_TAG_VPN, "expired connMetaData, close conns: $cm")
     }
 
-    /**
-     * Parses an endpoint string into a host (IP address or hostname) and port.
-     *
-     * Supports the following endpoint formats:
-     * - Bracketed IPv6 with port: `[2001:db8::1]:443`
-     * - Unbracketed IPv6 with port: `2001:db8::1:443`
-     * - IPv4 with port: `10.0.0.1:53`
-     * - Hostname with port: `example.com:443`
-     * - Plain IPv4, IPv6, or hostname without a port.
-     *
-     * For unbracketed IPv6 addresses, the last segment is treated as the port only
-     * if it is numeric and the preceding portion resembles an IPv6 address.
-     *
-     * Returns an empty host and `0` for null or blank input. If no valid port is
-     * present, the returned port is `0`.
-     */
+    // empty host and 0 for null or blank input
+    // unbracketed ipv6 takes the last part as a port only when it is numeric
     private fun parseIpAndPort(endpoint: String?): Pair<String, Int> {
         if (endpoint.isNullOrBlank()) return "" to 0
 
         val trimmed = endpoint.trim()
 
-        // handle bracketed IPv6: [2001:db8::1]:443
         if (trimmed.startsWith("[") && trimmed.contains("]")) {
             val endBracket = trimmed.indexOf(']')
             val ipPart = trimmed.substring(1, endBracket)
@@ -695,9 +639,7 @@ object TunFlowManager : KoinComponent {
             return ipPart to port
         }
 
-        // handle unbracketed IPv6 with port, e.g. 2001:db8::1:443
-        // we assume the last colon separates port, but IPv6 can contain many colons.
-        // so, only treat the last part as port if it's numeric.
+        // only a numeric last part is a port, ipv6 has many colons
         val lastColonIndex = trimmed.lastIndexOf(':')
         if (lastColonIndex > 0) {
             val potentialPort = trimmed.substring(lastColonIndex + 1)
@@ -711,13 +653,11 @@ object TunFlowManager : KoinComponent {
             }
         }
 
-        // handle IPv4 or hostname with port, e.g. 10.0.0.1:53
         val parts = trimmed.split(":")
         if (parts.size == 2 && parts[1].toIntOrNull() != null) {
             return parts[0] to (parts[1].toIntOrNull() ?: 0)
         }
 
-        // use hostName parser for complex cases
         return try {
             val host = HostName(trimmed)
             val ip = host.asAddress()?.toString() ?: trimmed
@@ -909,7 +849,6 @@ object TunFlowManager : KoinComponent {
         return
     }
 
-    /** Checks if incoming connection is blocked by any user-set firewall rule */
     private suspend fun evaluateFirewall(
         ctx: FlowContext,
         connInfo: ConnTrackerMetaData,
@@ -995,7 +934,6 @@ object TunFlowManager : KoinComponent {
             } else {
                 cm.proxyDetails = proxyIds // contains only one proxy id
 
-                // set proxied rule if the proxy is ipn
                 if (proxyIds.isNotEmpty() && isNonLocalProxy(proxyIds)) {
                     cm.blockedByRule = FirewallRuleset.RULE12.id
                 }
@@ -1008,7 +946,6 @@ object TunFlowManager : KoinComponent {
 
         mark.pidcsv = proxyIds
         mark.cid = connId
-        // no need to handle rethink
         mark.uid = uid.toString()
         if (cm == null) {
             Logger.i(
@@ -1040,12 +977,8 @@ object TunFlowManager : KoinComponent {
         rinr: Boolean,
         forUpstreamAnswer: Boolean = false
     ): Mark {
-        // treat system dns ips as special (if the call was from flow()), as system dns will
-        // not work when forwarded to a proxy so use only exit if the below condition is satisfied.
-        // All the firewall checks can happen and the rules can be applied, but while selecting the
-        // proxy the system dns ips should be treated specially based on the src uid.
-        // see #isSystemDnsIpFromExpectedUid()
-        // this condition doesn't applicable for upstreamAnswer()
+        // system dns ips are special only when the call came from flow(), a proxy would break them
+        // see #isSystemDnsIpFromExpectedUid(), upstreamAnswer() skips this condition
         val treatAsSplIp = isSystemDnsIpFromExpectedUid(ctx, connTracker.uid, connTracker.destIP)
         if (treatAsSplIp && !forUpstreamAnswer) {
             logd("flow/upstream: sys-dns ip with uid: ${connTracker.uid}, return Exit")
@@ -1074,7 +1007,6 @@ object TunFlowManager : KoinComponent {
         val usesMobileNw = ctx.isIfaceCellular(connTracker.destIP)
 
         if (connTracker.uid == rethinkUid && !rinr) {
-            // baseOrAutoOrExit is expected to be Auto/Exit
             logd("flow/upstream: $baseOrAutoOrExit (must be exit or auto) for rethink, $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
             return persistAndConstructFlowResponse(ctx, connTracker, baseOrAutoOrExit, connId, uid, forUpstreamAnswer)
         }
@@ -1100,12 +1032,6 @@ object TunFlowManager : KoinComponent {
         val defProxy = if (isGlobalLockdown) "" else baseOrAutoOrExit
         val wgs = WireguardManager.getAllPossibleConfigIdsForApp(uid, connTracker.destIP, connTracker.destPort, connTracker.query.orEmpty(), usesMobileNw, defProxy)
         if (wgs.isNotEmpty() && wgs.first() != baseOrAutoOrExit) {
-            // canRoute may fail for all configs.
-            // if that happens:
-            //   - traffic is sent to baseOrExit if available,
-            //   - in lockdown mode, traffic is blocked if not active, apply rule#17
-            // the above comment is not true now as the checks for canRoute is happening in
-            // go, see if this is needed for the global proxy lockdown else remove the below check
             // wg manager returns Backend.Block when an app-specific lockdown config exists
             // but is not usable on the current network; such traffic must be blocked
             // (rule#17) and not returned as a normal proxy list
@@ -1155,7 +1081,6 @@ object TunFlowManager : KoinComponent {
             Logger.vv(LOG_TAG_VPN, "flow/upstream: rcvd proxy details for $packageName $$connId, $uid, ${connTracker.query}, ${connTracker.destIP}, pids: $activeIds")
             if (!activeIds.contains(ProxyManager.ID_ORBOT_BASE)) {
                 Logger.e(LOG_TAG_VPN, "flow/upstream: orbot proxy is enabled but app is not included $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
-                // pass-through
             } else {
                 val pids = ProxyManager.ID_ORBOT_BASE
                 logd("flow/upstream: orbot proxy for $uid, $connId, ${connTracker.query}, ${connTracker.destIP}, returning $pids")
