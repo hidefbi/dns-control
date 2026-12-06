@@ -75,10 +75,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         const val USE_MAX_MTU = "use_max_mtu"
         const val SET_VPN_BUILDER_TO_METERED = "set_vpn_builder_to_metered"
 
-        // SE Proxy for Anti-Censorship
         const val AUTO_PROXY_ENABLED = "auto_proxy_enabled"
 
-        // Custom LAN IP settings for VPN tunnel
         const val CUSTOM_LAN_MODE_IPS_CHANGED = "custom_lan_mode_ip_changed"
 
 
@@ -116,7 +114,6 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     var torBridgeEnabled by booleanPref("tor_bridge_enabled").withDefault<Boolean>(false)
     var torBridgeLines by stringPref("tor_bridge_lines").withDefault<String>("")
 
-    // One among AppConfig.BraveMode enum; 2's default, which is BraveMode.DNS_FIREWAL
     var braveMode by intPref("brave_mode").withDefault<Int>(AppConfig.BraveMode.DNS_FIREWALL.mode)
 
     // the last-set app version; useful to detect an update where the current
@@ -124,12 +121,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // can be triggered accordingly, if any,
     var appVersion by intPref("app_version").withDefault<Int>(0)
 
-    // total blocklists set by the user for RethinkDNS+ (server-side dns blocking)
-
-    // total blocklists set by the user (on-device dns blocking)
     var numberOfLocalBlocklists by intPref("local_block_list_count").withDefault<Int>(0)
 
-    // whether all udp connection except dns must be dropped
     private var _udpBlocked by
         booleanPref("block_udp_traffic_other_than_dns").withDefault<Boolean>(false)
 
@@ -138,11 +131,9 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         stringPref("local_block_list_stamp")
             .withDefault<String>("")
 
-    // whether to drop packets when the source app originating the reqs couldn't be determined
     private var _blockUnknownConnections by
         booleanPref("block_unknown_connections").withDefault<Boolean>(false)
 
-    // whether user has enable on-device blocklists
     var blocklistEnabled by
         booleanPref("enable_local_list").withDefault<Boolean>(false)
 
@@ -150,10 +141,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // the version (which is a unix timestamp) of the current on-device blocklist files
     var localBlocklistTimestamp by longPref("local_block_list_downloaded_time").withDefault<Long>(0)
 
-    // user set http proxy port
     var httpProxyPort by intPref("http_proxy_port").withDefault<Int>(INVALID_PORT)
 
-    // user set http proxy ip / hostname
     var httpProxyHostAddress by
         stringPref("http_proxy_ipaddress").withDefault<String>("http://127.0.0.1:8118")
 
@@ -168,17 +157,13 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         intPref("dns_type")
             .withDefault<Int>(AppConfig.DnsType.DOH.type)
 
-    // whether the app must attempt to startup on reboot if it was running before shutdown
     var prefAutoStartBootUp by booleanPref("auto_start_on_boot").withDefault<Boolean>(true)
 
-    // user set preference whether firewall should block all connections when device is locked
     private var _blockWhenDeviceLocked by booleanPref("screen_state").withDefault<Boolean>(false)
 
-    // whether to block connections from apps not in the foreground
     private var _blockAppWhenBackground by
         booleanPref("background_mode").withDefault<Boolean>(false)
 
-    // last connected dns label name and url
     var connectedDnsName by
         stringPref("connected_dns_name")
             .withDefault<String>(context.getString(R.string.default_dns_name))
@@ -189,18 +174,15 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // user selected notification action type, ref: Constants#NOTIFICATION_ACTION_STOP
     var notificationActionType by intPref("notification_action").withDefault<Int>(0)
 
-    // add all networks (say, both wifi / mobile) with internet capability to the vpn tunnel
     var useMultipleNetworks by booleanPref("add_all_networks_to_vpn").withDefault<Boolean>(false)
 
     // ODoH relays as https URLs, one per line, and the relay used for ODoH targets
     var odohRelays by stringPref("odoh_relays").withDefault<String>("")
     var odohSelectedRelay by stringPref("odoh_selected_relay").withDefault<String>("")
 
-    // user selected proxy type (e.g., http, socks5)
     var proxyType by
         stringPref("proxy_proxytype").withDefault<String>(AppConfig.ProxyType.NONE.name)
 
-    // user selected proxy provider, as of now two providers (custom, orbot)
     var proxyProvider by
         stringPref("proxy_proxyprovider").withDefault<String>(AppConfig.ProxyProvider.NONE.name)
 
@@ -209,14 +191,12 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // shown after a update and until the user dismisses it
     var showWhatsNewChip by booleanPref("show_whats_new_chip").withDefault<Boolean>(true)
 
-    // block dns which are not resolved by app
     private var _disallowDnsBypass by booleanPref("disallow_dns_bypass").withDefault<Boolean>(false)
 
     // trap all packets on port 53 to be sent to a dns endpoint or just the packets sent to vpn's
     // dns-ip
     var preventDnsLeaks by booleanPref("prevent_dns_leaks").withDefault<Boolean>(true)
 
-    // block all newly installed apps
     private var _blockNewlyInstalledApp by booleanPref("block_new_app").withDefault<Boolean>(false)
 
     // user setting to use custom download manager or android's default download manager
@@ -225,15 +205,12 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     var useCustomDownloadManager by
         booleanPref("use_custom_download_managet").withDefault<Boolean>(true)
 
-    // custom download manager's last generated id
     var customDownloaderLastGeneratedId by
         longPref("custom_downloader_last_generated_id").withDefault<Long>(0)
 
-    // android download manager's active download ids (comma-separated)
     var androidDownloadManagerIds by
         stringPref("android_download_manager_ids").withDefault<String>("")
 
-    // local timestamp for which the update is available
     var newestLocalBlocklistTimestamp by
         longPref("local_blocklist_update_ts").withDefault<Long>(INIT_TIME_MS)
 
@@ -246,42 +223,32 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     var blocklistCheckIntervalDays by
         intPref("blocklist_check_interval_days").withDefault<Int>(0)
 
-    // user-preferred Internet Protocol type, default IPv4
     var internetProtocolType by
         intPref(INTERNET_PROTOCOL)
             .withDefault<Int>(InternetProtocol.IPv4.id)
 
-    // user-preferred 6to4 protocol translation, on IPv6 mode (default: PTMODEAUTO)
     var protocolTranslationType by booleanPref(PROTOCOL_TRANSLATION).withDefault<Boolean>(false)
 
-    // filter IPv6 compatible IPv4 address in custom ips
     var filterIpv4inIpv6 by booleanPref("filter_ip4_ipv6").withDefault<Boolean>(true)
 
-    // universal firewall settings to block all http connections
     private var _blockHttpConnections by
         booleanPref("block_http_connections").withDefault<Boolean>(false)
 
-    // universal firewall settings to block all metered connections
     private var _blockMeteredConnections by
         booleanPref("block_metered_connections").withDefault<Boolean>(false)
 
-    // universal firewall settings to lockdown all apps
     private var _universalLockdown by booleanPref("universal_lockdown").withDefault<Boolean>(false)
 
-    // notification permission request (Android 13 ana above)
     var shouldRequestNotificationPermission by
         booleanPref("notification_permission_request").withDefault<Boolean>(true)
 
-    // make notification persistent (Android 13 and above), default false
     var persistentNotification by booleanPref("persistent_notification").withDefault<Boolean>(false)
 
     // biometric authentication TODO: remove this
     var biometricAuth by booleanPref("biometric_authentication").withDefault<Boolean>(false)
 
-    // bio-metric authentication type
     var biometricAuthType by intPref("biometric_authentication_type").withDefault<Int>(0)
 
-    // enable dns alg
     var enableDnsAlg by booleanPref("dns_alg").withDefault<Boolean>(false)
 
     // default dns url
@@ -290,22 +257,16 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // into an empty list, which would crash on first access.
     var defaultDnsUrl by stringPref("default_dns_query").withDefault<String>("")
 
-    // dns caching in tunnel
     var enableDnsCache by booleanPref("dns_cache").withDefault<Boolean>(true)
 
-    // private ips, default false (route private ips to tunnel)
     var privateIps by booleanPref("private_ips").withDefault<Boolean>(false)
 
-    // biometric last auth time
     var biometricAuthTime by longPref("biometric_auth_time").withDefault<Long>(INIT_TIME_MS)
 
     // go logger level, default 8 -> none
     var goLoggerLevel by longPref("go_logger_level").withDefault<Long>(8)
 
 
-    // previous data usage check timestamp
-
-    // route rethink in rethink
     var routeRethinkInRethink by booleanPref("route_rethink_in_rethink").withDefault<Boolean>(true)
 
     // run xray-core together with the VPN; started before the tunnel, stopped with it
@@ -314,14 +275,11 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // the custom socks5 slot and proxy selection that xray replaced, kept until xray hands them back
     var xrayProxySnapshot by stringPref("xray_proxy_snapshot").withDefault<String>("")
 
-    // perform connectivity checks
     var connectivityChecks by
         booleanPref("connectivity_check").withDefault<Boolean>(Utilities.isPlayStoreFlavour())
 
-    // proxy dns requests over proxy
     var proxyDns by booleanPref("proxy_dns").withDefault<Boolean>(true)
 
-    // exclude apps which are configured in proxy (socks5, http, dns proxy)
     var excludeAppsInProxy by booleanPref("exclude_apps_in_proxy").withDefault<Boolean>(true)
 
     var pingv4Ips by stringPref("ping_ipv4_ips").withDefault<String>(Constants.ip4probes.joinToString(","))
@@ -344,7 +302,6 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // this is not a user facing option, but a developer option
     var randomizeListenPort by booleanPref("randomize_listen_port").withDefault<Boolean>(true)
 
-    // endpoint independent mapping/filtering
     var endpointIndependence by booleanPref("endpoint_independence").withDefault<Boolean>(false)
 
     var tcpKeepAlive by booleanPref("tcp_keep_alive").withDefault<Boolean>(false)
@@ -358,18 +315,14 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
 
     var dialTimeoutSec by intPref("dial_timeout_sec").withDefault<Int>(0)
 
-    // treat only mobile data as metered
     var treatOnlyMobileNetworkAsMetered by booleanPref("treat_only_mobile_nw_as_metered").withDefault<Boolean>(false)
 
     var autoDialsParallel by booleanPref("auto_dials_parallel").withDefault<Boolean>(false)
 
-    // user setting to allow only added packages can trigger the app
     var appTriggerPackages by stringPref("app_trigger_packages").withDefault<String>("")
 
-    // perform auto or manual network connectivity checks
     var performAutoNetworkConnectivityChecks by booleanPref("perform_auto_network_connectivity_checks").withDefault<Boolean>(true)
 
-    // stall on no network
     // TODO: add routes as normal but do not send fd to netstack
     // repopulateTrackedNetworks also fails open see isAnyNwValidated
     var stallOnNoNetwork by booleanPref("fail_open_on_no_network").withDefault<Boolean>(false)
@@ -391,10 +344,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         if (isAtleastR()) BlockFreeDnsMode.AUTO.mode
         else BlockFreeDnsMode.FALLBACK.mode)
 
-    // Firebase error reporting enabled (only for play and website variants)
     var firebaseErrorReportingEnabled by booleanPref("firebase_error_reporting").withDefault<Boolean>(false)
 
-    // Token for Firebase userId
     var firebaseUserToken by stringPref("firebase_user_token").withDefault("")
     var firebaseUserTokenTimestamp by longPref("firebase_user_token_timestamp").withDefault(0L)
 
@@ -402,20 +353,14 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // Used on app restart to skip files already uploaded and to decide which files to delete.
     var lastReportedTombstoneFile by stringPref("last_reported_tombstone_file").withDefault("")
 
-    // Persisted SAF tree URI of the directory where memory-profile heap dumps are written.
-    // Empty string means the user has not yet chosen a location.
     var memoryProfileDirUri by stringPref(MEMORY_PROFILE_DIR_URI).withDefault("")
 
-    // experimental feature to use max mtu
     var useMaxMtu by booleanPref("use_max_mtu").withDefault<Boolean>(false)
 
-    // set vpn builder to metered/unmetered
     var setVpnBuilderToMetered by booleanPref("set_vpn_builder_to_metered").withDefault<Boolean>(false)
 
-    // global lockdown for wireguard proxy
     var wgGlobalLockdown by booleanPref("wg_global_lockdown").withDefault<Boolean>(false)
 
-    // smart persistent keep alive for wireguard proxy
     var smartPersistentKeepalive by booleanPref("smart_persistent_keepalive").withDefault<Boolean>(false)
 
     // true once the encrypted wireguard config files have been migrated to plain files
@@ -429,9 +374,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
 
     var floodWireGuard by booleanPref("flood_wireguard").withDefault(false)
 
-    var socketBufferSizeBytes by intPref("socket_buffer_size_bytes").withDefault<Int>(524288) // 512 KB (512 * 1024)
+    var socketBufferSizeBytes by intPref("socket_buffer_size_bytes").withDefault<Int>(524288)
 
-    // include file trace in logs
     var includeFileTrace by booleanPref(INCLUDE_FILE_TRACE).withDefault<Boolean>(false)
 
     var orbotConnectionStatus: MutableLiveData<Boolean> = MutableLiveData()
@@ -439,7 +383,6 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     var universalRulesCount: MutableLiveData<Int> = MutableLiveData()
     private val proxyStatus: MutableLiveData<Int> = MutableLiveData()
 
-    // data class to store dnscrypt relay details
     data class DnsCryptRelayDetails(val relay: DnsCryptRelayEndpoint, val added: Boolean)
 
     var dnsCryptRelays: MutableLiveData<DnsCryptRelayDetails> = MutableLiveData()
@@ -600,18 +543,11 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         return proxyStatus
     }
 
-    /**
-     * Enable settings which are dependent on stability program participation.
-     * Currently, only Firebase error reporting is enabled here.
-     * @return true if the state was changed (i.e., it was newly enabled), false otherwise.
-     */
     fun enableStabilityDependentSettings(): Boolean {
-        // Skip for fdroid flavor
         if (Utilities.isFdroidFlavour()) {
             return false
         }
 
-        // Enable Firebase error reporting for play and website variants
         if (!firebaseErrorReportingEnabled) {
             firebaseErrorReportingEnabled = true
             FirebaseErrorReporting.setEnabled(firebaseErrorReportingEnabled)
@@ -639,7 +575,6 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
         .withDefault(true)
 
     fun getAllowedDnsRecordTypes(): Set<String> {
-        // If Auto mode is enabled, return all record types
         if (dnsRecordTypesAutoMode) {
             return ResourceRecordTypes.entries
                 .filter { it != ResourceRecordTypes.UNKNOWN }
@@ -698,10 +633,8 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // timestamp of the last successful /g/device registration call.
     var deviceRegistrationTimestamp by longPref("device_registration_timestamp").withDefault<Long>(0L)
 
-    // whether the guided tour has been completed; false = show the tour
     var guidedTourCompleted by booleanPref("guided_tour_completed").withDefault<Boolean>(false)
 
-    // the version of the guided tour that was last shown; used to re-trigger on UI changes
     var guidedTourVersion by intPref("guided_tour_version").withDefault<Int>(0)
 
     // maximum memory the go engine can consume in bytes (ideally value*1024*1024)
