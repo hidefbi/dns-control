@@ -3636,13 +3636,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         vpnAdapter?.pauseAndResumeProxies(wgConfigs, isActiveMobile)
     }
 
-    /**
-     * updates [observedNetworks] for a single observer event. NETWORK_LOST removes the
-     * network; NETWORK_ADDED and CAPABILITY_CHANGE has its [ConnectionMonitor.NetworkProperties]
-     * from the live capabilities looked up via the connectivity manager. Capabilities are
-     * required by
-     * [ConnectionMonitor.NetworkProperties].
-     */
+    // NETWORK_LOST removes the network, added and capability changes look up the props again
     private fun updateObservedNetworks(
         network: Network,
         eventType: NetworkLifecycleObserver.EventType
@@ -3666,29 +3660,21 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             NetworkLifecycleObserver.EventType.LINK_PROPERTY_CHANGE -> {
-                // no-op: handled by the early-return in onNetworkEvent; kept exhaustive.
             }
         }
     }
 
-    /**
-     * reorder the active network first (if present),
-     * then non-metered networks, then metered networks. Mirrors
-     * ConnectionMonitor.NetworkRequestHandler.rearrangeNetworks
-     */
+    // active first, then non-metered, then metered, same order as ConnectionMonitor
     private fun rearrangeObservedNetworks(
         networks: LinkedHashSet<ConnectionMonitor.NetworkProperties>
     ): LinkedHashSet<ConnectionMonitor.NetworkProperties> {
         if (networks.isEmpty()) return networks
         val newNetworks: LinkedHashSet<ConnectionMonitor.NetworkProperties> = linkedSetOf()
         val activeNetwork = if (::cm.isInitialized) cm.activeNetwork else null
-        // add active network first
         networks.firstOrNull { isNetworkSame(it.network, activeNetwork) }?.let {
             newNetworks.add(it)
         }
-        // then non-metered networks
         networks.filter { isConnectionNotMetered(it.capabilities) }.forEach { newNetworks.add(it) }
-        // then remaining (metered) networks
         networks.filter { !isConnectionNotMetered(it.capabilities) }.forEach { newNetworks.add(it) }
         return newNetworks
     }
@@ -3777,15 +3763,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     override fun onRevoke() {
-        // System invokes onRevoke when the user takes an explicit action that
-        // disables this VPN: (a) toggles RethinkDNS off in Android Settings →
-        // Network & internet → VPN, (b) selects a different VPN app, or
-        // (c) switches Always-On VPN to a different app. In every one of those
-        // cases the user IS deliberately stopping us — not a crash, not a
-        // transient error. Treat as user-initiated so signalStopService can
-        // clear "VPN should be running" persistent state; otherwise the
-        // autostart receiver relaunches us on the next boot / unlock /
-        // package-replace because activationRequested is still true.
+            // onRevoke means the user stopped the vpn on purpose, so clear the activation state
+            // otherwise the autostart receiver brings the vpn back after boot or a package replace
         Logger.i(LOG_TAG_VPN, "onRevoke, treating as user-initiated stop")
         signalStopService("revoked", userInitiated = true)
     }
@@ -3815,8 +3794,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     suspend fun vpnStats(): String {
-        // create a string with the stats, add stats of firewall, dns, proxy, builder
-        // other key stats
         val stats = StringBuilder()
         stats.append("VPN Stats:\n")
         stats.append("Builder:\n${builderStats()}\n")
@@ -3872,7 +3849,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     fun screenUnlock() {
         io("screenUnlock") {
-            // initiate wireguard ping for one wg, catch-all, hop proxies
             val proxies = WireguardManager.getActiveConfigs()
             Logger.i(LOG_TAG_VPN, "wgProxiesToPing: initiate ping for one-wg/catchall/hop proxies")
             proxies.forEach { c ->
@@ -4003,7 +3979,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     fun isUnderlyingVpnNetworkEmpty(): Boolean {
         val tunUnderlyingNetworks = tunUnderlyingNetworks ?: return false
-        // return the current underlying networks in the vpn adapter
         return tunUnderlyingNetworks.isEmpty()
     }
 
