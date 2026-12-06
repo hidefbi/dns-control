@@ -15,11 +15,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.util.concurrent.TimeUnit
 
-/**
- * One-shot worker that clears expired temporary-allow entries and schedules the next run.
- *
- * Accurate across process death. No coroutine delay loops.
- */
+// survives process death, no delay loop
 class TempAllowExpiryWorker(
     appContext: Context,
     params: WorkerParameters
@@ -35,7 +31,6 @@ class TempAllowExpiryWorker(
                 Logger.i(LOG_TAG_FIREWALL, "TempAllowExpiryWorker cleared $cleared expired temp-allow entries")
             }
 
-            // schedule the next nearest expiry
             scheduleNext(applicationContext)
             Result.success()
         } catch (e: Exception) {
@@ -53,14 +48,12 @@ class TempAllowExpiryWorker(
             val now = System.currentTimeMillis()
             val next = runCatching { db.getNearestTempAllowExpiryBlocking(now) }.getOrNull()
 
-            // If nothing is scheduled anymore, cancel the existing work.
             if (next == null) {
                 cancel(context)
                 return
             }
 
             if (next <= now) {
-                // if already expired, run almost immediately
                 enqueueAt(context, now + 1_000L)
                 return
             }
