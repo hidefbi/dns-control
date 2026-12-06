@@ -106,9 +106,7 @@ object IpRulesManager : KoinComponent {
     suspend fun load(): Long {
         iptree.clear()
         db.getIpRules().forEach {
-            // adding as part of defensive programming, even adding these rules to cache will
-            // not cause any issues, but to avoid unnecessary entries in the trie, skipping these
-            // entries
+            // these would only bloat the trie, skip them
             if (it.uid < 0 && it.uid != Constants.UID_EVERYBODY) {
                 Logger.i(LOG_TAG_FIREWALL, "skipping ip rule for uid: ${it.uid}")
                 return@forEach
@@ -223,7 +221,6 @@ object IpRulesManager : KoinComponent {
     }
 
     private suspend fun updateRule(ci: CustomIp) {
-        // ensure modified time is updated for ordering
         ci.modifiedDateTime = System.currentTimeMillis()
         db.update(ci)
         val ipaddr = normalize(ci.getCustomIpAddress()?.first)
@@ -269,7 +266,6 @@ object IpRulesManager : KoinComponent {
         val ck = CacheKey(ipNetPort, uid)
 
         resultsCache.getIfPresent(ck)?.let {
-            // return only if both ip and app(uid) matches
             logv("match in cache $uid $ipstr: $it")
             return it
         }
@@ -416,8 +412,6 @@ object IpRulesManager : KoinComponent {
         val k = treeKey(ipstr)
         if (!k.isNullOrEmpty()) {
             val vlike = treeValLike(uid, port)
-            // rules at the end of the list have higher precedence as they're more specific
-            // (think: 0.0.0.0/0 vs 1.1.1.1/32)
             val x = iptree.getLike(k, vlike)
             if (DEBUG) logv("getMostSpecificRuleMatch: $uid, $k, $vlike => $x")
             val treeVals = x?.split(Backend.Vsep) ?: return Pair("","")
@@ -441,8 +435,6 @@ object IpRulesManager : KoinComponent {
         val k = treeKey(ipstr)
         if (!k.isNullOrEmpty()) {
             val vlike = treeValLike(uid, port)
-            // rules at the end of the list have higher precedence as they're more specific
-            // (think: 0.0.0.0/0 vs 1.1.1.1/32)
             val x = iptree.valuesLike(k, vlike)
             // ex: uid: 10169, k: 142.250.67.78, vlike: 10169:443 => x: 10169:443:0
             // (10169:443:0) => (uid : port : rule[0->none, 1-> block, 2 -> trust, 3 -> bypass])
@@ -467,8 +459,6 @@ object IpRulesManager : KoinComponent {
         val k = treeKey(ipstr)
         if (!k.isNullOrEmpty()) {
             val vlike = treeValLike(uid, port)
-            // rules at the end of the list have higher precedence as they're more specific
-            // (think: 0.0.0.0/0 vs 1.1.1.1/32)
             val x = iptree.valuesLike(k, vlike)
             // ex: uid: 10169, k: 142.250.67.78, vlike: 10169:443 => x: 10169:443:0
             // (10169:443:0) => (uid : port : rule[0->none, 1-> block, 2 -> trust, 3 -> bypass])

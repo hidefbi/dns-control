@@ -104,29 +104,21 @@ object VpnController : KoinComponent {
 
     fun start(context: Context, autoAttempt: Boolean = false) {
         val b = rvpn
-        // if the tunnel has the go-adapter then there's nothing to do
         if (b?.hasTunnel() == true) {
             Logger.w(LOG_TAG_VPN, "braveVPNService is already on, resending vpn enabled state")
             return
         }
-        // below check is to avoid multiple calls to start the vpn when always-on is enabled
-        // case: after a device reboot, vpn?.isAlwaysOnEnabled() may return false even though
-        // always-on is actually enabled; this causes the VPN to start twice and fails doing so.
-        // one approach is to store the always-on state in persistent state and check it here.
-        // another is to check whether the vpn is already running.
+        // after reboot isAlwaysOnEnabled() can say false even when it's on, so the vpn may start twice
         // todo: see whether changing the persistent state is really necessary.
         if (b != null && autoAttempt) {
             Logger.i(LOG_TAG_VPN, "vpn service already running, no need to start")
             return
         }
         try {
-            // else: resend/send the start-command to the vpn service which handles both false-start
-            // and actual-start scenarios just fine; ref: isNewVpn bool in vpnService.onStartCommand
+            // the start command is fine for both false and real starts, see isNewVpn in onStartCommand
             val startServiceIntent = Intent(context, BraveVPNService::class.java)
 
-            // ContextCompat will take care of calling the proper service based on the API version.
-            // before Android O, context.startService(intent) should be invoked.
-            // on or after Android O, context.startForegroundService(intent) should be invoked.
+            // before O it's startService, from O on it's startForegroundService
             ContextCompat.startForegroundService(context, startServiceIntent)
 
             onConnectionStateChanged(vpnState)
@@ -258,7 +250,6 @@ object VpnController : KoinComponent {
         } else if (ipv4) {
             URL4
         } else {
-            // if both are false, then return based on the stallOnNoNetwork value
             if (!persistentState.stallOnNoNetwork) {
                 "$URL4, $URL6"
             } else {
@@ -360,7 +351,6 @@ object VpnController : KoinComponent {
         return rvpn?.getNetStat()
     }
 
-    /** Ask the tunnel to refresh the WIN proxy state and return the updated bytes. */
 
     suspend fun hasProxy(id: String): Boolean {
         return rvpn?.hasProxy(id) ?: false
