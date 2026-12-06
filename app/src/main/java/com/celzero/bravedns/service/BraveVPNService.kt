@@ -798,11 +798,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         builder.setContentTitle(contentTitle)
         builder.color = ContextCompat.getColor(this, getAccentColor(persistentState.theme))
 
-        // New action button options in the notification
-        // 1. Pause / Resume, Stop action button.
-        // 2. RethinkDNS modes (dns & dns+firewall mode)
-        // 3. No action button.
-        // do not show notification action when app lock is enabled
+        // action button is pause/resume/stop or the dns mode toggle, none when app lock is on
         val notifActionType =
             if (isAppLockEnabled()) {
                 NotificationActionType.NONE
@@ -817,7 +813,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         when (notifActionType) {
             NotificationActionType.PAUSE_STOP -> {
-                // Add the action based on AppState (PAUSE/ACTIVE)
                 val openIntent1 =
                     makeVpnIntent(NOTIF_ACTION_MODE_STOP, Constants.NOTIF_ACTION_STOP_VPN)
                 val notificationAction1 =
@@ -880,19 +875,14 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
         }
 
-        // from docs, Starting in Android 13 (API level 33), users can dismiss the notification
-        // associated with a foreground service by default. To do so, users perform a swipe gesture
-        // on the notification. On previous versions of Android, the notification can't be dismissed
-        // unless the foreground service is either stopped or removed from the foreground.
-        // make it ongoing to prevent that.
+        // on older android a foreground notification can't be dismissed, so it stays ongoing
         if (persistentState.persistentNotification) {
             builder.setOngoing(true)
         } else {
             builder.setOngoing(false)
         }
 
-        // Secret notifications are not shown on the lock screen.  No need for this app to show
-        // there. Only available in API >= 21
+        // hide the content on the lock screen (API >= 21)
         builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
         val notification = builder.build()
 
@@ -931,7 +921,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun handleAccessibilityFailure() {
-        // Disable app not in use behaviour when the accessibility failure is detected.
         persistentState.setBlockAppWhenBackground(false)
         showAccessibilityStoppedNotification()
     }
@@ -979,12 +968,9 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         builder.setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
         builder.color = ContextCompat.getColor(this, getAccentColor(persistentState.theme))
 
-        // Secret notifications are not shown on the lock screen.  No need for this app to show
-        // there.
-        // Only available in API >= 21
+        // hide the content on the lock screen (API >= 21)
         builder = builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
 
-        // Cancel the notification after clicking.
         builder.setAutoCancel(true)
 
         notificationManager.notify(
