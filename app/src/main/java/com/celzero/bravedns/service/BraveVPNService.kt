@@ -2510,14 +2510,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    /**
-     * compares the user-selected protocols against the protocols actually present on the
-     * current underlying network(s). mismatch can exist only for the (IPv4 / IPv6) modes.
-     * when the chosen stack is absent from the network while the other one
-     * is present (e.g. ipv4 selected on an ipv6-only network). The modes "Auto"
-     * (IPv46) and "IPv4 & IPv6" (ALWAYSv46) adjust to whatever is reachable, so they
-     * never count as a mismatch.
-     */
+    // mismatch only matters for the ipv4 / ipv6 modes, auto and dual stack adjust and never count
     private fun isIpProtocolMismatch(networks: ConnectionMonitor.UnderlyingNetworks): Boolean {
         val hasV4 = networks.ipv4Net.isNotEmpty()
         val hasV6 = networks.ipv6Net.isNotEmpty()
@@ -2529,11 +2522,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    /**
-     * Posts the protocol-mismatch warning once per mismatch and dismisses it the moment the
-     * network recovers or the user switches modes. Uses [compareAndSet] so that the
-     * back-to-back network-change callbacks never duplicate or flood the notification.
-     */
+    // posts once per mismatch, dismissed when the network recovers or the mode changes
     private fun handleIpProtocolMismatch(networks: ConnectionMonitor.UnderlyingNetworks) {
         if (isIpProtocolMismatch(networks)) {
             if (ipMismatchNotifShown.compareAndSet(false, true)) {
@@ -2642,12 +2631,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         Logger.w(LOG_TAG_VPN, "Destroying VPN service")
 
-        // Use STOP_FOREGROUND_REMOVE so the persistent VPN-active notification clears
-        // when the service ends. STOP_FOREGROUND_DETACH only strips the service's
-        // foreground status while leaving the notification visible — which causes
-        // a stale "RethinkDNS protected" notification to linger after the user has
-        // stopped the VPN, until the user manually swipes it away or the service is
-        // re-created. REMOVE is the right semantics for "we're done, clean up."
+        // STOP_FOREGROUND_REMOVE, DETACH leaves the 'protected' notification behind after stop
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
     }
 
@@ -2789,7 +2773,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                     mutable = false
                 )
 
-            // val mtu = mtu() // get mtu from the underlyingnetworks
             var builder: Builder = newBuilder().setSession("Rethink").setMtu(mtu)
 
             // set the PendingIntent to an activity for users to configure the vpn connection.
@@ -2845,7 +2828,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             // nw engine expects the fd to be non-blocking
-            // builder.setBlocking(false)
 
             Logger.i(
                 LOG_TAG_VPN,
@@ -2938,11 +2920,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             overlayNetworks = nw
             if (isRoutesChanged || isMtuChanged) {
                 Logger.i(LOG_TAG_VPN, "overlay changed $overlayNetworks, restart vpn")
-                // There may be cases where both overlay and underlay networks have the same routes.
-                // In such scenarios, no restart is required. However, here the routeChange is
-                // considered
-                // only for overlay network changes. Therefore, the VPN needs to be restarted
-                // to recalculate the decision of adding routes.
+                // same routes can still need a restart, overlay changes are the only trigger here
+                // the restart recalculates the route decision
                 val reason = "overlayNwChanged [reason: ${interestingNet.reason}], routes: $isRoutesChanged, mtu: $isMtuChanged, at: ${elapsedRealtime()}"
                 vpnRestartTrigger.value = reason
             } else {
@@ -3013,7 +2992,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (persistentState.privateIps) {
             Logger.i(LOG_TAG_VPN, "addRoute6: privateIps is true, adding routes")
             // exclude LAN traffic, add only unicast routes
-            // add only unicast routes
             // range 0000:0000:0000:0000:0000:0000:0000:0000-
             // 0000:0000:0000:0000:ffff:ffff:ffff:ffff
             // fixme: see if the ranges overlap with the default route
@@ -3029,10 +3007,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             b.addRoute("64:ff9b:1::", 48) // RFC8215/alg
             b.addRoute("64:ff9b::", 96) // RFC6052/dns64
 
-            // b.addRoute("f800::", 6) // unicast routes
-            // b.addRoute("fe00::", 9) // unicast routes
-            // b.addRoute("ff00::", 8) // multicast routes
-            // not considering 100::/64 and other reserved ranges
         } else {
             // no need to exclude LAN traffic, add default route which is ::/0
             Logger.i(LOG_TAG_VPN, "addRoute6: privateIps is false, adding default route")
@@ -3046,11 +3020,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         // TODO: as of now, vpn lockdown mode is not handled, check if this is required
         if (persistentState.privateIps) {
             Logger.i(LOG_TAG_VPN, "addRoute4: privateIps is true, adding routes")
-            // https://developer.android.com/reference/android/net/VpnService.Builder.html#addRoute(java.lang.String,%20int)
-            // Adds a route to the VPN's routing table. The VPN will forward all traffic to the
-            // destination through the VPN interface. The destination is specified by address and
-            // prefixLength.
-            // github.com/M66B/NetGuard/blob/master/app/src/main/java/eu/faircode/netguard/ServiceSinkhole.java#L1276-L1353
+            // same approach as NetGuard's ServiceSinkhole
             val ipsToExclude: MutableList<IPUtil.CIDR> = ArrayList()
 
             // loopback
@@ -3137,7 +3107,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (isCustomGateway) {
             val customIp = persistentState.customLanGatewayIpv6
             Logger.i(LOG_TAG_VPN, "addIfAddress6: using custom gateway ip: $customIp")
-            // split the address and prefix length "$ip/$prefix"
             val ipParts = customIp.split("/")
             val ip6 = HostName(ipParts[0]).toString()
             b.addAddress(ip6, ipParts[1].toIntOrNull() ?: IPV6_PREFIX_LENGTH)
@@ -3255,8 +3224,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun <T> go2kt(co: CoFactory<T>, f: suspend() -> T): T = runBlocking {
-        // runBlocking blocks the current thread until all coroutines within it are complete
-        // a call a suspending function from a non-suspending context and obtain the result.
         return@runBlocking co.tryDispatch(f)
     }
 
@@ -3644,10 +3611,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    /**
-     * variant of [refreshOrPauseOrResumeOrReAddProxies] driven entirely by network
-     * lifecycle events delivered by [NetworkLifecycleObserver].
-     */
     private suspend fun refreshOrPauseOrResumeOrReAddProxiesFromObserver(
         network: Network,
         eventType: NetworkLifecycleObserver.EventType
