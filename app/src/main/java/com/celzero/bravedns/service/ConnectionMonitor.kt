@@ -78,7 +78,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
 
         when (eventType) {
             EVENT_ON_AVAILABLE, EVENT_ON_LOST, EVENT_ON_LINK_PROPERTIES_CHANGED -> {
-                // Always perform connectivity check for these events
                 updateLastConnectivityCheckState(currentTime, currentNetworkHandles)
                 Logger.d(LOG_TAG_CONNECTION, "Connectivity check approved for $eventType")
                 return true
@@ -86,14 +85,12 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             EVENT_ON_CAPABILITIES_CHANGED -> {
                 val lastState = lastConnectivityCheckState
 
-                // Check if 15 seconds have passed since last check
                 val timeSinceLastCheck = if (lastState != null) {
                     currentTime - lastState.lastCheckTime
                 } else {
                     Long.MAX_VALUE // First time, always check
                 }
 
-                // Check if network handles have changed
                 val networkHandlesChanged = if (lastState != null) {
                     lastState.networkHandles != currentNetworkHandles
                 } else {
@@ -118,9 +115,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         }
     }
 
-    /**
-     * Updates the last connectivity check state
-     */
     private fun updateLastConnectivityCheckState(time: Long, networkHandles: Set<Long>) {
         lastConnectivityCheckState = ConnectivityCheckState(time, networkHandles)
     }
@@ -350,7 +344,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         // add active network as underlying vpn network
         const val MSG_ADD_ACTIVE_NETWORK = 1
 
-        // add all available networks as underlying vpn networks
         const val MSG_ADD_ALL_NETWORKS = 2
 
         // below constants are used for probe connectivity checks in Auto mode
@@ -438,10 +431,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         return VpnBuilderPolicy.fromOrdinalOrDefault(policyId).connectionMonitorBehaviour
     }
 
-    /**
-     * Handles user preference changes, ie, when the user elects to see either multiple underlying
-     * networks, or just one (the active network).
-     */
+    // called when the user switches between multiple underlying networks and the active one
     fun onUserPreferenceChanged() {
         Logger.d(LOG_TAG_CONNECTION, "onUserPreferenceChanged")
         scope.launch(CoroutineName("cmPref") + serializer) { sendNetworkChanges() }
@@ -472,10 +462,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         }
     }
 
-    /**
-     * Force updates the VPN's underlying network based on the preference. Will be initiated when
-     * the VPN start is completed. Always called from the main thread
-     */
+    // runs once the vpn start is complete, always on the main thread
     suspend fun onVpnStart(context: Context): Boolean {
         val isNewVpn = !::cm.isInitialized
 
@@ -627,10 +614,8 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 useAutoConnectivityChecks
             )
 
-        // channel is initialized only when the vpn is started, so check if it is initialized
-        // before sending the message (should not happen, but just in case)
+        // the channel only exists once the vpn is started
         if (!::channel.isInitialized) {
-            // channel is not initialized, return
             Logger.e(LOG_TAG_CONNECTION, "sendNetworkChanges, channel is not initialized")
             return
         }
@@ -644,10 +629,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         }
     }
 
-    /**
-     * Constructs the message object for Network handler. Add the active network to the message
-     * object in case of setUnderlying network has only active networks.
-     */
+    // setUnderlying with only active networks also carries the active one
     private fun constructNetworkMessage(
         what: Int,
         testReachability: Boolean,
@@ -689,33 +671,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         val url6Probe: Collection<String>
     )
 
-    /**
-     * Handles network messages from the connectivity manager callback.
-     *
-     * This class is responsible for processing network change events, determining network
-     * properties (like reachability, MTU, DNS servers), and informing a [NetworkListener]
-     * about these changes. It manages a set of current underlying networks for the VPN,
-     * prioritizing active and non-metered networks.
-     *
-     * It uses a [Handler] to process messages on a specific [Looper] to avoid blocking
-     * the main thread.
-     *
-     * Key responsibilities include:
-     * - Processing messages for adding active or all available networks.
-     * - Determining VPN protocol support (IPv4/IPv6) based on routes.
-     * - Informing the listener about network connections and disconnections, including
-     *   details like MTU, metered status, cellular status, and DNS servers.
-     * - Repopulating tracked IPv4 and IPv6 networks based on reachability and network capabilities.
-     * - Retrying reachability checks if no usable networks are found initially.
-     * - Rearranging networks to prioritize active and non-metered connections.
-     * - Probing IP addresses for connectivity on specific networks.
-     * - Performing TCP/UDP reachability checks as fallbacks.
-     *
-     * @property cm The system's [ConnectivityManager] instance.
-     * @property listener The [NetworkListener] to be informed of network changes.
-     * @property ipsAndUrl An [IpsAndUrlToProbe] object containing IP addresses for reachability checks.
-     * @param looper The [Looper] on which this handler will process messages.
-     */// Handles the network messages from the callback from the connectivity manager
+    // handles network callback messages on a looper and reports them to the listener
     private class NetworkRequestHandler(
         val cm: ConnectivityManager,
         val listener: NetworkListener,
@@ -763,17 +719,10 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             }
         }
 
-        /**
-         * tracks the changes in active network. Set the underlying network if the current active
-         * network is different from already assigned one unless the force update is required.
-         *
-         * call only iff useAllAvaialble is false, else the `cm.activeNetwork` will be always
-         * returns vpn network.
-         */
+        // cm.activeNetwork is the vpn itself when all networks are used
         private suspend fun processActiveNetwork(opPrefs: OpPrefs) {
             val newActiveNetwork = cm.activeNetwork
             val newActiveNetworkCap = cm.getNetworkCapabilities(newActiveNetwork)
-            // set active network's connection status
             val isActiveNetworkMetered = isActiveConnectionMetered()
             val isActiveNetworkCellular = isNetworkCellular(newActiveNetwork)
             val newNetworks = createNetworksSet(newActiveNetwork, opPrefs.networkSet)
@@ -810,10 +759,8 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             return newLinkAddresses == currLinkAddresses
         }
 
-        /** Adds all the available network to the underlying network. */
         private suspend fun processAllNetworks(opPrefs: OpPrefs) {
             val newActiveNetwork = cm.activeNetwork
-            // set active network's connection status
             val isActiveNetworkMetered = isActiveConnectionMetered()
             val newNetworks = createNetworksSet(newActiveNetwork, opPrefs.networkSet)
             val isNewNetwork = hasDifference(currentNetworks, newNetworks)
@@ -830,19 +777,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             informListener(false, isActiveNetworkMetered, isActiveNetworkCellular, vpnRoutes)
         }
 
-        /**
-         * Determines the IP protocols (IPv4 and/or IPv6) supported by the VPN network.
-         *
-         * This function checks the routes of the VPN network to determine if it has
-         * default routes for IPv4 and IPv6. This depends on the routes configured
-         * in the builder, when exclude private networks is set to true then routes
-         * will not have default route
-         *
-         * @param nws A set of [Network] objects, which may include the VPN network.
-         * @return A [Pair] where the first element indicates IPv4 support (true if supported)
-         *         and the second element indicates IPv6 support (true if supported).
-         *         Returns null if no VPN network is found in the provided set.
-         */
+        // no default route when private networks are excluded, so the routes decide v4/v6 support
         private suspend fun determineVpnProtos(nws: Set<Network?>): Pair<Boolean, Boolean>? {
             val vpnNw = nws.firstOrNull { isVPN(it) == true }
             if (vpnNw == null) {
@@ -939,24 +874,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             return Pair(has4, has6)
         }
 
-        /**
-         * Informs the listener about network changes.
-         *
-         * This function constructs an [UnderlyingNetworks] object based on the current state of
-         * tracked IPv4 and IPv6 networks and then calls either `onNetworkConnected` or
-         * `onNetworkDisconnected` on the `listener` depending on whether any networks are available.
-         *
-         * It also gathers DNS server information from the tracked networks and includes it in the
-         * [UnderlyingNetworks] object.
-         *
-         * @param useActiveNetwork A boolean indicating whether the active network should be
-         *                         prioritized or if all available networks should be considered.
-         * @param isActiveNetworkMetered A boolean indicating if the currently active network is metered.
-         * @param isActiveNetworkCellular A boolean indicating if the currently active network is cellular.
-         * @param vpnRoutes A [Pair] indicating whether VPN routes for IPv4 (first element) and
-         *                  IPv6 (second element) are available. Can be null if VPN routes are not
-         *                  determined.
-         */
         private suspend fun informListener(
             useActiveNetwork: Boolean = false,
             isActiveNetworkMetered: Boolean,
@@ -1014,27 +931,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             }
         }
 
-        /**
-         * Retrieves a map of DNS servers and their associated networks from a set of
-         * [NetworkProperties].
-         *
-         * This function iterates through the provided `nws` (set of [NetworkProperties]).
-         * For each `NetworkProperties` object, it accesses its `linkProperties` and then
-         * its `dnsServers`. Each DNS server found is added as a key to the returned
-         * `LinkedHashMap`, with the corresponding `Network` object from the
-         * `NetworkProperties` as its value.
-         *
-         * Using a `LinkedHashMap` ensures that the order of DNS servers is preserved
-         * based on their insertion order, which might be relevant for prioritization.
-         * Duplicate DNS server addresses will be overwritten by later occurrences if they
-         * are associated with a different network, or simply ignored if the network is the same.
-         *
-         * @param nws A [LinkedHashSet] of [NetworkProperties] objects, each potentially
-         *            containing DNS server information.
-         * @return A [LinkedHashMap] where keys are [InetAddress] objects representing
-         *         DNS servers, and values are the [Network] objects they are associated with.
-         *         Returns an empty map if no DNS servers are found or if `nws` is empty.
-         */
         private suspend fun getDnsServers(
             nws: LinkedHashSet<NetworkProperties>
         ): LinkedHashMap<InetAddress, Network> {
