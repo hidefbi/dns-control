@@ -357,21 +357,16 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         var pfd: ParcelFileDescriptor? = null
         try {
-            // split the addrPort to get the IP address and convert it to InetAddress
             val dest = IpRulesManager.splitHostPort(addrPort)
             val destIp = IPAddressString(dest.first).address
             val destPort = dest.second.toIntOrNull()
             val destAddr = destIp.toInetAddress()
 
-            // in case of zero, bind only for wg connections, wireguard tries to bind to
-            // network with zero addresses
-            // TODO: in case of wg, bind to the network depending on the call from go, wg ips
-            // will always be zero.
+            // wireguard binds with zero addresses, so bind only for wg connections
+            // TODO: in case of wg, bind to the network depending on the call from go
 
             pfd = ParcelFileDescriptor.adoptFd(fid.toInt())
 
-            // check if the destination port is DNS port, if so bind to the network where the dns
-            // belongs to, else bind to the available network
             val net = if (KnownPorts.isDns(destPort)) curnet?.dnsServers?.get(destAddr) else null
             if (net != null) {
                 val ok = bindToNw(net, pfd, fid)
@@ -383,9 +378,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 return
             }
 
-            // who is not used, but kept for future use
-            // binding to the underlying network is not working.
-            // no need to bind if use active network is true
+            // binding to the underlying network doesn't work, kept for future use
             if (curnet?.useActive == true) {
                 logd("bind: use active network is true, who: $who, addr: $addrPort, fd: $fid")
                 return
@@ -539,7 +532,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             logd("builder: set metered: ${persistentState.setVpnBuilderToMetered}")
         }
 
-        // route rethink traffic in rethink based on the user selection
         // tor shares this uid, keep it out of the tunnel
         if (!persistentState.routeRethinkInRethink || appConfig.isTorProxyEnabled()) {
             Logger.i(LOG_TAG_VPN, "builder: exclude rethink app from builder")
@@ -561,7 +553,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             return builder
         }
 
-        // re-hydrate exclude-apps incase it has changed in the interim
         excludedApps = FirewallManager.getExcludedApps()
         if (appConfig.determineFirewallMode().isFirewallSinkMode()) {
             addAllowedApplication(builder, excludedApps)
@@ -577,7 +568,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (appConfig.isCustomSocks5Enabled()) {
-            // For Socks5 if there is a app selected, add that app in excluded list
             val socks5ProxyEndpoint = appConfig.getConnectedSocks5Proxy()
             val appName =
                 socks5ProxyEndpoint?.proxyAppName
@@ -596,7 +586,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (appConfig.isCustomHttpProxyEnabled()) {
-            // For HTTP proxy if there is a app selected, add that app in excluded list
             val httpProxyEndpoint = appConfig.getConnectedHttpProxy()
             val appName =
                 httpProxyEndpoint?.proxyAppName ?: getString(R.string.settings_app_list_default_app)
@@ -609,7 +598,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (appConfig.isDnsProxyActive()) {
-            // For DNS proxy mode, if any app is set then exclude the application from the list
             val dnsProxyEndpoint = appConfig.getSelectedDnsProxyDetails()
             val appName =
                 dnsProxyEndpoint?.proxyAppName ?: getString(R.string.settings_app_list_default_app)
@@ -625,7 +613,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun isExcludeProxyApp(appName: String?): Boolean {
-        // user settings to exclude apps in proxy mode
         if (!persistentState.excludeAppsInProxy) {
             Logger.i(LOG_TAG_VPN, "exclude apps in proxy is disabled")
             return false
