@@ -160,14 +160,11 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     private val vpnScope = MainScope()
 
-    // used mostly for service to adapter creation and updates
     private val serializer: CoroutineDispatcher = Daemons.make("vpnser")
 
     private val connectionMonitor: ConnectionMonitor = ConnectionMonitor(this, this, serializer, vpnScope)
 
-    // Lightweight observer for raw network lifecycle events (added, lost, capabilities
-    // and link-property changes), tracked independently from ConnectionMonitor which
-    // performs the heavier connectivity/VPN orchestration.
+    // raw network events only, ConnectionMonitor does the heavier vpn orchestration
     private val networkLifecycleObserver: NetworkLifecycleObserver =
         NetworkLifecycleObserver(this, this)
     private val eventLogger by inject<EventLogger>()
@@ -259,8 +256,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     @Volatile
     private var isAccessibilityServiceFunctional: Boolean = false
 
-    // Tracks whether the IP protocol-mismatch notification is currently on screen, so the
-    // warning is posted exactly once per mismatch condition and removed once it clears.
+    // posts the ip mismatch notification once per condition and removes it when it clears
     private val ipMismatchNotifShown = AtomicBoolean(false)
 
     @Volatile
@@ -277,19 +273,14 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     private lateinit var orbotStartStatusObserver: Observer<Boolean>
     private lateinit var dnscryptRelayObserver: Observer<PersistentState.DnsCryptRelayDetails>
 
-    // used to handle app observer to exclude apps from the tunnel
     private val excludeAppsMutex = Mutex()
 
     private var excludedApps: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
-    // post underlying networks as live data
     @Volatile
     var underlyingNetworks: ConnectionMonitor.UnderlyingNetworks? = null
 
-    // Networks currently tracked from NetworkLifecycleObserver events (WiFi + Cellular),
-    // maintained in priority order (active first, then non-metered, then metered) by
-    // rearrangeObservedNetworks(). Mutated only on the serializer; @Volatile so the
-    // reassignment in stop() is visible across threads.
+    // mutated only on the serializer, @Volatile for the reassignment in stop()
     @Volatile
     private var observedNetworks: LinkedHashSet<ConnectionMonitor.NetworkProperties> = linkedSetOf()
 
@@ -298,7 +289,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     private var accessibilityListener: AccessibilityManager.AccessibilityStateChangeListener? = null
 
-    // live-data to store the region received from onResponse
     val regionLiveData: MutableLiveData<String> = MutableLiveData()
 
     data class OverlayNetworks(
