@@ -1003,31 +1003,15 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                     Logger.v(LOG_TAG_CONNECTION, "tracked network6 mtu: ${c?.mtu}, using $minMtu6")
                 }
             }
-            // If both are -1, return MIN_MTU explicitly
             if (minMtu4 <= 0 && minMtu6 <= 0) {
                 Logger.i(LOG_TAG_CONNECTION, "Both MTUs are invalid, using MIN_MTU: $DEFAULT_MTU")
                 return DEFAULT_MTU
             }
-            // set mtu to MIN_MTU (1280) if mtu4/mtu6 are less than MIN_MTU
             val mtu = max(min(minMtu4.takeIf { it > 0 } ?: DEFAULT_MTU, minMtu6.takeIf { it > 0 } ?: DEFAULT_MTU), MIN_MTU)
             Logger.i(LOG_TAG_CONNECTION, "mtu4: $minMtu4, mtu6: $minMtu6; final mtu: $mtu")
             return mtu
         }
 
-        /**
-         * Returns the minimum non-zero MTU (Maximum Transmission Unit) between two given values.
-         *
-         * This function is used to determine the smallest valid MTU when comparing two potential
-         * MTU values. An MTU can be null if the LinkProperties object is null, or it can be 0 if
-         * the value is not set (see LinkProperties#getMtu()). This function handles these cases
-         * by preferring a non-null, positive MTU.
-         *
-         * @param m1 The first MTU value. Can be null or 0.
-         * @param m2 The second MTU value.
-         * @return The minimum of the two MTUs, considering only positive values. If `m1` is valid
-         *         (not null and > 0) and `m2` is not positive, `m1` is returned. If `m1` is not
-         *         valid, `m2` is returned. Otherwise, the minimum of `m1` and `m2` is returned.
-         */
         private suspend fun minNonZeroMtu(m1: Int?, m2: Int): Int {
             // treat 0 mtu as 1500 as default mtu is 1500 (android-def) and android will send 0 in
             // case of default
@@ -1040,32 +1024,19 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 if (mtu2 <= 0) mtu1 else min(mtu1, mtu2)
             } else {
                 if (mtu2 <= 0) {
-                    // both m1 and m2 are invalid, return DEFAULT_MTU
                     DEFAULT_MTU
                 } else {
-                    // m1 is invalid, return m2
                     mtu2
                 }
             }
         }
 
-        /**
-         * Checks if the active network connection is metered.
-         *
-         * @return True if the active network connection is metered, false otherwise.
-         */
         private suspend fun isActiveConnectionMetered(): Boolean {
             // TODO: revisit this logic, see if this also needs similar treatment as
             // isActiveConnectionCellular
             return cm.isActiveNetworkMetered
         }
 
-        /**
-         * Checks if the active connection is cellular.
-         *
-         * @param network The network to check.
-         * @return True if the active connection is cellular, false otherwise.
-         */
         private suspend fun isNetworkCellular(network: Network?): Boolean {
             if (network == null) {
                 Logger.d(LOG_TAG_CONNECTION, "isNetworkCellular: network is null")
@@ -1083,36 +1054,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             return isCellular
         }
 
-        /**
-         * Repopulates the tracked IPv4 and IPv6 networks based on the provided set of networks
-         * and operation preferences.
-         *
-         * This function iterates through the given `networks` and determines their suitability
-         * for IPv4 and IPv6 connectivity. The process involves:
-         *
-         * 1. **Filtering by Link Properties:** Networks without valid link properties are skipped.
-         * 2. **Identifying Network State:** It determines if a network is active, a captive portal,
-         *    validated, and has internet access.
-         * 3. **Reachability Testing (Optional):** If `opPrefs.testReachability` is true, it probes
-         *    for IPv4 and IPv6 connectivity using [probeConnectivity]. Networks that pass these
-         *    tests are added to `trackedIpv4Networks` and `trackedIpv6Networks` respectively.
-         *    If both IPv4 and IPv6 are reachable on a network, it moves to the next network.
-         * 4. **Default Route Check (Fallback):** If reachability testing is disabled or fails to
-         *    establish both IPv4 and IPv6 connectivity, it checks if the network has default
-         *    routes for IPv4 and/or IPv6. This check is performed if the network has internet
-         *    capability and either:
-         *    - It's a captive portal and active (or active network is null).
-         *    - `opPrefs.failOpenOnNoNetwork` is true.
-         *    - The network is validated.
-         *    Networks with default IPv4 routes are added to `trackedIpv4Networks`, and those
-         *    with default IPv6 routes are added to `trackedIpv6Networks`.
-         * 5. **Retry Mechanism:** If no usable IPv4 or IPv6 networks are found after the initial
-         *    pass, [redoReachabilityIfNeeded] is called to schedule a retry.
-         * 6. **Rearrangement:** Finally, `trackedIpv4Networks` and `trackedIpv6Networks` are
-         *    rearranged using [rearrangeNetworks] to prioritize active and non-metered networks.
-         *
-         * @param opPrefs The operation preferences, which include settings like whether to test
-         */
+        // reachability is only tested when opPrefs asks for it, otherwise default routes decide
         private suspend fun repopulateTrackedNetworks(
             opPrefs: OpPrefs,
             nwProps: LinkedHashSet<NetworkProperties>
@@ -1153,16 +1095,11 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                     if (has4 && has6) {
                         return@outer
                     }
-                    // else: fall-through to check reachability with ips or network capabilities
                 }
 
                 val nwHas4 = trackedIpv4Networks.any { it.network == network }
                 val nwHas6 = trackedIpv6Networks.any { it.network == network }
-                // if either of the trackedIpv4Networks or trackedIpv6Networks has the network,
-                // no need to check reachability again with ip4probes or ip6probes
                 if (testReachability && (!nwHas4 && !nwHas6)) {
-                    // both the ipv4 and ipv6 networks are not reachable, so try to check
-                    // for ip reachability
                     val has4 = probeConnectivity(opPrefs.useAutoConnectivityChecks, network, SCHEME_IP, PROTOCOL_V4)
                     val has6 = probeConnectivity(opPrefs.useAutoConnectivityChecks, network, SCHEME_IP, PROTOCOL_V6)
                     if (has4) trackedIpv4Networks.add(prop)
@@ -1175,8 +1112,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
 
                 val nwHas4AfterProbe = trackedIpv4Networks.any { it.network == network }
                 val nwHas6AfterProbe = trackedIpv6Networks.any { it.network == network }
-                // if either of the trackedIpv4Networks or trackedIpv6Networks has the network,
-                // no need to check for below conditions
                 if (nwHas4AfterProbe || nwHas6AfterProbe) {
                     Logger.i(LOG_TAG_CONNECTION, "nw(${network.networkHandle}, netid: ${netId(network.networkHandle)}) already has ipv4? $nwHas4AfterProbe, ipv6? $nwHas6AfterProbe, skipping further checks")
                     return@outer
@@ -1224,7 +1159,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 }
             }
 
-            // handle fail-open when no networks are found in both IPv4 and IPv6 sets
             val failOpen = !opPrefs.stallOnNoNetwork
             if (trackedIpv4Networks.isEmpty() && trackedIpv6Networks.isEmpty() && failOpen) {
                 Logger.i(LOG_TAG_CONNECTION, "no networks found, but fail-open is enabled")
@@ -1251,8 +1185,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                     var hasDefaultRoute4 = false
                     var hasDefaultRoute6 = false
                     lp.routes.forEach rloop@{
-                        // ref:
-                        // androidxref.com/9.0.0_r3/xref/frameworks/base/core/java/android/net/RouteInfo.java#328
                         hasDefaultRoute4 =
                             hasDefaultRoute4 ||
                                     (it.isDefaultRoute && it.destination.address is Inet4Address)
@@ -1315,21 +1247,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             }
         }
 
-        /**
-         * Retries reachability checks if no IPv4 or IPv6 networks are found.
-         * This function is called when the initial reachability check fails to find any usable
-         * IPv4 or IPv6 networks. It increments a counter (`reachabilityCount`) and, if the
-         * counter is within the `maxReachabilityCount`, schedules another reachability check
-         * with a delay. The delay increases with each retry. If a usable network is found in
-         * a subsequent check, the `reachabilityCount` is reset.
-         *
-         * @param ipv4 A set of IPv4 network properties. If empty, it indicates no usable IPv4
-         *             networks were found.
-         * @param ipv6 A set of IPv6 network properties. If empty, it indicates no usable IPv6
-         *             networks were found.
-         * @param opPrefs The operation preferences containing the message type and other settings
-         *                for the reachability check. It's assumed to be immutable.
-         */
+        // retries with a growing delay, the count is reset once a usable network shows up
         private suspend fun redoReachabilityIfNeeded(
             ipv4: LinkedHashSet<NetworkProperties>,
             ipv6: LinkedHashSet<NetworkProperties>
@@ -1344,19 +1262,10 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 redrive()
             } else {
                 Logger.d(LOG_TAG_CONNECTION, "reset reachability count, prev: $reachabilityCount")
-                // reset the reachability count
                 reachabilityCount = 0
             }
         }
 
-        /**
-         * Check if there is any difference between the current and new networks.
-         * The difference is determined by comparing the size of the sets and the symmetric
-         * difference of the network handles.
-         * @param currentNetworks The set of current networks.
-         * @param newNetworks The set of new networks.
-         * @return True if there is a difference, false otherwise.
-         */
         private suspend fun hasDifference(
             currentNetworks: LinkedHashSet<NetworkProperties>,
             newNetworks: LinkedHashSet<NetworkProperties>
@@ -1369,18 +1278,10 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             return cn != nn
         }
 
-        /**
-         * Rearranges the given set of networks.
-         * The active network is added first, followed by non-metered networks, and then metered networks.
-         *
-         * @param networks The set of networks to rearrange.
-         * @return A new set of networks with the rearranged order.
-         */
         private suspend fun rearrangeNetworks(
             networks: LinkedHashSet<NetworkProperties>
         ): LinkedHashSet<NetworkProperties> {
             val newNetworks: LinkedHashSet<NetworkProperties> = linkedSetOf()
-            // add active network first, then add non metered networks, then metered networks
             val activeNetwork = cm.activeNetwork
             val n = networks.firstOrNull { isNetworkSame(it.network, activeNetwork) }
             if (n != null) {
@@ -1389,7 +1290,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             networks
                 .filter { isConnectionNotMetered(it.capabilities) }
                 .forEach { newNetworks.add(it) }
-            // add remaining networks, ie, metered networks
             networks
                 .filter { !isConnectionNotMetered(it.capabilities) }
                 .forEach { newNetworks.add(it) }
@@ -1401,11 +1301,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 ?: false
         }
 
-        /**
-         * Create network set(available networks) based on the user preference. The first element of
-         * the list must be active network. requireAllNetwork - if true adds all networks to the set
-         * else adds active network alone to the set.
-         */
+        // first element is the active network, requireAllNetwork adds the rest
         private suspend fun createNetworksSet(
             activeNetwork: Network?,
             networkSet: Set<Network>
@@ -1462,12 +1358,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         }
 
 
-        /**
-         * Checks if the given network has internet capability.
-         *
-         * @param network The network to check.
-         * @return True if the network has internet capability, false otherwise.
-         */
         private fun hasInternet(network: Network?): Boolean {
             // TODO: consider checking for NET_CAPABILITY_NOT_SUSPENDED, NET_CAPABILITY_VALIDATED?
             if (network == null) return false
@@ -1477,40 +1367,18 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
         }
 
-        /**
-         * Checks if the network is a captive portal.
-         * A captive portal is a web page that the user of a public-access network is
-         * obliged to view and interact with before access is granted.
-         *
-         * @param network The network to check.
-         * @return True if the network is a captive portal, false otherwise.
-         */
         private fun isCaptivePortal(network: Network): Boolean {
             return cm
                 .getNetworkCapabilities(network)
                 ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL) == true
         }
 
-        /**
-         * Checks if the network is validated.
-         * A validated network is a network that has been tested by the system to have functional
-         * Internet connectivity.
-         * @param network The network to check.
-         * @return True if the network is validated, false otherwise.
-         */
         private fun isValidated(network: Network): Boolean {
             return cm
                 .getNetworkCapabilities(network)
                 ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
         }
 
-        /**
-         * Checks if the given network is a VPN network.
-         *
-         * @param network The network to check.
-         * @return True if the network is a VPN, false if it's not, or null if the network is null
-         * or its capabilities cannot be determined.
-         */
         private fun isVPN(network: Network?): Boolean? {
             if (network == null) return null
             return cm
