@@ -1047,11 +1047,9 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         VpnController.onConnectionStateChanged(State.NEW)
 
         ui {
-            // Initialize the value whenever the vpn is started.
             accessibilityHearbeatTimestamp = INIT_TIME_MS
 
             // startForeground should always be called within 5 secs of onStartCommand invocation
-            // https://developer.android.com/guide/components/fg-service-types
             // to log the exception type, wrap the call in different methods based on the API level
             // TODO: can remove multiple startForegroundService calls if we decide to remove
             // multiple catch blocks for API 31 and above
@@ -1078,7 +1076,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             // see restartVpn and updateTun which expect this to be the case
             persistentState.setVpnEnabled(true)
 
-            // periodic health-check that re-adds proxies missing from the tunnel
             GlobalProxyHandler.start(vpnScope)
 
             startOrbotAsyncIfNeeded()
@@ -1086,7 +1083,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
             val isNewVpn = connectionMonitor.onVpnStart(this)
 
-            // observe raw network lifecycle events independently of ConnectionMonitor
             val observerStarted = networkLifecycleObserver.start()
             if (!observerStarted) {
                 Logger.w(LOG_TAG_VPN, "networkLifecycleObserver.start() failed; raw lifecycle events will not be tracked")
@@ -1229,7 +1225,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun unobserveOrbotStartStatus() {
-        // fix for issue #648 (UninitializedPropertyAccessException)
         if (this::orbotStartStatusObserver.isInitialized) {
             persistentState.orbotConnectionStatus.removeObserver(orbotStartStatusObserver)
         }
@@ -1249,10 +1244,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 }
             }
 
-        // Reset the heart beat time for the accessibility check.
-        // On accessibility failure the value will be stored for next 5 mins.
-        // If user, re-enable the settings reset the timestamp so that vpn service
-        // will check for the accessibility service availability.
+        // heartbeat reset, on accessibility failure the value is kept for 5 mins
+        // re-enabling it in settings resets the timestamp so the vpn checks accessibility again
         accessibilityHearbeatTimestamp = INIT_TIME_MS
     }
 
@@ -1274,7 +1267,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             return
         }
 
-        // should not be called in normal circumstances, but just in case...
         val ok = vpnAdapter?.updateTun(tunnelOptions) ?: false
         // TODO: like Intra, call VpnController#stop instead? see
         // VpnController#onStartComplete
@@ -1380,7 +1372,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             PersistentState.BIOMETRIC_AUTH -> {
-                // update the notification builder to show the action buttons based on the biometric
                 notificationManager.notify(SERVICE_ID, updateNotificationBuilder())
             }
 
@@ -1410,13 +1401,11 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             PersistentState.PRIVATE_IPS -> {
-                // restart vpn to enable/disable route lan traffic
                 val reason = "routeLanTraffic: ${persistentState.privateIps}"
                 vpnRestartTrigger.value = reason
             }
 
             PersistentState.RETHINK_IN_RETHINK -> {
-                // restart vpn to allow/disallow rethink traffic in rethink
                 io("routeRethinkInRethink") {
                     val reason = "routeRethinkInRethink: ${persistentState.routeRethinkInRethink}"
                     vpnRestartTrigger.value = reason
@@ -1443,7 +1432,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             PersistentState.EXCLUDE_APPS_IN_PROXY -> {
-                // restart vpn to exclude apps if either proxy or dns proxy is enabled
                 if (appConfig.isProxyEnabled() || appConfig.isDnsProxyActive()) {
                     val reason = "excludeAppsInProxy: ${persistentState.excludeAppsInProxy}"
                     vpnRestartTrigger.value = reason
@@ -1497,7 +1485,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
             PersistentState.TUN_NETWORK_POLICY -> {
                 io("tunNetworkPolicy") {
-                    // notify connection monitor to update the network policy
                     Logger.i(LOG_TAG_VPN, "tun network policy changed, notify connection monitor")
                     connectionMonitor.onPolicyChanged()
                 }
