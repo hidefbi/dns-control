@@ -1,5 +1,6 @@
 /*
 Copyright 2020 RethinkDNS and its authors
+Modifications Copyright 2026 hidefbi
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -38,11 +39,8 @@ class BraveTileService : TileService(), KoinComponent {
 
     private val persistentState by inject<PersistentState>()
 
-    // Single stable Observer instance so addObserver/removeObserver actually
-    // match the same callback. Kotlin method references like `this::updateTile`
-    // generate a new function-reference object per `::` expression — meaning
-    // removeObserver(this::updateTile) does NOT find the observer previously
-    // registered with observeForever(this::updateTile), and the observer leaks.
+    // this::updateTile makes a new reference every time, so keep one observer
+    // or removeObserver won't find it and it leaks.
     private val tileObserver = Observer<Boolean> { enabled -> updateTile(enabled) }
 
     override fun onCreate() {
@@ -63,9 +61,7 @@ class BraveTileService : TileService(), KoinComponent {
 
     override fun onStartListening() {
         super.onStartListening()
-        // Just seed the current value; the observer is already attached in onCreate
-        // and will fire on subsequent changes. Re-registering here would either
-        // stack a second observer (leak) or be a no-op duplicate.
+        // observer is already attached in onCreate, only seed the state here
         updateTile(persistentState.getVpnEnabled())
     }
 
@@ -102,10 +98,8 @@ class BraveTileService : TileService(), KoinComponent {
         if (VpnController.state().activationRequested && !isAppLockEnabled()) {
             VpnController.stop("tile",this)
         } else if (VpnService.prepare(this) == null && !isAppLockEnabled()) {
-            // Start VPN service when VPN permission has been granted
             VpnController.start(this)
         } else {
-            // open the app to handle the VPN start or stop
             val intent = Intent(this, AppLockActivity::class.java)
             val pendingIntent = PendingIntent.getActivity(this, 0, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -113,13 +107,11 @@ class BraveTileService : TileService(), KoinComponent {
                 if (Utilities.isAtleastU()) {
                     startActivityAndCollapse(pendingIntent)
                 } else {
-                    // For older versions, convert PendingIntent to Intent and start the activity
                     val newIntent = Intent(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(newIntent)
                 }
             } catch (e: UnsupportedOperationException) {
-                // starting activity from TileService using an Intent is not allowed
-                // use PendingIntent instead
+                // TileService can't start an activity from a plain Intent, use the PendingIntent
                 Logger.w(Logger.LOG_TAG_UI, "Tile: unsupported operation, use send()", e)
                 pendingIntent.send()
             } catch (e: Exception) {
