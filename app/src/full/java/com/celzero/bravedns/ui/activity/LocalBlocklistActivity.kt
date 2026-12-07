@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,9 +32,6 @@ import com.celzero.bravedns.util.Utilities.isAtleastQ
 import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import org.koin.android.ext.android.inject
 
-/**
- * Hosts the local blocklist configuration screen.
- */
 class LocalBlocklistActivity : BaseActivity(R.layout.fragment_rethink_basic) {
     private val persistentState by inject<PersistentState>()
 

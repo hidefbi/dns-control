@@ -390,17 +390,14 @@ class RethinkBlocklistFragment :
     private fun handleDownloadStatus(status: AppDownloadManager.DownloadManagerStatus) {
         when (status) {
             AppDownloadManager.DownloadManagerStatus.IN_PROGRESS -> {
-                // no-op
             }
             AppDownloadManager.DownloadManagerStatus.STARTED -> {
                 // the job of download status stops after initiating the work manager observer
                 observeWorkManager()
             }
             AppDownloadManager.DownloadManagerStatus.NOT_STARTED -> {
-                // no-op
             }
             AppDownloadManager.DownloadManagerStatus.SUCCESS -> {
-                // no-op
                 // as the download initiated is tracked with this status
                 // download complete status will be from coroutine worker.
                 // the job of download status stops after initiating the work manager observer
@@ -437,7 +434,6 @@ class RethinkBlocklistFragment :
             }
         }
         builder.setNeutralButton(getString(R.string.rt_dialog_neutral)) { _, _ ->
-            // no-op
         }
         builder.setNegativeButton(getString(R.string.notif_dialog_pause_dialog_negative)) { _, _ ->
             requireActivity().finish()
@@ -717,7 +713,6 @@ class RethinkBlocklistFragment :
                 workManager.pruneWork()
                 workManager.cancelAllWorkByTag(CUSTOM_DOWNLOAD)
             } else { // state == blocked
-                // no-op
             }
         }
 
@@ -743,7 +738,6 @@ class RethinkBlocklistFragment :
                 workManager.cancelAllWorkByTag(DOWNLOAD_TAG)
                 workManager.cancelAllWorkByTag(FILE_TAG)
             } else { // state == blocked, succeeded
-                // no-op
             }
         }
 
@@ -807,7 +801,6 @@ class RethinkBlocklistFragment :
         b.lbDownloadProgress.visibility = View.GONE
         b.lbDownloadBtn.text = getString(R.string.rt_download)
         hideDownloadUi()
-        // showConfigureUi()
         hasBlocklist()
         b.lbListToggleGroup.check(R.id.lb_simple_toggle_btn)
         showToastUiCentered(

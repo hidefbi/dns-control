@@ -84,13 +84,13 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 val timeSinceLastCheck = if (lastState != null) {
                     currentTime - lastState.lastCheckTime
                 } else {
-                    Long.MAX_VALUE // First time, always check
+                    Long.MAX_VALUE // First time, always chec
                 }
 
                 val networkHandlesChanged = if (lastState != null) {
                     lastState.networkHandles != currentNetworkHandles
                 } else {
-                    true // First time, consider as changed
+                    true // First time, consider as change
                 }
 
                 val shouldCheck = timeSinceLastCheck >= CONNECTIVITY_CHECK_INTERVAL_MS || networkHandlesChanged
@@ -172,7 +172,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 }
             }
         } else {
-            // Pre-S devices
             object : ConnectivityManager.NetworkCallback() {
                 override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
                     scope.launch(CoroutineName("cmTransCap") + serializer) {
@@ -339,7 +338,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
 
         const val MSG_ADD_ALL_NETWORKS = 2
 
-        // below constants are used for probe connectivity checks in Auto mode
         const val PROTOCOL_V4 = "v4"
         const val PROTOCOL_V6 = "v6"
         const val SCHEME_HTTP = "http"
@@ -380,7 +378,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
             return nwHandle shr (32)
         }
 
-        const val CONNECTIVITY_CHECK_INTERVAL_MS = 15_000L // 15 seconds
+        const val CONNECTIVITY_CHECK_INTERVAL_MS = 15_000L // 15 second
 
         const val EVENT_ON_CAPABILITIES_CHANGED = "onCapabilitiesChanged"
         const val EVENT_ON_AVAILABLE = "onAvailable"
@@ -410,7 +408,7 @@ class ConnectionMonitor(private val context: Context, private val networkListene
     }
 
     private fun addToNwSet(network: Network) {
-        networkSet.add(network) // ensure the network is added to the set
+        networkSet.add(network) // ensure the network is added to the se
     }
 
     private fun removeFromNwSet(network: Network) {
@@ -431,7 +429,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
     fun onPolicyChanged() {
         Logger.d(LOG_TAG_CONNECTION, "onPolicyChanged")
         scope.launch(CoroutineName("cmPolicy") + serializer) {
-            // re-register the network callbacks based on the new policy
             if (::cm.isInitialized) {
                 // register the network callbacks, can throw exception
                 try {
@@ -508,17 +505,14 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         Logger.i(LOG_TAG_CONNECTION, "register nw callback/s, policy: ${behaviour.name}")
         return when (behaviour) {
             VpnBuilderPolicy.ConnectionMonitorBehaviour.TRANSPORTS -> {
-                // process the network changes with 2 seconds delay
                 registerNetworkCallback(networkRequestWithTransports, transportCallback())
             }
 
             VpnBuilderPolicy.ConnectionMonitorBehaviour.VALIDATED_NETWORKS -> {
-                // process the network changes with 1 second delay
                 registerNetworkCallback(networkRequest, internetValidatedCallback())
             }
 
             VpnBuilderPolicy.ConnectionMonitorBehaviour.VALIDATED_NETWORKS_AND_TRANSPORTS -> {
-                // delay the processing of network changes, ie, process the network changes with 5 seconds delay
                 registerNetworkCallback(networkRequestWithTransports, transportCallback()) &&
                         registerNetworkCallback(networkRequest, internetValidatedCallback())
             }
@@ -551,7 +545,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
     @RequiresApi(30)
     fun unregisterDiags() {
         if (isAtleastR()) {
-            // unregister the diag network callback
             try {
                 diagsMgr?.unregister()
                 diagsMgr = null
@@ -662,7 +655,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         val url6Probe: Collection<String>
     )
 
-    // handles network callback messages on a looper and reports them to the listener
     private class NetworkRequestHandler(
         val cm: ConnectivityManager,
         val listener: NetworkListener,
@@ -817,7 +809,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                 LOG_TAG_CONNECTION,
                 "inform network change: ${sz}, useActive? $useActiveNetwork, metered? $isActiveNetworkMetered"
             )
-            // maintain a map of dns servers for ipv4 and ipv6 networks
             val dns4 = getDnsServers(trackedIpv4Networks)
             val dns6 = getDnsServers(trackedIpv6Networks)
             val dnsServers: LinkedHashMap<InetAddress, Network> = LinkedHashMap()
@@ -864,7 +855,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
         private suspend fun getDnsServers(
             nws: LinkedHashSet<NetworkProperties>
         ): LinkedHashMap<InetAddress, Network> {
-            // add dns servers into a set to avoid duplicates and add corresponding network to it
             val dnsServers = LinkedHashMap<InetAddress, Network>()
             nws.forEach {
                 it.linkProperties?.dnsServers?.forEach v@{ dns ->
@@ -901,7 +891,6 @@ class ConnectionMonitor(private val context: Context, private val networkListene
                         minMtu6 = minNonZeroMtu(lp6?.mtu, minMtu6)
                     }
             } else {
-                // parse through all the networks and get the minimum mtu
                 trackedIpv4Networks.forEach {
                     val c = it.linkProperties
                     minMtu4 = minNonZeroMtu(c?.mtu, minMtu4)

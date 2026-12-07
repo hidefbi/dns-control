@@ -75,12 +75,6 @@ class BlocklistDownloadHelper {
             return result
         }
 
-        /**
-         * Clean up the folder which had the old download files. This was introduced in v053, before
-         * that the files downloaded as part of blocklists are stored in external files dir by the
-         * DownloadManager and moved to canonicalPath. Now in v053 we are moving the files from
-         * external dir to canonical path. So deleting the old files in the external directory.
-         */
         fun deleteOldFiles(
             context: Context,
             timestamp: Long,

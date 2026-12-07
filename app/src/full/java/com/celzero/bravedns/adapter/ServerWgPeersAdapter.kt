@@ -26,12 +26,6 @@ import com.celzero.bravedns.databinding.ListItemServerWgPeersBinding
 import com.celzero.bravedns.util.UIUtils
 import com.celzero.bravedns.wireguard.Peer
 
-/**
- * Adapter for displaying server WireGuard peers with expandable details
- * - No delete functionality
- * - Expandable/collapsible peer items
- * - Persistent keepalive shown and can be edited inline
- */
 class ServerWgPeersAdapter(
     val context: Context,
     private var peers: MutableList<Peer>,

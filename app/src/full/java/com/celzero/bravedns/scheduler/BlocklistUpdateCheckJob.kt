@@ -60,7 +60,6 @@ class BlocklistUpdateCheckJob(val context: Context, workerParameters: WorkerPara
         if (response.update && updatableTs > timestamp) {
             setUpdatableTimestamp(updatableTs, type)
         } else {
-            // no-op
         }
     }
 

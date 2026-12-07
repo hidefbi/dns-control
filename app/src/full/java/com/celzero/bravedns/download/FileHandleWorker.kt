@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,15 +41,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.io.File
 
-/**
- * Class responsible for copying the files from External path to canonical path. The worker will be
- * triggered once the DownloadWatcher worker finishes its work.
- *
- * File handler should check if the files are available in the external file path. If yes, will copy
- * to the canonical path and will stop the worker.
- *
- * As of now the code is written only for the local block list copy.
- */
 class FileHandleWorker(val context: Context, workerParameters: WorkerParameters) :
     CoroutineWorker(context, workerParameters), KoinComponent {
 
@@ -176,12 +168,6 @@ class FileHandleWorker(val context: Context, workerParameters: WorkerParameters)
         }
     }
 
-    /**
-     * Post the check of number of files downloaded by the download manager, need to validate the
-     * downloaded files. As of now there is no checksum validation. So validating the downloaded
-     * files by create localBraveDNS object. If the object returned by the Dnsx is not null then
-     * valid. Null/exception will be invalid.
-     */
     private fun isDownloadValid(timestamp: Long): Boolean {
         try {
             val path: String =

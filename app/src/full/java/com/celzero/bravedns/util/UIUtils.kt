@@ -377,44 +377,15 @@ object UIUtils {
     }
 }
 
-/**
- * Centralized, themed, and throttled Snackbar helper for the Rethink app.
- *
- * ### Usage
- * ```kotlin
- * SnackbarHelper.show(
- *     view        = b.root,           // any view in the hierarchy
- *     message     = getString(R.string.server_selection_proxy_unavailable),
- *     actionLabel = getString(R.string.server_selection_error_retry),
- *     action      = { retryLoadingServers() }
- * )
- * ```
- */
 object SnackbarHelper {
 
-    /** Minimum ms between two identical messages. Prevents rapid-fire error floods. */
     private const val THROTTLE_MS = 30_000L
 
-    /** Last shown message and the timestamp it was shown. */
     private var lastMessage: String = ""
     private var lastShownAt: Long = 0L
 
-    /** Reference to the currently visible Snackbar so we can dismiss it before showing a new one. */
     private var current: Snackbar? = null
 
-    /**
-     * Show a themed, deduped Snackbar.
-     *
-     * @param view        Any view inside the fragment/activity hierarchy. The helper walks up to
-     *                    find the best anchor ([CoordinatorLayout] or the decor view) and also
-     *                    looks for a [BottomNavigationView] to position above it automatically.
-     * @param message     The message to display.
-     * @param duration    [Snackbar.LENGTH_LONG] by default. Pass [Snackbar.LENGTH_INDEFINITE]
-     *                    for actionable errors the user must explicitly dismiss.
-     * @param actionLabel Optional label for the action button.
-     * @param action      Optional callback when the action button is tapped.
-     * @param forceShow   If `true`, bypass the throttle and always show (use sparingly).
-     */
     fun show(
         view: View,
         message: String,
@@ -504,21 +475,11 @@ object SnackbarHelper {
         Logger.d(LOG_TAG_UI, "SnackbarHelper: showing '${message.take(60)}'")
     }
 
-    /** Dismiss the currently visible Snackbar, if any. */
     fun dismiss() {
         current?.dismiss()
         current = null
     }
 
-    /**
-     * Show the stability-program enrollment Snackbar with a **Disable** action.
-     *
-     * Automatically anchors above the BottomNavigationView when one is present in the
-     * view hierarchy (e.g. fragments hosted by HomeScreenActivity).
-     *
-     * @param view           Any view inside the activity/fragment hierarchy.
-     * @param persistentState The PersistentState instance used to disable the program.
-     */
     fun showStabilityProgram(view: View, persistentState: PersistentState) {
         val context = view.context
         val message = context.getString(R.string.stability_program_snackbar_msg)
@@ -537,10 +498,6 @@ object SnackbarHelper {
         )
     }
 
-    /**
-     * Capitalize the first letter of each word and lowercase the rest.
-     * E.g. "HELLO WORLD" → "Hello World", "hELLO wORLD" → "Hello World"
-     */
     fun String.capitalizeWords(): String {
         return split(" ")
             .joinToString(" ") { word ->
@@ -548,9 +505,6 @@ object SnackbarHelper {
             }
     }
 
-    /**
-     * Apply a bold typeface to the string.
-     */
     fun String.italic(): SpannableString {
         return SpannableString(this).apply {
             setSpan(
@@ -562,11 +516,6 @@ object SnackbarHelper {
         }
     }
 
-    /**
-     * Walk the view hierarchy upward to find the nearest [CoordinatorLayout] ancestor.
-     * Falls back to the root decor view so the Snackbar is never clipped by
-     * `fitsSystemWindows` insets on the fragment root.
-     */
     private fun bestAnchorFor(view: View): View {
         var v: View? = view
         while (v != null) {
@@ -576,10 +525,6 @@ object SnackbarHelper {
         return view.rootView ?: view
     }
 
-    /**
-     * Walk the full view tree (from the root downward) to find a [BottomNavigationView].
-     * Returns `null` if none is found (e.g., in standalone activities without a nav bar).
-     */
     private fun findBottomNavView(view: View): BottomNavigationView? {
         // Walk up to the root first, then search the entire tree from there.
         val root = view.rootView ?: return null
@@ -606,10 +551,6 @@ object SnackbarHelper {
         return null
     }
 
-    /**
-     * Apply the themed background, elevation, and margins to the Snackbar container.
-     *
-     */
     private fun styleContainer(snackView: View, context: Context, isAnchored: Boolean) {
         // First child is always the SnackbarContentLayout.
         val contentView: View = (snackView as? ViewGroup)?.getChildAt(0) ?: snackView
@@ -647,11 +588,6 @@ object SnackbarHelper {
         }
     }
 
-    /**
-     * Resolve a theme attribute to a concrete color int.
-     * Falls back to white (#FFFFFF) if the attribute is not found so text is
-     * always visible even if the theme is misconfigured.
-     */
     private fun resolveThemeColor(context: Context, attrRes: Int): Int {
         val tv = TypedValue()
         return if (context.theme.resolveAttribute(attrRes, tv, true)) {

@@ -13,12 +13,6 @@ import java.security.MessageDigest
 import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 
-/**
- * Verifies a downloaded blocklist set before it is activated. The manifest (index.json) must carry a
- * valid ECDSA P-256 / SHA-256 signature made with the private key matching [PUBLIC_KEY_B64]; each
- * payload file must match the size and sha256 recorded in the manifest; the manifest sequence must
- * equal the timestamp being downloaded and must not be older than the last accepted one.
- */
 object BlocklistVerifier {
     private const val PUBLIC_KEY_B64 =
         "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsduDrMZU/AawN08qzrdZmV4+ruZ5qvpmWwEyaL0qvCVGdcuih91q5Sn9cuasebWxI3h1q5dpkJHKWax+EjvTUg=="

@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -123,11 +124,6 @@ class DohListFragment : Fragment(R.layout.fragment_doh_list) {
         }
     }
 
-    /**
-     * Shows dialog for custom DNS endpoint configuration If entered DNS end point is valid, then
-     * the DNS queries are forwarded to that end point else, it will revert back to default end
-     * point
-     */
     private fun showAddCustomDohDialog() {
         val dialogBinding = DialogSetCustomDohBinding.inflate(layoutInflater)
         val builder = MaterialAlertDialogBuilder(requireContext(), R.style.App_Dialog_NoDim).setView(dialogBinding.root)

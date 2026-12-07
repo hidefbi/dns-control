@@ -41,9 +41,7 @@ class XrayRunner(private val context: Context) {
         // plaintext configs from older versions: removed on start, never written now
         private const val CONFIG_NAME = "config.json"
         private const val CONFIG_TMP_NAME = "config.json.tmp"
-        // time xray gets to exit after a stop before it is killed
         private const val STOP_GRACE_MS = 2000L
-        // time given to a previous xray to release the local port before it is killed
         private const val REAP_WAIT_MS = 3000L
 
         private val random = SecureRandom()
@@ -102,7 +100,6 @@ class XrayRunner(private val context: Context) {
 
     fun savedProfile(): String? = activeProfile()?.text
 
-    /** Replaces the active profile's text, or creates the first profile when there is none. */
     fun saveProfile(input: String): Boolean {
         synchronized(storeLock) {
             val s = loadStore() ?: return false
@@ -118,7 +115,6 @@ class XrayRunner(private val context: Context) {
         }
     }
 
-    /** Adds a profile and makes it active. Refused while xray runs or when the list is full. */
     fun addProfile(input: String): Profile? {
         synchronized(storeLock) {
             if (isRunning()) return null
@@ -131,7 +127,6 @@ class XrayRunner(private val context: Context) {
         }
     }
 
-    /** Makes a profile active. Refused while xray runs. */
     fun selectProfile(id: String): Boolean {
         synchronized(storeLock) {
             if (isRunning()) return false
@@ -142,7 +137,6 @@ class XrayRunner(private val context: Context) {
         }
     }
 
-    /** Removes a profile; the first remaining one becomes active. Refused while xray runs. */
     fun deleteProfile(id: String): Boolean {
         synchronized(storeLock) {
             if (isRunning()) return false

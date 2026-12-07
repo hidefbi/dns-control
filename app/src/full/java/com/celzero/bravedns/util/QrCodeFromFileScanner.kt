@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -33,12 +34,6 @@ import com.google.zxing.common.HybridBinarizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Encapsulates the logic of scanning a barcode from a file,
- *
- * @property contentResolver - Resolver to read the incoming data
- * @property reader - An instance of zxing's [Reader] class to parse the image
- */
 class QrCodeFromFileScanner(
     private val contentResolver: ContentResolver,
     private val reader: Reader,
@@ -106,20 +101,9 @@ class QrCodeFromFileScanner(
         }
     }
 
-    /**
-     * Attempts to parse incoming data
-     *
-     * @return result of the decoding operation
-     * @throws NotFoundException when parser didn't find QR code in the image
-     */
     suspend fun scan(data: Uri) = withContext(Dispatchers.Default) { doScan(data) }
 
     companion object {
-        /**
-         * Given a reference to a file, check if this file could be parsed by this class
-         *
-         * @return true if the file can be parsed, false if not
-         */
         fun validContentType(contentResolver: ContentResolver, data: Uri): Boolean {
             return contentResolver.getType(data)?.startsWith("image/") == true
         }

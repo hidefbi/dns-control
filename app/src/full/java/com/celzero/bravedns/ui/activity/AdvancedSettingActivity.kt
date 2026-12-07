@@ -142,7 +142,6 @@ class AdvancedSettingActivity : BaseActivity(R.layout.activity_advanced_setting)
 
         b.settingsClearResidueRl.setOnClickListener {
             // TODO: show list of files to be deleted and confirm deletion
-            // clearResidueAfterConfirmation()
         }
 
         b.settingsAutoDialRl.setOnClickListener {

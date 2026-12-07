@@ -198,7 +198,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     companion object {
         private const val TAG = "VpnService;"
-        const val SERVICE_ID = 1 // Only has to be unique within this app.
+        const val SERVICE_ID = 1 // Only has to be unique within this app
         const val MEMORY_NOTIFICATION_ID = 29001
         const val NW_ENGINE_NOTIFICATION_ID = 29002
         const val IP_MISMATCH_NOTIFICATION_ID = 29003
@@ -211,7 +211,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         internal const val NOTIF_ACTION_MODE_STOP = 100
         private const val NOTIF_ACTION_MODE_DNS_ONLY = 101
         private const val NOTIF_ACTION_MODE_DNS_FIREWALL = 102
-        private const val NOTIF_ACTION_MODE_IP_MISMATCH = 103 // opens TunnelSettingsActivity on tap
+        private const val NOTIF_ACTION_MODE_IP_MISMATCH = 103 // opens TunnelSettingsActivity on ta
 
         private const val NOTIF_ID_ACCESSIBILITY_FAILURE = 104
 
@@ -226,13 +226,12 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         const val VPN_INTERFACE_MTU: Int = 1500
         // TODO: should be different for IPv4 and IPv6, but for now it is same
-        // IPv4: 576, IPv6: 1280
         const val MIN_MTU: Int = 1280
         private const val MAX_MTU: Int = 10000
 
         const val ROUTE4IN6 = true
 
-        private const val DATA_STALL_THRESHOLD_MS = 30 * 1000L // 30 seconds
+        private const val DATA_STALL_THRESHOLD_MS = 30 * 1000L // 30 second
 
         // vpnRoutes are only used for diagnostics, the current implementation will taken
         // into account the vpn routes are handled properly, case: do not route private ips
@@ -435,7 +434,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     suspend fun probeIpOrUrl(ipOrUrl: String, useAuto: Boolean): ConnectionMonitor.ProbeResult? {
         val nws = constructNetworkProperties(underlyingNetworks)
         if (useAuto) {
-            // in auto mode the ipOrUrl contain scheme:protocol
             val split = ipOrUrl.split(":")
             val scheme = split.firstOrNull() ?: ConnectionMonitor.SCHEME_HTTPS
             val protocol = split.getOrNull(1) ?: ConnectionMonitor.PROTOCOL_V4
@@ -535,7 +533,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             Logger.i(LOG_TAG_VPN, "builder: route rethink traffic in rethink")
         }
 
-        if (isAppPaused()) { // exclude all non-firewalled apps and be done
+        if (isAppPaused()) { // exclude all non-firewalled apps and be don
             if (vpnLockdown) {
                 Logger.i(LOG_TAG_VPN, "paused but vpn is lockdown; cannot exclude apps")
                 return builder
@@ -1053,14 +1051,14 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 }
                 if (!ok) {
                     Logger.w(LOG_TAG_VPN, "start service failed, stopping service")
-                    signalStopService("startFg1", userInitiated = false) // notify and stop
+                    signalStopService("startFg1", userInitiated = false) // notify and sto
                     return@ui
                 }
             } else {
                 val ok = startForegroundService()
                 if (!ok) {
                     Logger.w(LOG_TAG_VPN, "start service failed ( > U ), stopping service")
-                    signalStopService("startFg2", userInitiated = false) // notify and stop
+                    signalStopService("startFg2", userInitiated = false) // notify and sto
                     return@ui
                 }
             }
@@ -1301,7 +1299,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 }
             }
 
-            PersistentState.LOCAL_BLOCK_LIST_STAMP -> { // update on local blocklist stamp change
+            PersistentState.LOCAL_BLOCK_LIST_STAMP -> { // update on local blocklist stamp chang
                 spawnLocalBlocklistStampUpdate()
             }
 
@@ -1556,12 +1554,10 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (uid == INVALID_UID) return
 
         if (uid == UID_EVERYBODY) {
-            // when the uid is everybody, close all the connections
             io("closeConn") { vpnAdapter?.closeConnections(emptyList(), isUid = false, reason) }
             return
         }
 
-        // close conns can now be called with a list of uids / connIds
         val uid0 = listOf(FirewallManager.appId(uid, isPrimaryUser()).toString())
         io("closeConn") { vpnAdapter?.closeConnections(uid0, isUid = true, reason) }
     }
@@ -1696,7 +1692,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     // picks the pt mode from the real underlying networks and the user's ip protocol choice
     // debug builds can force any pt mode via advSettingForcePTModeId
     private fun calculatePtMode(): AppConfig.ProtoTranslationMode {
-        // override: allow forcing any PT mode for testing purposes
         if (DEBUG) {
             val forcedId = persistentState.advSettingForcePTModeId
             if (forcedId != -1) {
@@ -1723,8 +1718,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (networks.useActive) {
-            // setUnderlyingNetworks(null); use  active network.
-            // iterate each protocol list and verify the entry matches cm.activeNetwork.
             val activeNetwork = cm.activeNetwork
             if (activeNetwork == null) {
                 // cm.activeNetwork not yet available; treat the first known network as active.
@@ -1750,11 +1743,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val selectedProto = appConfig.getInternetProtocol()
 
         val mode = when {
-            // ipv4-only network but ipv6 traffic
             hasIpv4 && !hasIpv6 && selectedProto.isIPv6() -> AppConfig.ProtoTranslationMode.PTMODEFORCE46
-            // ipv6-only network but ipv4 traffic
             hasIpv6 && !hasIpv4 && selectedProto.isIPv4() -> AppConfig.ProtoTranslationMode.PTMODEFORCE64
-            // auto / dual-stack mode but network has only one: force translation as needed
             (selectedProto.isIPv46() || selectedProto == InternetProtocol.ALWAYSv46) && (!hasIpv4 || !hasIpv6) ->
                 AppConfig.ProtoTranslationMode.PTMODEFORCE
             else -> AppConfig.ProtoTranslationMode.PTMODEAUTO
@@ -1827,7 +1817,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                     return@withContext
                 }
 
-                testFd.set(tunFd.fd) // save the fd for testing purposes
+                testFd.set(tunFd.fd) // save the fd for testing purpose
 
                 val ok =
                     makeOrUpdateVpnAdapter(
@@ -2002,7 +1992,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         vpnRestartTrigger.value = reason
         eventLogger.logMedium(EventType.SYSTEM_EVENT, "network disconnected, restart vpn",
             EventSource.SERVICE, userAction = false, details = "networks: ${networks.ipv4Net.size + networks.ipv6Net.size}")
-        // pause mobile-only wgs on no network
         pauseMobileOnlyWireGuardOnNoNw()
         setNetworkAndDefaultDnsIfNeeded(true)
         VpnController.onConnectionStateChanged(null)
@@ -2019,7 +2008,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
             val prevSize = (prev?.ipv4Net?.size ?: 0) + (prev?.ipv6Net?.size ?: 0)
             val currSize = networks.ipv4Net.size + networks.ipv6Net.size
-            // force restart if no networks before or after
             val forceRestart  = (prevSize == 0 && currSize > 0) || (prevSize > 0 && currSize == 0)
             if (currSize > 0) {
                 onNetworkConnected(networks, forceRestart)
@@ -2046,7 +2034,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val lastRxTrafficTime = TunFlowManager.getLastRxTrafficTime()
         if (elapsed >= lastRxTrafficTime + DATA_STALL_THRESHOLD_MS) {
             Logger.w(LOG_TAG_VPN, "diags; no flow call for 30 seconds, restarting vpn, last: $lastRxTrafficTime")
-            val reason = "diags ${elapsed/(10*1000L)}" // restart once in a given 10 sec interval
+            val reason = "diags ${elapsed/(10*1000L)}" // restart once in a given 10 sec interva
             vpnRestartTrigger.value = reason
         } else {
             Logger.d(LOG_TAG_VPN, "diags; flow call recd, no restart needed, last: $lastRxTrafficTime")
@@ -2094,16 +2082,15 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         // the current active network. Later, ConnectionMonitor#onVpnStarted, depending on user
         // chosen preferences, sets appropriate underlying network/s.
 
-        // add ipv4/ipv6 networks to the tunnel
         val allNetworks = networks.ipv4Net.map { it.network } + networks.ipv6Net.map { it.network }
         // remove duplicates, as the same network can be both ipv4 and ipv6
         val distinctNetworks = allNetworks.distinctBy { it.networkHandle }
         val hasUnderlyingNetwork = distinctNetworks.isNotEmpty()
         val underlays = if (hasUnderlyingNetwork) {
             if (networks.useActive) {
-                null // null denotes active network
+                null // null denotes active networ
             } else {
-                distinctNetworks.toTypedArray() // use all networks
+                distinctNetworks.toTypedArray() // use all network
             }
         } else {
             // failing open on no nw / lockdown
@@ -2152,7 +2139,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             "underlays: ${underlyingNws?.joinToString()}, forceRestart? $forceRestart mtu? $isMtuChanged(o:${curnet?.minMtu}, n:${networks.minMtu}), tun: ${tunMtu()}; routes? $isRoutesChanged, bound-nws? $isBoundNetworksChanged, stall? ${persistentState.stallOnNoNetwork}, updatedTs: ${networks.lastUpdated}"
         )
 
-        // restart vpn if the routes or when mtu changes
         if (isMtuChanged || isRoutesChanged || forceRestart) {
             Logger.i(LOG_TAG_VPN, "$TAG; mtu/routes/force-restart,  restart vpn")
             ioCtx("nwConnect") {
@@ -2226,18 +2212,15 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         aux: OverlayNetworks = overlayNetworks
     ): NetworkChanges {
         var new = _new
-        // when old and new are null, no changes
         if (old == null && new == null) {
             logd("tun: old and new nws are null")
             return NetworkChanges(routesChanged = false, netChanged = false, mtuChanged = false)
         }
-        // no old routes to compare with, return true
         if (old == null) {
             logd("tun: old nw is null, new nw: $new")
             return NetworkChanges()
         }
         if (new == null) {
-            // new is null, but old is not, then check for changes in aux networks
             logd("tun: new nw is null, using old nw: $old")
             new = old
         }
@@ -2253,7 +2236,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val mtuChangedReason = "max{$useMaxMtu} tun{$tunMtu} net[${old.minMtu}->${new.minMtu}] aux[${overlayNetworks.mtu}->${aux.mtu}] chg = !useMaxMtu && tunMtu != min(new.minMtu, aux.mtu)"
 
 
-        val (builderHas4, builderHas6) = builderRoutes // current tunnel routes v4/v6?
+        val (builderHas4, builderHas6) = builderRoutes // current tunnel routes v4/v6
 
         // when the nws are null from the connection monitor, then consider the builder routes
         // as the new routes
@@ -2268,9 +2251,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val n = Networks(new, aux)
         val (tunWants4, tunWants6) = determineRoutes(n)
 
-        // old & new agree on activ capable of routing ipv4 or not
         val ok4 = builderHas4 == tunWants4 && builderHas4 == vpnHas4
-        // old & new agree on activ capable of routing ipv6 or not
         val ok6 = builderHas6 == tunWants6 && builderHas6 == vpnHas6
         val routeChangeReason = "v4[b:$builderHas4,t:$tunWants4,v:$vpnHas4] v6[b:$builderHas6,t:$tunWants6,v:$vpnHas6], ok4? $ok4(b == t && b == v), ok6? $ok6(b == t && b == v), changed(!ok4 || !ok6)? {${!ok4 || !ok6}}"
         val routesChanged = !ok4 || !ok6
@@ -2283,8 +2264,8 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 val activHas6 = isNetworkSame(new.ipv6Net.firstOrNull()?.network, activ)
                 val oldActivHas4 = isNetworkSame(old.ipv4Net.firstOrNull()?.network, activ)
                 val oldActivHas6 = isNetworkSame(old.ipv6Net.firstOrNull()?.network, activ)
-                val okActiv4 = oldActivHas4 == activHas4 // routing for ipv4 is same in old and new FIRST network
-                val okActiv6 = oldActivHas6 == activHas6 // routing for ipv6 is same in old and new FIRST network
+                val okActiv4 = oldActivHas4 == activHas4 // routing for ipv4 is same in old and new FIRST networ
+                val okActiv6 = oldActivHas6 == activHas6 // routing for ipv6 is same in old and new FIRST networ
                 val netChanged = !okActiv4 || !okActiv6
                 val netChangedReason = "v4[o:$oldActivHas4,n:$activHas4,ok:$okActiv4] v6[o:$oldActivHas6,n:$activHas6,ok:$okActiv6] chg(!ok4 || !ok6)? $netChanged"
 
@@ -2297,8 +2278,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 return NetworkChanges(routesChanged, netChanged, mtuChanged, reason)
             } // active network null, fallthrough to check for netChanged
         }
-        // val tunWants4 = newHas4 && auxHas4
-        // val tunWants6 = newHas6 && auxHas6
         // check if the first networks are different to urge rebinds where necessary (ex: WireGuard)
         val oldFirst6 = old.ipv6Net.firstOrNull()?.network
         val newFirst6 = new.ipv6Net.firstOrNull()?.network
@@ -2323,7 +2302,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val ctx = this
         withContext(serializer) {
             val currNet = underlyingNetworks
-            // get dns servers from the first network or active network
             val active = cm.activeNetwork
             val dnsServers: MutableSet<InetAddress> =
             if (cm.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) {
@@ -2371,7 +2349,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 if (same && !forceUpdate) {
                     return@io
                 }
-                // set system dns whenever there is a change in network
                 prevDns.clear()
                 if (vpnAdapter == null) {
                     Logger.i(LOG_TAG_VPN, "setSystemAndDefaultDns: vpnAdapter is null, not setting system/default dns")
@@ -2442,8 +2419,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
     private fun notifyUserOnVpnFailure() {
         ui {
-            val vibrationPattern = longArrayOf(1000) // Vibrate for one second.
-            // Show revocation warning
+            val vibrationPattern = longArrayOf(1000) // Vibrate for one second
             val builder: NotificationCompat.Builder
             if (isAtleastO()) {
                 val name: CharSequence = getString(R.string.notif_channel_vpn_failure)
@@ -2473,7 +2449,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 // fixme: should the string need to be changed based on failure type?
                 .setContentText(resources.getText(R.string.notification_content))
                 .setContentIntent(pendingIntent)
-                // Open the main UI if possible.
                 .setAutoCancel(true)
             notificationManager.notify(0, builder.build())
         }
@@ -2556,7 +2531,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     override fun onDestroy() {
-        //
         try {
             unregisterAccessibilityServiceState()
             orbotHelper.unregisterReceiver()
@@ -2566,7 +2540,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
         persistentState.setVpnEnabled(false)
         stopPauseTimer()
-        // reset the underlying networks
         underlyingNetworks = null
         // reset the observer-tracked network set (observer is already stopped by now)
         observedNetworks = linkedSetOf()
@@ -2590,7 +2563,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         GlobalProxyHandler.stop()
         wgProxyPingController.stopAll()
         VpnController.onVpnDestroyed()
-        // stop the inapp billing handler if it exists
         try {
             // this will also cancels the restarter state flow
             vpnScope.cancel("vpnDestroy")
@@ -2640,7 +2612,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         Logger.i(LOG_TAG_VPN, "App resumed")
     }
 
-    private fun handleVpnServiceOnAppStateChange() { // paused or resumed
+    private fun handleVpnServiceOnAppStateChange() { // paused or resume
         val reason = if (isAppPaused()) "pause" else "resume"
         vpnRestartTrigger.value = reason
         ui { notificationManager.notify(SERVICE_ID, updateNotificationBuilder()) }
@@ -2659,12 +2631,11 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             return HostName(format).toString()
         }
 
-        // accepts ip template and port number, converts into address or host with port
         // introduced IPAddressString, as IPv6 is not well-formed after appending port number
         // with the formatted(String.format) ip
         fun make(template: String, port: Int): String {
             val format = String.format(Locale.ROOT, template, value)
-            // Hostname() accepts IPAddress, port(Int) as parameters
+            // Hostname() accepts IPAddress, port(Int) as parameter
             return try {
                 HostName(IPAddressString(format).address, port).toString()
             } catch (e: Exception) {
@@ -2674,7 +2645,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
     }
 
-    // var to update the controller with the protocol set for the vpn
     private var builderRoutes: Pair<Boolean, Boolean> = Pair(false, false)
 
     private fun determineRoutes(n: Networks): Pair<Boolean, Boolean> {
@@ -2757,7 +2727,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             val dnsMode = appConfig.getBraveMode().isDnsActive()
             val firewallMode = appConfig.getBraveMode().isFirewallActive()
 
-            // setup the gateway addr
             if (has4 || noRoutes) {
                 builder = addIfAddress4(builder)
             }
@@ -2766,7 +2735,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             if (dnsMode) {
-                // setup dns addrs and dns routes
                 if (has4) {
                     builder = addDnsRoute4(builder)
                     builder = addDnsServer4(builder)
@@ -2777,7 +2745,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 }
             }
             if (firewallMode) {
-                // setup catch-all / default routes
                 if (has4) {
                     builder = addRoute4(builder)
                 }
@@ -2850,7 +2817,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                         false
                     } else {
                         Logger.i(LOG_TAG_VPN, "r6: IPv6 available, overlay: $overlayIpv6")
-                        // underlay network is available, check if overlay network is available
                         overlayIpv6
                     }
                 } else {
@@ -2864,7 +2830,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                         val underlayIpv6 = isNetworkSame(it.network, activeNetwork)
                         if (underlayIpv6) {
                             Logger.i(LOG_TAG_VPN, "r6: Active network ok: ov: $overlayIpv6")
-                            // underlay network is available, check if overlay network is available
                             return overlayIpv6
                         }
                     }
@@ -2932,7 +2897,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                         return false
                     } else {
                         Logger.i(LOG_TAG_VPN, "r4: IPv4 networks available")
-                        // underlay network is available, check if overlay network is available
                         return overlayIpv4
                     }
                 } else {
@@ -2946,7 +2910,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                         val underlayIpv4 = isNetworkSame(it.network, activeNetwork)
                         if (underlayIpv4) {
                             Logger.i(LOG_TAG_VPN, "r4: reachable, ov: $overlayIpv4")
-                            // underlay network is available, check if overlay network is available
                             return overlayIpv4
                         }
                     }
@@ -2977,7 +2940,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             b.addRoute("64:ff9b::", 96) // RFC6052/dns64
 
         } else {
-            // no need to exclude LAN traffic, add default route which is ::/0
             Logger.i(LOG_TAG_VPN, "addRoute6: privateIps is false, adding default route")
             b.addRoute(Constants.UNSPECIFIED_IP_IPV6, Constants.UNSPECIFIED_PORT)
         }
@@ -2992,15 +2954,12 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             // same approach as NetGuard's ServiceSinkhole
             val ipsToExclude: MutableList<IPUtil.CIDR> = ArrayList()
 
-            // loopback
             ipsToExclude.add(IPUtil.CIDR("127.0.0.0", 8))
             // lan: tools.ietf.org/html/rfc1918
             ipsToExclude.add(IPUtil.CIDR("10.0.0.0", 8))
             ipsToExclude.add(IPUtil.CIDR("172.16.0.0", 12))
             ipsToExclude.add(IPUtil.CIDR("192.168.0.0", 16))
-            // link local
             ipsToExclude.add(IPUtil.CIDR("169.254.0.0", 16))
-            // Broadcast
             ipsToExclude.add(IPUtil.CIDR("224.0.0.0", 3))
 
             ipsToExclude.sort()
@@ -3024,19 +2983,16 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 Logger.e(LOG_TAG_VPN, "addRoute4: ${ex.message}", ex)
             }
             if (persistentState.customLanIpMode) {
-                // gateway
                 val gatewayIp4 = persistentState.customLanGatewayIpv4
                 val ipParts = gatewayIp4.split("/")
                 val gwIp4 = ipParts[0]
                 val prefixGwIp4 = ipParts[1].toIntOrNull() ?: 32
                 b.addRoute(HostName(gwIp4).toString(), prefixGwIp4)
-                // dns
                 val customDns4 = persistentState.customLanDnsIpv4
                 val dnsIpParts = customDns4.split("/")
                 val dnsIp4 = dnsIpParts[0]
                 val prefixDnsIp4 = dnsIpParts[1].toIntOrNull() ?: 32
                 b.addRoute(HostName(dnsIp4).toString(), prefixDnsIp4)
-                // router
                 val router4 = persistentState.customLanRouterIpv4
                 val routerIpParts = router4.split("/")
                 val routerIp4 = routerIpParts[0]
@@ -3049,7 +3005,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
         } else {
             Logger.i(LOG_TAG_VPN, "addRoute4: privateIps is false, adding default route")
-            // no need to exclude LAN traffic, add default route which is 0.0.0.0/0
             b.addRoute(Constants.UNSPECIFIED_IP_IPV4, Constants.UNSPECIFIED_PORT)
         }
 
@@ -3061,7 +3016,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (isCustomGateway) {
             val customIp = persistentState.customLanGatewayIpv4
             Logger.i(LOG_TAG_VPN, "addIfAddress4: using custom gateway ip: $customIp")
-            // split the address and prefix length "$ip/$prefix"
             val ip4Parts = customIp.split("/")
             val ip4 = HostName(ip4Parts[0]).toString()
             b.addAddress(ip4, ip4Parts[1].toIntOrNull() ?: IPV4_PREFIX_LENGTH)
@@ -3244,12 +3198,10 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (!pid.contains(ID_WG_BASE, true)) {
-            // only wireguard proxies are considered for overlay network
             logd("onProxyAdded: no-op as it is not wg proxy, added $pid")
             return@go2kt
         }
 
-        // new proxy added, refresh overlay network pair
         io("nwChgOverlay") {
             val nw: OverlayNetworks? = vpnAdapter?.getActiveProxiesIpAndMtu()
             logd("onProxyAdded for proxy $pid: $nw")
@@ -3272,11 +3224,9 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         }
 
         if (!pid.contains(ID_WG_BASE)) {
-            // only wireguard proxies are considered for overlay network
             logd("onProxyRemoved: proxy removed $pid, not wg proxy, no-op for overlay network")
             return
         }
-        // proxy removed, refresh overlay network pair
         io("rmvProxy") {
             val nw: OverlayNetworks? = vpnAdapter?.getActiveProxiesIpAndMtu()
             logd("onProxyRemoved for proxy $pid: $nw")
@@ -3289,7 +3239,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     override fun onProxyStopped(id: String?, handle: String) {
-        // no-op
         Logger.v(LOG_TAG_VPN, "onProxyStopped: $id")
     }
 
@@ -3306,22 +3255,18 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     override fun onDNSAdded(id: String?) {
-        // no-op
         Logger.v(LOG_TAG_VPN, "onDNSAdded: $id")
     }
 
     override fun onDNSRemoved(id: String?) {
-        // no-op
         Logger.v(LOG_TAG_VPN, "onDNSRemoved: $id")
     }
 
     override fun onDNSStopped() {
-        // no-op
         Logger.v(LOG_TAG_VPN, "onDNSStopped")
     }
 
     override fun onSvcComplete(p0: ServerSummary) {
-        // no-op
     }
 
     override fun onUpstreamAnswer(
@@ -3363,7 +3308,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         sipport: String,
         dipport: String
     ): Tab {
-        // no-op
         return Tab()
     }
 
@@ -3560,7 +3504,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
             val id = ID_WG_BASE + config.getId()
             logd("pause wg from tunnel (mobile): $id")
-            // pause the wireguard proxy, so that it won't be used for new connections
             vpnAdapter?.pauseWireguard(id)
         }
     }
@@ -3568,7 +3511,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     suspend fun refreshOrPauseOrResumeOrReAddProxies() {
         withContext(CoroutineName("ref-pro") + serializer) {
             logd("refresh wg config")
-            // perform the active network mobile check
             val newNet = underlyingNetworks
             val v4first = newNet?.ipv4Net?.firstOrNull()
             val v6first = newNet?.ipv6Net?.firstOrNull()
@@ -3601,7 +3543,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             Logger.i(LOG_TAG_VPN, "$TAG no active wg-configs found")
             return
         }
-        // pause or resume the proxies based on the mobile condition
         vpnAdapter?.pauseAndResumeProxies(wgConfigs, isActiveMobile)
     }
 
@@ -3703,7 +3644,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         Logger.i(LOG_TAG_VPN, "onTrimMemory: $level")
         if (level >= TRIM_MEMORY_BACKGROUND) {
             // TODO: call go to clear the cache
-            // show notification to user, that the app is consuming more memory
             showMemoryNotification()
         }
         io("onLowMem") { vpnAdapter?.onLowMemory() }
@@ -3827,7 +3767,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 if (isOneWg || isCatchAll || isPartOfHop) {
                     val id = ID_WG_BASE + c.getId()
                     if (persistentState.smartPersistentKeepalive) wgProxyPingController.startPing(id)
-                    else initiateWgPing(id) // ping once
+                    else initiateWgPing(id) // ping onc
                 }
             }
         }

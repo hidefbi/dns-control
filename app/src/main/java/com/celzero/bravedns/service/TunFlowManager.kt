@@ -100,12 +100,10 @@ object TunFlowManager : KoinComponent {
         val isActiveIfaceMetered: () -> Boolean,
     )
 
-    // IPv4 VPN constants
     // changing the below ip should require a changes in ConnectionTracer, RethinkLogAdapter
     private const val IPV4_TEMPLATE: String = "10.111.222.%d"
     private const val IPV4_PREFIX_LENGTH: Int = 24
 
-    // IPv6 vpn constants
     // Randomly generated unique local IPv6 unicast subnet prefix, as defined by RFC 4193
     // changing the below ip should require a changes in ConnectionTracer, RethinkLogAdapter
     private const val IPV6_TEMPLATE: String = "fd66:f83a:c650::%d"
@@ -136,7 +134,7 @@ object TunFlowManager : KoinComponent {
     // remove the entry from this map
     private val trackedConnMetaData: Cache<String, ConnTrackerMetaData> =
         CacheBuilder.newBuilder()
-            .expireAfterWrite(Duration.ofSeconds(300)) // entry removed 300s after creation/update
+            .expireAfterWrite(Duration.ofSeconds(300)) // entry removed 300s after creation/updat
             .removalListener<String, ConnTrackerMetaData> { notification ->
                 handleExpiredConnMetaData(notification)
             }
@@ -164,7 +162,7 @@ object TunFlowManager : KoinComponent {
             return
         }
 
-        if (s.id.isEmpty()) { // this should not happen, but just in case
+        if (s.id.isEmpty()) { // this should not happen, but just in cas
             val cid = "debug-" + Utilities.getRandomString(8)
             val uid = FirewallManager.appId(s.uid.toInt(), ctx.isPrimaryUser)
             val cm = createConnTrackerMetaData(
@@ -188,7 +186,7 @@ object TunFlowManager : KoinComponent {
         val durationSec = (s.duration / 1000).toInt()
 
         val cm = getConnTrackerMetaData(s.id)
-        if (cm != null) { // if the connection metadata is already tracked, insert with summary
+        if (cm != null) { // if the connection metadata is already tracked, insert with summar
             var proxyRule = ""
             if (s.pid.isNotEmpty() && isNonLocalProxy(s.pid)) {
                 proxyRule = FirewallRuleset.RULE12.id
@@ -207,7 +205,7 @@ object TunFlowManager : KoinComponent {
             logd("onSocketClosed-flow/postflow: $s, pid: ${s.pid.isNullOrEmpty()}, cm: $cm")
             DataUsageTracker.add(cm.uid, s.tx, s.rx)
             removeTrackedCid(ctx.scope, cm.connId, cm.uid)
-            return // no need to proceed further as no need to update the summary
+            return // no need to proceed further as no need to update the summar
         }
 
         logd("onSocketClosed: $s")
@@ -247,7 +245,7 @@ object TunFlowManager : KoinComponent {
         val srcIpPort = parseIpAndPort(src)
         val dstIpPort = parseIpAndPort(dst)
         Logger.d(LOG_TAG_VPN, "preflow: init, uid: $uid, rcvd: $src & $dst, parsed: $srcIpPort & $dstIpPort")
-        val newUid = if (uid == INVALID_UID) { // fetch uid only if it is invalid
+        val newUid = if (uid == INVALID_UID) { // fetch uid only if it is invali
             val resolvedUid = getUid(
                 ctx,
                 uid,
@@ -354,7 +352,7 @@ object TunFlowManager : KoinComponent {
                 realDestIp,
                 dstPort,
                 protocol,
-                proxyDetails = "", // set later
+                proxyDetails = "", // set late
                 blocklists.orEmpty(),
                 domains.firstOrNull(),
                 connId,
@@ -598,7 +596,6 @@ object TunFlowManager : KoinComponent {
     }
 
     fun handleExpiredConnMetaData(notification: RemovalNotification<String, ConnTrackerMetaData>) {
-        // handle only the expired connMetaData
         if (notification.cause != RemovalCause.EXPIRED) return
 
         val cm = notification.value
@@ -806,9 +803,9 @@ object TunFlowManager : KoinComponent {
             srcPort,
             dstIp,
             dstPort,
-            System.currentTimeMillis(),   // timestamp
-            false,                         // blocked?
-            "",                        // rule
+            System.currentTimeMillis(),   // timestam
+            false,                         // blocked
+            "",                        // rul
             proxyDetails,
             blocklists,
             protocol,
@@ -880,8 +877,6 @@ object TunFlowManager : KoinComponent {
         if (FirewallRuleset.ground(rule)) {
             return
         }
-        // skip the connections if the rules is part of any bypass rules
-        // like, app bypass, dns bypass, domain trust, ip trust
         if (FirewallRuleset.isBypassRule(rule)) {
             return
         }
@@ -925,7 +920,7 @@ object TunFlowManager : KoinComponent {
                 trackedConnMetaData.put(cm.connId, cm)
                 if (DEBUG) logd("flow/inflow/postflow: multiple proxies for connId: $connId, proxies: $proxyIds, uid: $uid, cache-size: ${trackedConnMetaData.size()}, cm: $cm")
             } else {
-                cm.proxyDetails = proxyIds // contains only one proxy id
+                cm.proxyDetails = proxyIds // contains only one proxy i
 
                 if (proxyIds.isNotEmpty() && isNonLocalProxy(proxyIds)) {
                     cm.blockedByRule = FirewallRuleset.RULE12.id
@@ -1111,7 +1106,6 @@ object TunFlowManager : KoinComponent {
                 Logger.e(LOG_TAG_VPN, "flow/upstream: socks5 proxy enabled but endpoint is null $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
             }
             logd("flow/upstream: socks5 proxy is enabled, src: $packageName, ${endpoint?.proxyAppName}, $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
-            // do not block the app if the app is set to forward the traffic via socks5 proxy
             if (endpoint?.proxyAppName == packageName) {
                 if (splAppProxy == Backend.Block) {
                     connTracker.isBlocked = true
@@ -1139,7 +1133,6 @@ object TunFlowManager : KoinComponent {
                 Logger.e(LOG_TAG_VPN, "flow/upstream: http proxy enabled but endpoint is null for $connId, $uid, ${connTracker.query}, ${connTracker.destIP}")
             }
             val packageName = FirewallManager.getPackageNameByUid(uid)
-            // do not block the app if the app is set to forward the traffic via http proxy
             if (endpoint?.proxyAppName == packageName) {
                 if (splAppProxy == Backend.Block) {
                     connTracker.isBlocked = true
@@ -1189,7 +1182,6 @@ object TunFlowManager : KoinComponent {
         if (!appConfig.getBraveMode().isDnsFirewallMode()) {
             return false
         }
-        // check if the app is selected to forward dns proxy, orbot, socks5, http proxy
         if (
             !appConfig.isCustomSocks5Enabled() &&
             !appConfig.isCustomHttpProxyEnabled() &&
@@ -1217,7 +1209,6 @@ object TunFlowManager : KoinComponent {
             }
             val packageName = FirewallManager.getPackageNameByUid(uid)
             logd("flow/inflow: socks5 proxy is enabled, $packageName, ${endpoint?.proxyAppName}")
-            // do not block the app if the app is set to forward the traffic via socks5 proxy
             if (endpoint?.proxyAppName == packageName) {
                 logd("flow/inflow: socks5 enabled for $packageName, handling as spl app")
                 return true
@@ -1230,7 +1221,6 @@ object TunFlowManager : KoinComponent {
                 Logger.e(LOG_TAG_VPN, "flow: http proxy enabled but endpoint is null")
             }
             val packageName = FirewallManager.getPackageNameByUid(uid)
-            // do not block the app if the app is set to forward the traffic via http proxy
             if (endpoint?.proxyAppName == packageName) {
                 logd("flow/inflow: http exit for $packageName, $uid")
                 return true
@@ -1240,7 +1230,6 @@ object TunFlowManager : KoinComponent {
         if (appConfig.isDnsProxyActive()) {
             val endpoint = appConfig.getSelectedDnsProxyDetails() ?: return false
             val packageName = FirewallManager.getPackageNameByUid(uid) ?: return false
-            // do not block the app if the app is set to forward the traffic via dns proxy
             if (endpoint.proxyAppName == packageName) {
                 logd("flow/inflow: dns proxy enabled for $packageName, handling as spl app")
                 return true

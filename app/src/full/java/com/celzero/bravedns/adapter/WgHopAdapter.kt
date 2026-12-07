@@ -41,13 +41,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Adapter for WireGuard configuration hopping
- * 
- * NOTE: For new implementations, consider using GenericHopAdapter which supports
- * both WireGuard configs and RPN proxies through the HopItem sealed interface.
- * This adapter is kept for backwards compatibility.
- */
 class WgHopAdapter(
     private val context: Context,
     private val srcId: Int,

@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -85,7 +86,6 @@ class UniversalFirewallSettingsActivity :
         // now, the firewall rule (block ipv4 in ipv6) is hidden from user action.
         // decide whether we need to add this back in universal settings
         // uncomment the below code if enabled
-        // includeView.firewallCheckIpv4Check.isChecked = persistentState.filterIpv4inIpv6
         b.firewallBlockHttpCheck.isChecked = persistentState.getBlockHttpConnections()
         b.firewallUnivLockdownCheck.isChecked = persistentState.getUniversalLockdown()
 

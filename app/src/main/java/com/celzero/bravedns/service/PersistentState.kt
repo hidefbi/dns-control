@@ -110,7 +110,6 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     // launches the app for the very first time (after install or post clear-data)
     var firstTimeLaunch by booleanPref("is_first_time_launch").withDefault<Boolean>(true)
 
-    // built-in tor: use the bridge lines below, one per line
     var torBridgeEnabled by booleanPref("tor_bridge_enabled").withDefault<Boolean>(false)
     var torBridgeLines by stringPref("tor_bridge_lines").withDefault<String>("")
 

@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,7 +41,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import java.util.WeakHashMap
 import java.util.function.Consumer
 
-/** Utility extension functions to configure Activity/Dialog/BottomSheet window appearance generically. */
 
 // Extension function to handle frost effect for any activity
 fun AppCompatActivity.handleFrostEffectIfNeeded(themeId: Int) {
@@ -172,7 +172,6 @@ fun BottomSheetDialog.useTransparentNoDimBackground(
     (this as Dialog?)?.useTransparentNoDimBackground(color)
 }
 
-/** Allow calling the helper directly on a DialogFragment/BottomSheetDialogFragment. */
 fun DialogFragment?.useTransparentNoDimBackground(
     @ColorInt color: Int = Color.TRANSPARENT
 ) {

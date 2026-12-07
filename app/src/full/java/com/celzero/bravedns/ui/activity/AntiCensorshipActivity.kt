@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -104,12 +105,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
         handleProxyLockdownRestrictions()
     }
 
-    /**
-     * under proxy lockdown, only "Never Split" and "Hybrid" (TCP_PROXY) dial strategies,
-     * and only "Never Retry" are compatible (see TunnelSettingsActivity.collectLockdownChecks).
-     * grey out the incompatible rows so the user can see which options are unavailable. the
-     * functional guards in [handleAcMode] and [handleRetryMode] provide the actual enforcement.
-     */
     private fun handleProxyLockdownRestrictions() {
         val isLockdown = persistentState.wgGlobalLockdown
         val alpha = if (isLockdown) ALPHA_DISABLED else ALPHA_ENABLED
@@ -346,7 +341,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
             }
             logEvent("Anti-censorship dial strategy changed to ${ds.mode}")
         } else {
-            // no-op
         }
     }
 
@@ -380,7 +374,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
             if (shouldShowToast) Utilities.showToastUiCentered(this, getString(R.string.ac_toast_retry_disabled), Toast.LENGTH_LONG)
             logEvent("Anti-censorship retry strategy changed to $m")
         } else {
-            // no-op
         }
     }
 

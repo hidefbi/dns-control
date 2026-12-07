@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -176,7 +177,6 @@ class WgIncludeAppsDialog(
                 applyFilter(button.tag)
                 colorUpChipIcon(chip)
             } else {
-                // no-op
                 // no action needed for checkState: false
             }
         }
@@ -321,7 +321,6 @@ class WgIncludeAppsDialog(
         }
 
         builder.setNegativeButton(context.getString(R.string.lbl_cancel)) { _, _ ->
-            // no-op
         }
 
         builder.create().show()

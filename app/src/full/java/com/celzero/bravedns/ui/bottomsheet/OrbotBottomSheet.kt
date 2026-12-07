@@ -1,5 +1,6 @@
 /*
  * Copyright 2020 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -61,10 +62,6 @@ import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-/**
- * One touch Orbot Integration. Bottom sheet dialog fragment shows UI that enables One touch
- * Integration from the settings page.
- */
 class OrbotBottomSheet : BottomSheetDialogFragment() {
     private var _binding: BottomSheetOrbotBinding? = null
 
@@ -439,10 +436,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         b.orbotStatus.text = getString(R.string.orbot_bs_status_4)
     }
 
-    /**
-     * Disables the UI from selecting any other mode until the Orbot connection status is
-     * obtained/time out for the Orbot.
-     */
     private fun enableLoading() {
         b.bsSocks5OrbotRl.isClickable = false
         b.bsOrbotBothRl.isClickable = false
@@ -457,7 +450,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         animateOrbotIcon()
     }
 
-    /** Circular animation for the Orbot Icon. */
     private fun animateOrbotIcon() {
         // In some cases, the width of orbotIcon is 0 - For both width and measuredWidth.
         // Convert the width(40dp) to pixel and add to animation parameter in case of 0
@@ -494,7 +486,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         b.orbotIcon.clearAnimation()
     }
 
-    /** Stop the Orbot - Calls the Orbot helper to initiate the stop orbot call. */
     private fun stopOrbot() {
         appConfig.removeAllProxies()
         b.bsOrbotRadioSocks5.isChecked = false
@@ -505,7 +496,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         orbotHelper.stopOrbot(isInteractive = true)
     }
 
-    /** Enable - Orbot with SOCKS5 mode */
     private fun enableSocks5Orbot() {
         b.bsOrbotRadioNone.isChecked = false
         b.bsOrbotRadioHttp.isChecked = false
@@ -513,7 +503,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         startOrbot(AppConfig.ProxyType.SOCKS5.name)
     }
 
-    /** Enable - Orbot with HTTP mode */
     private fun enableHttpOrbot() {
         b.bsOrbotRadioNone.isChecked = false
         b.bsOrbotRadioSocks5.isChecked = false
@@ -521,7 +510,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         startOrbot(AppConfig.ProxyType.HTTP.name)
     }
 
-    /** Enable - Orbot with SOCKS5 + HTTP mode */
     private fun enableSocks5HttpOrbot() {
         b.bsOrbotRadioNone.isChecked = false
         b.bsOrbotRadioSocks5.isChecked = false
@@ -529,7 +517,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         startOrbot(AppConfig.ProxyType.HTTP_SOCKS5.name)
     }
 
-    /** Start the Orbot(OrbotHelper) - Intent action. */
     private fun startOrbot(type: String) {
         io {
             val isOrbotInstalled = FirewallManager.isOrbotInstalled()

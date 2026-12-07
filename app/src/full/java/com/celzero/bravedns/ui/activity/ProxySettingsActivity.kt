@@ -379,7 +379,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         }
     }
 
-    /** Prompt user to download the Orbot app based on the current BUILDCONFIG flavor. */
     private fun showOrbotInstallDialog() {
         val builder = MaterialAlertDialogBuilder(this, R.style.App_Dialog_NoDim)
         builder.setTitle(R.string.orbot_install_dialog_title)
@@ -969,7 +968,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 }
                 appNameSpinner.setSelection(position)
             } else {
-                // no-op
             }
         } else {
             ipAddressEditText.setText(Constants.SOCKS_DEFAULT_IP, TextView.BufferType.EDITABLE)
@@ -1059,7 +1057,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 logEvent("Custom SOCKS5 Proxy set", "custom SOCKS5 proxy to $ip:$port, app: $app")
                 dialog.dismiss()
             } else {
-                // no-op
             }
         }
 
@@ -1199,7 +1196,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 }
                 appNameSpinner.setSelection(position)
             } else {
-                // no-op
             }
         } else {
             ipAddressEditText.setText(defaultHost, TextView.BufferType.EDITABLE)

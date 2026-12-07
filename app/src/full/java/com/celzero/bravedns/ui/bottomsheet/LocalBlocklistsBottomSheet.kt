@@ -423,7 +423,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
                 }
             }
             AppDownloadManager.DownloadManagerStatus.NOT_STARTED -> {
-                // no-op
             }
             AppDownloadManager.DownloadManagerStatus.SUCCESS -> {
                 ui {
@@ -637,7 +636,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
                 workManager.pruneWork()
                 workManager.cancelAllWorkByTag(LocalBlocklistCoordinator.CUSTOM_DOWNLOAD)
             } else { // state == blocked
-                // no-op
             }
         }
 
@@ -664,7 +662,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
                 workManager.cancelAllWorkByTag(DownloadConstants.DOWNLOAD_TAG)
                 workManager.cancelAllWorkByTag(DownloadConstants.FILE_TAG)
             } else { // state == blocked, succeeded
-                // no-op
             }
         }
 

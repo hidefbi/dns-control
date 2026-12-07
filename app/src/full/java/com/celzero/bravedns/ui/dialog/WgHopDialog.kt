@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,10 +21,6 @@ import com.celzero.bravedns.adapter.HopItem
 import com.celzero.bravedns.service.WireguardManager
 import com.celzero.bravedns.wireguard.Config
 
-/**
- * Dialog for WireGuard configuration hopping
- * Now extends GenericHopDialog to reuse common hop logic
- */
 class WgHopDialog(
     activity: Activity,
     themeID: Int,
@@ -43,9 +40,6 @@ class WgHopDialog(
     onHopChanged
 ) {
     companion object {
-        /**
-         * Create WireGuard hop dialog
-         */
         fun create(
             activity: Activity,
             themeID: Int,

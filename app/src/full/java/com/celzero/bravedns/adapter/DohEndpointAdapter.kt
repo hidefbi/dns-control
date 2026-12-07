@@ -253,7 +253,6 @@ class DohEndpointAdapter(private val context: Context, private val appConfig: Ap
             }
 
             builder.setNegativeButton(context.getString(R.string.lbl_cancel)) { _, _ ->
-                // no-op
             }
             builder.create().show()
         }

@@ -363,7 +363,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
 
         b.aadAppSettingsBypassDnsFirewall.setOnClickListener {
             guardAppInfoInitialized("aadAppSettingsBypassDnsFirewall") {
-                // show the tooltip only once when app is not bypassed (dns + firewall) earlier
                 if (showBypassToolTip && appStatus == FirewallManager.FirewallStatus.NONE) {
                     b.aadAppSettingsBypassDnsFirewall.performLongClick()
                     showBypassToolTip = false

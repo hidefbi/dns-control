@@ -241,7 +241,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
         }
     }
 
-    // ---- relays -------------------------------------------------------------------------
 
     private fun relayList(): List<String> {
         return persistentState.odohRelays.split("\n").map { it.trim() }.filter { it.isNotEmpty() }

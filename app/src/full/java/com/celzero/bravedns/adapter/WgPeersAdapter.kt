@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -125,7 +126,6 @@ class WgPeersAdapter(
         builder.setPositiveButton(delText) { _, _ -> deletePeer(wgPeer) }
 
         builder.setNegativeButton(context.getString(R.string.lbl_cancel)) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }

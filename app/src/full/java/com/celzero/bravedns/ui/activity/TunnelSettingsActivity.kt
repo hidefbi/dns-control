@@ -587,9 +587,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) {
-                // No action needed on start tracking
-                // This can be used to show a toast or a message if needed
-                // For now, we will just log the start of tracking
                 Logger.v(LOG_TAG_UI, "Dialer timeout seekbar tracking started")
             }
 

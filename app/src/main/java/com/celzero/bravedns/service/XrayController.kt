@@ -231,11 +231,7 @@ class XrayController(
         persistentState.xrayProxySnapshot = snapshot.toJson()
     }
 
-    /**
-     * Hands the SOCKS5 slot and the proxy selection back to what they were before xray. A slot
-     * left by xray without a snapshot (older build) is removed, but only the SOCKS5 selection that
-     * xray set: a WireGuard or other proxy selection is never touched.
-     */
+    // restore undoes only what xray set, a wireguard or other proxy selection is never touched
     private suspend fun restoreSlot() {
         val raw = persistentState.xrayProxySnapshot
         if (raw.isBlank()) {
@@ -292,7 +288,7 @@ class XrayController(
         )
     }
 
-    /** What xray replaced; persisted so that a crash does not lose the user's slot. */
+    // persisted so a crash does not lose the user's slot
     private class Snapshot(
         val created: Boolean,
         val slotId: Int,

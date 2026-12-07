@@ -349,7 +349,6 @@ class CustomDomainRulesBtmSheet :
         }
 
         builder.setNegativeButton(requireContext().getString(R.string.lbl_cancel)) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }

@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -176,14 +177,12 @@ class WgAddPeerDialog(
         }
     }
 
-    /** Switch the Save button into a loading state: spinner visible, text dimmed. */
     private fun showSaving() {
         b.customDialogOkButton.text = activity.getString(R.string.lbl_saving)
         b.customDialogOkButton.isEnabled = false
         b.customDialogOkProgress.visibility = View.VISIBLE
     }
 
-    /** Restore the Save button to its normal, interactive state. */
     private fun resetSaveButton() {
         b.customDialogOkButton.text = activity.getString(R.string.lbl_save)
         b.customDialogOkButton.isEnabled = true

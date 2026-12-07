@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,10 +28,6 @@ import com.celzero.bravedns.adapter.GenericHopAdapter
 import com.celzero.bravedns.adapter.HopItem
 import com.celzero.bravedns.databinding.DialogWgHopBinding
 
-/**
- * Generic dialog for hopping between different proxy types
- * Supports both WireGuard configs and RPN proxies through HopItem sealed class
- */
 open class GenericHopDialog(
     private val activity: Activity,
     themeID: Int,

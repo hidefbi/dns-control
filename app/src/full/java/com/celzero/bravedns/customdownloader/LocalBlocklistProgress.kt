@@ -23,13 +23,6 @@ import com.celzero.bravedns.R
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
 
-/**
- * Progress reported by [LocalBlocklistCoordinator] through WorkManager's progress data.
- * Read by the UI from `WorkInfo.progress`.
- *
- * [KEY_PERCENT] is 0..100 for the whole set (finished files plus the current one), or -1
- * when the server did not send a Content-Length, in which case the bar is indeterminate.
- */
 object LocalBlocklistProgress {
     const val KEY_PERCENT = "lb_progress_percent"
     const val KEY_DONE_BYTES = "lb_progress_done_bytes"
@@ -47,7 +40,6 @@ object LocalBlocklistProgress {
         )
     }
 
-    /** Applies the percent to [bar]; indeterminate when the total size is unknown. */
     fun applyTo(bar: LinearProgressIndicator, data: Data) {
         val percent = data.getInt(KEY_PERCENT, -1)
         if (percent < 0) {
@@ -58,7 +50,6 @@ object LocalBlocklistProgress {
         }
     }
 
-    /** e.g. "File 1 of 6 · 42% · 0.9 MB of 2.1 MB", or `null` when there is no progress yet. */
     fun format(context: Context, data: Data): String? {
         val count = data.getInt(KEY_FILE_COUNT, 0)
         if (count <= 0) return null

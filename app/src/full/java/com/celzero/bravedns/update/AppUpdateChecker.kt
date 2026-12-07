@@ -95,7 +95,6 @@ object AppUpdateChecker {
         data class Failed(val reason: String) : DownloadResult()
     }
 
-    /** Blocking call; run on a background dispatcher. */
     fun checkLatest(): CheckResult {
         return try {
             open(LATEST_RELEASE_URL, "application/vnd.github+json").use { resp ->
@@ -113,11 +112,6 @@ object AppUpdateChecker {
         }
     }
 
-    /**
-     * Parses the GitHub "latest release" payload. The release workflow sets the Android
-     * versionCode to the patch number of the tag (vX.Y.Z -> Z), so the remote versionCode
-     * is derived from the tag and compared with the installed versionCode.
-     */
     internal fun parseRelease(json: String, installedVersionCode: Int): CheckResult {
         val obj = JSONObject(json)
         val tag = obj.optString("tag_name")
@@ -163,7 +157,6 @@ object AppUpdateChecker {
         )
     }
 
-    /** Blocking call; downloads, verifies and returns the APK in the app's cache. */
     fun download(
         context: Context,
         release: Release,
@@ -287,11 +280,6 @@ object AppUpdateChecker {
         }
     }
 
-    /**
-     * The APK must be for this package, not older than the advertised release, and signed by
-     * the same certificate(s) as the installed app. The checksum only proves the APK matches
-     * the release metadata; the signer check proves it comes from the same signing key.
-     */
     private fun matchesInstalledPackage(context: Context, apk: File, versionCode: Int): Boolean {
         val pm = context.packageManager
         val info = pm.getPackageArchiveInfo(apk.absolutePath, 0) ?: return false
@@ -326,7 +314,6 @@ object AppUpdateChecker {
         }
     }
 
-    /** SHA-256 digests of the signing certificates of [info]; empty if unavailable. */
     @Suppress("DEPRECATION")
     private fun signerDigests(info: PackageInfo?): Set<String> {
         if (info == null) return emptySet()

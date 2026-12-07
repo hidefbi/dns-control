@@ -102,10 +102,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
         }
     }
 
-    /**
-     * Only fragments from this app's own package that are real [Fragment] subtypes may be
-     * instantiated from an intent extra. Class is loaded without initialisation.
-     */
     private fun isAllowedFragmentClass(name: String): Boolean {
         if (!name.startsWith(ALLOWED_FRAGMENT_PACKAGE_PREFIX)) return false
         return try {

@@ -45,12 +45,10 @@ object DomainRulesManager : KoinComponent {
 
     private val trie: RadixTree = Backend.newRadixTree()
     // fixme: find a better way to handle trusted domains without using two data structures
-    // map to store the trusted domains with set of uids
     private val trustedMap = ConcurrentHashMap<String, Set<Int>>()
     // even though we have trustedMap, we need to keep the trie for wildcard matching
     private val trustedTrie: RadixTree = Backend.newRadixTree()
 
-    // regex to check if url is valid wildcard domain
     // valid wildcard domain: *.eu, *.com, *.example.com, *.example.co.in, *.do-main.com
     // RFC 1035: https://tools.ietf.org/html/rfc1035#section-2.3.4
     // Updated to support top-level domain wildcards (*.eu, *.ru, etc.)
@@ -109,7 +107,6 @@ object DomainRulesManager : KoinComponent {
         return db.getCustomDomain(uid, domain)
     }
 
-    // update the cache with the domain and its status based on the domain type
     fun updateTrie(cd: CustomDomain) {
         val key = mkTrieKey(cd.domain, cd.uid)
         val value = mkTrieValue(cd.status.toString(), cd.proxyId, cd.proxyCC)
@@ -177,7 +174,6 @@ object DomainRulesManager : KoinComponent {
     fun status(d: String, uid: Int): Status {
         val st = elapsedRealtime()
         val domain = d.lowercase(Locale.ROOT)
-        // check if the domain is added in custom domain list
         when (val rule = getDomainRule(domain, uid)) {
             Status.TRUST -> {
                 Logger.d(LOG_TAG_DNS, "DomainRulesManager.getDomainRule($domain, uid=$uid) exact-trusted, time: ${elapsedRealtime() - st} ms")
@@ -192,7 +188,6 @@ object DomainRulesManager : KoinComponent {
             }
         }
 
-        // check if the received domain is matching with the custom wildcard
         val wc = matchesWildcard(domain, uid)
         Logger.d(LOG_TAG_DNS, "DomainRulesManager.matchesWildcard($domain, uid=$uid) status=$wc, time: ${elapsedRealtime() - st} ms")
         return wc
@@ -202,7 +197,6 @@ object DomainRulesManager : KoinComponent {
         val key = mkTrieKey(domain, uid)
         val match = trie.getAny(key) // matches the longest prefix
         if (match.isNullOrEmpty()) {
-            // no match found, return NONE
             if (DEBUG) Logger.vv(LOG_TAG_DNS, "matchesWildcard: $domain($uid), no match found")
             return Status.NONE
         }
@@ -216,7 +210,6 @@ object DomainRulesManager : KoinComponent {
         val key = mkTrieKey(domain, uid)
         val match = trie.get(key)
         if (match.isNullOrEmpty()) {
-            // no match found, return NONE
             if (DEBUG) Logger.vv(LOG_TAG_DNS, "domain rule for $key, no match found")
             return Status.NONE
         }
@@ -266,7 +259,6 @@ object DomainRulesManager : KoinComponent {
                 }
 
                 else -> {
-                    // no-op
                 }
             }
         }
@@ -484,7 +476,6 @@ object DomainRulesManager : KoinComponent {
         }
 
         Logger.i(LOG_TAG_DNS, "rehydrate: rehydrating ${doms.size} domains for uid: $uid")
-        // process longer domains first
         val selector: (String) -> Int = { str -> str.length }
         val desc = doms.sortedByDescending { selector(it.domain) }
         desc.forEach { cd ->
@@ -525,20 +516,16 @@ object DomainRulesManager : KoinComponent {
         val trimmedInput = input.trim()
 
         return when {
-            // case: valid wildcard input without schema, eg., *.example.com, *.eu
             trimmedInput.startsWith("*.") && !trimmedInput.contains("://") -> {
                 trimmedInput
             }
 
-            // case: invalid wildcard with schema, eg., https://*.example.com
             trimmedInput.contains("://") && trimmedInput.contains("*") -> {
-                null // Invalid: Wildcards shouldn't appear in URLs
+                null // Invalid: Wildcards shouldn't appear in URL
             }
 
-            // case: standard URL input, eg., https://www.example.com
             trimmedInput.contains("://") -> {
                 try {
-                    // return the host part of the URL
                     // only www. is the common prefix you'd want to strip for cosmetic or
                     // standardization reasons (like www.google.com → google.com). Other subdomains
                     // (e.g., mail., api., m.) are actually part of the valid hostname and
@@ -550,7 +537,6 @@ object DomainRulesManager : KoinComponent {
                 }
             }
 
-            // case: plain domain (no schema, no wildcard), eg., example.com
             else -> trimmedInput
         }
     }

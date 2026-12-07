@@ -40,10 +40,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Generic adapter for hopping between different proxy types
- * Renders WireGuard hop items through the HopItem sealed class
- */
 class GenericHopAdapter(
     private val context: Context,
     private val lifecycleOwner: LifecycleOwner,

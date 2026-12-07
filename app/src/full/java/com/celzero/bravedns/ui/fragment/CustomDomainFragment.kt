@@ -236,11 +236,6 @@ class CustomDomainFragment :
         b.cdaNoRulesRl.visibility = View.VISIBLE
     }
 
-    /**
-     * Shows dialog to add custom domain. Provides user option to user to add DOMAIN, TLD and
-     * WILDCARD. If entered option and text-input is valid, then the dns requests will be filtered
-     * based on it. User can either select the entered domain to be added in whitelist or blocklist.
-     */
     private fun showAddDomainDialog() {
         val dBind = DialogAddCustomDomainBinding.inflate(layoutInflater)
         val builder = MaterialAlertDialogBuilder(requireContext(), R.style.App_Dialog_NoDim).setView(dBind.root)
@@ -415,14 +410,8 @@ class CustomDomainFragment :
         builder.create().show()
     }
 
-    // -----------------------------------------------------------------------------------------
     // Import helpers
-    // -----------------------------------------------------------------------------------------
 
-    /**
-     * Called after the user picks a file in the document picker.
-     * Parses the file on an IO coroutine, then shows the confirmation dialog on the main thread.
-     */
     private fun handleImportUri(uri: Uri) {
         io {
             val parsed = RulesImportHelper.parseFile(
@@ -450,11 +439,6 @@ class CustomDomainFragment :
         }
     }
 
-    /**
-     * Shows the import confirmation dialog.
-     * Displays file name, valid entry count, ignored count, and Block / Allow radio group.
-     * Domain rules always use TRUST for "Allow" (unlike IP rules which vary by UID).
-     */
     private fun showImportConfirmDialog(parsed: RulesImportHelper.ParsedFile) {
         val dBind = DialogImportConfirmBinding.inflate(layoutInflater)
         val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.App_Dialog_NoDim)
@@ -486,10 +470,6 @@ class CustomDomainFragment :
         }
     }
 
-    /**
-     * Runs the actual insertion on an IO coroutine, then shows the summary dialog.
-     * The RecyclerView refreshes automatically via LiveData once insertion is complete.
-     */
     private fun runImport(entries: List<String>, domainStatus: DomainRulesManager.Status) {
         io {
             val summary = RulesImportHelper.importRules(
@@ -502,7 +482,6 @@ class CustomDomainFragment :
         }
     }
 
-    /** Shows a simple summary dialog after all rules have been inserted. */
     private fun showImportSummaryDialog(summary: RulesImportHelper.ImportSummary) {
         val msg = getString(
             R.string.import_rules_summary,

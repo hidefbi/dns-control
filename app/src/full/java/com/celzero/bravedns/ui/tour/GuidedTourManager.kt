@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,18 +21,6 @@ import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.ui.tour.GuidedTourManager.resetForDebug
 import com.celzero.bravedns.ui.tour.GuidedTourManager.shouldShowTour
 
-/**
- * Singleton that owns the Home-screen guided tour flow.
- *
- * Responsibilities:
- *  • Exposes the ordered list of [TourStep]s.
- *  • Decides whether the tour should be shown ([shouldShowTour]).
- *  • Persists completion state via [PersistentState].
- *  • Provides a [resetForDebug] helper that forces the tour to re-show.
- *
- * To bump the tour for a new UI revision, increment [PersistentState.GUIDED_TOUR_CURRENT_VERSION].
- * Users whose stored [PersistentState.guidedTourVersion] is lower will see the tour again.
- */
 object GuidedTourManager {
 
     private val HOME_STEPS_RAW = listOf(
@@ -65,10 +54,6 @@ object GuidedTourManager {
         ),
     )
 
-    /**
-     * Returns the indexed, size-annotated steps for the Home-screen flow.
-     * Call this once per [TourOverlayController] session, not on every step advance.
-     */
     fun homeScreenSteps(): List<TourStep> {
         val total = HOME_STEPS_RAW.size
         return HOME_STEPS_RAW.mapIndexed { i, step ->
@@ -76,33 +61,16 @@ object GuidedTourManager {
         }
     }
 
-    /**
-     * Returns `true` when the guided tour should be shown to the user.
-     *
-     * The tour is (re-)shown when:
-     *  a) It has never been completed ([guidedTourCompleted] == false), OR
-     *  b) A newer version of the tour exists ([guidedTourVersion] < [GUIDED_TOUR_CURRENT_VERSION]).
-     *
-     * This runs on the calling thread, it is a simple SharedPreferences read, O(1).
-     */
     fun shouldShowTour(state: PersistentState): Boolean {
         if (!state.guidedTourCompleted) return true
         return state.guidedTourVersion < PersistentState.GUIDED_TOUR_CURRENT_VERSION
     }
 
-    /**
-     * Persists the tour as completed and records the current version.
-     * Call this from the main thread after [TourOverlayController] fires its completion callback.
-     */
     fun markCompleted(state: PersistentState) {
         state.guidedTourCompleted = true
         state.guidedTourVersion   = PersistentState.GUIDED_TOUR_CURRENT_VERSION
     }
 
-    /**
-     * Resets the tour so it will be shown again on next launch.
-     * For use in debug/test mode only, wire this to a hidden settings toggle.
-     */
     fun resetForDebug(state: PersistentState) {
         state.guidedTourCompleted = false
         state.guidedTourVersion   = 0

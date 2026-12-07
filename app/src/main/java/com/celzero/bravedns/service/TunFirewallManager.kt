@@ -301,7 +301,6 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE11
             }
 
-            // no need to check for http for dns queries
             if (!params.forUpstreamAnswer && httpBlocked(params.connInfo.destPort)) {
                 logd("firewall($connId): http blocked, $uid")
                 return FirewallRuleset.RULE10
@@ -313,7 +312,6 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE3
             }
 
-            // no need to check for udp block for dns queries
             if (!params.forUpstreamAnswer && udpBlocked(uid, params.connInfo.protocol, params.connInfo.destPort)) {
                 logd("firewall($connId): udp blocked, $uid")
                 return FirewallRuleset.RULE6
@@ -324,7 +322,6 @@ object TunFirewallManager : KoinComponent {
                 return FirewallRuleset.RULE4
             }
 
-            // if all packets on port 53 needs to be trapped, no need to check for dns queries
             if (!params.forUpstreamAnswer && dnsProxied(params.connInfo.destPort)) {
                 logd("firewall($connId): dns proxied, $uid")
                 return FirewallRuleset.RULE9

@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,13 +29,6 @@ object LauncherSwitcher {
     private const val TAG = "LauncherSwitcher"
     private const val DELAY_MILLIS = 1500L // delay in milliseconds for switching aliases
 
-    /**
-     * Switches the launcher entry from one activity alias to another.
-     *
-     * @param context Application context
-     * @param toAlias Fully qualified name of the launcher alias to enable
-     * @param fromAlias Fully qualified name of the current launcher alias to disable
-     */
     fun switchLauncherAlias(context: Context, toAlias: String, fromAlias: String) {
         val pm = context.packageManager
 
@@ -68,9 +62,6 @@ object LauncherSwitcher {
         Logger.i(LOG_TAG_UI, "$TAG launcher alias switch completed: $fromAlias -> $toAlias")
     }
 
-    /**
-     * Checks if a given alias is currently enabled in the launcher.
-     */
     fun isAliasEnabled(context: Context, aliasName: String): Boolean {
         val pm = context.packageManager
         val state = pm.getComponentEnabledSetting(ComponentName(context.packageName, aliasName))

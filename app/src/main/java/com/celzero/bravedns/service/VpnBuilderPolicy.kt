@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,9 +45,9 @@ enum class VpnBuilderPolicy(
     }
 
     enum class ConnectionMonitorBehaviour {
-        TRANSPORTS, // monitor transports
-        VALIDATED_NETWORKS, // monitor validated networks
-        VALIDATED_NETWORKS_AND_TRANSPORTS // monitor both validated networks and transports
+        TRANSPORTS, // monitor transport
+        VALIDATED_NETWORKS, // monitor validated network
+        VALIDATED_NETWORKS_AND_TRANSPORTS // monitor both validated networks and transport
     }
 
     companion object {

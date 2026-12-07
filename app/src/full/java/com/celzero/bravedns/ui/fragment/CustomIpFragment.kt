@@ -244,10 +244,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         }
     }
 
-    /**
-     * Shows dialog to add custom IP. Provides user option to user to add ips. validates the entered
-     * input, if valid then will add it to the custom ip database table.
-     */
     private fun showAddIpDialog() {
         val dBind = DialogAddCustomIpBinding.inflate(layoutInflater)
         val builder = MaterialAlertDialogBuilder(requireContext(), R.style.App_Dialog_NoDim).setView(dBind.root)
@@ -392,14 +388,8 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         builder.create().show()
     }
 
-    // -----------------------------------------------------------------------------------------
     // Import helpers
-    // -----------------------------------------------------------------------------------------
 
-    /**
-     * Called after the user picks a file in the document picker.
-     * Parses the file on an IO coroutine, then shows the confirmation dialog on the main thread.
-     */
     private fun handleImportUri(uri: Uri) {
         io {
             val parsed = RulesImportHelper.parseFile(
@@ -427,12 +417,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         }
     }
 
-    /**
-     * Shows the import confirmation dialog.
-     * Displays file name, valid entry count, ignored count, and Block / Allow radio group.
-     * The "Allow" label mirrors the manual add dialog: "Bypass Universal" for global rules,
-     * "Trust" for app-specific rules.
-     */
     private fun showImportConfirmDialog(parsed: RulesImportHelper.ParsedFile) {
         val dBind = DialogImportConfirmBinding.inflate(layoutInflater)
         val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.App_Dialog_NoDim)
@@ -472,10 +456,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         }
     }
 
-    /**
-     * Runs the actual insertion on an IO coroutine, then shows the summary dialog.
-     * The RecyclerView refreshes automatically via LiveData once insertion is complete.
-     */
     private fun runImport(entries: List<String>, ipStatus: IpRulesManager.IpRuleStatus) {
         io {
             val summary = RulesImportHelper.importRules(
@@ -488,7 +468,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         }
     }
 
-    /** Shows a simple summary dialog after all rules have been inserted. */
     private fun showImportSummaryDialog(summary: RulesImportHelper.ImportSummary) {
         val msg = getString(
             R.string.import_rules_summary,

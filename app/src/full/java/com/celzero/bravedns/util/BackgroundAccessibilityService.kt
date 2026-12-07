@@ -53,9 +53,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
         handleAccessibilityEvent(event)
     }
 
-    // Handle the received event.
-    // Earlier the event handling is taken care in FirewallManager.
-    // Now, the firewall manager usage is modified, so moving this part here.
     private fun handleAccessibilityEvent(event: AccessibilityEvent) {
 
         // ref:
@@ -105,11 +102,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
     }
 
     // https://stackoverflow.com/questions/45620584/event-getsource-returns-null-in-accessibility-service-catch-source-for-a-3rd-p
-    /**
-     * Uses only the package name carried by the event itself. Window content is not
-     * retrievable (canRetrieveWindowContent=false), so rootInActiveWindow is deliberately
-     * not used as a fallback.
-     */
     private fun getEventPackageName(event: AccessibilityEvent): String? {
         return event.packageName?.toString()?.takeIf { it.isNotBlank() }
     }
@@ -121,7 +113,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
         // there is a case where the accessibility services received event from the package
         // which is not part of Android's packageInfo. This method in utilities will handle the
         // error in that case and will return null instead of exception
-        // return this.packageManager.getApplicationInfo(pkgName, PackageManager.GET_META_DATA).uid
         return Utilities.getApplicationInfo(this, pkgName)?.uid
     }
 

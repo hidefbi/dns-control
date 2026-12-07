@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,10 +23,6 @@ import android.content.Context
 import android.content.Intent
 import com.celzero.bravedns.service.VpnController
 
-/**
- * BroadcastReceiver to handle user presence events.
- * Informs the VpnController about screen unlock events.
- */
 class UserPresentReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {

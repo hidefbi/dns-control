@@ -52,17 +52,14 @@ sealed class EncryptionException(message: String, cause: Throwable? = null) : Ex
 object EncryptedFileManager : KoinComponent {
     private const val LOG_TAG = "EncryptedFileManager"
 
-    // Constants for clearing Tink keyset stored in SharedPreferences.
     // These match the package-private constants in androidx.security.crypto.EncryptedFile
     // (KEYSET_PREF_NAME and KEYSET_ALIAS) used via AndroidKeysetManager.
     private const val TINK_KEYSET_PREF_NAME = "__androidx_security_crypto_encrypted_file_pref__"
     private const val TINK_KEYSET_KEY = "__androidx_security_crypto_encrypted_file_keyset__"
 
-    // Suffix used for the temp-file fallback when a target cannot be deleted in place
     // (see [write] / [writeViaTempFile]).
     private const val TEMP_FILE_SUFFIX = ".write.tmp"
 
-    // Inject EventLogger for critical failure logging
     private val eventLogger by inject<EventLogger>()
 
     private fun handleCriticalException(e: Exception, operation: String, file: String): EncryptionException {
@@ -80,7 +77,6 @@ object EncryptedFileManager : KoinComponent {
                 EncryptionException.AuthRequired(e)
             }
             is AEADBadTagException -> {
-                // This means decryption failed - wrong key or corrupted data
                 EncryptionException.DecryptionFailed(e)
             }
             is GeneralSecurityException -> {
@@ -101,7 +97,6 @@ object EncryptedFileManager : KoinComponent {
                 }
             }
             else -> {
-                // Unknown exception - wrap as keystore error
                 EncryptionException.KeystoreError(e)
             }
         }
@@ -246,7 +241,6 @@ object EncryptedFileManager : KoinComponent {
             )
         }
         val temp = File(parent, file.name + TEMP_FILE_SUFFIX)
-        // Clear any stale temp file left by a previously crashed attempt.
         deleteFile(temp)
         try {
             writeInternal(ctx, data, temp)
@@ -256,14 +250,12 @@ object EncryptedFileManager : KoinComponent {
             throw handleCriticalException(e, "Write file (temp fallback)", file.absolutePath)
         }
 
-        // Replace the existing target with the freshly written temp file.
         deleteFile(file)
         if (temp.renameTo(file)) return true
         Logger.w(LOG_TAG, "First rename failed for ${file.absolutePath}; retrying after delete")
         deleteFile(file)
         if (temp.renameTo(file)) return true
 
-        // Could not replace the target; clean up the temp file and surface the failure.
         deleteFile(temp)
         throw EncryptionException.IOError(
             java.io.IOException("Failed to replace file via temp rename: ${file.absolutePath}")

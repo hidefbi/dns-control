@@ -169,7 +169,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
             return false
         }
 
-        // clear leftovers of an earlier attempt, so a half-written file is never reused
         file.listFiles()?.forEach { it.delete() }
 
         // fetch the manifest and its signature first; the manifest tells which files changed
@@ -458,12 +457,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
             filename == Constants.ONDEVICE_BLOCKLIST_FILE_INDEX_SIG
     }
 
-    /**
-     * Reuses files from the installed set whose size and sha256 match the new manifest, so that
-     * they are not downloaded again. Files are hard-linked (no extra space), with a copy as fallback.
-     * Anything that does not match is left out and downloaded. The new set is still fully verified
-     * (signature and hashes) before it is activated, so a wrong reuse cannot be activated.
-     */
     private fun reuseUnchangedFiles(tempDir: File, installedTs: Long) {
         try {
             val manifest = File(tempDir.absolutePath + Constants.ONDEVICE_BLOCKLIST_FILE_INDEX)

@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,44 +36,17 @@ import android.view.animation.DecelerateInterpolator
 import androidx.core.animation.doOnEnd
 import com.celzero.bravedns.R
 
-/**
- * Full-screen overlay that:
- *  • draws a semi-transparent scrim over the entire window
- *  • punches a rounded-rect (or circle) "spotlight" cutout around the target
- *  • animates smoothly between spotlight positions on step advances
- *  • fires [onSpotlightTap] with `inside = true/false` on every touch
- *
- * Attach to the DecorView's root FrameLayout so it sits above all content.
- * Theme colours are resolved via `?attr/tourOverlayColor` and `?attr/tourStrokeColor`.
- *
- * ## Usage
- * ```
- * val overlay = SpotlightOverlayView(activity)
- * (activity.window.decorView as FrameLayout).addView(overlay, MATCH_PARENT, MATCH_PARENT)
- * overlay.animateTo(targetRect, SpotlightShape.ROUNDED_RECT)
- * overlay.onSpotlightTap = { insideSpotlight -> … }
- * ```
- */
 class SpotlightOverlayView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
-    // -----------------------------------------------------------------------
     // Callback
-    // -----------------------------------------------------------------------
 
-    /**
-     * Invoked on every raw touch-down.
-     *
-     * @param insideSpotlight `true` if the finger is inside the spotlight cutout.
-     */
     var onSpotlightTap: ((insideSpotlight: Boolean) -> Unit)? = null
 
-    // -----------------------------------------------------------------------
     // Paint / drawing state
-    // -----------------------------------------------------------------------
 
     private val overlayColor: Int = resolveAttrColor(R.attr.tourOverlayColor, Color.parseColor("#D1000000"))
     private val strokeColor: Int  = resolveAttrColor(R.attr.tourStrokeColor,  Color.parseColor("#FF18ffff"))
@@ -91,10 +65,8 @@ class SpotlightOverlayView @JvmOverloads constructor(
         alpha  = 140 // ~55% opacity
     }
 
-    /** Corner radius for ROUNDED_RECT spotlight, in pixels. */
     private val cornerRadius = dp(16f)
 
-    /** Padding around the target rect, gives the spotlight a little breathing room. */
     private val spotlightPad = dp(8f)
 
     private val currentRect  = RectF()  // currently drawn spotlight
@@ -103,22 +75,11 @@ class SpotlightOverlayView @JvmOverloads constructor(
 
     private var animator: ValueAnimator? = null
 
-    /** Off-screen bitmap used for the DST_OUT compositing trick. */
     private var offscreenBitmap: Bitmap? = null
     private var offscreenCanvas: Canvas? = null
 
-    // -----------------------------------------------------------------------
     // Public API
-    // -----------------------------------------------------------------------
 
-    /**
-     * Animate the spotlight from its current position to [destRect].
-     *
-     * If this is the very first call (no current position), the overlay fades in while
-     * the spotlight expands from the centre of [destRect].
-     *
-     * Duration: 220 ms, fast enough to feel responsive, long enough to be smooth.
-     */
     fun animateTo(destRect: Rect, destShape: SpotlightShape = SpotlightShape.ROUNDED_RECT) {
         shape = destShape
 
@@ -160,10 +121,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
         }
     }
 
-    /**
-     * Fade out the overlay and call [onEnd] when the animation completes.
-     * The view is NOT removed automatically, the caller must detach it.
-     */
     fun dismiss(onEnd: () -> Unit = {}) {
         animator?.cancel()
         animate()
@@ -177,9 +134,7 @@ class SpotlightOverlayView @JvmOverloads constructor(
             .start()
     }
 
-    // -----------------------------------------------------------------------
     // Drawing
-    // -----------------------------------------------------------------------
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -227,9 +182,7 @@ class SpotlightOverlayView @JvmOverloads constructor(
         }
     }
 
-    // -----------------------------------------------------------------------
     // Touch handling
-    // -----------------------------------------------------------------------
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.action == MotionEvent.ACTION_DOWN) {
@@ -246,9 +199,7 @@ class SpotlightOverlayView @JvmOverloads constructor(
         return true
     }
 
-    // -----------------------------------------------------------------------
     // Memory management
-    // -----------------------------------------------------------------------
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
@@ -259,9 +210,7 @@ class SpotlightOverlayView @JvmOverloads constructor(
         offscreenCanvas = null
     }
 
-    // -----------------------------------------------------------------------
     // Helpers
-    // -----------------------------------------------------------------------
 
     private fun resolveAttrColor(attrRes: Int, fallback: Int): Int {
         val tv = TypedValue()

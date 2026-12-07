@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,12 +28,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.util.concurrent.TimeUnit
 
-/**
- * The download watcher - Worker initiated from AppDownloadManager class. The worker will be
- * listening for the status of the download for the download ID's stored in shared preference. Once
- * the download is completed, the Worker will send a Result.success(). Else, the Result.retry() will
- * be triggered to check again.
- */
 class DownloadWatcher(val context: Context, workerParameters: WorkerParameters) :
     Worker(context, workerParameters), KoinComponent {
 

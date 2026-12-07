@@ -225,13 +225,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     }
 
-    /**
-     * Schedules the guided tour to start 100 ms after the layout settles.
-     *
-     * The short delay lets the home screen render its cards fully before the
-     * overlay attaches, preventing any visual flash. If the tour has already
-     * been completed at the current version, this is a no-op.
-     */
     private fun scheduleTourIfNeeded() {
         if (!GuidedTourManager.shouldShowTour(persistentState)) return
         delay(100L, lifecycleScope) {
@@ -372,7 +365,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             intent.putExtra(AppInfoActivity.INTENT_UID, rethinkUid)
             startActivity(intent)
         } else {
-            // no-op
         }
     }
 
@@ -418,7 +410,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         renderXrayCard()
     }
 
-    /** Shows the saved switch state and whether xray is running right now. */
     private fun renderXrayCard() {
         if (view == null) return
         b.fhsCardXraySwitch.setOnCheckedChangeListener(null)
@@ -430,7 +421,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         renderRunningCount()
     }
 
-    /** Label for a feature card that is not running: inactive when off, stopped when on. */
     private fun notRunningRes(enabled: Boolean): Int =
         if (enabled) R.string.lbl_stopped else R.string.lbl_inactive
 
@@ -463,7 +453,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         renderRunningCount()
     }
 
-    /** Subtitle under the title: how many of the feature switches (xray, tor) are on. */
     private fun renderRunningCount() {
         val running = if (!isVpnActivated) 0 else listOf(
             b.fhsCardXraySwitch,
@@ -659,7 +648,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     private fun observeProxyStates() {
         Logger.vv(LOG_TAG_UI, "$TAG observeProxyStates")
             if (proxyStatusLiveData != null) {
-            // Restart the job here if it is no longer active so the card stays live.
             if (proxyStateListenerJob?.isActive != true) {
                 val lastStatus = proxyStatusLiveData!!.value
                 Logger.vv(LOG_TAG_UI, "$TAG proxy state changed to $lastStatus")
@@ -747,11 +735,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
     }
 
-    /**
-     * Cancels any in-flight polling job and starts a fresh one for the given [resId].
-     * Extracted so both the LiveData observer and the resume-restart path share identical
-     * logic and there is a single place to read/cancel/assign [proxyStateListenerJob].
-     */
     private fun startProxyStatePolling(resId: Int) {
         if (proxyStateListenerJob?.isActive == true) {
             Logger.vv(LOG_TAG_UI, "$TAG cancel prev proxy state listener job")
@@ -1048,10 +1031,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
 
-    /**
-     * The observers are for the DNS cards, when the mode is set to DNS/DNS+Firewall. The observers
-     * are register to update the UI in the home screen
-     */
     private fun observeDnsStates() {
         // The latency check is a one-shot IO call that refreshes the displayed latency every time
         // this function is called (e.g. on each brave-mode observer or onResume() cycle).
@@ -1151,10 +1130,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     // remove firewall card related observers
-    /**
-     * The observers for the firewall card in the home screen, will be calling this method when the
-     * VPN is active and the mode is set to either Firewall or DNS+Firewall.
-     */
     private fun observeAppStates() {
         FirewallManager.getApplistObserver().observe(viewLifecycleOwner) {
             io {
@@ -1318,7 +1293,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
 
         builder.setNegativeButton(R.string.lbl_dismiss) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }
@@ -1356,7 +1330,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         builder.setPositiveButton(R.string.always_on_dialog_positive) { _, _ -> stopVpnService() }
 
         builder.setNegativeButton(R.string.lbl_cancel) { _, _ ->
-            // no-op
         }
 
         builder.setNeutralButton(R.string.always_on_dialog_neutral) { _, _ ->
@@ -1396,7 +1369,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
 
         builder.setNegativeButton(R.string.lbl_cancel) { _, _ ->
-            // no-op
         }
 
         builder.create().show()
@@ -1411,7 +1383,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         syncDnsStatus()
         handleLockdownModeIfNeeded()
         startTrafficStats()
-        //maybeShowGracePeriodDialog()
         handleRethinkAppStatus()
     }
 
@@ -1582,13 +1553,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     private fun bytesToGB(bytes: Long): Double = bytes / BYTES_PER_GB
     private fun bytesToTB(bytes: Long): Double = bytes / BYTES_PER_TB
 
-    /**
-     * Issue fix -  When the application
-     * crashes/updates it goes into red waiting state. This causes confusion to the users also
-     * requires click of START button twice to start the app. FIX : The check for the controller
-     * state. If persistence state has vpn enabled and the VPN is not connected then the start will
-     * be initiated.
-     */
     @Suppress("DEPRECATION")
     private fun maybeAutoStartVpn() {
         if (isVpnActivated && !VpnController.isOn()) {
@@ -1653,7 +1617,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
 
         builder.setNegativeButton(R.string.lbl_dismiss) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }
@@ -1838,7 +1801,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
 
         builder.setNegativeButton(R.string.lbl_cancel) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }
@@ -2017,11 +1979,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         return UIUtils.fetchColor(requireContext(), attributeFetch)
     }
 
-    /**
-     * Updates the [android.widget.TextView] text with a smooth crossfade so the transition
-     * from the old value to [newText] is never a jarring snap.  If the text is already equal
-     * the view is left untouched to avoid unnecessary animation work.
-     */
     private fun android.widget.TextView.setTextAnimated(newText: String) {
         if (text?.toString() == newText) return
         animate()

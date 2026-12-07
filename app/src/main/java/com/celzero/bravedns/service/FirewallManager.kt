@@ -61,7 +61,7 @@ object FirewallManager : KoinComponent {
 
     const val NOTIF_CHANNEL_ID_FIREWALL_ALERTS = "Firewall_Alerts"
 
-    const val TEMP_ALLOW_DEFAULT_MINUTES = 15 // 15 minutes
+    const val TEMP_ALLOW_DEFAULT_MINUTES = 15 // 15 minute
 
     // androidxref.com/9.0.0_r3/xref/frameworks/base/core/java/android/os/UserHandle.java
     private const val PER_USER_RANGE = 100000
@@ -281,7 +281,6 @@ object FirewallManager : KoinComponent {
         }
     }
 
-    // Firewall app category constants
     enum class CategoryConstants(val nameResId: Int) {
         SYSTEM_COMPONENT(R.string.category_name_sys_components),
         SYSTEM_APP(R.string.category_name_sys_apps),
@@ -307,7 +306,6 @@ object FirewallManager : KoinComponent {
         @Volatile var tempAllowedUids: MutableMap<Int, Long> = mutableMapOf()
     }
 
-    // ---- Temp Allow (15 min) cache + DB (source of truth) ----
 
     private val tempAllowDbExecutor: Executor = Executors.newSingleThreadExecutor { r ->
         Thread(r, "fw-temp-allow-db").apply { isDaemon = true }
@@ -412,7 +410,7 @@ object FirewallManager : KoinComponent {
             while (iter.hasNext()) {
                 val ai = iter.next()
                 if (ai.packageName == packageName) {
-                    iter.remove() // safe removal while iterating
+                    iter.remove() // safe removal while iteratin
                     break
                 }
             }
@@ -657,7 +655,7 @@ object FirewallManager : KoinComponent {
             while (iter.hasNext()) {
                 val ai = iter.next()
                 if (ai.packageName == pkg) {
-                    iter.remove() // safe removal while iterating
+                    iter.remove() // safe removal while iteratin
                     ai.uid = newUid
                     ai.modifiedTs = now
                     appInfos.put(newUid, ai)
@@ -750,7 +748,6 @@ object FirewallManager : KoinComponent {
             val isAppUid = AndroidUidConfig.isUidAppRange(uid)
             Logger.d(LOG_TAG_FIREWALL, "app in foreground; uid($uid)? $isAppUid")
 
-            // Only track packages within app uid range.
             if (!isAppUid) return@io
 
             foregroundUids.add(uid)
@@ -1001,10 +998,8 @@ object FirewallManager : KoinComponent {
         // Multi-level fallback strategy to handle iterator exceptions from Guava's HashMultimap
         // These exceptions can occur even with mutex protection due to internal iterator state
 
-        // Strategy 1: Try direct toList() on values with defensive copy
         return try {
             mutex.withLock {
-                // Create a defensive copy to avoid iterator issues
                 val snapshot = mutableListOf<AppInfo>()
                 snapshot.addAll(appInfos.values())
                 snapshot.toList()
@@ -1012,7 +1007,6 @@ object FirewallManager : KoinComponent {
         } catch (e: NoSuchElementException) {
             Logger.w(LOG_TAG_FIREWALL, "snapshot retry after iterator fault: ${e.message}")
 
-            // Strategy 2: Try flattening from asMap (creates new view)
             try {
                 mutex.withLock {
                     val flattened = mutableListOf<AppInfo>()
@@ -1024,12 +1018,11 @@ object FirewallManager : KoinComponent {
             } catch (e2: Exception) {
                 Logger.w(LOG_TAG_FIREWALL, "snapshot flatten failed: ${e2.message}")
 
-                // Strategy 3: Iterate keys individually (most defensive)
                 try {
                     mutex.withLock {
                         val result = mutableListOf<AppInfo>()
                         val keys = try {
-                            appInfos.keySet().toList()  // Snapshot keys first
+                            appInfos.keySet().toList()  // Snapshot keys firs
                         } catch (ke: Exception) {
                             Logger.w(LOG_TAG_FIREWALL, "snapshot keySet failed: ${ke.message}")
                             emptyList<Int>()
@@ -1039,21 +1032,18 @@ object FirewallManager : KoinComponent {
                                 val infos = appInfos.get(uid)
                                 result.addAll(infos)
                             } catch (ge: Exception) {
-                                // Skip this UID if it causes issues
                                 Logger.d(LOG_TAG_FIREWALL, "snapshot skipped uid $uid: ${ge.message}")
                             }
                         }
                         result.toList()
                     }
                 } catch (e3: Exception) {
-                    // Strategy 4: Last resort - return empty list (graceful degradation)
                     Logger.e(LOG_TAG_FIREWALL, "snapshot all fallbacks failed: ${e3.message}", e3)
                     emptyList()
                 }
             }
         } catch (e: ConcurrentModificationException) {
             Logger.w(LOG_TAG_FIREWALL, "snapshot concurrent modification: ${e.message}")
-            // Retry once with fresh attempt using asMap approach
             try {
                 mutex.withLock {
                     val result = mutableListOf<AppInfo>()
@@ -1067,7 +1057,6 @@ object FirewallManager : KoinComponent {
                 emptyList()
             }
         } catch (e: Exception) {
-            // Catch-all for any unexpected exceptions
             Logger.e(LOG_TAG_FIREWALL, "snapshot unexpected error: ${e.message}", e)
             emptyList()
         }

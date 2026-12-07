@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -200,7 +201,6 @@ class PauseActivity : BaseActivity(R.layout.activity_pause) {
                         decreaseTimer()
                     }
                     else -> {
-                        // no-op
                     }
                 }
             }

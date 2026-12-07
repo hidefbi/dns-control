@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -588,7 +589,6 @@ class AppListActivity :
                 applyFirewallFilter(button.tag)
                 colorUpChipIcon(chip)
             } else {
-                // no-op
                 // no action needed for checkState: false
             }
         }

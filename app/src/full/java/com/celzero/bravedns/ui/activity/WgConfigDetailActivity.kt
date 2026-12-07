@@ -99,14 +99,12 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
     private var wgType: WgType = WgType.DEFAULT
     private var isRestoredFromState = false
 
-    /** Coroutine that polls VpnController every [STATS_POLL_MS] ms. */
     private var statsJob: Job? = null
 
     companion object {
         private const val CLIPBOARD_PUBLIC_KEY_LBL = "Public Key"
         const val INTENT_EXTRA_WG_TYPE = "WIREGUARD_TUNNEL_TYPE"
 
-        /** Polling interval for live stats. */
         private const val STATS_POLL_MS = 2_000L
     }
 
@@ -313,11 +311,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         statsJob = null
     }
 
-    /**
-     * Launches a coroutine that fetches and applies live stats every
-     * [STATS_POLL_MS] ms. Client IPs are resolved separately by
-     * [resolveClientIps]: this method only handles VpnController stats.
-     */
     private fun startStatsPolling(id: Int) {
         cancelStatsJob()
         val config = WireguardManager.getConfigFilesById(id)
@@ -339,10 +332,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         updateStatusUi(id)
     }
 
-    /**
-     * Resolves client tunnel IPs (and all [IPMetadata]) on IO and applies them on the main thread.
-     * Runs independently of stats polling so the table renders fast.
-     */
     private fun resolveClientIps(id: Int) {
         showClientIpShimmer()
         io {
@@ -362,17 +351,12 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         }
     }
 
-    /** Show inline shimmer placeholders for client value cell. */
     private fun showClientIpShimmer() {
         b.shimmerClientInfo.visibility = View.VISIBLE
         b.shimmerClientInfo.startShimmer()
         b.valueIpv4.visibility = View.GONE
     }
 
-    /**
-     * Replaces the inline shimmer with rich IP + metadata text.
-     * ASN / location / providerUrl are embedded inside
-     */
     private fun applyClientIps(ip4: IPMetadata?, ip6: IPMetadata?) {
         val na = getString(R.string.lbl_not_available_short)
 
@@ -392,16 +376,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         }
     }
 
-    /**
-     * Builds a multi-line [SpannableStringBuilder] for a single [IPMetadata].
-     *
-     * ```
-     * 10.0.0.1
-     * ASN  AS13335 · Cloudflare Inc · net.cloudflare.com
-     * LOC  Frankfurt · 50.1109°, 8.6821°
-     * via  cloudflare.com
-     * ```
-     */
     private fun buildIpDetailSpan(meta: IPMetadata): SpannableStringBuilder {
         val sb = SpannableStringBuilder()
         val labelColor = fetchColor(this, R.attr.primaryLightColorText)
@@ -894,7 +868,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         builder.setMessage(getString(R.string.wireguard_invalid_config_message))
         builder.setCancelable(true)
         builder.setPositiveButton(getString(R.string.lbl_dismiss)) { _, _ ->
-            // no-op
         }
         builder.create().show()
     }
@@ -926,7 +899,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         }
 
         builder.setNegativeButton(this.getString(R.string.lbl_cancel)) { _, _ ->
-            // no-op
         }
         val dialog = builder.create()
         dialog.show()

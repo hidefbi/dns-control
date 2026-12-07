@@ -120,7 +120,6 @@ object GlobalProxyHandler : KoinComponent {
             return
         }
 
-        // out of attempts
         if (entry.attempts >= MAX_ATTEMPTS) {
             proxies.remove(id)
             Logger.w(LOG_TAG_PROXY, "$TAG giving up on $id after $MAX_ATTEMPTS attempts")

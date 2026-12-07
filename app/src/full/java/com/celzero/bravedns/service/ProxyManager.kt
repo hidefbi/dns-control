@@ -324,11 +324,6 @@ object ProxyManager : KoinComponent {
         return pamSet.count { it.proxyId == proxyId }
     }
 
-    /**
-     * True for any proxy that is not one of the local engine routes (base, block, exit, auto,
-     * ingress), i.e. user-configured proxies such as WireGuard, SOCKS5, HTTP and Orbot.
-     * Despite the old name, this is not RPN-specific.
-     */
     fun isNonLocalProxy(ipnProxyId: String): Boolean {
         if (ipnProxyId.isEmpty()) return false
         // check if the proxy id is not the base, block, exit, auto or ingress

@@ -46,7 +46,6 @@ class RetrofitManager {
         // log writes never block OkHttp's network threads.
         private val logScope = CoroutineScope(Daemons.make("RayIdLogger"))
 
-        /** Captures Cloudflare's cf-ray header for request tracing. */
         val rayIdInterceptor = Interceptor { chain ->
             val request = chain.request()
             val reqTime = System.currentTimeMillis()

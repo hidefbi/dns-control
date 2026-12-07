@@ -25,81 +25,28 @@ import com.celzero.bravedns.util.Utilities.removeLeadingAndTrailingDots
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Shared helper for the "Import Rules" feature used by
- * [CustomIpFragment] and [CustomDomainFragment].
- *
- * Responsibilities:
- *  1. Parse a plain-text file (one rule per line, '#' comments, blank lines skipped).
- *  2. Validate each line against the target import type (IP vs domain).
- *  3. Insert valid, non-duplicate entries via the existing service-layer APIs.
- *
- * All public methods are suspend functions intended to be called from an IO coroutine.
- * This object lives in the fragment package and is used by the import buttons in
- * [CustomIpFragment] and [CustomDomainFragment].
- */
 object RulesImportHelper {
 
-    /**
-     * Maximum number of validated entries retained from a single import file. Acts as a
-     * safety cap so an arbitrarily large file cannot exhaust memory or flood the rule DB.
-     */
     private const val MAX_IMPORT_ENTRIES = 10_000
 
-    /**
-     * Maximum length (in chars) of a single line read from the import file. Genuine IP /
-     * domain rules are far shorter than this; longer lines are treated as invalid and skipped
-     * without being buffered, preventing a single pathological line from consuming memory.
-     */
     private const val MAX_LINE_LENGTH = 4_096
 
-    /** Determines which rule type a fragment is importing. */
     enum class ImportType { IP, DOMAIN }
 
-    /**
-     * The result of parsing a file before the user confirms the import.
-     *
-     * @param fileName     Display name of the selected file.
-     * @param valid        Pre-validated rule strings ready for insertion.
-     * @param invalidCount Number of lines that failed validation (skipped during parse).
-     */
     data class ParsedFile(
         val fileName: String,
         val valid: List<String>,
         val invalidCount: Int
     )
 
-    /**
-     * Summary returned after the actual DB insertion completes.
-     *
-     * @param imported   Rules successfully written to the database.
-     * @param duplicates Rules that already existed (same UID + rule string) and were skipped.
-     * @param invalid    Entries that could not be parsed during insertion (should normally be 0
-     *                   since entries were pre-validated during [parseFile]).
-     */
     data class ImportSummary(
         val imported: Int,
         val duplicates: Int,
         val invalid: Int
     )
 
-    // -----------------------------------------------------------------------------------------
     // Public API
-    // -----------------------------------------------------------------------------------------
 
-    /**
-     * Opens the file at [uri] and parses it into a [ParsedFile].
-     *
-     * File format:
-     * - One rule per line.
-     * - Lines beginning with '#' are treated as comments and ignored.
-     * - Blank / whitespace-only lines are ignored.
-     * - For [ImportType.IP]: valid IPv4, IPv6, and CIDR strings are accepted.
-     * - For [ImportType.DOMAIN]: plain domains and wildcard domains (*.example.com) are accepted.
-     *   URLs with schemas (https://…) are normalised to their host portion.
-     *
-     * @return [ParsedFile] on success, or null if the file could not be opened/read.
-     */
     suspend fun parseFile(
         context: Context,
         uri: Uri,
@@ -175,18 +122,6 @@ object RulesImportHelper {
         ParsedFile(fileName, valid.toList(), invalidCount)
     }
 
-    /**
-     * Inserts [entries] into the rule database.
-     *
-     * Each entry is checked against existing rules for [uid] before insertion.
-     * If a rule already exists (same UID + rule string), it is counted as a duplicate and skipped.
-     * Insertion uses the same service-layer methods as manual rule creation so that the in-memory
-     * trees / caches are kept consistent.
-     *
-     * @param uid          Target UID (-1000 / [UID_EVERYBODY] for global rules).
-     * @param ipStatus     IP rule status to apply (BLOCK or TRUST / BYPASS_UNIVERSAL).
-     * @param domainStatus Domain rule status to apply (BLOCK or TRUST).
-     */
     suspend fun importRules(
         entries: List<String>,
         importType: ImportType,
@@ -240,15 +175,8 @@ object RulesImportHelper {
         ImportSummary(imported, duplicates, invalid)
     }
 
-    // -----------------------------------------------------------------------------------------
     // Internal helpers
-    // -----------------------------------------------------------------------------------------
 
-    /**
-     * Returns true if [host] passes at least one of the domain validators exposed by
-     * [DomainRulesManager]. Wildcard entries (*.example.com) use the wildcard validator;
-     * everything else uses the standard domain validator.
-     */
     private fun isAcceptableDomain(host: String): Boolean {
         return if (host.startsWith("*.")) {
             DomainRulesManager.isWildCardEntry(host)
@@ -257,10 +185,6 @@ object RulesImportHelper {
         }
     }
 
-    /**
-     * Resolves a human-readable file name from a content [Uri].
-     * Falls back to the URI's last path segment, then to "unknown".
-     */
     private fun resolveFileName(context: Context, uri: Uri): String {
         return try {
             context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->

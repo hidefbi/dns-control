@@ -45,12 +45,6 @@ import com.celzero.bravedns.util.Utilities
 import com.celzero.bravedns.util.Utilities.hasLocalBlocklists
 import java.util.concurrent.TimeUnit
 
-/**
- * Generic class responsible for downloading the block list for both remote and local. As of now,
- * the download manager will download the local blocklist and initiate thw workers to listen for the
- * download complete and for copying the files from external to canonical path. TODO remote
- * blocklist - implementation pending.
- */
 class AppDownloadManager(
     private val context: Context,
     private val persistentState: PersistentState
@@ -190,10 +184,6 @@ class AppDownloadManager(
         return persistentState.localBlocklistTimestamp
     }
 
-    /**
-     * Responsible for downloading the local blocklist files. For local blocklist, we need
-     * filetag.json, basicconfig.json, rd.txt and td.txt
-     */
     suspend fun downloadLocalBlocklist(
         currentTs: Long,
         isRedownload: Boolean
@@ -224,7 +214,6 @@ class AppDownloadManager(
             )
             return DownloadManagerStatus.NOT_REQUIRED
         } else {
-            // no-op
         }
 
         if (persistentState.useCustomDownloadManager) {
@@ -326,10 +315,6 @@ class AppDownloadManager(
         WorkManager.getInstance(context).beginWith(downloadWatcher).then(fileHandler).enqueue()
     }
 
-    /**
-     * delete all the old files which are available in the download path (android download manager's
-     * default download path).
-     */
     private fun purge(context: Context, timestamp: Long, type: DownloadType) {
         BlocklistDownloadHelper.deleteOldFiles(context, timestamp, type)
     }

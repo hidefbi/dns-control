@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,14 +53,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.koin.android.ext.android.inject
 
-/**
- * Edits the xray profile (vless link or xray JSON). Xray itself is not started here: it runs
- * with the VPN, which is switched on from the main screen. This page only decides whether xray
- * starts with the VPN, and checks the profile as the user types.
- *
- * A fresh install opens with the built-in client template. Its REPLACE_ values are listed as
- * missing fields, highlighted in the code, and block saving until filled in.
- */
 class XrayActivity : BaseActivity(R.layout.activity_xray) {
 
     private val b by viewBinding(ActivityXrayBinding::bind)
@@ -131,7 +124,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         super.onDestroy()
     }
 
-    /** Debounced: checking and colouring the whole JSON on every key press is wasteful. */
     private fun scheduleRefresh() {
         handler.removeCallbacks(refresh)
         handler.postDelayed(refresh, DEBOUNCE_MS)
@@ -144,7 +136,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         updateGutter()
     }
 
-    /** Checks the current text and updates the progress, message, footer and buttons. */
     private fun validate() {
         val text = b.xrayInput.text.toString()
         val blank = text.isBlank()
@@ -231,7 +222,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         }
     }
 
-    /** Shows the card only while values are missing; the counts come from the real fields. */
     private fun renderProgress(missing: List<XrayConfig.Field>?) {
         if (missing.isNullOrEmpty()) {
             b.xrayProgressCard.visibility = View.GONE
@@ -247,7 +237,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         missing.forEach { b.xrayMissing.addView(buildFieldChip(getString(labelOf(it)))) }
     }
 
-    /** A non-clickable chip in the theme's error container colours, one per missing field. */
     private fun buildFieldChip(label: String): Chip {
         return Chip(this).apply {
             text = label
@@ -270,7 +259,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         }
     }
 
-    /** Theme colours for the code: keys, values, the placeholders and the error line. */
     private data class Palette(
         val key: Int,
         val value: Int,
@@ -324,7 +312,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         text.setSpan(ForegroundColorSpan(color), start, end, 0)
     }
 
-    /** Character range of the given 1-based line, or null when there is no such line. */
     private fun lineRange(source: String, line: Int): IntRange? {
         if (line <= 0) return null
         val lines = source.split('\n')
@@ -334,10 +321,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         return start until start + lines[line - 1].length
     }
 
-    /**
-     * Builds the line numbers next to the code. A wrapped line shows its number only on its first
-     * visual row, so the numbers stay aligned with the logical lines of the JSON.
-     */
     private fun updateGutter() {
         val layout = b.xrayInput.layout ?: return
         val text = b.xrayInput.text ?: return
@@ -400,7 +383,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         }
     }
 
-    /** Reads the profile list and the active profile off the main thread, then shows them. */
     private fun reload() {
         lifecycleScope.launch {
             val (list, active) =
@@ -410,7 +392,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         }
     }
 
-    /** Puts a profile in the editor and redraws the list. */
     private fun showProfile(profile: XrayRunner.Profile?) {
         activeId = profile?.id
         savedText = profile?.text ?: XrayConfig.TEMPLATE
@@ -463,7 +444,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
             .show()
     }
 
-    /** Tells the user why a profile change is refused right now. True when it is refused. */
     private fun blocked(): Boolean {
         if (XrayRunner.isRunning()) {
             toast(getString(R.string.xray_profile_busy))
@@ -491,7 +471,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         }
     }
 
-    /** Copies the active server as a vless:// link. The link carries the uuid, so it is only copied, never logged. */
     private fun shareLink() {
         val name = profiles.firstOrNull { it.id == activeId }?.name.orEmpty()
         val link =
@@ -506,7 +485,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         toast(getString(R.string.xray_share_copied))
     }
 
-    /** Runs a change to the profile list off the main thread, then shows the result. */
     private fun change(work: () -> Boolean, failed: Int) {
         lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) { work() }

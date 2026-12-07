@@ -63,8 +63,6 @@ class FirewallAppListAdapter(
 ) : PagingDataAdapter<AppInfo, FirewallAppListAdapter.AppListViewHolder>(DIFF_CALLBACK), SectionedAdapter {
 
     private val packageManager: PackageManager = context.packageManager
-    // private val systemAppColor: Int by lazy { UIUtils.fetchColor(context, R.attr.textColorAccentBad) }
-    // private val userAppColor: Int by lazy { UIUtils.fetchColor(context, R.attr.primaryTextColor) }
 
     companion object {
         private const val ALPHA_FULL = 1f

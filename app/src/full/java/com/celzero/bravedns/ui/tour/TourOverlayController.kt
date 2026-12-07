@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,22 +30,6 @@ import com.celzero.bravedns.R
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 
-/**
- * Orchestrates the guided tour experience for a single Activity.
- *
- * ## Lifecycle
- * 1. Call [start] after the host Fragment's views are laid out.
- * 2. The controller attaches a [SpotlightOverlayView] + tooltip card to the DecorView.
- * 3. It walks through the [steps] list on Next/Skip; on the last step it fires [onComplete].
- * 4. When [onComplete] fires, the overlay is already removed, no manual cleanup needed.
- *
- * ## Thread safety
- * Must be constructed and used entirely on the main thread.
- *
- * @param activity   Host activity, used only to attach/detach views.
- * @param steps      Ordered list of [TourStep]s produced by [GuidedTourManager.homeScreenSteps].
- * @param onComplete Invoked once when the user completes or skips the entire tour.
- */
 class TourOverlayController(
     private val activity: Activity,
     private val steps: List<TourStep>,
@@ -53,19 +38,11 @@ class TourOverlayController(
     companion object {
         private const val TAG = "TourOverlayController"
 
-        /** Minimum screen pixels below the spotlight before we flip the tooltip to ABOVE. */
         private const val MIN_SPACE_BELOW_PX = 280
-        /** Vertical gap between spotlight edge and tooltip card edge, in pixels. */
         private const val TOOLTIP_MARGIN_PX  = 16
-        /** Dot indicator size, in dp. */
         private const val DOT_SIZE_DP = 6f
-        /** Dot spacing, in dp. */
         private const val DOT_SPACING_DP = 5f
 
-        /**
-         * Resolves a theme colour attribute (e.g. `R.attr.colorGolden`) to an integer color.
-         * Falls back to [fallback] if the attribute is not found in the theme.
-         */
         private fun Activity.resolveAttrColor(attrRes: Int, fallback: Int): Int {
             val tv = TypedValue()
             return if (theme.resolveAttribute(attrRes, tv, true)) {
@@ -103,12 +80,9 @@ class TourOverlayController(
     private val premiumBadge: View           = tooltipView.findViewById(R.id.tour_premium_badge)
     private val tooltipCard: MaterialCardView = tooltipView as MaterialCardView
 
-    /** Default card stroke color, cached once so we can restore it on non-premium steps. */
     private val defaultStrokeColor: Int by lazy { tooltipCard.strokeColorStateList?.defaultColor ?: 0 }
-    /** Golden color resolved from the current theme, used for the premium step card border. */
     private val goldenColor: Int by lazy { activity.resolveAttrColor(R.attr.colorGolden, 0xFFC9A000.toInt()) }
 
-    /** Attaches the overlay to the DecorView and shows the first step. */
     fun start() {
         if (steps.isEmpty()) { onComplete(); return }
         if (isAttached) return
@@ -138,9 +112,7 @@ class TourOverlayController(
         showStep(0)
     }
 
-    // -----------------------------------------------------------------------
     // Step navigation
-    // -----------------------------------------------------------------------
 
     private fun showStep(index: Int) {
         if (index >= steps.size) { completeTour(); return }
@@ -221,16 +193,8 @@ class TourOverlayController(
         }
     }
 
-    // -----------------------------------------------------------------------
     // Tooltip positioning
-    // -----------------------------------------------------------------------
 
-    /**
-     * Positions the tooltip card above or below the spotlight rect.
-     *
-     * [TooltipSide.AUTO] picks [TooltipSide.BELOW] unless there isn't enough room below,
-     * in which case it flips to [TooltipSide.ABOVE].
-     */
     private fun placeTooltip(spotlightRect: Rect, requestedSide: TooltipSide) {
         val screenHeight = decorRoot.height
         val tooltipH     = tooltipView.measuredHeight.takeIf { it > 0 } ?: return
@@ -257,9 +221,7 @@ class TourOverlayController(
         }
     }
 
-    // -----------------------------------------------------------------------
     // Dot indicators
-    // -----------------------------------------------------------------------
 
     private fun buildDots() {
         dotsContainer.removeAllViews()
@@ -288,9 +250,7 @@ class TourOverlayController(
         }
     }
 
-    // -----------------------------------------------------------------------
     // Click listeners
-    // -----------------------------------------------------------------------
 
     private fun bindClickListeners() {
         btnNext.setOnClickListener  { advanceOrComplete() }
@@ -298,9 +258,7 @@ class TourOverlayController(
         btnClose.setOnClickListener { skipTour() }
     }
 
-    // -----------------------------------------------------------------------
     // Cleanup
-    // -----------------------------------------------------------------------
 
     private fun detachViews() {
         runCatching { decorRoot.removeView(tooltipView) }
@@ -308,11 +266,8 @@ class TourOverlayController(
         isAttached = false
     }
 
-    // -----------------------------------------------------------------------
     // Extension helpers
-    // -----------------------------------------------------------------------
 
-    /** Returns the global (screen-absolute) visible rect for this view, or null if not visible. */
     private fun View.globalVisibleRect(): Rect? {
         val r = Rect()
         return if (getGlobalVisibleRect(r) && !r.isEmpty) r else null

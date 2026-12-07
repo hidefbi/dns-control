@@ -38,17 +38,14 @@ object IpRulesManager : KoinComponent {
 
     private val db by inject<CustomIpRepository>()
 
-    // max size of ip request look-up cache
     private const val CACHE_MAX_SIZE = 10000L
 
     // separate tries are used internally for ip4 and ip6, if the implementation changes in the
     // future, ensure both cases continue to be handled correctly.
     private val iptree = Backend.newIpTree()
 
-    // key-value object for ip look-up
     data class CacheKey(val ipNetPort: String, val uid: Int)
 
-    // stores the response for the look-up request from the BraveVpnService
     // especially useful for storing results of subnetMatch() function as it is expensive
     private val resultsCache: Cache<CacheKey, IpRuleStatus> =
         CacheBuilder.newBuilder().maximumSize(CACHE_MAX_SIZE).build()
@@ -74,7 +71,6 @@ object IpRulesManager : KoinComponent {
 
         companion object {
 
-            // labels for spinner / toggle ui
             fun getLabel(context: Context): Array<String> {
                 return arrayOf(
                     context.getString(R.string.ci_no_rule),
@@ -444,8 +440,6 @@ object IpRulesManager : KoinComponent {
         if (!k.isNullOrEmpty()) {
             val vlike = treeValLike(uid, port)
             val x = iptree.valuesLike(k, vlike)
-            // ex: uid: 10169, k: 142.250.67.78, vlike: 10169:443 => x: 10169:443:0
-            // (10169:443:0) => (uid : port : rule[0->none, 1-> block, 2 -> trust, 3 -> bypass])
             logv("getMostSpecificRouteMatch: $uid, $k, $vlike => $x")
             val treeVals = x?.split(Backend.Vsep) ?: return Pair("","")
             treeVals.reversed().forEach {
@@ -564,27 +558,17 @@ object IpRulesManager : KoinComponent {
     }
 
     private fun padIpv4Cidr(cidr: String): String {
-        // remove port number from the IP address
-        // [192.x.y/24]:80
-        // ip => [192.x.y/24]
         val ip = cidr.split(":")[0]
-        // plaincidr => 192.x.y/24
         val hasbraces = ip.contains("[") and ip.contains("]")
         val plaincidr = ip.replace("[", "").replace("]", "")
-        // parts => [192.x.y, 24]
         val parts = plaincidr.split("/")
-        // ipparts => [192, x, y]
         val ipParts = parts[0].split(".").toMutableList()
         if (ipParts.size == 4) {
             return cidr
         }
-        // Pad the IP address with zeros if not fully specified
         while (ipParts.size < 4) {
-            // ipparts => [192, x, y, *]
             ipParts.add("*")
         }
-        // Remove the last part of the IP address if it is 0
-        // 192.x.y.0 => 192.x.y.*; 192.x.0.* => 192.x.*.*
         for (i in (ipParts.size - 1) downTo 0) {
             if (ipParts[i] == "*") {
                 continue
@@ -594,9 +578,7 @@ object IpRulesManager : KoinComponent {
                 break
             }
         }
-        // Reassemble the IP address; paddedIp => 192.x.y.*
         val paddedIp = ipParts.joinToString(".")
-        // Reassemble the CIDR string
         if (parts.size == 1) return paddedIp
         return if (hasbraces) {
             "[$paddedIp/${parts[1]}]"

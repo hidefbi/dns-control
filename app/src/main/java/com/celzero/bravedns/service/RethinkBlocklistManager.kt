@@ -85,8 +85,6 @@ object RethinkBlocklistManager : KoinComponent {
     val SECURITY = RethinkBlockType(SECURITY_TAG, R.string.rbl_security, R.string.rbl_security_desc)
     val PRIVACY = RethinkBlockType(PRIVACY_TAG, R.string.rbl_privacy, R.string.rbl_privacy_desc)
 
-    // read and parse the local blocklist json file
-    // returns true on success, false on error
     @Suppress("UNUSED_PARAMETER")
     suspend fun readJson(context: Context, type: DownloadType, timestamp: Long): Boolean {
         return readLocalJson(context, timestamp)
@@ -115,7 +113,6 @@ object RethinkBlocklistManager : KoinComponent {
             val entries: JsonObject = Gson().fromJson(jsonString, JsonObject::class.java)
             entries.entrySet().forEach {
                 val t = gson.fromJson(it.value, FileTag::class.java)
-                // add subg tag as "others" if its empty
                 if (t.subg.isEmpty()) {
                     t.subg = EMPTY_SUBGROUP
                 }
@@ -124,7 +121,6 @@ object RethinkBlocklistManager : KoinComponent {
 
                 if (l.pack?.isNotEmpty() == true) {
                     l.pack?.forEachIndexed { index, s ->
-                        // if the pack is empty or level is empty, then skip
                         if (s.isEmpty() || l.level == null || l.level?.isEmpty() == true) {
                             l.level = arrayListOf()
                             packsBlocklistMapping.put(PacksMappingKey(s, 0), l.value)
@@ -146,7 +142,6 @@ object RethinkBlocklistManager : KoinComponent {
             localFileTagRepository.insertAll(dbFileTagLocal.toList())
             localFileTagRepository.updateTags(selectedTags.toSet(), 1)
             localBlocklistPacksMapRepository.deleteAll()
-            // insert the packs and level mapping in the database
             localBlocklistPacksMapRepository.insertAll(
                 packsBlocklistMapping.keySet().map { key ->
                     LocalBlocklistPacksMap(

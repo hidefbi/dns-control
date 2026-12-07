@@ -141,7 +141,6 @@ object WireguardManager : KoinComponent {
         return configs.size
     }
 
-    /** Migrates legacy plaintext WireGuard configs to encrypted-at-rest files. */
     private suspend fun migrateEncryptedConfigsIfNeeded() {
         if (persistentState.wireguardPlainFileMigrationDone) return
 
@@ -164,7 +163,6 @@ object WireguardManager : KoinComponent {
         }
     }
 
-    /** Ensures the config is encrypted at rest; legacy plaintext is encrypted in-place. */
     private suspend fun ensureEncryptedConfigFile(path: String): Boolean {
         val file = File(path)
         if (!file.exists()) return false
@@ -978,7 +976,6 @@ object WireguardManager : KoinComponent {
         return configs.find { it.getId() == id }?.getPeers()?.toMutableList() ?: mutableListOf()
     }
 
-    /** xray and WireGuard cannot run together: true while the xray switch is on. */
     fun isXrayEnabled(): Boolean {
         return persistentState.xrayEnabled
     }
