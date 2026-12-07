@@ -27,10 +27,6 @@ import org.koin.core.component.inject
 import java.lang.ref.WeakReference
 import kotlin.system.exitProcess
 
-/**
- * Global Exception Handler for catching all uncaught exceptions
- * and preserving crash context locally
- */
 class GlobalExceptionHandler private constructor(
     private val defaultHandler: Thread.UncaughtExceptionHandler?,
     contextRef: Context?
@@ -42,10 +38,6 @@ class GlobalExceptionHandler private constructor(
     companion object {
         private var instance: GlobalExceptionHandler? = null
 
-        /**
-         * Initialize the global exception handler
-         * This should be called early in the application lifecycle
-         */
         fun initialize(ctx: Context) {
             if (instance != null) {
                 Logger.w(LOG_TAG_APP, "err-handler already initialized")
@@ -59,9 +51,6 @@ class GlobalExceptionHandler private constructor(
             Logger.i(LOG_TAG_APP, "err-handler initialized successfully")
         }
 
-        /**
-         * Get the current instance of the global exception handler
-         */
         fun getInstance(): GlobalExceptionHandler? = instance
     }
 
@@ -73,9 +62,7 @@ class GlobalExceptionHandler private constructor(
         } catch (e: Exception) {
             Logger.e(LOG_TAG_APP, "err while handling uncaught exception", e)
         } finally {
-            // Call the default handler to ensure proper app termination
             defaultHandler?.uncaughtException(thread, throwable) ?: run {
-                // If no default handler, terminate the process
                 Logger.e(LOG_TAG_APP, "no default exception handler found, terminating process")
                 exitProcess(1)
             }

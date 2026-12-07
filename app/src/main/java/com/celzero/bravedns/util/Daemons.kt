@@ -59,7 +59,6 @@ class CoFactory<T>(
             awaitCancellation()
         } finally {
             withContext(NonCancellable) {
-                // close the task channel to stop accepting new tasks
                 taskChannel.close()
             }
         }
@@ -96,7 +95,6 @@ class CoFactory<T>(
         }
     }
 
-    // create a stack pooling for reply channels, pool for 20 channels with get and recycle
     private val channels = ArrayDeque<Channel<Deferred<T>>>(20)
     private val channelsMutex: Mutex = Mutex()
 
@@ -112,7 +110,6 @@ class CoFactory<T>(
         return x
     }
 
-    // always recycle the exhausted channel, ie., the channel that is completed all the receives
     private suspend fun recycleChannel(c: Channel<Deferred<T>>) {
         channelsMutex.lock()
         if (channels.size < 40) {
@@ -141,8 +138,6 @@ class Factory(tag: String = "d"): ThreadFactory {
             namePrefix + threadNumber.getAndIncrement(),
             0
         )
-        // this was false before, now setting it to true as we are creating only Daemon threads
-        // through this call
         t.isDaemon = true
         if (t.priority != Thread.NORM_PRIORITY) t.priority = Thread.NORM_PRIORITY
         return t

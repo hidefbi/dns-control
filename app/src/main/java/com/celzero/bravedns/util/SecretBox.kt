@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,14 +26,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/**
- * Encrypts small secrets (for example proxy passwords) at rest using an AES-256-GCM key that
- * lives in the Android Keystore and never leaves it.
- *
- * Format: "ks1:" + base64(iv) + ":" + base64(ciphertext+tag). Values without the prefix are
- * treated as legacy plaintext and returned unchanged, so rows written before encryption was
- * introduced still read correctly; they are re-encrypted the next time they are saved.
- */
+// ks1:<base64 iv>:<base64 ciphertext+tag>, no prefix means legacy plaintext, re-encrypted on next save
 object SecretBox {
 
     private const val ANDROID_KEYSTORE = "AndroidKeyStore"
