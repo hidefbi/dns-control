@@ -61,12 +61,7 @@ import kotlinx.coroutines.withContext
 import java.net.URI
 import java.util.concurrent.TimeUnit
 
-/**
- * One-click Orbot setup.
- *
- * Broadcast receiver for Orbot's status change. adopted from:
- * github.com/guardianproject/NetCipher/blob/fee8571/libnetcipher/src/info/guardianproject/netcipher/proxy/OrbotHelper.java
- */
+// adopted from: github.com/guardianproject/NetCipher/blob/fee8571/libnetcipher/src/info/guardianproject/netcipher/proxy/OrbotHelper.java
 class OrbotHelper(
     private val context: Context,
     private val persistentState: PersistentState,
@@ -139,7 +134,6 @@ class OrbotHelper(
 
     private var retryCount = 3
 
-    /** Returns the intent which will initiate the Orbot in non-vpn mode. */
     private fun getOrbotStartIntent(): Intent {
         val intent = Intent(ACTION_START)
         intent.setPackage(ORBOT_PACKAGE_NAME)
@@ -147,10 +141,7 @@ class OrbotHelper(
         return intent
     }
 
-    /**
-     * Returns the intent which will call the stop of the Orbot. The below intent is not stopping
-     * the Orbot.
-     */
+    // the intent below is not stopping orbot
     private fun getOrbotStopIntent(): Intent {
         val intent = Intent(ACTION_STOP_VPN)
         intent.setPackage(ORBOT_PACKAGE_NAME)
@@ -199,9 +190,6 @@ class OrbotHelper(
         }
     }
 
-    /**
-     * Sends the intent to initiate the start in Orbot and registers for the Orbot ACTION_STATUS.
-     */
     suspend fun startOrbot(type: String) {
         selectedProxyType = type
         val intent = getOrbotStartIntent()
@@ -217,11 +205,6 @@ class OrbotHelper(
         Logger.d(LOG_TAG_VPN, "request orbot start by broadcast")
     }
 
-    /**
-     * Broadcast receiver to listen on the status of the Orbot. The broadcast will be registered
-     * with the ACTION_STATUS. Orbot will be sending the status of the non-vpn mode of the app(ON,
-     * OFF, STARTING, STOPPING).
-     */
     private val orbotStatusReceiver: BroadcastReceiver =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -276,10 +259,6 @@ class OrbotHelper(
             }
         }
 
-    /**
-     * Updates the shared preference related to Orbot Stop. Notifies the user about the Orbot
-     * failure/stop. The notification will be sent if the user not initiated the stop.
-     */
     fun stopOrbot(isInteractive: Boolean) {
         if (!isInteractive && selectedProxyType != AppConfig.ProxyType.NONE.name) {
             val notificationManager =
@@ -297,10 +276,6 @@ class OrbotHelper(
         Logger.i(LOG_TAG_VPN, "stop orbot, remove from proxy")
     }
 
-    /**
-     * Creates notification for the failure of Orbot. Creates a new notification channel for the
-     * Orbot failure update.
-     */
     private fun createNotification(): NotificationCompat.Builder {
 
         val pendingIntent =
@@ -419,7 +394,6 @@ class OrbotHelper(
         }
 
         val pMode = ProxyManager.ProxyMode.ORBOT_HTTP
-        // store the http address in proxyIp column of ProxyEndpoint table
         val httpAddress = constructHttpAddress(httpsIp, httpsPort)
         if (httpAddress.isNullOrEmpty()) {
             Logger.w(LOG_TAG_VPN, "Orbot: httpAddress is empty")
@@ -486,7 +460,6 @@ class OrbotHelper(
         )
     }
 
-    /** Orbot only ever listens on the loopback interface. Anything else is not Orbot. */
     private fun isLoopbackHost(host: String?): Boolean {
         return host == "127.0.0.1" || host == "localhost"
     }
@@ -495,7 +468,6 @@ class OrbotHelper(
         return port != null && port in 1..65535
     }
 
-    /** Get the data from the received intent from the Orbot and assign the values. */
     fun updateOrbotProxyData(data: Intent?) {
         socks5Port = data?.getIntExtra(EXTRA_SOCKS_PROXY_PORT, SOCKS_DEFAULT_PORT)
             ?.takeIf { isValidPort(it) }
@@ -511,10 +483,6 @@ class OrbotHelper(
         )
     }
 
-    /**
-     * Create a ScheduledExecutorService which will be executed after 30 sec of Orbot status
-     * initiation.
-     */
     private suspend fun waitForOrbot() {
         io {
             delay(TimeUnit.SECONDS.toMillis(15L))
@@ -551,7 +519,6 @@ class OrbotHelper(
         }
     }
 
-    // Throw intent to start the Orbot application.
     fun openOrbotApp() {
         try {
             val launchIntent: Intent? =

@@ -22,7 +22,6 @@ import java.util.concurrent.TimeUnit
 class Constants {
 
     companion object {
-        // on-device blocklist download path
         val ONDEVICE_BLOCKLIST_DOWNLOAD_PATH = File.separator + "downloads" + File.separator
 
         // rethink base url (modified from download to dl on v053l)
@@ -30,7 +29,6 @@ class Constants {
 
         const val FILE_TAG = "filetag.json"
 
-        // file names which are downloaded as part of on-device blocklists
         val ONDEVICE_BLOCKLIST_FILE_TAG = File.separator + FILE_TAG
         val ONDEVICE_BLOCKLIST_FILE_BASIC_CONFIG = File.separator + "basicconfig.json"
         val ONDEVICE_BLOCKLIST_FILE_RD = File.separator + "rd.txt"
@@ -41,31 +39,23 @@ class Constants {
         val ONDEVICE_GEOIP_IPV4 = File.separator + "dbip.v4"
         val ONDEVICE_GEOIP_IPV6 = File.separator + "dbip.v6"
 
-        // query part
         const val ONDEVICE_BLOCKLIST_UPDATE_CHECK_QUERYPART_1 = "update"
         const val ONDEVICE_BLOCKLIST_UPDATE_CHECK_QUERYPART_2 = "blocklists"
 
         const val RETHINK_PACKAGE = "com.celzero.bravedns"
 
-        // const val ONDEVICE_IPDB_DOWNLOAD_URL4 = "$DOWNLOAD_BASE_URL/geoip?v4"
-        // const val ONDEVICE_IPDB_DOWNLOAD_URL6 = "$DOWNLOAD_BASE_URL/geoip?v6"
-
         // The version tag value(response) for the update check (both on-device and app update)
         // TODO: have two different response versions for blocklist update and app update
         const val UPDATE_CHECK_RESPONSE_VERSION = 1
 
-        // meta data for on-device blocklist
         data class OnDeviceBlocklistsMetadata(val url: String, val filename: String)
 
         // folder name to store the local blocklist download files
         // (eg../files/local_blocklist/<timestamp>)
         const val LOCAL_BLOCKLIST_DOWNLOAD_FOLDER_NAME = "local_blocklist"
 
-        // url_param_compress_blob
-        // search param
         private const val URL_SEARCHPARAM_COMPRESS_BLOB = "?compressed"
 
-        // list of file details for Android Download Manager
         val ONDEVICE_BLOCKLISTS_ADM =
             listOf(
                 OnDeviceBlocklistsMetadata(
@@ -100,7 +90,6 @@ class Constants {
                 OnDeviceBlocklistsMetadata("$DOWNLOAD_BASE_URL/geoip?v6", ONDEVICE_GEOIP_IPV6)
             )
 
-        // list of file details for in-app downloader
         val ONDEVICE_BLOCKLISTS_IN_APP =
             listOf(
                 OnDeviceBlocklistsMetadata("blocklists", ONDEVICE_BLOCKLIST_FILE_TAG),
@@ -117,34 +106,25 @@ class Constants {
         const val JSON_UPDATE = "update"
         const val JSON_LATEST = "latest"
 
-        // app type unknown
         const val UNKNOWN_APP = "Unknown"
 
-        // invalid application uid
         const val INVALID_UID = -1
 
-        // android primary user
         const val PRIMARY_USER = 0
 
         // missing uid, used when the uid is undermined. see ConnectionTracer#getUidQ()
         const val MISSING_UID = -2000
 
-        // constants used as part of intent to load the viewpager's screen
         const val VIEW_PAGER_SCREEN_TO_LOAD = "view_pager_screen"
 
-        // default custom http proxy port number
         const val HTTP_PROXY_PORT = 8118
 
-        // default custom socks5 ip
         const val SOCKS_DEFAULT_IP = "127.0.0.1"
 
-        // default custom socks5 port
         const val SOCKS_DEFAULT_PORT = 9050
 
-        // constants to send type of proxy: for socks5
         const val SOCKS = "Socks5"
 
-        // constants to send type of proxy: for http
         const val HTTP = "HTTP"
 
         // constants generated as part of com.celzero.bravedns.BuildConfig.FLAVORS
@@ -180,50 +160,32 @@ class Constants {
         const val NOTIF_WG_PERMISSION_NAME = "WG_PERMISSION" // wireguard permission name
         const val NOTIF_WG_PERMISSION_VALUE = "WG_PERMISSION_NOTIFY" // wireguard permission
 
-        // Stable notification ID for the 409 conflict alert (only one at a time)
-
-        // Stable notification ID for the device-not-registered alert (only one at a time)
-
-        // Stable notification ID for the 401 auth-error alert (only one at a time)
-
         const val NOTIF_ID_RETHINK_BLOCK = 0x411
 
         // new app install intent extra name for uid. see RefreshDatabase#makeNewAppVpnIntent()
         const val NOTIF_INTENT_EXTRA_APP_UID = "NEW_APP_UID"
 
-        // DNS message type received by the DNS resolver
         const val NXDOMAIN = "NXDOMAIN"
 
-        // The minimum interval before checking if the internal accessibility service
-        // (used to block apps-not-in-use) is indeed running.
-        // Ref: {@link com.celzero.bravedns.util.Utilities#isAccessibilityServiceEnabled} and
-        // {@link
-        // com.celzero.bravedns.util.Utilities#isAccessibilityServiceEnabledViaSettingsSecure}
+        // min gap before re-checking that the accessibility service is running
         val ACCESSIBILITY_SERVICE_HEARTBEAT_THRESHOLD_MS = TimeUnit.MINUTES.toMillis(5)
 
         // minimum interval before checking if there is a change in active network
         // (metered/unmetered)
         val ACTIVE_NETWORK_CHECK_THRESHOLD_MS = TimeUnit.SECONDS.toMillis(60)
 
-        // IPv4 uses 0.0.0.0 as an unspecified address
         const val UNSPECIFIED_IP_IPV4 = "0.0.0.0"
 
-        // IPv6 uses :: as an unspecified address
         const val UNSPECIFIED_IP_IPV6 = "::"
 
-        // special port number not assigned to any app
         const val UNSPECIFIED_PORT = 0
 
-        // Invalid port number
         const val INVALID_PORT = -1
 
-        // intent for settings->vpn screen
         const val ACTION_VPN_SETTINGS_INTENT = "android.net.vpn.SETTINGS"
 
-        // default live data page size used by recycler views
         const val LIVEDATA_PAGE_SIZE = 30
 
-        // To initiate / reset the timestamp in milliseconds
         const val INIT_TIME_MS = 0L
 
         const val TIME_FORMAT_2 = "yy.MM (dd)"
@@ -232,10 +194,8 @@ class Constants {
         // block for all the applications.
         const val UID_EVERYBODY = -1000
 
-        // to handle the "dead" packs
         const val DEAD_PACK = "dead"
 
-        // intent extra name for uid
         const val INTENT_UID = "UID"
 
         data class DefaultDnsServer(
@@ -251,9 +211,7 @@ class Constants {
         // list still compiles; it will just render an empty list.
         val DEFAULT_DNS_LIST: List<DefaultDnsServer> = emptyList()
 
-        // wireguard folder name
         const val WIREGUARD_FOLDER_NAME = "wireguard"
-
 
         val ip4probes =
             listOf(
@@ -268,12 +226,9 @@ class Constants {
                 "2606:4700::6810:84e5", // cloudflare
             )
 
-        // URLs to check IPv4 and IPv6 connectivity
-        // a service to check IPv4 connectivity
         val urlV4probes = listOf("https://www.ietf.org#ipv4",
             "https://letsencrypt.org#ipv4")
 
-        // a service to check IPv6 connectivity
         val urlV6probes = listOf("https://www.gnu.org#ipv6",
             " https://www.mozilla.org#ipv6")
     }
