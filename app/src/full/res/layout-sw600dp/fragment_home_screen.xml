@@ -416,11 +416,11 @@
                                             android:layout_width="56dp"
                                             android:layout_height="56dp"
                                             android:background="@drawable/home_card_icon_tile_bg"
-                                            android:backgroundTint="?attr/colorTertiaryContainer">
+                                            android:backgroundTint="@color/home_tor_tile_bg">
 
                                             <androidx.appcompat.widget.AppCompatImageView
-                                                android:layout_width="32dp"
-                                                android:layout_height="32dp"
+                                                android:layout_width="40dp"
+                                                android:layout_height="40dp"
                                                 android:layout_gravity="center"
                                                 android:contentDescription="@null"
                                                 android:src="@drawable/ic_home_tor" />
