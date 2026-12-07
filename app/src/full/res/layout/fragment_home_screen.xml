@@ -98,16 +98,16 @@
                                     <FrameLayout
                                         android:layout_width="44dp"
                                         android:layout_height="44dp"
-                                        android:backgroundTint="?attr/colorPrimaryContainer"
+                                        android:id="@+id/fhs_card_dns_chip"
+                                        android:backgroundTint="@color/home_chip_tint"
                                         android:background="@drawable/home_card_icon_tile_bg">
 
                                         <androidx.appcompat.widget.AppCompatImageView
-                                            android:layout_width="24dp"
-                                            android:layout_height="24dp"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
                                             android:layout_gravity="center"
                                             android:contentDescription="@null"
-                                            android:src="@drawable/dns_home_screen"
-                                            app:tint="?attr/colorOnPrimaryContainer" />
+                                            android:src="@drawable/ic_home_card_dns" />
                                     </FrameLayout>
 
                                     <View
@@ -212,16 +212,16 @@
                                     <FrameLayout
                                         android:layout_width="44dp"
                                         android:layout_height="44dp"
-                                        android:backgroundTint="?attr/colorSecondaryContainer"
+                                        android:id="@+id/fhs_card_proxy_chip"
+                                        android:backgroundTint="@color/home_chip_tint"
                                         android:background="@drawable/home_card_icon_tile_bg">
 
                                         <androidx.appcompat.widget.AppCompatImageView
-                                            android:layout_width="24dp"
-                                            android:layout_height="24dp"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
                                             android:layout_gravity="center"
                                             android:contentDescription="@null"
-                                            android:src="@drawable/ic_vpn"
-                                            app:tint="?attr/colorOnSecondaryContainer" />
+                                            android:src="@drawable/ic_home_card_proxy" />
                                     </FrameLayout>
 
                                     <View
@@ -313,16 +313,16 @@
                                     <FrameLayout
                                         android:layout_width="44dp"
                                         android:layout_height="44dp"
-                                        android:backgroundTint="?attr/colorErrorContainer"
+                                        android:id="@+id/fhs_card_xray_chip"
+                                        android:backgroundTint="@color/home_chip_tint"
                                         android:background="@drawable/home_card_icon_tile_bg">
 
                                         <androidx.appcompat.widget.AppCompatImageView
-                                            android:layout_width="24dp"
-                                            android:layout_height="24dp"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
                                             android:layout_gravity="center"
                                             android:contentDescription="@null"
-                                            android:src="@drawable/ic_home_xray_asterisk"
-                                            app:tint="?attr/colorOnErrorContainer" />
+                                            android:src="@drawable/ic_home_card_xray" />
                                     </FrameLayout>
 
                                     <View
@@ -403,12 +403,13 @@
                                     <FrameLayout
                                         android:layout_width="44dp"
                                         android:layout_height="44dp"
-                                        android:backgroundTint="@color/home_tor_tile_bg"
+                                        android:id="@+id/fhs_card_tor_chip"
+                                        android:backgroundTint="@color/home_chip_tint"
                                         android:background="@drawable/home_card_icon_tile_bg">
 
                                         <androidx.appcompat.widget.AppCompatImageView
-                                            android:layout_width="30dp"
-                                            android:layout_height="30dp"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
                                             android:layout_gravity="center"
                                             android:contentDescription="@null"
                                             android:src="@drawable/ic_home_tor" />

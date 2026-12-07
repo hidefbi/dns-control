@@ -431,6 +431,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             b.fhsCardTorProgress.progress = pct.coerceIn(0, 100)
             b.fhsCardTorPercent.text = "$pct%"
         }
+        renderChips()
     }
 
     private fun renderFeatureSwitches() {
@@ -447,6 +448,20 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             b.fhsCardTorSwitch
         ).count { it.isChecked }
         b.fhsRunningCount.text = getString(R.string.home_running_features, running)
+        renderChips()
+    }
+
+    private fun renderChips() {
+        if (view == null) return
+        setChip(b.fhsCardDnsChip, appConfig.getBraveMode().isDnsActive())
+        setChip(b.fhsCardProxyChip, appConfig.isProxyEnabled())
+        setChip(b.fhsCardXrayChip, XrayRunner.isRunning())
+        setChip(b.fhsCardTorChip, isVpnActivated && appConfig.isTorProxyEnabled() && TorRunner.isRunning())
+    }
+
+    private fun setChip(v: View, on: Boolean) {
+        v.isActivated = on
+        v.alpha = if (on) 1f else 0.4f
     }
 
     private fun onTorSwitchChanged(checked: Boolean) {
