@@ -98,9 +98,7 @@ object Utilities {
             try {
                 name.topPrivateDomain().toString()
             } catch (_: IllegalStateException) {
-                // The name doesn't end in a recognized TLD.  This can happen for randomly
-                // generated
-                // names, or when new TLDs are introduced.
+                // no recognized TLD, can happen for random names or new TLDs
                 val parts: List<String> = name.parts()
                 val size = parts.count()
                 if (size >= 2) {
@@ -108,14 +106,11 @@ object Utilities {
                 } else if (size == 1) {
                     parts[0]
                 } else {
-                    // Empty input?
                     fqdn
                 }
             }
         } catch (_: IllegalArgumentException) {
-            // If fqdn is not a valid domain name, InternetDomainName.from() will throw an
-            // exception.  Since this function is only for aesthetic purposes, we can
-            // return the input unmodified in this case.
+            // from() throws on an invalid fqdn, this is only for display so return the input
             // SwallowedException: Intentionally returning input as fallback for aesthetic purposes
             fqdn
         }
@@ -185,7 +180,6 @@ object Utilities {
         return isAccessibilityServiceEnabled(context, accessibilityService)
     }
 
-    // Return a two-letter ISO country code, or null if that fails.
     fun getCountryCode(address: InetAddress?, context: Context): String? {
         initCountryMapIfNeeded(context)
         return (if (countryMap == null) {
@@ -212,14 +206,7 @@ object Utilities {
         if (countryCode == null) {
             return ""
         }
-        // Flag emoji consist of two "regional indicator symbol letters", which are
-        // Unicode characters that correspond to the English alphabet and are arranged in the
-        // same
-        // order.  Therefore, to convert from a country code to a flag, we simply need to apply
-        // an
-        // offset to each character, shifting it from the normal A-Z range into the region
-        // indicator
-        // symbol letter range.
+        // flag emoji are regional indicator letters, shift each A-Z char into that range
         val offset = FLAG_BASE_OFFSET - ALPHA_BASE_CODE
         val firstHalf = Character.codePointAt(countryCode, 0) + offset
         val secondHalf = Character.codePointAt(countryCode, 1) + offset
@@ -515,7 +502,6 @@ object Utilities {
         return BuildConfig.FLAVOR_releaseChannel == FLAVOR_PLAY
     }
 
-    /** Returns true when the app is built with the "alpha" build type. */
     fun isAlphaBuild(): Boolean {
         return BuildConfig.BUILD_TYPE == BUILD_TYPE_ALPHA
     }
@@ -662,7 +648,6 @@ object Utilities {
 
     enum class PrivateDnsMode {
         NONE, // The setting is "Off" or "Opportunistic", and the DNS connection is not using
-        // TLS.
         UPGRADED, // The setting is "Opportunistic", and the DNS connection has upgraded to TLS.
         STRICT // The setting is "Strict".
     }
@@ -697,13 +682,10 @@ object Utilities {
         return connectivityManager.getLinkProperties(activeNetwork)
     }
 
-    // generates a user-specified number of random bytes, converts it to hexadecimal, and then
-    // provides the hexadecimal value as a string
     fun getRandomString(length: Int): String {
         val secureRandom = SecureRandom()
         val random = ByteArray(length)
         secureRandom.nextBytes(random)
-        // formats each byte as a two-character hexadecimal string
         return random.joinToString("") { HEX_FORMAT.format(it) }
     }
 
@@ -738,13 +720,10 @@ object Utilities {
     fun getTagValueFromJson(path: String, tag: String): String {
         var tagValue = ""
         try {
-            // Read the JSON file
             val jsonContent = File(path).readText()
 
-            // Parse JSON using JsonParser
             val jsonObject = JsonParser.parseString(jsonContent).asJsonObject
 
-            // Extract the specific tag value
             if (jsonObject.has(tag)) {
                 tagValue = jsonObject.get(tag).asString
                 Logger.i(LOG_TAG_DOWNLOAD, "get tag value: $tagValue, for tag: $tag")
@@ -767,31 +746,25 @@ object Utilities {
     // desync requires os version above 4.12
     @Suppress("ReturnCount")
     fun isOsVersionAbove412(targetVersion: String): Boolean {
-        // get the os version from system properties
         val osVersion = System.getProperty("os.version") ?: return false
 
         val f: java.nio.file.Files? = null
-        // extract the version part without any additional details after a '-'
         val currentVersion =
             osVersion.split("-").firstOrNull() ?: return false // use only the part before '-' if present
 
         val version1Parts = currentVersion.split(".").mapNotNull { it.toIntOrNull() }
         val version2Parts = targetVersion.split(".").mapNotNull { it.toIntOrNull() }
 
-        // Ensure both versions have minimum required parts
         if (version1Parts.size < MINIMUM_OS_VERSION_PARTS || version2Parts.size < MINIMUM_OS_VERSION_PARTS) {
             return false
         }
 
-        // find the maximum length to compare up to the longest version component
         val maxLength = maxOf(version1Parts.size, version2Parts.size)
 
         for (i in 0 until maxLength) {
-            // convert each part to an integer for numerical comparison, default to 0 if null
             val part1 = version1Parts.getOrNull(i) ?: 0
             val part2 = version2Parts.getOrNull(i) ?: 0
 
-            // if parts differ, return comparison result
             if (part1 != part2) {
                 return part1 >= part2
             }
