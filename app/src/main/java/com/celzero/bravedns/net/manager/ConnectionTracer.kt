@@ -28,9 +28,7 @@ class ConnectionTracer(ctx: Context) {
     }
 
     private val cm: ConnectivityManager = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    // Cache the UID for the next 300 seconds.
-    // the UID will expire after 300 seconds of to write.
-    // Key for the cache is protocol, local, remote
+    // uid cache: 300 seconds, key is protocol, local and remote address
     private val uidCache: Cache<String, Int> = CacheBuilder.newBuilder()
         .maximumSize(CACHE_BUILDER_MAX_SIZE)
         .expireAfterWrite(Duration.ofSeconds(CACHE_BUILDER_WRITE_EXPIRE_SEC))
@@ -50,12 +48,7 @@ class ConnectionTracer(ctx: Context) {
         when (protocol) {
             Protocol.ICMP.protocolType,
             Protocol.ICMPV6.protocolType -> {
-                // workaround for ICMP/ICMPv6
-                // commenting this out as the workaround is not working as expected
-                // revisit if a better workaround is found
-                /* protocol = Protocol.UDP.protocolType
-                updatedDstPort = 0
-                updatedSrcPort = 0 // sourcePort is 0 for ICMP/ICMPv6, still setting for clarity */
+                // icmp port workaround is disabled, it did not work; revisit if a better one is found
                 return uid
             }
 
@@ -119,7 +112,6 @@ class ConnectionTracer(ctx: Context) {
         if (retryRequired(uid, protocol, dstIp, key)) {
             when (retryCount) {
                 0 -> {
-                    // change the destination port to 0 and try again
                     val dport = 0
                     val retryCount = 1
                     val res = getUidQ(protocol, srcIp, srcPort, dstIp, dport, retryCount)
@@ -127,7 +119,6 @@ class ConnectionTracer(ctx: Context) {
                     return res
                 }
                 1 -> {
-                    // change the destination IP to unspecified IP and try again for unconnected UDP
                     val dip = if (IPAddressString(dstIp).isIPv6) {
                         Constants.UNSPECIFIED_IP_IPV6
                     } else {
@@ -152,7 +143,6 @@ class ConnectionTracer(ctx: Context) {
         return uid
     }
 
-    // handle unconnected UDP requests
     private fun retryRequired(uid: Int, protocol: Int, destIp: String, key: String): Boolean {
         if (uid != Constants.INVALID_UID) { // already got the uid, no need to retry
             return false

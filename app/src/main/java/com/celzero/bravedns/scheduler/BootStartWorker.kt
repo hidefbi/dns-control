@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,13 +33,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.util.concurrent.TimeUnit
 
-/**
- * Worker that attempts to auto-start the VPN after reboot or profile unlock.
- *
- * Running this inside a WorkManager job (instead of directly from the broadcast receiver)
- * makes the boot-time start more resilient to OEM boot killers and Android 12+ background
- * service-start restrictions.
- */
+// runs from WorkManager, not the boot receiver, to survive OEM boot killers and Android 12+ start limits
 class BootStartWorker(context: Context, params: WorkerParameters) :
     CoroutineWorker(context, params), KoinComponent {
 

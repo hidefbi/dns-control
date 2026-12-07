@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +34,6 @@ class ScheduleManager(val context: Context) {
 
         const val REFRESH_TIME_INTERVAL_HOURS: Long = 3
 
-        // Check if the job is already scheduled.
         // It will be in either running or enqueued state.
         fun isWorkScheduled(context: Context, tag: String): Boolean {
             val instance = WorkManager.getInstance(context)
@@ -62,7 +62,6 @@ class ScheduleManager(val context: Context) {
         }
     }
 
-    // schedule refresh-apps every REFRESH_TIME_INTERVAL_HOURS
     fun scheduleDatabaseRefreshJob() {
         if (isWorkScheduled(context, REFRESH_APPS_JOB_TAG)) return
 

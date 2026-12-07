@@ -1,5 +1,6 @@
 /*
  * Copyright 2020 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,10 +27,7 @@ import com.celzero.bravedns.util.Constants
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-/**
- * Persists per-app data usage accumulated in memory by [DataUsageTracker] into the app-info
- * table. Connection-level rows are not stored, so this no longer reads any log database.
- */
+// reads in-memory usage from DataUsageTracker, no log database is read
 class DataUsageUpdater(context: Context, workerParams: WorkerParameters) :
     CoroutineWorker(context, workerParams), KoinComponent {
 

@@ -1,5 +1,6 @@
 /*
 Copyright 2018 Jigsaw Operations LLC
+Modifications Copyright 2026 hidefbi
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -22,13 +23,7 @@ import java.io.InputStream
 import java.net.InetAddress
 import java.nio.charset.StandardCharsets
 
-/**
- * Map IP addresses to country codes, using a fixed-width sorted database. Lookups are performed
- * using a binary search. The database requires about 5 MB of RAM, 2 MB compressed in the APK. A
- * carefully designed tree-based representation could probably save a factor of 4. Note that this
- * class is not used by the service, so it should only contribute to RAM usage when the UI is
- * visible.
- */
+// ip to country via binary search over a fixed-width table, used only while the UI is visible
 class CountryMap(assetManager: AssetManager) {
     private val v4db: ByteArray
     private val v6db: ByteArray
@@ -60,7 +55,6 @@ class CountryMap(assetManager: AssetManager) {
     }
 
     companion object {
-        // Number of bytes used to store each country string.
         private const val COUNTRY_SIZE = 2
 
         @Throws(IOException::class)
@@ -74,12 +68,6 @@ class CountryMap(assetManager: AssetManager) {
             return buffer.toByteArray()
         }
 
-        /**
-         * Compares two arrays of equal length. The first is an entry in a database, specified by
-         * the index of its first byte. The second is a standalone array.
-         *
-         * @return The lexicographic comparison of the two arrays.
-         */
         private fun lessEqual(db: ByteArray, position: Int, key: ByteArray): Boolean {
             for (i in key.indices) {
                 val ai = db[position + i].toInt() and 0xFF

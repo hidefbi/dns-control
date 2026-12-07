@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,7 +43,6 @@ class WgProxyPingController(private val scope: CoroutineScope) {
         private const val TAG = "WgProxyPingController"
     }
 
-    // startTime is a val, captured once in startPing and never modified.
     class PingConfig(val startTime: Long) {
         @Volatile var running: Boolean = false
     }
@@ -114,7 +114,6 @@ class WgProxyPingController(private val scope: CoroutineScope) {
             val elapsed = now - config.startTime
             val remaining = durationMs - elapsed
 
-            // enforce a minimum delay of intervalMs before the very first ping.
             if (elapsed < intervalMs) {
                 Logger.vv(LOG_TAG_PROXY, "$TAG tick: $proxyId waiting for first ping; " +
                         "starts in ~${(intervalMs - elapsed) / 1000}s")
