@@ -11,11 +11,6 @@ import org.junit.Test
  */
 class FirewallRulesetTest {
 
-    /**
-     * Test that RULE1B and RULE8 have different IDs.
-     * RULE1B should be used for blocking newly installed apps.
-     * RULE8 is a whitelist rule and should not be used for counting blocks.
-     */
     @Test
     fun testNewlyInstalledAppRuleIds() {
         // RULE1B is the actual blocking rule for newly installed apps
@@ -28,10 +23,6 @@ class FirewallRulesetTest {
         assertNotEquals(FirewallRuleset.RULE1B.id, FirewallRuleset.RULE8.id)
     }
 
-    /**
-     * Test that RULE1B is a blocking rule and RULE8 is an allow rule.
-     * This confirms that RULE1B should be used for counting blocked newly installed apps.
-     */
     @Test
     fun testRuleActions() {
         // RULE1B should be a blocking rule (not an allow rule)
@@ -40,10 +31,8 @@ class FirewallRulesetTest {
         // RULE8 should be an allow rule
         assertEquals(com.celzero.bravedns.R.integer.allow, FirewallRuleset.RULE8.act)
         
-        // Verify RULE1B is indeed a grounding (blocking) rule
         assertEquals(true, FirewallRuleset.ground(FirewallRuleset.RULE1B))
         
-        // Verify RULE8 is not a grounding (blocking) rule
         assertEquals(false, FirewallRuleset.ground(FirewallRuleset.RULE8))
     }
 

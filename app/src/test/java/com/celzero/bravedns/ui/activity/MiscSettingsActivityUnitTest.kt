@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,17 +32,11 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.concurrent.TimeUnit
 
-/**
- * Pure unit tests for MiscSettingsActivity that verify business logic without launching
- * the actual Activity. Covers enums, constants, intent construction, and algorithmic logic.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class MiscSettingsActivityUnitTest {
 
-    // =====================================================================================
     // BioMetricType – fromValue()
-    // =====================================================================================
 
     @Test
     fun biometricType_fromValue_0_returnsOff() {
@@ -85,9 +80,7 @@ class MiscSettingsActivityUnitTest {
         assertSame("Int.MIN_VALUE must fall back to OFF", BioMetricType.OFF, type)
     }
 
-    // =====================================================================================
     // BioMetricType – enabled()
-    // =====================================================================================
 
     @Test
     fun biometricType_enabled_offType_returnsFalse() {
@@ -109,9 +102,7 @@ class MiscSettingsActivityUnitTest {
         assertTrue("FIFTEEN_MIN must be enabled", BioMetricType.FIFTEEN_MIN.enabled())
     }
 
-    // =====================================================================================
     // BioMetricType – enum invariants
-    // =====================================================================================
 
     @Test
     fun biometricType_entries_areExactlyFour() {
@@ -150,9 +141,7 @@ class MiscSettingsActivityUnitTest {
         }
     }
 
-    // =====================================================================================
     // Companion – constants
-    // =====================================================================================
 
     @Test
     fun constant_themeChangedResult_is24() {
@@ -163,12 +152,8 @@ class MiscSettingsActivityUnitTest {
         )
     }
 
-    // =====================================================================================
-    // =====================================================================================
 
-    // =====================================================================================
     // NotificationActionType – invariants used by MiscSettingsActivity
-    // =====================================================================================
 
     @Test
     fun notificationActionType_pauseStop_actionIsZero() {
@@ -216,9 +201,7 @@ class MiscSettingsActivityUnitTest {
         assertNotNull("must not return null for unknown action", result)
     }
 
-    // =====================================================================================
     // Themes – IDs used by MiscSettingsActivity.displayAppThemeUi()
-    // =====================================================================================
 
     @Test
     fun themes_systemDefault_idIsZero() {
@@ -255,9 +238,7 @@ class MiscSettingsActivityUnitTest {
         assertEquals(6, Themes.DARK_FROST.id)
     }
 
-    // =====================================================================================
     // Intent construction
-    // =====================================================================================
 
     @Test
     fun intent_forMiscSettingsActivity_hasCorrectComponent() {
@@ -282,15 +263,12 @@ class MiscSettingsActivityUnitTest {
         )
     }
 
-    // =====================================================================================
-    // setupTokenUi – pure-logic extraction tests
     //
     // These test the token-generation rule that lives in MiscSettingsActivity.setupTokenUi():
     //   • blank token → generate new token
     //   • token older than 45 days → regenerate
     //   • fresh valid token → keep as-is
     // We replicate the exact logic here to guard against regressions.
-    // =====================================================================================
 
     private fun simulateSetupTokenUi(
         existingToken: String,
@@ -373,8 +351,6 @@ class MiscSettingsActivityUnitTest {
         )
     }
 
-    // =====================================================================================
-    // =====================================================================================
 
 }
 

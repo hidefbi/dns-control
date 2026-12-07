@@ -47,7 +47,6 @@ class RulesImportHelperFuzzTest {
             val fuzzContent = generateRandomJunk()
             every { mockContentResolver.openInputStream(testUri) } returns fuzzContent.byteInputStream()
             
-            // Should not throw regardless of junk
             val resultIp = RulesImportHelper.parseFile(mockContext, testUri, RulesImportHelper.ImportType.IP)
             assertNotNull(resultIp)
 

@@ -33,7 +33,6 @@ class ThemeChangeTest : KoinTest {
             it.recreate()
         }
         
-        // Verify UI still there and functional
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
 
         // Change theme to LIGHT

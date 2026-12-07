@@ -19,38 +19,22 @@ package com.celzero.bravedns.util
 import com.celzero.bravedns.util.Logger.LOG_FIREBASE
 import org.koin.core.component.KoinComponent
 
-/**
- * Firebase Error Reporting Manager for fdroid variant
- * This is a stub implementation since Firebase is not available in fdroid builds
- */
 object FirebaseErrorReporting : KoinComponent {
 
     const val TOKEN_REGENERATION_PERIOD_DAYS: Long = 45
     const val TOKEN_LENGTH = 16
-    /**
-     * Initialize Firebase Crashlytics - no-op for fdroid variant
-     */
     fun initialize() {
         Logger.i(LOG_FIREBASE, "crashlytics not available in fdroid variant")
     }
 
-    /**
-     * Enable or disable Firebase Crashlytics data collection - no-op for fdroid variant
-     */
     fun setEnabled(enabled: Boolean) {
         Logger.i(LOG_FIREBASE, "crashlytics not available in fdroid variant")
     }
 
-    /**
-     * Log a custom message - no-op for fdroid variant
-     */
     fun log(msg: String) {
         // no-op: firebase not available in fdroid variant
     }
 
-    /**
-     * Set user ID - no-op for fdroid variant
-     */
     fun setUserId(uid: String) {
         // no-op: firebase not available in fdroid variant
     }

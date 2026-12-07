@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,10 +28,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Unit tests for BraveAutoStartReceiver
- * Tests the auto-start logic for VPN on boot and Private Space unlock
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class BraveAutoStartReceiverTest {
@@ -44,7 +41,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `receiver should handle supported intent actions`() {
-        // Test that receiver can handle the expected intent actions
         val supportedActions = listOf(
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_REBOOT,
@@ -61,7 +57,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `intent action constants should be correct`() {
-        // Verify the intent action constants match Android framework constants
         assertEquals("ACTION_BOOT_COMPLETED constant", "android.intent.action.BOOT_COMPLETED", Intent.ACTION_BOOT_COMPLETED)
         assertEquals("ACTION_REBOOT constant", "android.intent.action.REBOOT", Intent.ACTION_REBOOT)
         assertEquals("ACTION_USER_UNLOCKED constant", "android.intent.action.USER_UNLOCKED", Intent.ACTION_USER_UNLOCKED)
@@ -70,21 +65,18 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `receiver class should extend BroadcastReceiver`() {
-        // Test that the receiver extends the correct base class
         assertTrue("BraveAutoStartReceiver should be a BroadcastReceiver", 
                   android.content.BroadcastReceiver::class.java.isInstance(receiver))
     }
 
     @Test
     fun `receiver should implement KoinComponent`() {
-        // Test that the receiver implements KoinComponent for dependency injection
         assertTrue("BraveAutoStartReceiver should implement KoinComponent", 
                   org.koin.core.component.KoinComponent::class.java.isInstance(receiver))
     }
 
     @Test
     fun `receiver should have persistentState property`() {
-        // Test that the receiver has the required dependency
         try {
             val persistentStateField = receiver.javaClass.getDeclaredField("persistentState\$delegate")
             assertNotNull("persistentState delegate should exist", persistentStateField)
@@ -95,7 +87,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `receiver handles ACTION_USER_UNLOCKED for Private Space unlock`() {
-        // Test that ACTION_USER_UNLOCKED is a valid intent action
         val intent = Intent(Intent.ACTION_USER_UNLOCKED)
         assertEquals("ACTION_USER_UNLOCKED should be correct action", 
                     Intent.ACTION_USER_UNLOCKED, intent.action)
@@ -103,7 +94,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `receiver package should be correct`() {
-        // Test that the receiver is in the correct package
         assertEquals("Package should be correct", 
                     "com.celzero.bravedns.receiver", 
                     receiver.javaClass.packageName)
@@ -111,7 +101,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `all supported actions have correct values`() {
-        // Verify all expected action constants exist and have correct values
         val expectedActions = mapOf(
             "android.intent.action.BOOT_COMPLETED" to Intent.ACTION_BOOT_COMPLETED,
             "android.intent.action.REBOOT" to Intent.ACTION_REBOOT,
@@ -126,7 +115,6 @@ class BraveAutoStartReceiverTest {
 
     @Test
     fun `receiver class name should be correct`() {
-        // Test that the receiver has the expected class name
         assertEquals("Class name should be correct", 
                     "BraveAutoStartReceiver", 
                     receiver.javaClass.simpleName)

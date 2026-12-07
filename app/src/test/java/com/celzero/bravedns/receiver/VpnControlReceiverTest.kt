@@ -35,7 +35,6 @@ class VpnControlReceiverTest {
     fun `test onReceive with null action`() {
         val intent = Intent()
         receiver.onReceive(context, intent)
-        // Verify nothing happened (no crashes)
     }
 
     @Test
@@ -45,6 +44,5 @@ class VpnControlReceiverTest {
             putExtra("sender", "com.untrusted.app")
         }
         receiver.onReceive(context, intent)
-        // Verify handleVpnStart not called (check logs or internal state if possible)
     }
 }

@@ -11,7 +11,6 @@ class IpRulesTest {
 
     @Test
     fun testIpRuleStatusEnumValues() {
-        // Test that IpRuleStatus enum values are correctly defined
         assertEquals(0, IpRulesManager.IpRuleStatus.NONE.id)
         assertEquals(1, IpRulesManager.IpRuleStatus.BLOCK.id)
         assertEquals(2, IpRulesManager.IpRuleStatus.TRUST.id)
@@ -56,7 +55,6 @@ class IpRulesTest {
         assertEquals(true, IpRulesManager.IpRuleStatus.BLOCK.isBlocked())
         
         // This test serves as documentation for the expected behavior:
-        // When an IP rule is found (either TRUST or BLOCK), that rule's status should be returned,
         // not the original IP status which might be NONE.
     }
 }

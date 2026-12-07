@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -66,14 +67,8 @@ class ShadowBackend {
     }
 }
 
-// ---------------------------------------------------------------------------
 // No-op implementations of the firestack tree interfaces.
-// ---------------------------------------------------------------------------
 
-/**
- * A no-op implementation of [IpTree] that satisfies the interface contract without
- * doing any real work. Sufficient for tests that never exercise the trie lookup paths.
- */
 private class NoOpIpTree : IpTree {
     override fun add(key: String, value: String) {}
     override fun clear() {}
@@ -95,9 +90,6 @@ private class NoOpIpTree : IpTree {
     override fun valuesLike(key: String, value: String): String? = null
 }
 
-/**
- * A no-op implementation of [RadixTree] analogous to [NoOpIpTree].
- */
 private class NoOpRadixTree : RadixTree {
     override fun add(key: String): Boolean = false
     override fun clear() {}

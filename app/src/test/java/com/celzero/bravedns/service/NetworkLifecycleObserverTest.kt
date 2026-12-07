@@ -70,11 +70,6 @@ class NetworkLifecycleObserverTest {
         return network
     }
 
-    /**
-     * Captures every callback registered via registerNetworkCallback into the returned
-     * list. Registration order in start() is WiFi first, Cellular second, so the first
-     * element is the WiFi callback and the second is the Cellular callback.
-     */
     private fun captureCallbacks(): MutableList<ConnectivityManager.NetworkCallback> {
         val list = mutableListOf<ConnectivityManager.NetworkCallback>()
         every {

@@ -75,21 +75,16 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28], shadows = [ShadowBackend::class])
 class RulesImportHelperTest {
 
-    // ── Fixtures ─────────────────────────────────────────────────────────────
 
     private val mockContext: Context = mockk(relaxed = true)
     private val mockContentResolver: ContentResolver = mockk(relaxed = true)
 
-    /** A content URI whose last path segment is "rules.txt". */
     private val testUri: Uri = Uri.parse("content://com.test.provider/documents/rules.txt")
 
-    /** UID_EVERYBODY (-1000) — global / universal rules. */
     private val globalUid = -1000
 
-    /** A typical app UID for app-specific rule tests. */
     private val appUid = 10042
 
-    // ── Setup ────────────────────────────────────────────────────────────────
 
     @Before
     fun setup() {
@@ -109,20 +104,16 @@ class RulesImportHelperTest {
         unmockkAll()
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
 
-    /** Set up the ContentResolver to surface [content] as the file's bytes. */
     private fun givenFileContent(content: String) {
         every { mockContentResolver.openInputStream(testUri) } returns
             content.byteInputStream(Charsets.UTF_8)
     }
 
-    /** Simulate a ContentResolver that returns null when asked to open the file. */
     private fun givenStreamIsNull() {
         every { mockContentResolver.openInputStream(testUri) } returns null
     }
 
-    /** Simulate a ContentResolver that throws when asked to open the file. */
     private fun givenStreamThrows(ex: Exception) {
         every { mockContentResolver.openInputStream(testUri) } throws ex
     }
@@ -151,9 +142,7 @@ class RulesImportHelperTest {
         every { DomainRulesManager.isWildCardEntry(any()) } answers { firstArg<String>() in valid }
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 1. parseFile — file access failures
-    // ═════════════════════════════════════════════════════════════════════════
 
     @Test
     fun `parseFile returns null when ContentResolver openInputStream returns null`() = runTest {
@@ -183,9 +172,7 @@ class RulesImportHelperTest {
         assertNull("Expected null on RuntimeException", result)
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 2. parseFile — file name resolution
-    // ═════════════════════════════════════════════════════════════════════════
 
     @Test
     fun `parseFile uses URI lastPathSegment when ContentResolver query returns null`() = runTest {
@@ -233,9 +220,7 @@ class RulesImportHelperTest {
         assertEquals("rules.txt", result.fileName)
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 3. parseFile — IP import type
-    // ═════════════════════════════════════════════════════════════════════════
 
     @Test
     fun `parseFile IP type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -370,7 +355,6 @@ class RulesImportHelperTest {
         assertEquals(0, result.invalidCount)
     }
 
-    // ── Port validation (IP type) ──────────────────────────────────────────
 
     @Test
     fun `parseFile IP type - entry with valid explicit port is accepted`() = runTest {
@@ -415,9 +399,7 @@ class RulesImportHelperTest {
         assertEquals(0, result.invalidCount)
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 4. parseFile — DOMAIN import type
-    // ═════════════════════════════════════════════════════════════════════════
 
     @Test
     fun `parseFile DOMAIN type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -570,11 +552,8 @@ class RulesImportHelperTest {
         assertEquals(80, result.invalidCount)
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 5. importRules — IP rules
-    // ═════════════════════════════════════════════════════════════════════════
 
-    /** Returns a fresh IPAddress mock for use as a stand-in for a real parsed IP. */
     private fun mockIp(): IPAddress = mockk(relaxed = true)
 
     /** Configures [IpRulesManager] so that [entry] maps to [ip] and [port] and is non-duplicate. */
@@ -806,11 +785,8 @@ class RulesImportHelperTest {
         assertEquals(listOf("1.1.1.1", "2.2.2.2", "3.3.3.3"), calls)
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 6. importRules — DOMAIN rules
-    // ═════════════════════════════════════════════════════════════════════════
 
-    /** Returns a fake [CustomDomain] to simulate an existing database entry. */
     private fun fakeDomain(): CustomDomain = mockk(relaxed = true)
 
     @Test
@@ -1036,9 +1012,7 @@ class RulesImportHelperTest {
         }
     }
 
-    // ═════════════════════════════════════════════════════════════════════════
     // 7. Data-class contracts
-    // ═════════════════════════════════════════════════════════════════════════
 
     @Test
     fun `ParsedFile data class equality holds for identical instances`() {

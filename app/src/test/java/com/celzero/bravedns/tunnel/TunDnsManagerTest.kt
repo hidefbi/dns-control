@@ -1,5 +1,6 @@
 /*
  * Copyright 2024 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -87,7 +88,6 @@ class TunDnsManagerTest {
     @Before
     fun setUp() {
         // reset recorded calls/verifications so each test starts clean (counts matter for
-        // verify(exactly = N)); answers/relaxed behaviour are unaffected.
         startKoin {
             modules(module {
                 single { persistentState }
@@ -134,7 +134,6 @@ class TunDnsManagerTest {
         unmockkObject(WireguardManager)
     }
 
-    // region handleOnResponse tests
 
     @Test
     fun `handleOnResponse - valid summary invokes region callback with region`() {
@@ -161,9 +160,7 @@ class TunDnsManagerTest {
         assertNull(receivedRegion)
     }
 
-    // endregion
 
-    // region handleOnUpstreamAnswer - early return tests
 
     @Test
     fun `handleOnUpstreamAnswer - invalid uid returns empty DNSOpts`() = runTest {
@@ -317,9 +314,7 @@ class TunDnsManagerTest {
         assertEquals("", result.tidcsv)
     }
 
-    // endregion
 
-    // region handleOnUpstreamAnswer - firewall rule tests
 
     @Test
     fun `handleOnUpstreamAnswer - firewall blocks returns BlockAll`() = runTest {
@@ -433,9 +428,7 @@ class TunDnsManagerTest {
         assertNotNull(result)
     }
 
-    // endregion
 
-    // region handleOnUpstreamAnswer - bypass rule tests
 
     @Test
     fun `handleOnUpstreamAnswer - bypass rule with different transport returns bypass DNSOpts`() = runTest {
@@ -610,9 +603,7 @@ class TunDnsManagerTest {
         coVerify { TunFirewallManager.firewall(any()) }
     }
 
-    // endregion
 
-    // region handleOnUpstreamAnswer - edge cases
 
     @Test
     fun `handleOnUpstreamAnswer - multiple IPs uses first for conn type`() = runTest {
@@ -915,5 +906,4 @@ class TunDnsManagerTest {
         )
     }
 
-    // endregion
 }

@@ -108,7 +108,6 @@ class RefreshDatabaseTest {
     // Ignored: ACTION_REFRESH_AUTO pulls the WireGuard/Proxy object graph through Koin
     // (WgHopMapRepository, ProxyAppMappingRepository, ...). Each missing binding surfaces one at a time.
     // Needs either a Koin module that mirrors the full graph or a refactor so RefreshDatabase
-    // takes its collaborators as constructor parameters.
     @Ignore("ACTION_REFRESH_AUTO touches the full WireGuard/Proxy Koin graph; needs a fixture or refactor")
     @Test
     fun `process ACTION_REFRESH_AUTO should delete uninstalled apps`() = runTest {

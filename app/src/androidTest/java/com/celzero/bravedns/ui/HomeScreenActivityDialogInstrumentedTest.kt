@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,16 +33,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/**
- * Instrumentation tests for dialog behavior on actual devices
- *
- * These tests validate that the dialog implementation works correctly
- * on real Android devices, testing:
- * - Modal behavior (setCancelable(false))
- * - Button configuration
- * - User interaction
- * - Accessibility (TalkBack, touch targets, etc.)
- */
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class HomeScreenActivityDialogInstrumentedTest {
@@ -59,7 +50,6 @@ class HomeScreenActivityDialogInstrumentedTest {
 
     @After
     fun tearDown() {
-        // Clean up any dialogs
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             dialogs.forEach { dialog ->
                 if (dialog.isShowing) {
@@ -90,11 +80,9 @@ class HomeScreenActivityDialogInstrumentedTest {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         Thread.sleep(500) // Give dialog time to render
 
-        // Verify dialog is showing and not cancelable
         assertNotNull("Dialog should be created", createdDialog)
         assertTrue("Dialog should be showing", createdDialog!!.isShowing)
 
-        // Verify both buttons exist
         val positiveButton = createdDialog.getButton(AlertDialog.BUTTON_POSITIVE)
         val negativeButton = createdDialog.getButton(AlertDialog.BUTTON_NEGATIVE)
 
@@ -123,11 +111,9 @@ class HomeScreenActivityDialogInstrumentedTest {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         Thread.sleep(500)
 
-        // Verify dialog is showing
         assertNotNull("Dialog should be created", createdDialog)
         assertTrue("Dialog should be showing", createdDialog!!.isShowing)
 
-        // Verify only positive button exists
         val positiveButton = createdDialog.getButton(AlertDialog.BUTTON_POSITIVE)
         assertNotNull("Positive button should exist", positiveButton)
         assertEquals("ok", positiveButton?.text.toString())
@@ -227,7 +213,6 @@ class HomeScreenActivityDialogInstrumentedTest {
         // Verify dialog stays open (user must click button)
         assertTrue("Modal dialog should stay showing", createdDialog!!.isShowing)
 
-        // Verify dialog doesn't auto-dismiss
         Thread.sleep(1000)
         assertTrue("Modal dialog should still be showing after delay", createdDialog.isShowing)
     }
@@ -291,7 +276,6 @@ class HomeScreenActivityDialogInstrumentedTest {
         assertNotNull("Dialog should be created", createdDialog)
         assertTrue("Dialog should be showing", createdDialog!!.isShowing)
 
-        // Verify only positive button exists
         val positiveButton = createdDialog.getButton(AlertDialog.BUTTON_POSITIVE)
         val negativeButton = createdDialog.getButton(AlertDialog.BUTTON_NEGATIVE)
 

@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,10 +28,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Unit tests for UserPresentReceiver
- * Tests the screen unlock event handling
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class UserPresentReceiverTest {
@@ -44,7 +41,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver should handle ACTION_USER_PRESENT intent`() {
-        // Test that receiver can handle the ACTION_USER_PRESENT intent
         val intent = Intent(Intent.ACTION_USER_PRESENT)
         assertNotNull("Intent with ACTION_USER_PRESENT should be valid", intent.action)
         assertEquals("Intent action should match", Intent.ACTION_USER_PRESENT, intent.action)
@@ -52,20 +48,17 @@ class UserPresentReceiverTest {
 
     @Test
     fun `intent action constant should be correct`() {
-        // Verify the intent action constant matches Android framework constant
         assertEquals("ACTION_USER_PRESENT constant", "android.intent.action.USER_PRESENT", Intent.ACTION_USER_PRESENT)
     }
 
     @Test
     fun `receiver class should extend BroadcastReceiver`() {
-        // Test that the receiver extends the correct base class
         assertTrue("UserPresentReceiver should be a BroadcastReceiver", 
                   android.content.BroadcastReceiver::class.java.isInstance(receiver))
     }
 
     @Test
     fun `receiver should handle unknown actions gracefully`() {
-        // Test that receiver can handle unknown actions without crashing
         val unknownAction = "com.example.unknown.action"
         val intent = Intent(unknownAction)
         assertNotNull("Intent with unknown action should be valid", intent.action)
@@ -74,7 +67,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver class should have proper package`() {
-        // Test that the receiver is in the correct package
         assertEquals("Package should be correct", 
                     "com.celzero.bravedns.receiver", 
                     receiver.javaClass.packageName)
@@ -82,7 +74,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver class name should be correct`() {
-        // Test that the receiver has the expected class name
         assertEquals("Class name should be correct", 
                     "UserPresentReceiver", 
                     receiver.javaClass.simpleName)
@@ -90,7 +81,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver handles null action gracefully`() {
-        // Test that receiver can handle null action without crashing
         val intent = Intent()
         intent.action = null
         assertNull("Intent action should be null", intent.action)
@@ -98,7 +88,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver handles various action types`() {
-        // Test that receiver can handle different action types
         val testActions = listOf(
             Intent.ACTION_USER_PRESENT,
             Intent.ACTION_SCREEN_ON,
@@ -114,7 +103,6 @@ class UserPresentReceiverTest {
 
     @Test
     fun `receiver should be in receiver package`() {
-        // Test that the receiver is in the receiver subpackage
         assertTrue("Class should be in receiver package", 
                   receiver.javaClass.packageName.endsWith(".receiver"))
     }

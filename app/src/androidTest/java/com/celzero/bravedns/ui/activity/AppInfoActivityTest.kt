@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -80,7 +81,6 @@ class AppInfoActivityTest {
         System.gc()
     }
 
-    // ========== BASIC FUNCTIONALITY TESTS ==========
 
     @Test
     fun testLaunchesSuccessfullyWithValidUid() {
@@ -164,7 +164,6 @@ class AppInfoActivityTest {
 
         ActivityScenario.launch<AppInfoActivity>(intent).use {
             try {
-                // Test that text fields are not empty
                 onView(withId(R.id.aad_app_detail_name))
                     .check(matches(withText(not(isEmptyOrNullString()))))
                 onView(withId(R.id.aad_pkg_name))
@@ -233,7 +232,6 @@ class AppInfoActivityTest {
                     assertFalse("Activity should not be finishing after recreation", activity.isFinishing)
                 }
 
-                // Verify key UI elements are still present after recreation
                 onView(withId(R.id.aad_app_detail_name))
                     .check(matches(isDisplayed()))
 
@@ -246,7 +244,6 @@ class AppInfoActivityTest {
         }
     }
 
-    // ========== EDGE CASE TESTS ==========
 
     @Test
     fun testLaunchWithMissingUidExtra() {
@@ -344,7 +341,6 @@ class AppInfoActivityTest {
     fun testActivityStateWithMultipleIntents() {
         Logger.d(testTag, "Testing activity behavior with multiple different intents")
 
-        // Test with valid UID first
         val validIntent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, testUid)
         }
@@ -461,7 +457,6 @@ class AppInfoActivityTest {
         Logger.d(testTag, "Error recovery test completed")
     }
 
-    // ========== PERFORMANCE TESTS ==========
 
     @Test
     fun testActivityLaunchPerformance() {
@@ -531,7 +526,6 @@ class AppInfoActivityTest {
             }
         }
 
-        // Clean up
         scenarios.forEach { it.close() }
 
         Logger.d(testTag, "Total time for $instances instances: ${totalTime}ms")
@@ -642,7 +636,6 @@ class AppInfoActivityTest {
         }
     }
 
-    // ========== HELPER METHODS ==========
 
     private fun createValidIntent(): Intent {
         return Intent(context, AppInfoActivity::class.java).apply {

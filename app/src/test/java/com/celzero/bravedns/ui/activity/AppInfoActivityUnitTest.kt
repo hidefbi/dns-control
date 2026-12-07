@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -322,10 +323,8 @@ class AppInfoActivityUnitTest {
         println("$testTag: Verifying AppInfoActivity constants:")
         println("$testTag:   - INTENT_UID: '${AppInfoActivity.INTENT_UID}'")
 
-        // Verify that the constants are properly defined and accessible
         assertNotNull("INTENT_UID constant should be defined", AppInfoActivity.INTENT_UID)
 
-        // Test that constants are strings (for intent extras)
         assertTrue("INTENT_UID should be a non-empty string", AppInfoActivity.INTENT_UID.isNotEmpty())
         
         println("$testTag: All constants verified successfully")
@@ -338,7 +337,6 @@ class AppInfoActivityUnitTest {
         
         println("$testTag: Testing INVALID_UID constant: $INVALID_UID")
         
-        // Verify INVALID_UID constant behavior
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
         }
@@ -370,7 +368,6 @@ class AppInfoActivityUnitTest {
                 putExtra("index", index)
             }
 
-            // Verify the intent was created correctly
             val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
             assertEquals("Intent should have correct UID", uid, extractedUid)
             
@@ -429,7 +426,6 @@ class AppInfoActivityUnitTest {
         // Memory increase should be reasonable (less than 10MB for 100 intents with 1KB each)
         assertTrue("Memory usage should be reasonable", memoryIncrease < 10 * 1024 * 1024)
 
-        // Clean up
         intents.clear()
         System.gc()
 
@@ -473,7 +469,6 @@ class AppInfoActivityUnitTest {
     fun testContextPackageNameAccess() {
         println("$testTag: Starting testContextPackageNameAccess")
 
-        // Test that we can access the context's package name
         val packageName = context.packageName
         println("$testTag: Context package name: '$packageName'")
 

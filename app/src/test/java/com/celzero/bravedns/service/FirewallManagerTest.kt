@@ -106,7 +106,6 @@ class FirewallManagerTest : KoinTest {
         // Initialize test data first
         setupTestData()
 
-        // Setup database mock responses
         setupDatabaseMocks()
 
         // Mock static methods
@@ -118,7 +117,6 @@ class FirewallManagerTest : KoinTest {
         // Clear FirewallManager state
         clearFirewallManagerState()
 
-        // Setup Koin with mocks
         startKoin {
             modules(module {
                 single<AppInfoRepository> { mockDb }
@@ -208,7 +206,6 @@ class FirewallManagerTest : KoinTest {
     }
 
     private fun setupDatabaseMocks() {
-        // Setup comprehensive database mocks with correct method signatures
         coEvery { mockDb.getAppInfo() } returns listOf(testAppInfo1, testAppInfo2, systemAppInfo, rethinkAppInfo)
 
         // Correct method signatures based on actual AppInfoRepository
@@ -372,7 +369,6 @@ class FirewallManagerTest : KoinTest {
         val result = FirewallManager.GlobalVariable.appInfos.size()
         assertTrue("Expected test data to be loaded", result > 0)
 
-        // Verify apps are accessible through FirewallManager methods
         assertTrue(FirewallManager.hasUid(testUid1))
         assertTrue(FirewallManager.hasUid(testUid2))
         assertTrue(FirewallManager.hasUid(systemUid))
@@ -383,11 +379,9 @@ class FirewallManagerTest : KoinTest {
         // Clear any existing state first and ensure clean slate
         clearFirewallManagerState()
 
-        // Test with empty data
         val result = FirewallManager.GlobalVariable.appInfos.size()
         assertEquals(0, result)
 
-        // Verify no apps are loaded
         assertFalse(FirewallManager.hasUid(testUid1))
     }
 
@@ -430,7 +424,6 @@ class FirewallManagerTest : KoinTest {
     fun testHasUid_edgeCases() = runBlocking {
         clearFirewallManagerState()
 
-        // Test with empty database
         coEvery { mockDb.getAppInfo() } returns emptyList()
         FirewallManager.load()
 
@@ -444,10 +437,8 @@ class FirewallManagerTest : KoinTest {
     fun testGetAppInfoByPackage_edgeCases() = runBlocking {
         FirewallManager.load()
 
-        // Test with empty string
         assertNull(FirewallManager.getAppInfoByPackage(""))
 
-        // Test with whitespace string
         assertNull(FirewallManager.getAppInfoByPackage("   "))
     }
 
@@ -504,10 +495,8 @@ class FirewallManagerTest : KoinTest {
         val nonExistentUid = 99999
         FirewallManager.trackForegroundApp(nonExistentUid)
 
-        // Wait for async operations to complete
         delay(200)
 
-        // Should not add non-existent app to foreground list
         assertFalse(FirewallManager.GlobalVariable.foregroundUids.contains(nonExistentUid))
     }
 
@@ -524,7 +513,6 @@ class FirewallManagerTest : KoinTest {
 
         FirewallManager.trackForegroundApp(systemUid)
 
-        // Wait for async operations to complete
         delay(200)
 
         assertFalse(FirewallManager.GlobalVariable.foregroundUids.contains(systemUid))
@@ -616,7 +604,6 @@ class FirewallManagerTest : KoinTest {
         assertTrue(names.contains("Test App 1"))
         assertTrue(names.contains("Test App 2"))
         assertTrue(names.contains("System App"))
-        // Should be sorted
         val sortedNames = names.sorted()
         assertEquals(sortedNames, names)
     }
@@ -716,7 +703,6 @@ class FirewallManagerTest : KoinTest {
     // Test ConnectionStatus and FirewallStatus enums
     @Test
     fun testConnectionStatus_edgeCaseIds() {
-        // Test with boundary values
         assertEquals(FirewallManager.ConnectionStatus.ALLOW, FirewallManager.ConnectionStatus.getStatus(-1))
         assertEquals(FirewallManager.ConnectionStatus.ALLOW, FirewallManager.ConnectionStatus.getStatus(100))
     }
@@ -760,7 +746,6 @@ class FirewallManagerTest : KoinTest {
     // Additional tests for better coverage
     @Test
     fun testGetExcludedApps() = runBlocking {
-        // Test with existing data instead of creating new mock data
         val excludedApps = FirewallManager.getExcludedApps()
         // Just verify the method works, don't assert specific count since dependency injection may not work
         assertNotNull("getExcludedApps should return a list", excludedApps)
@@ -768,23 +753,18 @@ class FirewallManagerTest : KoinTest {
 
     @Test
     fun testIsAnyAppBypassesDns() = runBlocking {
-        // Test with existing data
         val result = FirewallManager.isAnyAppBypassesDns()
-        // Just verify method executes without error
         assertNotNull("isAnyAppBypassesDns should return a boolean", result)
     }
 
     @Test
     fun testIsOrbotInstalled() = runBlocking {
-        // Test with existing data
         val result = FirewallManager.isOrbotInstalled()
-        // Just verify method executes without error
         assertNotNull("isOrbotInstalled should return a boolean", result)
     }
 
     @Test
     fun testGetNonFirewalledAppsPackageNames() = runBlocking {
-        // Test with existing data
         val nonFirewalled = FirewallManager.getNonFirewalledAppsPackageNames()
         // Just verify method works
         assertNotNull("getNonFirewalledAppsPackageNames should return a list", nonFirewalled)
@@ -792,7 +772,6 @@ class FirewallManagerTest : KoinTest {
 
     @Test
     fun testAllAppMethods_logic() = runBlocking {
-        // Test that various app methods work without throwing exceptions
         try {
             FirewallManager.appId(testUid1, true)
             FirewallManager.userId(testUid1)
@@ -829,7 +808,6 @@ class FirewallManagerTest : KoinTest {
     // Test connectionStatus method
     @Test
     fun testConnectionStatus() = runBlocking {
-        // Test that connection status method works with populated data
         val status1 = FirewallManager.connectionStatus(testUid1)
         val status2 = FirewallManager.connectionStatus(testUid2)
         val statusInvalid = FirewallManager.connectionStatus(invalidUid)

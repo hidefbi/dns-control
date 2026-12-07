@@ -37,7 +37,6 @@ class AppDatabaseMigrationTest {
         // Open again and migrate to 31
         AppDatabase.MIGRATION_30_31.migrate(db)
         
-        // Verify table exists and has correct columns
         val cursor = db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='Sponsor'")
         assertTrue("Sponsor table should exist", cursor.moveToFirst())
         cursor.close()

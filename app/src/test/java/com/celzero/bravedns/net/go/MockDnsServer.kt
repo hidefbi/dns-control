@@ -5,10 +5,6 @@ import java.net.DatagramSocket
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 
-/**
- * A simple Mock DNS Server for testing purposes.
- * It listens on a random port and can be configured to return specific responses.
- */
 class MockDnsServer {
     private var socket: DatagramSocket? = null
     private val running = AtomicBoolean(false)

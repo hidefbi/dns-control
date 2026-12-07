@@ -50,7 +50,6 @@ class ConnectionTracerTest {
 
         assertEquals(expectedUid, uid)
         
-        // Verify that the call was made with correct addresses
         verify {
             connectivityManager.getConnectionOwnerUid(
                 protocol,

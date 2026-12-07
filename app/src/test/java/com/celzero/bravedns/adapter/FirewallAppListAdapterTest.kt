@@ -92,7 +92,6 @@ class FirewallAppListAdapterTest {
         MockKAnnotations.init(this)
         Dispatchers.setMain(testDispatcher)
 
-        // Use real Android context from Robolectric
         context = ApplicationProvider.getApplicationContext()
 
         // Create real ViewGroup using Robolectric instead of mocking
@@ -147,7 +146,6 @@ class FirewallAppListAdapterTest {
         }
     }
 
-    // Test Data Factory
     private fun createTestAppInfo(
         uid: Int = 1000,
         packageName: String = "com.test.app",
@@ -171,7 +169,6 @@ class FirewallAppListAdapterTest {
         return appInfo
     }
 
-    // === CORE ADAPTER FUNCTIONALITY TESTS ===
 
     @Test
     fun `test adapter initialization`() {
@@ -207,7 +204,6 @@ class FirewallAppListAdapterTest {
         assert(!exceptionThrown)
     }
 
-    // === FIREWALL MANAGER INTEGRATION TESTS ===
 
     @Test
     fun `test firewall status methods are called correctly`() = testScope.runTest {
@@ -245,7 +241,6 @@ class FirewallAppListAdapterTest {
         verify { mockViewHolder.update(appInfo) }
     }
 
-    // === DIFFERENT FIREWALL STATUS TESTS ===
 
     @Test
     fun `test firewall status NONE with ALLOW connection`() = testScope.runTest {
@@ -305,7 +300,6 @@ class FirewallAppListAdapterTest {
         verify(exactly = connectionStatuses.size) { mockViewHolder.update(any()) }
     }
 
-    // === APP INFO VARIATION TESTS ===
 
     @Test
     fun `test app with internet permission`() = testScope.runTest {
@@ -335,7 +329,6 @@ class FirewallAppListAdapterTest {
         verify { mockViewHolder.update(appInfo) }
     }
 
-    // === ERROR HANDLING TESTS ===
 
     @Test
     fun `test exception handling in FirewallManager appStatus`() = testScope.runTest {
@@ -375,7 +368,6 @@ class FirewallAppListAdapterTest {
         assert(!exceptionCaught)
     }
 
-    // === ADAPTER BEHAVIOR TESTS ===
 
     @Test
     fun `test adapter inherits from correct parent classes`() {
@@ -408,7 +400,6 @@ class FirewallAppListAdapterTest {
         assert(!exceptionThrown)
     }
 
-    // === PERFORMANCE TESTS ===
 
     @Test
     fun `test adapter performance with multiple ViewHolders`() = testScope.runTest {
@@ -425,7 +416,6 @@ class FirewallAppListAdapterTest {
         verify(exactly = testCount) { mockViewHolder.update(any()) }
     }
 
-    // === BUSINESS LOGIC VERIFICATION TESTS ===
 
     @Test
     fun `test manager method calls with different UIDs`() = testScope.runTest {

@@ -106,7 +106,6 @@ class WgConfigAdapterTest : KoinTest {
         // Initialize Koin for dependency injection
         setupKoinForTesting()
 
-        // Use real Android context from Robolectric
         context = ApplicationProvider.getApplicationContext()
 
         // Create real ViewGroup
@@ -119,7 +118,6 @@ class WgConfigAdapterTest : KoinTest {
         mockkObject(WgHopManager)
         mockkObject(UIUtils)
 
-        // Setup basic mocks with CORRECT parameter types based on actual implementation
         every { ProxyManager.getAppCountForProxy(any<String>()) } returns 0
         every { WireguardManager.getConfigById(any<Int>()) } returns null
         every { WgHopManager.getMapBySrc(any<String>()) } returns emptyList()
@@ -133,16 +131,13 @@ class WgConfigAdapterTest : KoinTest {
         // Don't mock getProxyStats in setup - let individual tests handle it
         // This completely avoids any RouterStats reference during setup
 
-        // Setup UIUtils mock
         every { UIUtils.getProxyStatusStringRes(any()) } returns android.R.string.ok
         every { UIUtils.fetchColor(any(), any()) } returns 0xFF000000.toInt()
         every { eventLogger.log(any(), any(), any(), any()) } just Runs
 
-        // Setup lifecycle mocks
         every { mockLifecycleOwner.lifecycle } returns mockLifecycle
         every { mockLifecycle.currentState } returns Lifecycle.State.STARTED
 
-        // Setup WgInterface mock with correct return types
         every { mockWgInterface.getJc() } returns Optional.empty()
         every { mockWgInterface.getJmin() } returns Optional.empty()
         every { mockWgInterface.getJmax() } returns Optional.empty()
@@ -153,12 +148,10 @@ class WgConfigAdapterTest : KoinTest {
         every { mockWgInterface.getS1() } returns Optional.empty()
         every { mockWgInterface.getS2() } returns Optional.empty()
 
-        // Setup mock adapter behavior
         every { mockAdapter.itemCount } returns 0
         every { mockAdapter.onCreateViewHolder(any(), any()) } returns mockViewHolder
         every { mockAdapter.onBindViewHolder(any(), any()) } just Runs
 
-        // Setup mock ViewHolder
         every { mockViewHolder.update(any()) } just Runs
         every { mockViewHolder.cancelJobIfAny() } just Runs
 
@@ -172,19 +165,16 @@ class WgConfigAdapterTest : KoinTest {
         Dispatchers.resetMain()
         unmockkAll()
 
-        // Clean up Koin
         if (GlobalContext.getOrNull() != null) {
             GlobalContext.stopKoin()
         }
     }
 
     private fun setupKoinForTesting() {
-        // Stop existing Koin instance if any
         if (GlobalContext.getOrNull() != null) {
             GlobalContext.stopKoin()
         }
 
-        // Start Koin with minimal test modules
         org.koin.core.context.startKoin {
             modules(
                 module {
@@ -201,7 +191,6 @@ class WgConfigAdapterTest : KoinTest {
         }
     }
 
-    // Test Data Factory
     private fun createTestWgConfigFiles(
         id: Int = 1,
         name: String = "Test Config",
@@ -220,7 +209,6 @@ class WgConfigAdapterTest : KoinTest {
         return wgConfig
     }
 
-    // === BASIC TESTS ===
 
     @Test
     fun `test adapter mock initialization`() {
@@ -276,7 +264,6 @@ class WgConfigAdapterTest : KoinTest {
         verify { mockViewHolder.update(config) }
     }
 
-    // === MANAGER TESTS WITH CORRECT PARAMETER TYPES ===
 
     @Test
     fun `test ProxyManager getAppCountForProxy with String`() {
@@ -294,7 +281,6 @@ class WgConfigAdapterTest : KoinTest {
         val config = WireguardManager.getConfigById(1)
         assertNull("Expected null config", config)
 
-        // Test with mock return value - use correct Config? type
         val mockConfig = mockk<com.celzero.bravedns.wireguard.Config>(relaxed = true)
         every { WireguardManager.getConfigById(2) } returns mockConfig
         val config2 = WireguardManager.getConfigById(2)
@@ -309,7 +295,6 @@ class WgConfigAdapterTest : KoinTest {
         val mapByHop = WgHopManager.getMapByHop("1001")
         assertTrue("Expected empty list", mapByHop.isEmpty())
 
-        // Test with mock data - use correct WgHopMap type
         val mockHopList = listOf(mockk<WgHopMap>(relaxed = true))
         every { WgHopManager.getMapBySrc("1002") } returns mockHopList
         val mapBySrc2 = WgHopManager.getMapBySrc("1002")
@@ -343,7 +328,6 @@ class WgConfigAdapterTest : KoinTest {
         assertEquals("Expected DNS status", 1, dnsStatus)
     }
 
-    // === DATA MODEL TESTS ===
 
     @Test
     fun `test WgConfigFiles creation with all properties`() {
@@ -390,7 +374,6 @@ class WgConfigAdapterTest : KoinTest {
         assertEquals("Expected special char name", "Test-Config_123!@#", specialCharConfig.name)
     }
 
-    // === UI STATE TESTS ===
 
     @Test
     fun `test adapter with active configurations`() = testScope.runTest {
@@ -418,7 +401,6 @@ class WgConfigAdapterTest : KoinTest {
         verify { mockViewHolder.update(lockdownConfig) }
     }
 
-    // === CHIP VISIBILITY TESTS ===
 
     @Test
     fun `test chip properties configurations`() = testScope.runTest {
@@ -439,7 +421,6 @@ class WgConfigAdapterTest : KoinTest {
         verify(exactly = 3) { mockViewHolder.update(any()) }
     }
 
-    // === STATUS UPDATE TESTS ===
 
     @Test
     fun `test status update scenarios`() = testScope.runTest {
@@ -473,11 +454,9 @@ class WgConfigAdapterTest : KoinTest {
         assertEquals("Expected send fail DNS status", Transaction.Status.SEND_FAIL.id, dnsStatus3)
     }
 
-    // === AMNEZIA CONFIGURATION TESTS ===
 
     @Test
     fun `test Amnezia configuration detection`() {
-        // Test with Amnezia parameters present - use correct Optional<Int> type
         val amneziaInterface = mockk<WgInterface>()
         every { amneziaInterface.getJc() } returns Optional.of(42)
         every { amneziaInterface.getJmin() } returns Optional.of(10)
@@ -501,7 +480,6 @@ class WgConfigAdapterTest : KoinTest {
         assertTrue("Expected Jc parameter", wgInterface?.getJc()?.isPresent == true)
     }
 
-    // === COROUTINE AND LIFECYCLE TESTS ===
 
     @Test
     fun `test coroutine handling`() = testScope.runTest {
@@ -532,11 +510,9 @@ class WgConfigAdapterTest : KoinTest {
         assertEquals("Expected DESTROYED state", Lifecycle.State.DESTROYED, mockLifecycle.currentState)
     }
 
-    // === ERROR HANDLING TESTS ===
 
     @Test
     fun `test error handling scenarios`() = testScope.runTest {
-        // Test with invalid ID - remove the always-failing null test
         val invalidConfig = createTestWgConfigFiles(id = -999)
         mockViewHolder.update(invalidConfig)
         verify { mockViewHolder.update(invalidConfig) }
@@ -558,7 +534,6 @@ class WgConfigAdapterTest : KoinTest {
         assertFalse("Expected split tunnel disabled", isNotSplitTunnel)
     }
 
-    // === INTEGRATION TESTS ===
 
     @Test
     fun `test complete adapter workflow`() = testScope.runTest {
@@ -570,7 +545,6 @@ class WgConfigAdapterTest : KoinTest {
                 isCatchAll = true
             )
 
-        // Test the complete workflow with proper error handling
         try {
             val viewHolder = realAdapter.onCreateViewHolder(mockParent, 0)
             assertNotNull("ViewHolder created", viewHolder)
@@ -582,12 +556,10 @@ class WgConfigAdapterTest : KoinTest {
             realAdapter.onViewDetachedFromWindow(viewHolder)
         } catch (e: Exception) {
             // If the integration test fails due to resource loading issues in test environment,
-            // verify that the adapter was at least initialized correctly
             assertTrue("Adapter workflow attempted: ${e.message}", realAdapter.itemCount == 0)
         }
     }
 
-    // === CONTEXT AND LIFECYCLE TESTS ===
 
     @Test
     fun `test context initialization`() {
@@ -606,16 +578,13 @@ class WgConfigAdapterTest : KoinTest {
     // Remove the problematic RouterStats tests that are causing native library issues
     // These tests are causing ExceptionInInitializerError due to gojni library loading
 
-    // === ROUTER STATS TESTS (REMOVED) ===
     // The RouterStats integration tests have been removed because they cause
     // native library loading issues that cannot be resolved in the unit test environment.
     // These would be better suited as integration tests that run on an actual device.
 
-    // === ID_WG_BASE INTEGRATION TESTS ===
 
     @Test
     fun `test ID_WG_BASE constant usage`() {
-        // Test that ID_WG_BASE constant is properly used
         val testId = 1
         val expectedProxyId = ID_WG_BASE + testId
 

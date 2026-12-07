@@ -59,7 +59,6 @@ class ProxyAppMappingIntegrityTest {
     private lateinit var proxyDao: ProxyApplicationMappingDAO
     private lateinit var proxyRepo: ProxyAppMappingRepository
 
-    // test proxy ids
     private val wg0 = "wg0"
     private val wg1 = "wg1"
     private val rpn = "wgyrpnsrv-us-ny-abc"
@@ -80,9 +79,6 @@ class ProxyAppMappingIntegrityTest {
         db.close()
     }
 
-    // ----------------------------------------------------------------------------------------
-    // Helpers
-    // ----------------------------------------------------------------------------------------
 
     private fun appInfo(uid: Int, pkg: String, name: String = "App$uid"): AppInfo = AppInfo(
         packageName = pkg, appName = name, uid = uid, isSystemApp = false,
@@ -94,22 +90,14 @@ class ProxyAppMappingIntegrityTest {
     private fun pam(uid: Int, pkg: String, proxyId: String, appName: String = "App$uid"): ProxyApplicationMapping =
         ProxyApplicationMapping(uid, pkg, appName, "pname", true, proxyId)
 
-    /** Insert into ProxyApplicationMapping directly via DAO. */
     private fun insertProxy(uid: Int, pkg: String, proxyId: String, appName: String = "App$uid") {
         proxyDao.insert(pam(uid, pkg, proxyId, appName))
     }
 
-    /** Insert into AppInfo directly via DAO. */
     private fun insertApp(uid: Int, pkg: String, name: String = "App$uid") {
         appInfoDao.insert(appInfo(uid, pkg, name))
     }
 
-    /**
-     * Synchronously load the first page from a [PagingSource] (the same mechanism the real adapter
-     * uses) and return the data list. Used to assert visibility behaviour of the pager queries.
-     * [PagingSource.load] is a suspend function; wrap it in [runBlocking] so the test helpers stay
-     * synchronous for use inside assertions.
-     */
     private fun loadPage(source: PagingSource<Int, ProxyApplicationMapping>): List<ProxyApplicationMapping> =
         runBlocking {
             val result = source.load(PagingSource.LoadParams.Refresh(null, 200, false))
@@ -117,27 +105,22 @@ class ProxyAppMappingIntegrityTest {
             (result as PagingSource.LoadResult.Page).data
         }
 
-    /** Set of (uid, packageName) currently visible in the "All apps" pager for a given proxy. */
     private fun visibleAllApps(proxyId: String): Set<Pair<Int, String>> =
         loadPage(proxyDao.getAllAppsMapping("%%", proxyId))
             .map { it.uid to it.packageName }
             .toSet()
 
-    /** Set of (uid, packageName) currently visible in the "Selected apps" pager. */
     private fun visibleSelected(proxyId: String): Set<Pair<Int, String>> =
         loadPage(proxyDao.getSelectedAppsMapping("%%", proxyId))
             .map { it.uid to it.packageName }
             .toSet()
 
-    /** Set of (uid, packageName) currently visible in the "Unselected apps" pager. */
     private fun visibleUnselected(proxyId: String): Set<Pair<Int, String>> =
         loadPage(proxyDao.getUnSelectedAppsMapping("%%", proxyId))
             .map { it.uid to it.packageName }
             .toSet()
 
-    // ========================================================================================
     // SECTION 1 - Visibility rule (the exact query WgIncludeAppsAdapter depends on)
-    // ========================================================================================
 
     @Test
     fun `getAllAppsMapping shows app that has only the base row`() {
@@ -214,9 +197,7 @@ class ProxyAppMappingIntegrityTest {
         assertEquals("com.a", res[0].packageName)
     }
 
-    // ========================================================================================
     // SECTION 2 - Multi-uid per package (work-profile / cloned apps)
-    // ========================================================================================
 
     @Test
     fun `same package under two uids both appear when both have base rows`() {
@@ -252,9 +233,7 @@ class ProxyAppMappingIntegrityTest {
         assertTrue((10042 to "com.dual") in sel)
     }
 
-    // ========================================================================================
     // SECTION 3 - Sync comparison: AppInfo vs ProxyApplicationMapping base rows
-    // ========================================================================================
 
     /**
      * Core comparison invariant: the set of distinct (uid, pkg) that are VISIBLE via the pager
@@ -308,9 +287,7 @@ class ProxyAppMappingIntegrityTest {
         assertTrue("after backfill, app is visible again", (10002 to "com.b") in visibleAllApps(wg0))
     }
 
-    // ========================================================================================
     // SECTION 4 - Transaction integrity: updateUidForApp / deleteApp
-    // ========================================================================================
 
     @Test
     fun `updateUidForApp moves base and proxy-specific rows to new uid without loss`() = runBlocking {
@@ -394,9 +371,7 @@ class ProxyAppMappingIntegrityTest {
         assertTrue(proxyDao.getWgAppMapping().isEmpty())
     }
 
-    // ========================================================================================
     // SECTION 5 - Count queries (used by WgIncludeAppsDialog heading)
-    // ========================================================================================
 
     @Test
     fun `getAppCountById counts only rows for that proxyId`() {
@@ -436,9 +411,7 @@ class ProxyAppMappingIntegrityTest {
         assertTrue(apps.all { it.proxyName == "RenamedTunnel" })
     }
 
-    // ========================================================================================
     // SECTION 6 - Full sync reconciliation simulation (mirrors refreshProxyMapping add-path)
-    // ========================================================================================
 
     /**
      * Simulate the "add missing base rows" reconciliation that [RefreshDatabase.refreshProxyMapping]

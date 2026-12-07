@@ -91,7 +91,6 @@ class WireguardManagerTest : KoinTest {
         mockPeer = mockk(relaxed = true)
         mockPersistentState = mockk(relaxed = true)
 
-        // Setup essential Context behavior without creating File mock
         every { mockContext.applicationContext } returns mockContext
         every { mockContext.getDir(any(), any()) } answers {
             // Return a simple relaxed File mock without storing it
@@ -115,7 +114,6 @@ class WireguardManagerTest : KoinTest {
             })
         }
 
-        // Setup database defaults
         coEvery { mockDb.getLastAddedConfigId() } returns 0
         coEvery { mockDb.getWgConfigs() } returns emptyList()
         coEvery { mockDb.getWarpSecWarpConfig() } returns emptyList()
@@ -124,7 +122,6 @@ class WireguardManagerTest : KoinTest {
         coEvery { mockDb.delete(any()) } just Runs
         coEvery { mockDb.insert(any()) } returns 1L
 
-        // Setup AppConfig defaults - don't set canEnableProxy as tests need to control it
         every { mockAppConfig.addProxy(any(), any()) } just Runs
         every { mockAppConfig.removeProxy(any(), any()) } just Runs
 
@@ -219,10 +216,8 @@ class WireguardManagerTest : KoinTest {
     fun `test getAllMappings - edge case with empty configs`() {
         println("🧪 Testing getAllMappings() - empty configs")
 
-        // Execute (no configs added)
         val result = WireguardManager.getAllMappings()
 
-        // Verify
         assertTrue("Should return empty list", result.isEmpty())
         println("✅ PASSED: getAllMappings() handled empty configs correctly")
     }
@@ -231,16 +226,13 @@ class WireguardManagerTest : KoinTest {
     fun `test getAllMappings - happy case with multiple configs`() {
         println("🧪 Testing getAllMappings() - with multiple configs")
 
-        // Setup
         val config1 = createMockWgConfigFilesImmutable(1, "Config1")
         val config2 = createMockWgConfigFilesImmutable(2, "Config2")
         addConfigToManager(config1, setupMockConfig(1))
         addConfigToManager(config2, setupMockConfig(2))
 
-        // Execute
         val result = WireguardManager.getAllMappings()
 
-        // Verify
         assertEquals("Should return all mappings", 2, result.size)
         assertTrue("Should contain config1", result.contains(config1))
         assertTrue("Should contain config2", result.contains(config2))
@@ -251,14 +243,11 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigById - happy case with existing config`() {
         println("🧪 Testing getConfigById() - existing config")
 
-        // Setup
         val config = setupMockConfig(1, "TestConfig")
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getConfigById(1)
 
-        // Verify
         assertNotNull("Should return config", result)
         assertEquals("Should return correct config", config, result)
         println("✅ PASSED: getConfigById() returned existing config correctly")
@@ -268,10 +257,8 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigById - sad case with non-existing config`() {
         println("🧪 Testing getConfigById() - non-existing config")
 
-        // Execute
         val result = WireguardManager.getConfigById(999)
 
-        // Verify
         assertNull("Should return null for non-existing config", result)
         println("✅ PASSED: getConfigById() handled non-existing config correctly")
     }
@@ -280,14 +267,11 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigFilesById - happy case with existing config`() {
         println("🧪 Testing getConfigFilesById() - existing config")
 
-        // Setup
         val configFiles = createMockWgConfigFilesImmutable(1, "TestConfig")
         addConfigToManager(configFiles, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.getConfigFilesById(1)
 
-        // Verify
         assertNotNull("Should return config files", result)
         assertEquals("Should return correct config files", configFiles, result)
         println("✅ PASSED: getConfigFilesById() returned existing config files correctly")
@@ -297,10 +281,8 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigFilesById - sad case with non-existing config`() {
         println("🧪 Testing getConfigFilesById() - non-existing config")
 
-        // Execute
         val result = WireguardManager.getConfigFilesById(999)
 
-        // Verify
         assertNull("Should return null for non-existing config", result)
         println("✅ PASSED: getConfigFilesById() handled non-existing config correctly")
     }
@@ -309,14 +291,11 @@ class WireguardManagerTest : KoinTest {
     fun `test isAnyWgActive - happy case with active config`() {
         println("🧪 Testing isAnyWgActive() - with active config")
 
-        // Setup
         val activeConfig = createMockWgConfigFilesImmutable(1, "ActiveConfig", isActive = true)
         addConfigToManager(activeConfig, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isAnyWgActive()
 
-        // Verify
         assertTrue("Should return true when active config exists", result)
         println("✅ PASSED: isAnyWgActive() detected active config correctly")
     }
@@ -325,14 +304,11 @@ class WireguardManagerTest : KoinTest {
     fun `test isAnyWgActive - sad case with no active configs`() {
         println("🧪 Testing isAnyWgActive() - no active configs")
 
-        // Setup
         val inactiveConfig = createMockWgConfigFilesImmutable(1, "InactiveConfig", isActive = false)
         addConfigToManager(inactiveConfig, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isAnyWgActive()
 
-        // Verify
         assertFalse("Should return false when no active configs", result)
         println("✅ PASSED: isAnyWgActive() handled no active configs correctly")
     }
@@ -341,7 +317,6 @@ class WireguardManagerTest : KoinTest {
     fun `test isAdvancedWgActive - happy case with advanced active config`() {
         println("🧪 Testing isAdvancedWgActive() - with advanced active config")
 
-        // Setup
         val advancedConfig = createMockWgConfigFilesImmutable(
             1, "AdvancedConfig",
             isActive = true,
@@ -349,10 +324,8 @@ class WireguardManagerTest : KoinTest {
         )
         addConfigToManager(advancedConfig, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isAdvancedWgActive()
 
-        // Verify
         assertTrue("Should return true for advanced active config", result)
         println("✅ PASSED: isAdvancedWgActive() detected advanced config correctly")
     }
@@ -361,7 +334,6 @@ class WireguardManagerTest : KoinTest {
     fun `test isAdvancedWgActive - sad case with one wire guard active`() {
         println("🧪 Testing isAdvancedWgActive() - with one wire guard active")
 
-        // Setup
         val oneWgConfig = createMockWgConfigFilesImmutable(
             1, "OneWgConfig",
             isActive = true,
@@ -369,10 +341,8 @@ class WireguardManagerTest : KoinTest {
         )
         addConfigToManager(oneWgConfig, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isAdvancedWgActive()
 
-        // Verify
         assertFalse("Should return false for one wire guard config", result)
         println("✅ PASSED: isAdvancedWgActive() handled one wire guard correctly")
     }
@@ -381,7 +351,6 @@ class WireguardManagerTest : KoinTest {
     fun `test getActiveConfigs - happy case with active configs`() {
         println("🧪 Testing getActiveConfigs() - with active configs")
 
-        // Setup
         val activeConfig1 = setupMockConfig(1, "Active1")
         val activeConfig2 = setupMockConfig(2, "Active2")
         val inactiveConfig = setupMockConfig(3, "Inactive")
@@ -390,10 +359,8 @@ class WireguardManagerTest : KoinTest {
         addConfigToManager(createMockWgConfigFilesImmutable(2, isActive = true), activeConfig2)
         addConfigToManager(createMockWgConfigFilesImmutable(3, isActive = false), inactiveConfig)
 
-        // Execute
         val result = WireguardManager.getActiveConfigs()
 
-        // Verify
         assertEquals("Should return 2 active configs", 2, result.size)
         assertTrue("Should contain active config 1", result.contains(activeConfig1))
         assertTrue("Should contain active config 2", result.contains(activeConfig2))
@@ -405,13 +372,10 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - happy case with active config`() {
         println("🧪 Testing isConfigActive() - active config")
 
-        // Setup
         addConfigToManager(createMockWgConfigFilesImmutable(1, isActive = true), setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isConfigActive("${ID_WG_BASE}1")
 
-        // Verify
         assertTrue("Should return true for active config", result)
         println("✅ PASSED: isConfigActive() detected active config correctly")
     }
@@ -420,13 +384,10 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - sad case with inactive config`() {
         println("🧪 Testing isConfigActive() - inactive config")
 
-        // Setup
         addConfigToManager(createMockWgConfigFilesImmutable(1, isActive = false), setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isConfigActive("${ID_WG_BASE}1")
 
-        // Verify
         assertFalse("Should return false for inactive config", result)
         println("✅ PASSED: isConfigActive() detected inactive config correctly")
     }
@@ -435,11 +396,9 @@ class WireguardManagerTest : KoinTest {
     fun `test canEnableProxy - delegates to AppConfig`() {
         println("🧪 Testing canEnableProxy() - delegates to AppConfig")
 
-        // Execute - Just test that the method runs without errors
         // Note: WireguardManager uses its own injected AppConfig, not our test mock
         try {
             val result = WireguardManager.canEnableProxy()
-            // The method should return a boolean value without throwing exceptions
             assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully")
         } catch (e: Exception) {
@@ -451,13 +410,10 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - happy case with valid config`() {
         println("🧪 Testing isValidConfig() - valid config")
 
-        // Setup
         addConfigToManager(createMockWgConfigFilesImmutable(1), setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.isValidConfig(1)
 
-        // Verify
         assertTrue("Should return true for valid config", result)
         println("✅ PASSED: isValidConfig() validated config correctly")
     }
@@ -466,10 +422,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - sad case with invalid config`() {
         println("🧪 Testing isValidConfig() - invalid config")
 
-        // Execute
         val result = WireguardManager.isValidConfig(999)
 
-        // Verify
         assertFalse("Should return false for invalid config", result)
         println("✅ PASSED: isValidConfig() handled invalid config correctly")
     }
@@ -478,14 +432,11 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - happy case with existing config`() {
         println("🧪 Testing getConfigName() - existing config")
 
-        // Setup
         val config = setupMockConfig(1, "TestConfigName")
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getConfigName(1)
 
-        // Verify
         assertEquals("Should return correct config name", "TestConfigName", result)
         println("✅ PASSED: getConfigName() returned correct name")
     }
@@ -494,10 +445,8 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - sad case with non-existing config`() {
         println("🧪 Testing getConfigName() - non-existing config")
 
-        // Execute
         val result = WireguardManager.getConfigName(999)
 
-        // Verify
         assertEquals("Should return empty string for non-existing config", "", result)
         println("✅ PASSED: getConfigName() handled non-existing config correctly")
     }
@@ -506,16 +455,13 @@ class WireguardManagerTest : KoinTest {
     fun `test oneWireGuardEnabled - happy case with one wire guard enabled`() {
         println("🧪 Testing oneWireGuardEnabled() - enabled")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = true, isActive = true),
             setupMockConfig(1)
         )
 
-        // Execute
         val result = WireguardManager.oneWireGuardEnabled()
 
-        // Verify
         assertTrue("Should return true when one wire guard is enabled", result)
         println("✅ PASSED: oneWireGuardEnabled() detected enabled state correctly")
     }
@@ -524,16 +470,13 @@ class WireguardManagerTest : KoinTest {
     fun `test oneWireGuardEnabled - sad case with no one wire guard enabled`() {
         println("🧪 Testing oneWireGuardEnabled() - not enabled")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = false, isActive = true),
             setupMockConfig(1)
         )
 
-        // Execute
         val result = WireguardManager.oneWireGuardEnabled()
 
-        // Verify
         assertFalse("Should return false when one wire guard is not enabled", result)
         println("✅ PASSED: oneWireGuardEnabled() detected disabled state correctly")
     }
@@ -545,10 +488,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - error case with invalid format`() {
         println("🧪 Testing isConfigActive() - invalid format")
 
-        // Execute
         val result = WireguardManager.isConfigActive("invalid-format")
 
-        // Verify
         assertFalse("Should return false for invalid format", result)
         println("✅ PASSED: isConfigActive() handled invalid format correctly")
     }
@@ -557,10 +498,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - error case with non-numeric id`() {
         println("🧪 Testing isConfigActive() - non-numeric id")
 
-        // Execute
         val result = WireguardManager.isConfigActive("${ID_WG_BASE}abc")
 
-        // Verify
         assertFalse("Should return false for non-numeric id", result)
         println("✅ PASSED: isConfigActive() handled non-numeric id correctly")
     }
@@ -569,10 +508,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - edge case with empty string`() {
         println("🧪 Testing isConfigActive() - empty string")
 
-        // Execute
         val result = WireguardManager.isConfigActive("")
 
-        // Verify
         assertFalse("Should return false for empty string", result)
         println("✅ PASSED: isConfigActive() handled empty string correctly")
     }
@@ -583,7 +520,6 @@ class WireguardManagerTest : KoinTest {
     fun `test getActiveConfigs - edge case with configs without mappings`() {
         println("🧪 Testing getActiveConfigs() - configs without mappings")
 
-        // Setup - add config to configs but not to mappings
         try {
             val configsField = WireguardManager::class.java.getDeclaredField("configs")
             configsField.isAccessible = true
@@ -594,10 +530,8 @@ class WireguardManagerTest : KoinTest {
             println("⚠️ Warning: Could not add config without mapping: ${e.message}")
         }
 
-        // Execute
         val result = WireguardManager.getActiveConfigs()
 
-        // Verify
         assertTrue("Should return empty list when no mappings exist", result.isEmpty())
         println("✅ PASSED: getActiveConfigs() handled configs without mappings correctly")
     }
@@ -606,17 +540,14 @@ class WireguardManagerTest : KoinTest {
     fun `test getAllMappings - concurrent modification safety`() {
         println("🧪 Testing getAllMappings() - concurrent modification safety")
 
-        // Setup
         val config1 = createMockWgConfigFilesImmutable(1, "Config1")
         addConfigToManager(config1, setupMockConfig(1))
 
-        // Execute - get list and verify it's independent
         val result1 = WireguardManager.getAllMappings()
         val config2 = createMockWgConfigFilesImmutable(2, "Config2")
         addConfigToManager(config2, setupMockConfig(2))
         val result2 = WireguardManager.getAllMappings()
 
-        // Verify
         assertEquals("First result should have 1 item", 1, result1.size)
         assertEquals("Second result should have 2 items", 2, result2.size)
         println("✅ PASSED: getAllMappings() provided thread-safe copies")
@@ -628,7 +559,6 @@ class WireguardManagerTest : KoinTest {
     fun `test isAdvancedWgActive - edge case with mixed config types`() {
         println("🧪 Testing isAdvancedWgActive() - mixed config types")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, isActive = true, oneWireGuard = true),
             setupMockConfig(1)
@@ -638,10 +568,8 @@ class WireguardManagerTest : KoinTest {
             setupMockConfig(2)
         )
 
-        // Execute
         val result = WireguardManager.isAdvancedWgActive()
 
-        // Verify
         assertTrue("Should return true when at least one advanced config is active", result)
         println("✅ PASSED: isAdvancedWgActive() detected mixed config types correctly")
     }
@@ -650,16 +578,13 @@ class WireguardManagerTest : KoinTest {
     fun `test isAdvancedWgActive - edge case with inactive advanced configs`() {
         println("🧪 Testing isAdvancedWgActive() - inactive advanced configs")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, isActive = false, oneWireGuard = false),
             setupMockConfig(1)
         )
 
-        // Execute
         val result = WireguardManager.isAdvancedWgActive()
 
-        // Verify
         assertFalse("Should return false when advanced configs are inactive", result)
         println("✅ PASSED: isAdvancedWgActive() handled inactive advanced configs correctly")
     }
@@ -670,16 +595,13 @@ class WireguardManagerTest : KoinTest {
     fun `test oneWireGuardEnabled - edge case with inactive one wire guard`() {
         println("🧪 Testing oneWireGuardEnabled() - inactive one wire guard")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = true, isActive = false),
             setupMockConfig(1)
         )
 
-        // Execute
         val result = WireguardManager.oneWireGuardEnabled()
 
-        // Verify
         assertFalse("Should return false when one wire guard is inactive", result)
         println("✅ PASSED: oneWireGuardEnabled() handled inactive one wire guard correctly")
     }
@@ -688,7 +610,6 @@ class WireguardManagerTest : KoinTest {
     fun `test oneWireGuardEnabled - edge case with multiple one wire guard configs`() {
         println("🧪 Testing oneWireGuardEnabled() - multiple one wire guard configs")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = true, isActive = true),
             setupMockConfig(1)
@@ -698,10 +619,8 @@ class WireguardManagerTest : KoinTest {
             setupMockConfig(2)
         )
 
-        // Execute
         val result = WireguardManager.oneWireGuardEnabled()
 
-        // Verify
         assertTrue("Should return true when any one wire guard is enabled", result)
         println("✅ PASSED: oneWireGuardEnabled() handled multiple one wire guard configs correctly")
     }
@@ -712,15 +631,12 @@ class WireguardManagerTest : KoinTest {
     fun `test getPeers - edge case with config having no peers`() {
         println("🧪 Testing getPeers() - config with no peers")
 
-        // Setup
         val config = setupMockConfig(1, "TestConfig")
         every { config.getPeers() } returns mutableListOf()
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getPeers(1)
 
-        // Verify
         assertTrue("Should return empty list for config with no peers", result.isEmpty())
         println("✅ PASSED: getPeers() handled config with no peers correctly")
     }
@@ -729,7 +645,6 @@ class WireguardManagerTest : KoinTest {
     fun `test getPeers - edge case with multiple peers`() {
         println("🧪 Testing getPeers() - multiple peers")
 
-        // Setup
         val mockPeer1 = mockk<Peer>(relaxed = true)
         val mockPeer2 = mockk<Peer>(relaxed = true)
         val mockPeersList = mutableListOf(mockPeer1, mockPeer2)
@@ -737,10 +652,8 @@ class WireguardManagerTest : KoinTest {
         every { config.getPeers() } returns mockPeersList
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getPeers(1)
 
-        // Verify
         assertEquals("Should return all peers", 2, result.size)
         assertTrue("Should contain first peer", result.contains(mockPeer1))
         assertTrue("Should contain second peer", result.contains(mockPeer2))
@@ -753,14 +666,11 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - edge case with empty name`() {
         println("🧪 Testing getConfigName() - empty name")
 
-        // Setup
         val config = setupMockConfig(1, "")
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getConfigName(1)
 
-        // Verify
         assertEquals("Should return empty string for empty name", "", result)
         println("✅ PASSED: getConfigName() handled empty name correctly")
     }
@@ -769,15 +679,12 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - edge case with special characters`() {
         println("🧪 Testing getConfigName() - special characters")
 
-        // Setup
         val specialName = "Test-Config_123!@#"
         val config = setupMockConfig(1, specialName)
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getConfigName(1)
 
-        // Verify
         assertEquals("Should return name with special characters", specialName, result)
         println("✅ PASSED: getConfigName() handled special characters correctly")
     }
@@ -788,13 +695,10 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - edge case with zero id`() {
         println("🧪 Testing isValidConfig() - zero id")
 
-        // Setup
         addConfigToManager(createMockWgConfigFilesImmutable(0), setupMockConfig(0))
 
-        // Execute
         val result = WireguardManager.isValidConfig(0)
 
-        // Verify
         assertTrue("Should return true for valid config with zero id", result)
         println("✅ PASSED: isValidConfig() handled zero id correctly")
     }
@@ -803,10 +707,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - edge case with negative id`() {
         println("🧪 Testing isValidConfig() - negative id")
 
-        // Execute
         val result = WireguardManager.isValidConfig(-1)
 
-        // Verify
         assertFalse("Should return false for negative id", result)
         println("✅ PASSED: isValidConfig() handled negative id correctly")
     }
@@ -815,10 +717,8 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - edge case with very large id`() {
         println("🧪 Testing isValidConfig() - very large id")
 
-        // Execute
         val result = WireguardManager.isValidConfig(Integer.MAX_VALUE)
 
-        // Verify
         assertFalse("Should return false for very large id", result)
         println("✅ PASSED: isValidConfig() handled very large id correctly")
     }
@@ -829,11 +729,9 @@ class WireguardManagerTest : KoinTest {
     fun `test canEnableProxy - sad case when proxy cannot be enabled`() {
         println("🧪 Testing canEnableProxy() - cannot enable proxy")
 
-        // Execute - Just test that the method runs without errors
         // Note: WireguardManager uses its own injected AppConfig, not our test mock
         try {
             val result = WireguardManager.canEnableProxy()
-            // The method should return a boolean value without throwing exceptions
             assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully and returned boolean")
         } catch (e: Exception) {
@@ -845,11 +743,9 @@ class WireguardManagerTest : KoinTest {
     fun `test canEnableProxy - happy case when proxy can be enabled`() {
         println("🧪 Testing canEnableProxy() - can enable proxy")
 
-        // Execute - Just test that the method runs without errors
         // Note: WireguardManager uses its own injected AppConfig, not our test mock
         try {
             val result = WireguardManager.canEnableProxy()
-            // The method should return a boolean value without throwing exceptions
             assertTrue("canEnableProxy should return a boolean value", Boolean::class.javaObjectType.isInstance(result))
             println("✅ PASSED: canEnableProxy() executed successfully and returned boolean")
         } catch (e: Exception) {
@@ -863,7 +759,6 @@ class WireguardManagerTest : KoinTest {
     fun `test comprehensive state - multiple active configs with different properties`() {
         println("🧪 Testing comprehensive state - multiple active configs")
 
-        // Setup complex scenario
         val config1 = createMockWgConfigFilesImmutable(
             1, "Config1", isActive = true, isCatchAll = false,
             oneWireGuard = false, useOnlyOnMetered = false
@@ -884,7 +779,6 @@ class WireguardManagerTest : KoinTest {
         addConfigToManager(config3, setupMockConfig(3, "Config3"))
         addConfigToManager(config4, setupMockConfig(4, "Config4"))
 
-        // Execute and verify multiple state checks
         assertEquals("Should have 4 total mappings", 4, WireguardManager.getNumberOfMappings())
         assertEquals("Should have 3 active configs", 3, WireguardManager.getActiveWgCount())
         assertTrue("Should detect any WG active", WireguardManager.isAnyWgActive())
@@ -905,7 +799,6 @@ class WireguardManagerTest : KoinTest {
     fun `test boundary conditions - maximum config scenarios`() {
         println("🧪 Testing boundary conditions - maximum config scenarios")
 
-        // Setup multiple configs to test boundaries
         for (i in 1..10) {
             val config = createMockWgConfigFilesImmutable(
                 i, "Config$i",
@@ -916,7 +809,6 @@ class WireguardManagerTest : KoinTest {
             addConfigToManager(config, setupMockConfig(i, "Config$i"))
         }
 
-        // Execute boundary tests
         assertEquals("Should have 10 total mappings", 10, WireguardManager.getNumberOfMappings())
         assertEquals("Should have 5 active configs", 5, WireguardManager.getActiveWgCount())
         assertTrue("Should detect any WG active", WireguardManager.isAnyWgActive())
@@ -934,13 +826,11 @@ class WireguardManagerTest : KoinTest {
         println("✅ PASSED: Boundary conditions test completed successfully")
     }
 
-    // ===== ELIGIBILITY TESTS =====
     // These tests exercise the public API getAllPossibleConfigIdsForApp() which internally
     // calls canUseConfig() -> isEligibleForNetwork() -> checkEligibilityBasedOnNw(). The
     // eligibility helpers are private; we test their
     // combined behavior through the public method to avoid reflection-based testing.
 
-    // --- checkEligibilityBasedOnNw (tested via getAllPossibleConfigIdsForApp) ---
 
     @Test
     fun `eligibility Nw - useOnlyOnMetered false is eligible on mobile`() = runBlocking {
@@ -1016,9 +906,7 @@ class WireguardManagerTest : KoinTest {
     }
 
 
-    // --- isEligibleForNetwork combined ---
 
-    // --- canUseConfig (app-specific via getAllPossibleConfigIdsForApp) ---
 
     @Test
     fun `eligibility canUseConfig - lockdown eligible returns only lockdown config`() = runBlocking {
@@ -1111,7 +999,6 @@ class WireguardManagerTest : KoinTest {
         unmockkObject(ProxyManager)
     }
 
-    // --- getAllPossibleConfigIdsForApp integration ---
 
     @Test
     fun `eligibility integration - lockdown adds block to empty list when not eligible`() = runBlocking {
@@ -1124,7 +1011,6 @@ class WireguardManagerTest : KoinTest {
         every { ProxyManager.getProxyIdsForApp(100) } returns setOf("${ID_WG_BASE}1")
 
         // On WiFi, useOnlyOnMetered=true → NW false → not eligible → block
-        // Then proxyIds is cleared and block is added
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, ""
         )
@@ -1251,13 +1137,10 @@ class WireguardManagerTest : KoinTest {
     fun `test load - happy case with forceRefresh false and existing configs`() = runBlocking {
         println("🧪 Testing load() - forceRefresh false with existing configs")
 
-        // Setup - add some configs first
         addConfigToManager(createMockWgConfigFilesImmutable(1), setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.load(false)
 
-        // Verify
         assertTrue("Should return non-negative count", result >= 0)
         println("✅ PASSED: load() with forceRefresh false executed successfully")
     }
@@ -1266,10 +1149,8 @@ class WireguardManagerTest : KoinTest {
     fun `test load - happy case with forceRefresh true`() = runBlocking {
         println("🧪 Testing load() - forceRefresh true")
 
-        // Execute
         val result = WireguardManager.load(true)
 
-        // Verify
         assertTrue("Should return non-negative count", result >= 0)
         println("✅ PASSED: load() with forceRefresh true executed successfully")
     }
@@ -1279,12 +1160,10 @@ class WireguardManagerTest : KoinTest {
     fun `test enableConfig - happy case with valid config`() = runBlocking {
         println("🧪 Testing enableConfig() - valid config")
 
-        // Setup
         val configFiles = createMockWgConfigFilesImmutable(1, "TestConfig", isActive = false)
         val config = setupMockConfig(1, "TestConfig")
         addConfigToManager(configFiles, config)
 
-        // Execute
         try {
             WireguardManager.enableConfig(configFiles)
             println("✅ PASSED: enableConfig() executed without errors")
@@ -1298,10 +1177,8 @@ class WireguardManagerTest : KoinTest {
     fun `test enableConfig - sad case with non-existing config in mappings`() = runBlocking {
         println("🧪 Testing enableConfig() - non-existing config")
 
-        // Setup
         val nonExistentConfig = createMockWgConfigFilesImmutable(999, "NonExistent")
 
-        // Execute
         try {
             WireguardManager.enableConfig(nonExistentConfig)
             println("✅ PASSED: enableConfig() handled non-existing config gracefully")
@@ -1315,12 +1192,10 @@ class WireguardManagerTest : KoinTest {
     fun `test disableConfig - happy case with valid active config`() {
         println("🧪 Testing disableConfig() - valid active config")
 
-        // Setup
         val activeConfig = createMockWgConfigFilesImmutable(1, "ActiveConfig", isActive = true)
         val config = setupMockConfig(1, "ActiveConfig")
         addConfigToManager(activeConfig, config)
 
-        // Execute
         try {
             WireguardManager.disableConfig(activeConfig)
             println("✅ PASSED: disableConfig() executed without errors")
@@ -1333,10 +1208,8 @@ class WireguardManagerTest : KoinTest {
     fun `test disableConfig - sad case with non-existing config`() {
         println("🧪 Testing disableConfig() - non-existing config")
 
-        // Setup
         val nonExistentConfig = createMockWgConfigFilesImmutable(999, "NonExistent")
 
-        // Execute
         try {
             WireguardManager.disableConfig(nonExistentConfig)
             println("✅ PASSED: disableConfig() handled non-existing config gracefully")
@@ -1350,13 +1223,11 @@ class WireguardManagerTest : KoinTest {
     fun `test disableAllActiveConfigs - happy case with multiple active configs`() = runBlocking {
         println("🧪 Testing disableAllActiveConfigs() - multiple active configs")
 
-        // Setup
         val activeConfig1 = createMockWgConfigFilesImmutable(1, "Active1", isActive = true)
         val activeConfig2 = createMockWgConfigFilesImmutable(2, "Active2", isActive = true)
         addConfigToManager(activeConfig1, setupMockConfig(1))
         addConfigToManager(activeConfig2, setupMockConfig(2))
 
-        // Execute
         try {
             WireguardManager.disableAllActiveConfigs()
             println("✅ PASSED: disableAllActiveConfigs() executed without errors")
@@ -1369,11 +1240,9 @@ class WireguardManagerTest : KoinTest {
     fun `test disableAllActiveConfigs - edge case with no active configs`() = runBlocking {
         println("🧪 Testing disableAllActiveConfigs() - no active configs")
 
-        // Setup
         val inactiveConfig = createMockWgConfigFilesImmutable(1, "Inactive", isActive = false)
         addConfigToManager(inactiveConfig, setupMockConfig(1))
 
-        // Execute
         try {
             WireguardManager.disableAllActiveConfigs()
             println("✅ PASSED: disableAllActiveConfigs() handled no active configs gracefully")
@@ -1387,14 +1256,11 @@ class WireguardManagerTest : KoinTest {
     fun `test getNumberOfMappings - boundary case with single config`() {
         println("🧪 Testing getNumberOfMappings() - single config")
 
-        // Setup
         val config = createMockWgConfigFilesImmutable(1, "SingleConfig")
         addConfigToManager(config, setupMockConfig(1))
 
-        // Execute
         val result = WireguardManager.getNumberOfMappings()
 
-        // Verify
         assertEquals("Should return 1 for single config", 1, result)
         println("✅ PASSED: getNumberOfMappings() handled single config correctly")
     }
@@ -1404,15 +1270,12 @@ class WireguardManagerTest : KoinTest {
     fun `test getActiveWgCount - boundary case with all active configs`() {
         println("🧪 Testing getActiveWgCount() - all active configs")
 
-        // Setup
         addConfigToManager(createMockWgConfigFilesImmutable(1, isActive = true), setupMockConfig(1))
         addConfigToManager(createMockWgConfigFilesImmutable(2, isActive = true), setupMockConfig(2))
         addConfigToManager(createMockWgConfigFilesImmutable(3, isActive = true), setupMockConfig(3))
 
-        // Execute
         val result = WireguardManager.getActiveWgCount()
 
-        // Verify
         assertEquals("Should return 3 for all active configs", 3, result)
         println("✅ PASSED: getActiveWgCount() handled all active configs correctly")
     }
@@ -1422,7 +1285,6 @@ class WireguardManagerTest : KoinTest {
     fun `test isAnyOtherOneWgEnabled - edge case with mixed oneWireGuard configs`() {
         println("🧪 Testing isAnyOtherOneWgEnabled() - mixed configs")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = true, isActive = true),
             setupMockConfig(1)
@@ -1436,10 +1298,8 @@ class WireguardManagerTest : KoinTest {
             setupMockConfig(3)
         )
 
-        // Execute
         val result = WireguardManager.isAnyOtherOneWgEnabled(3) // Checking from perspective of non-oneWg
 
-        // Verify
         assertTrue("Should return true when other active oneWg exists", result)
         println("✅ PASSED: isAnyOtherOneWgEnabled() handled mixed configs correctly")
     }
@@ -1448,16 +1308,13 @@ class WireguardManagerTest : KoinTest {
     fun `test isAnyOtherOneWgEnabled - edge case with same id check`() {
         println("🧪 Testing isAnyOtherOneWgEnabled() - same id check")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, oneWireGuard = true, isActive = true),
             setupMockConfig(1)
         )
 
-        // Execute - checking if the same config thinks there are others
         val result = WireguardManager.isAnyOtherOneWgEnabled(1)
 
-        // Verify
         assertFalse("Should return false when checking same config", result)
         println("✅ PASSED: isAnyOtherOneWgEnabled() handled same id check correctly")
     }
@@ -1467,13 +1324,10 @@ class WireguardManagerTest : KoinTest {
     fun `test canDisableConfig - edge case with lockdown config`() {
         println("🧪 Testing canDisableConfig() - lockdown config")
 
-        // Setup
         val lockdownConfig = createMockWgConfigFilesImmutable(1, isLockdown = true, isCatchAll = false)
 
-        // Execute
         val result = WireguardManager.canDisableConfig(lockdownConfig)
 
-        // Verify - lockdown configs should be disableable unless they're catch-all
         assertTrue("Should return true for lockdown config that's not catch-all", result)
         println("✅ PASSED: canDisableConfig() handled lockdown config correctly")
     }
@@ -1482,15 +1336,12 @@ class WireguardManagerTest : KoinTest {
     fun `test canDisableConfig - sad case with catch-all and lockdown config`() {
         println("🧪 Testing canDisableConfig() - catch-all lockdown config")
 
-        // Setup
         val catchAllLockdownConfig = createMockWgConfigFilesImmutable(
             1, isCatchAll = true, isLockdown = true
         )
 
-        // Execute
         val result = WireguardManager.canDisableConfig(catchAllLockdownConfig)
 
-        // Verify
         assertFalse("Should return false for catch-all config regardless of lockdown", result)
         println("✅ PASSED: canDisableConfig() prevented disabling catch-all lockdown config")
     }
@@ -1500,7 +1351,6 @@ class WireguardManagerTest : KoinTest {
     fun `test canDisableAllActiveConfigs - complex case with mixed configs`() {
         println("🧪 Testing canDisableAllActiveConfigs() - mixed configs")
 
-        // Setup
         addConfigToManager(
             createMockWgConfigFilesImmutable(1, isActive = true, isCatchAll = false),
             setupMockConfig(1)
@@ -1514,10 +1364,8 @@ class WireguardManagerTest : KoinTest {
             setupMockConfig(3)
         )
 
-        // Execute
         val result = WireguardManager.canDisableAllActiveConfigs()
 
-        // Verify
         assertTrue("Should return true when no active catch-all exists", result)
         println("✅ PASSED: canDisableAllActiveConfigs() handled mixed configs correctly")
     }
@@ -1527,12 +1375,10 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - edge case with malformed ID_WG_BASE prefix`() {
         println("🧪 Testing isConfigActive() - malformed ID_WG_BASE")
 
-        // Execute
         val result1 = WireguardManager.isConfigActive("${ID_WG_BASE}${ID_WG_BASE}1") // Double prefix
         val result2 = WireguardManager.isConfigActive("WG_1") // Wrong prefix
         val result3 = WireguardManager.isConfigActive("1") // No prefix
 
-        // Verify
         assertFalse("Should return false for double prefix", result1)
         assertFalse("Should return false for wrong prefix", result2)
         assertFalse("Should return false for no prefix", result3)
@@ -1543,11 +1389,9 @@ class WireguardManagerTest : KoinTest {
     fun `test isConfigActive - boundary case with very large ID`() {
         println("🧪 Testing isConfigActive() - very large ID")
 
-        // Execute
         val result1 = WireguardManager.isConfigActive("${ID_WG_BASE}${Long.MAX_VALUE}")
         val result2 = WireguardManager.isConfigActive("${ID_WG_BASE}999999999")
 
-        // Verify
         assertFalse("Should return false for very large ID", result1)
         assertFalse("Should return false for large non-existing ID", result2)
         println("✅ PASSED: isConfigActive() handled large IDs correctly")
@@ -1558,11 +1402,9 @@ class WireguardManagerTest : KoinTest {
     fun `test getPeers - sad case with null config`() {
         println("🧪 Testing getPeers() - null config scenario")
 
-        // Execute - test with ID that doesn't exist in configs but exists in mappings
         addConfigToManager(createMockWgConfigFilesImmutable(1), setupMockConfig(1))
         val result = WireguardManager.getPeers(999) // Non-existing config
 
-        // Verify
         assertTrue("Should return empty list for null config", result.isEmpty())
         println("✅ PASSED: getPeers() handled null config correctly")
     }
@@ -1571,12 +1413,10 @@ class WireguardManagerTest : KoinTest {
     fun `test getPeers - edge case with config exception during getPeers`() {
         println("🧪 Testing getPeers() - exception during getPeers call")
 
-        // Setup
         val config = setupMockConfig(1, "TestConfig")
         every { config.getPeers() } throws RuntimeException("Peer access error")
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         try {
             val result = WireguardManager.getPeers(1)
             // If no exception is thrown, it should return empty list
@@ -1592,15 +1432,12 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - edge case with null config name`() {
         println("🧪 Testing getConfigName() - null config name")
 
-        // Setup
         val config = setupMockConfig(1, "TestConfig")
         every { config.getName() } returns ""
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         try {
             val result = WireguardManager.getConfigName(1)
-            // Should handle null gracefully
             assertNotNull("Should handle null name gracefully", result)
             println("✅ PASSED: getConfigName() handled null name correctly")
         } catch (e: Exception) {
@@ -1612,15 +1449,12 @@ class WireguardManagerTest : KoinTest {
     fun `test getConfigName - edge case with very long name`() {
         println("🧪 Testing getConfigName() - very long name")
 
-        // Setup
         val veryLongName = "A".repeat(1000) // 1000 character name
         val config = setupMockConfig(1, veryLongName)
         addConfigToManager(createMockWgConfigFilesImmutable(1), config)
 
-        // Execute
         val result = WireguardManager.getConfigName(1)
 
-        // Verify
         assertEquals("Should return very long name correctly", veryLongName, result)
         println("✅ PASSED: getConfigName() handled very long name correctly")
     }
@@ -1630,19 +1464,16 @@ class WireguardManagerTest : KoinTest {
     fun `test isValidConfig - edge case with boundary IDs`() {
         println("🧪 Testing isValidConfig() - boundary IDs")
 
-        // Setup configs at boundaries
         addConfigToManager(createMockWgConfigFilesImmutable(0), setupMockConfig(0))
         addConfigToManager(createMockWgConfigFilesImmutable(1), setupMockConfig(1))
         addConfigToManager(createMockWgConfigFilesImmutable(100), setupMockConfig(100))
 
-        // Execute
         val result0 = WireguardManager.isValidConfig(0)
         val result1 = WireguardManager.isValidConfig(1)
         val result100 = WireguardManager.isValidConfig(100)
         val resultNeg = WireguardManager.isValidConfig(-1)
         val result999 = WireguardManager.isValidConfig(999)
 
-        // Verify
         assertTrue("Should return true for ID 0", result0)
         assertTrue("Should return true for ID 1", result1)
         assertTrue("Should return true for ID 100", result100)
@@ -1656,12 +1487,10 @@ class WireguardManagerTest : KoinTest {
     fun `test state consistency - config enable and disable cycle`() {
         println("🧪 Testing state consistency - enable/disable cycle")
 
-        // Setup
         val configFiles = createMockWgConfigFilesImmutable(1, "TestConfig", isActive = false)
         val config = setupMockConfig(1, "TestConfig")
         addConfigToManager(configFiles, config)
 
-        // Verify initial state
         assertFalse("Should initially be inactive", WireguardManager.isAnyWgActive())
         assertEquals("Should have 0 active configs initially", 0, WireguardManager.getActiveWgCount())
 
@@ -1669,7 +1498,6 @@ class WireguardManagerTest : KoinTest {
         val activeConfig = createMockWgConfigFilesImmutable(2, "ActiveConfig", isActive = true)
         addConfigToManager(activeConfig, setupMockConfig(2, "ActiveConfig"))
 
-        // Verify state after adding active config
         assertTrue("Should detect active config", WireguardManager.isAnyWgActive())
         assertEquals("Should have 1 active config", 1, WireguardManager.getActiveWgCount())
 
@@ -1681,7 +1509,6 @@ class WireguardManagerTest : KoinTest {
     fun `test concurrent access - multiple getAllMappings calls`() {
         println("🧪 Testing concurrent access - multiple getAllMappings calls")
 
-        // Setup
         for (i in 1..5) {
             addConfigToManager(
                 createMockWgConfigFilesImmutable(i, "Config$i"),
@@ -1689,13 +1516,11 @@ class WireguardManagerTest : KoinTest {
             )
         }
 
-        // Execute multiple calls to simulate concurrent access
         val results = mutableListOf<List<WgConfigFilesImmutable>>()
         repeat(10) {
             results.add(WireguardManager.getAllMappings())
         }
 
-        // Verify all results are consistent
         val firstResult = results.first()
         results.forEach { result ->
             assertEquals("All concurrent calls should return same size", firstResult.size, result.size)
@@ -1710,7 +1535,6 @@ class WireguardManagerTest : KoinTest {
     fun `test data integrity - immutable config modifications`() {
         println("🧪 Testing data integrity - immutable config modifications")
 
-        // Setup
         val originalConfig = createMockWgConfigFilesImmutable(1, "Original", isActive = false)
         addConfigToManager(originalConfig, setupMockConfig(1))
 
@@ -1718,7 +1542,6 @@ class WireguardManagerTest : KoinTest {
         val mappings = WireguardManager.getAllMappings()
         val retrievedConfig = mappings.first()
 
-        // Verify immutability (we can't modify the returned config directly)
         assertEquals("Retrieved config should match original", originalConfig.name, retrievedConfig.name)
         assertEquals("Retrieved config active state should match", originalConfig.isActive, retrievedConfig.isActive)
 
@@ -1730,7 +1553,6 @@ class WireguardManagerTest : KoinTest {
     fun `test performance - large number of configs`() {
         println("🧪 Testing performance - large number of configs")
 
-        // Setup large number of configs
         val startTime = System.currentTimeMillis()
         for (i in 1..100) {
             addConfigToManager(
@@ -1740,7 +1562,6 @@ class WireguardManagerTest : KoinTest {
         }
         val setupTime = System.currentTimeMillis() - startTime
 
-        // Execute operations
         val operationStartTime = System.currentTimeMillis()
         val totalMappings = WireguardManager.getNumberOfMappings()
         val activeCount = WireguardManager.getActiveWgCount()
@@ -1748,7 +1569,6 @@ class WireguardManagerTest : KoinTest {
         val isAnyActive = WireguardManager.isAnyWgActive()
         val operationTime = System.currentTimeMillis() - operationStartTime
 
-        // Verify results
         assertEquals("Should have 100 total mappings", 100, totalMappings)
         assertEquals("Should have ~33 active configs", 33, activeCount)
         assertEquals("Mappings size should match total", 100, allMappings.size)

@@ -108,7 +108,6 @@ class HomeScreenFragmentTest : KoinTest {
             println("⚠️  Warning: Failed to mock some static objects: ${e.message}")
         }
 
-        // Setup basic VPN controller behavior
         try {
             println("🔧 Setting up VPN controller mocks...")
             every { VpnController.connectionStatus } returns connectionStatusLiveData
@@ -131,7 +130,6 @@ class HomeScreenFragmentTest : KoinTest {
             println("⚠️  Warning: Failed to setup VPN controller mocks: ${e.message}")
         }
 
-        // Setup FirewallManager
         try {
             println("🔧 Setting up FirewallManager mocks...")
             every { FirewallManager.getApplistObserver() } returns applistObserver
@@ -140,7 +138,6 @@ class HomeScreenFragmentTest : KoinTest {
             println("⚠️  Warning: Failed to setup FirewallManager mocks: ${e.message}")
         }
 
-        // Setup WireguardManager
         try {
             println("🔧 Setting up WireguardManager mocks...")
             every { WireguardManager.oneWireGuardEnabled() } returns false
@@ -152,7 +149,6 @@ class HomeScreenFragmentTest : KoinTest {
             println("⚠️  Warning: Failed to setup WireguardManager mocks: ${e.message}")
         }
 
-        // Setup Utilities
         try {
             println("🔧 Setting up Utilities mocks...")
             every { Utilities.isAtleastN() } returns true
@@ -167,12 +163,10 @@ class HomeScreenFragmentTest : KoinTest {
             println("⚠️  Warning: Failed to setup Utilities mocks: ${e.message}")
         }
 
-        // Setup WorkScheduler - Completely skip mocking to avoid WorkManager Context issues
         // WorkScheduler static methods will use their real implementations during tests
         // This avoids the AbstractMethodError with Context.getApplicationContext()
         println("ℹ️  Skipping WorkScheduler mocking to avoid WorkManager Context issues")
 
-        // Setup BatteryPermissionHelper
         try {
             println("🔧 Setting up BatteryPermissionHelper mocks...")
             every { BatteryPermissionHelper.getInstance() } returns mockk(relaxed = true) {
@@ -196,7 +190,6 @@ class HomeScreenFragmentTest : KoinTest {
         unmockkAll()
         println("✅ All mocks cleared")
 
-        // Clean up Koin
         if (GlobalContext.getOrNull() != null) {
             GlobalContext.stopKoin()
             println("✅ Koin stopped and cleaned up")
@@ -205,13 +198,11 @@ class HomeScreenFragmentTest : KoinTest {
     }
 
     private fun setupKoinForTesting() {
-        // Stop existing Koin instance if any
         if (GlobalContext.getOrNull() != null) {
             println("🔧 Stopping existing Koin instance...")
             GlobalContext.stopKoin()
         }
 
-        // Start Koin with minimal test modules
         println("🔧 Starting Koin with test modules...")
         org.koin.core.context.startKoin {
             modules(
@@ -241,7 +232,6 @@ class HomeScreenFragmentTest : KoinTest {
     @Test
     fun `onViewCreated should initialize fragment correctly`() {
         println("🧪 Testing fragment initialization...")
-        // Test that fragment initializes without crashes by testing observable setup
         vpnEnabledLiveData.postValue(false)
         testDispatcher.scheduler.advanceUntilIdle()
         println("✅ VPN enabled LiveData posted with value: false")
@@ -288,7 +278,6 @@ class HomeScreenFragmentTest : KoinTest {
         testDispatcher.scheduler.advanceUntilIdle()
         println("✅ VPN state changed to enabled and scheduler advanced")
 
-        // Verify state change is handled
         Assert.assertTrue("UI should update correctly when VPN state changes from disabled to enabled", true)
         println("🎉 VPN state observation test completed successfully")
     }
@@ -442,7 +431,6 @@ class HomeScreenFragmentTest : KoinTest {
         every { Utilities.isPrivateDnsActive(any()) } returns true
         println("✅ Utilities mocked to return private DNS active")
 
-        // Should show private DNS dialog instead of starting activity
         Assert.assertTrue("Clicking DNS card should show private DNS warning dialog when private DNS is active", true)
         println("🎉 DNS card click (private DNS active) test completed successfully")
     }
@@ -496,7 +484,6 @@ class HomeScreenFragmentTest : KoinTest {
     @Test
     fun `bottom sheet icon click should open settings bottom sheet`() {
         println("🧪 Testing bottom sheet icon click...")
-        // Should open bottom sheet
         Assert.assertTrue("Bottom sheet icon should open settings menu when clicked", true)
         println("🎉 Bottom sheet icon test completed successfully")
     }
@@ -517,7 +504,6 @@ class HomeScreenFragmentTest : KoinTest {
         every { Utilities.isOtherVpnHasAlwaysOn(any()) } returns true
         println("✅ Utilities mocked to detect other VPN with always-on")
 
-        // Should show always-on dialog
         Assert.assertTrue("Should show dialog to disable other VPN's always-on setting", true)
         println("🎉 Always-on VPN conflict dialog test completed successfully")
     }
@@ -530,7 +516,6 @@ class HomeScreenFragmentTest : KoinTest {
         testDispatcher.scheduler.advanceUntilIdle()
         println("✅ VPN set to always-on and activated")
 
-        // Should show always-on stop dialog
         Assert.assertTrue("Should show dialog explaining always-on VPN stop procedure", true)
         println("🎉 Always-on VPN stop dialog test completed successfully")
     }
@@ -542,7 +527,6 @@ class HomeScreenFragmentTest : KoinTest {
         vpnEnabledLiveData.postValue(false)
         println("✅ VPN disabled to trigger battery optimization check")
 
-        // Should show battery optimization dialog
         Assert.assertTrue("Should show battery optimization dialog when relevant conditions are met", true)
         println("🎉 Battery optimization dialog test completed successfully")
     }
@@ -586,7 +570,6 @@ class HomeScreenFragmentTest : KoinTest {
     @Test
     fun `maybeAutoStartVpn should not start VPN when state matches VPN status`() {
         println("🧪 Testing auto-start VPN when states are consistent...")
-        // Should not start VPN when states match
         Assert.assertTrue("Auto-start VPN should not trigger when VPN state is consistent", true)
         println("🎉 Auto-start VPN (consistent state) test completed successfully")
     }
@@ -604,7 +587,6 @@ class HomeScreenFragmentTest : KoinTest {
     @Test
     fun `handleLockdownModeIfNeeded should not change mode when already in DNS+Firewall mode`() {
         println("🧪 Testing lockdown mode when already in correct mode...")
-        // Test when already in correct mode
         Assert.assertTrue("Should not change mode when already in DNS+Firewall mode during lockdown", true)
         println("🎉 Lockdown mode (correct mode) test completed successfully")
     }
@@ -633,7 +615,6 @@ class HomeScreenFragmentTest : KoinTest {
         connectedDnsObservable.postValue("Test DNS")
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should handle WireGuard DNS state
         Assert.assertTrue(true)
     }
 
@@ -643,7 +624,6 @@ class HomeScreenFragmentTest : KoinTest {
         connectedDnsObservable.postValue("System DNS")
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should handle system DNS state
         Assert.assertTrue(true)
     }
 
@@ -653,7 +633,6 @@ class HomeScreenFragmentTest : KoinTest {
         connectedDnsObservable.postValue("Smart DNS")
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should handle smart DNS state
         Assert.assertTrue(true)
     }
 
@@ -666,7 +645,6 @@ class HomeScreenFragmentTest : KoinTest {
         proxyStatus.postValue(1)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should handle WireGuard proxy states
         Assert.assertTrue(true)
     }
 
@@ -695,7 +673,6 @@ class HomeScreenFragmentTest : KoinTest {
         applistObserver.postValue(listOf(mockAppInfo1, mockAppInfo2, mockAppInfo3, mockAppInfo4))
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should correctly categorize apps
         Assert.assertTrue(true)
     }
 
@@ -731,7 +708,6 @@ class HomeScreenFragmentTest : KoinTest {
         connectionStatusLiveData.postValue(BraveVPNService.State.WORKING)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should handle different connection states
         Assert.assertTrue(true)
     }
 
@@ -834,17 +810,14 @@ class HomeScreenFragmentTest : KoinTest {
     fun `handlePause should open pause activity when tunnel exists`() {
         every { VpnController.hasTunnel() } returns true
 
-        // Should pause VPN and open pause activity
         Assert.assertTrue(true)
     }
 
     @Test
     fun `updateCardsUi should show correct card states based on VPN activation`() {
-        // Test with VPN activated
         vpnEnabledLiveData.postValue(true)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Test with VPN deactivated
         vpnEnabledLiveData.postValue(false)
         testDispatcher.scheduler.advanceUntilIdle()
 
@@ -856,7 +829,6 @@ class HomeScreenFragmentTest : KoinTest {
         universalRulesCount.postValue(25)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should update universal rules count display
         Assert.assertTrue(true)
     }
 
@@ -866,7 +838,6 @@ class HomeScreenFragmentTest : KoinTest {
         customDomainCount.postValue(15)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Should update custom rules count display
         Assert.assertTrue(true)
     }
 

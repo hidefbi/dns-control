@@ -27,7 +27,6 @@ class ConfigChangeTest {
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         }
         
-        // Verify UI still there
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
         
         // Rotate back to portrait
