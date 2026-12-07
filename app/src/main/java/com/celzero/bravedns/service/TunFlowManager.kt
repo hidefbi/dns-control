@@ -77,7 +77,6 @@ import java.util.concurrent.ConcurrentHashMap
 object TunFlowManager : KoinComponent {
     private const val TAG = "TunFlowManager"
 
-    // Carries references from BraveVPNService that TunFlowManager doesn't own
     class FlowContext(
         val connectivityManager: ConnectivityManager,
         var underlyingNetworks: ConnectionMonitor.UnderlyingNetworks?,
@@ -118,11 +117,9 @@ object TunFlowManager : KoinComponent {
     const val MIN_MTU: Int = 1280
     private const val MAX_MTU: Int = 10000
 
-    // Koin-injected dependencies
     private val appConfig by inject<AppConfig>()
     private val persistentState by inject<PersistentState>()
 
-    // Internal state previously in BraveVPNService
     private val rethinkUid: Int = Process.myUid()
     private var lastRethinkBlockReason: Int = -1
     private var lastRxTrafficTime: Long = elapsedRealtime()
@@ -168,7 +165,6 @@ object TunFlowManager : KoinComponent {
         }
 
         if (s.id.isEmpty()) { // this should not happen, but just in case
-            // in case of empty connId, insert a new entry
             val cid = "debug-" + Utilities.getRandomString(8)
             val uid = FirewallManager.appId(s.uid.toInt(), ctx.isPrimaryUser)
             val cm = createConnTrackerMetaData(
@@ -231,7 +227,6 @@ object TunFlowManager : KoinComponent {
             if (s.uid == rethinkUid.toString()) {
                 key = CidKey(s.id, rethinkUid)
             } else {
-                // other apps: convert the uid to app id
                 val uid = FirewallManager.appId(s.uid.toInt(), ctx.isPrimaryUser)
                 key = CidKey(s.id, uid)
             }
@@ -427,7 +422,6 @@ object TunFlowManager : KoinComponent {
         processFirewallRequest(ctx, cm, d, anyRealIpBlocked, blocklists ?: "", isSplApp, rinr, isAlg)
 
         if (cm.isBlocked) {
-            // return Ipn.Block, no need to check for other rules
             logd("flow: received rule: block, returning Ipn.Block, $connId, $uid, $domains")
             return persistAndConstructFlowResponse(ctx, cm, Backend.Block, connId, uid)
         }
@@ -509,7 +503,6 @@ object TunFlowManager : KoinComponent {
         processFirewallRequest(ctx, cm, "", false, "", rinr = rinr, isAlg = false)
 
         if (cm.isBlocked) {
-            // return Ipn.Block, no need to check for other rules
             logd("inflow: received rule: block, returning Ipn.Block, $connId, $uid")
             return persistAndConstructFlowResponse(ctx, cm, Backend.Block, connId, uid)
         }
@@ -1264,7 +1257,6 @@ object TunFlowManager : KoinComponent {
         if (!persistentState.getBlockWhenDeviceLocked()) return false
 
         if (ctx.keyguardManager == null) {
-            // keyguardManager is provided by BVS via FlowContext
         }
         return (ctx.keyguardManager?.isKeyguardLocked == true)
     }

@@ -1,6 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
-Modifications Copyright 2026 hidefbi
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -144,14 +144,6 @@ object EncryptedFileManager : KoinComponent {
         return cryptoException
     }
 
-    /**
-     * Clears the corrupted Tink keyset from SharedPreferences so that subsequent
-     * [write] operations can succeed with a freshly generated keyset.
-     *
-     * After clearing, all existing encrypted files become permanently unreadable
-     * because they were encrypted with the old (now-discarded) keyset. Callers must
-     * regenerate their data from authoritative sources (backend, Play billing, etc.).
-     */
     private fun destroyCorruptedKeyset(ctx: Context) {
         try {
             val prefs = ctx.applicationContext.getSharedPreferences(
@@ -168,31 +160,12 @@ object EncryptedFileManager : KoinComponent {
         }
     }
 
-    /**
-     * Reads encrypted file as a String.
-     *
-     * @throws EncryptionException for any encryption/decryption failures
-     */
     @Throws(EncryptionException::class)
     fun read(ctx: Context, file: File): String {
         val bytes = readByteArray(ctx, file)
         return bytes.toString(StandardCharsets.UTF_8)
     }
 
-    /**
-     * Reads encrypted file as a ByteArray.
-     *
-     * If keyset corruption is detected ([AEADBadTagException]), the corrupted keyset
-     * and file are cleared so that subsequent *write* operations can succeed with a
-     * fresh keyset. The read itself still throws [EncryptionException.DecryptionFailed]
-     * because the old data is unrecoverable, callers must regenerate from authoritative
-     * sources (backend, Play billing, etc.).
-     *
-     * @throws EncryptionException.KeyInvalidated if encryption key was invalidated
-     * @throws EncryptionException.DecryptionFailed if decryption fails
-     * @throws EncryptionException.KeystoreError for other crypto failures
-     * @throws EncryptionException.IOError for file I/O failures
-     */
     @Throws(EncryptionException::class)
     fun readByteArray(ctx: Context, file: File): ByteArray {
         try {
@@ -222,32 +195,12 @@ object EncryptedFileManager : KoinComponent {
         }
     }
 
-    /**
-     * Writes String data to encrypted file.
-     *
-     * @throws EncryptionException for any encryption failures
-     */
     @Throws(EncryptionException::class)
     fun write(ctx: Context, data: String, file: File): Boolean {
         val d = data.toByteArray(StandardCharsets.UTF_8)
         return write(ctx, d, file)
     }
 
-    /**
-     * Writes ByteArray data to encrypted file.
-     *
-     * androidx.security.crypto.EncryptedFile is *write-once*: [EncryptedFile.openFileOutput]
-     * throws "output file already exists" if the target is already present. So any existing
-     * file is deleted first (verified), and if that delete cannot take effect - e.g. an old
-     * file lingering after a restore on external/FUSE storage - the write falls back to a
-     * fresh temp file that is then atomically renamed over the target, guaranteeing the old
-     * contents are replaced with the new ones.
-     *
-     * @throws EncryptionException.KeyInvalidated if encryption key was invalidated
-     * @throws EncryptionException.AuthRequired if authentication is required
-     * @throws EncryptionException.KeystoreError for other crypto failures
-     * @throws EncryptionException.IOError for file I/O failures
-     */
     @Throws(EncryptionException::class)
     fun write(ctx: Context, data: ByteArray, file: File): Boolean {
         Logger.d(LOG_TAG, "write into ${file.absolutePath}")
@@ -272,11 +225,6 @@ object EncryptedFileManager : KoinComponent {
         }
     }
 
-    /**
-     * Best-effort, *verified* deletion of [file]. [File.delete] only returns a boolean and
-     * never throws, so the result must be checked; directories need [File.deleteRecursively].
-     * Returns true when the file is gone afterwards.
-     */
     private fun deleteFile(file: File): Boolean {
         if (!file.exists()) return true
         if (file.delete()) return true
@@ -290,12 +238,6 @@ object EncryptedFileManager : KoinComponent {
         return gone
     }
 
-    /**
-     * Writes [data] to a fresh temporary file, then atomically renames it over [file]. This
-     * replaces a pre-existing [file] that [EncryptedFile] refuses to overwrite and that
-     * [deleteFile] could not remove in place. The temp file is written by the same shared
-     * keyset, so the renamed file remains a valid encrypted file.
-     */
     private fun writeViaTempFile(ctx: Context, data: ByteArray, file: File): Boolean {
         val parent = file.parentFile
         if (parent == null || (!parent.exists() && !parent.mkdirs())) {
@@ -328,9 +270,6 @@ object EncryptedFileManager : KoinComponent {
         )
     }
 
-    /**
-     * Clears a corrupted Tink keyset and retries the write to [file] with the fresh keyset.
-     */
     private fun resetKeysetAndWrite(ctx: Context, data: ByteArray, file: File): Boolean {
         Logger.w(LOG_TAG, "Keyset corruption detected for ${file.absolutePath}, " +
                 "clearing corrupted state and retrying write")
@@ -344,11 +283,6 @@ object EncryptedFileManager : KoinComponent {
         }
     }
 
-    /**
-     * Detects the "output file already exists" error thrown by [EncryptedFile.openFileOutput]
-     * when a target could not be removed prior to writing. Walks the cause chain since the
-     * library may wrap the exception.
-     */
     private fun isOutputFileAlreadyExists(e: Throwable?): Boolean {
         var current: Throwable? = e
         while (current != null) {
@@ -363,9 +297,6 @@ object EncryptedFileManager : KoinComponent {
         return false
     }
 
-    /**
-     * Core write logic: creates MasterKey + EncryptedFile, writes data.
-     */
     private fun writeInternal(ctx: Context, data: ByteArray, file: File): Boolean {
         val masterKey =
             MasterKey.Builder(ctx.applicationContext)
@@ -388,18 +319,6 @@ object EncryptedFileManager : KoinComponent {
         return true
     }
 
-    /**
-     * Detects whether an exception is caused by a corrupted/mismatched Tink keyset.
-     *
-     * The [AEADBadTagException] can be nested several levels deep inside the
-     * [EncryptedFile.Builder.build] call chain:
-     *   EncryptedFile.Builder.build()
-     *     → AndroidKeysetManager.readMasterkeyDecryptAndParseKeyset()
-     *       → AndroidKeysetManager.decrypt()
-     *         → Cipher.doFinal() → AEADBadTagException
-     *
-     * We walk the full cause chain because R8/ProGuard can alter wrapping layers.
-     */
     private fun isKeysetCorruption(e: Exception): Boolean {
         var current: Throwable? = e
         while (current != null) {
@@ -414,17 +333,6 @@ object EncryptedFileManager : KoinComponent {
         return false
     }
 
-    /**
-     * Detects a Tink streaming-AEAD decryption failure that is reported as a plain
-     * [java.io.IOException] (Tink's [InputStreamDecrypter] throws IOException when no key
-     * in the keyset can decrypt the ciphertext stream). The canonical message is:
-     *   "No matching key found for the ciphertext in the stream."
-     *
-     * This signals that the ciphertext was produced by a *different* (now-discarded)
-     * keyset than the one currently in SharedPreferences - a key-mismatch, not a disk
-     * error. Distinct from [isKeysetCorruption]: there the keyset itself is unreadable;
-     * here the keyset is fine but the ciphertext is not.
-     */
     private fun isTinkDecryptionFailure(e: Throwable?): Boolean {
         var current: Throwable? = e
         while (current != null) {

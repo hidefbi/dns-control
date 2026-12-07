@@ -158,23 +158,7 @@ object IpRulesManager : KoinComponent {
 
     private fun treeKey(ipstr: String?): String? {
         if (ipstr == null) return null
-        // "192/8" -> 0.0.0.192/32
-        // "192.0.0.0" -> 192.0.0.0/32
-        // "*.*" -> 0.0.0.0/0
-        // "*.*.*.*" -> 0.0.0.0/0
-        // "0/24" -> 0.0.0.0/24
-        // "::" -> ::/128
-        // "::/1" -> ::/1
-        // assignPrefixForSingleBlock: equivalent CIDR address with a prefix length for which the
-        // address subnet block matches the range of values in this address.
-        // If no such prefix length exists, returns null.
-        // Examples:
-        // 1.2.3.4 returns 1.2.3.4/32
-        // 1.2.*.* returns 1.2.0.0/16
-        // 1.2.*.0/24 returns 1.2.0.0/16
-        // 1.2.*.4 returns null
-        // 1.2.252-255.* returns 1.2.252.0/22
-        // 1.2.3.4/x returns the same address
+        // assignPrefixForSingleBlock returns null when the range is not one CIDR block, e.g. 1.2.*.4
         val pair = hostAddr(ipstr)
         val ipAddr = pair.first
         return if (ipstr.contains("*")) {
@@ -518,11 +502,6 @@ object IpRulesManager : KoinComponent {
         return db.getCustomIpDetail(uid, ipAddress, port)
     }
 
-    /**
-     * Returns true if a rule already exists for the given [uid] / [ipstr] / [port].
-     * Applies the same normalization as [addIpRule] so the DB lookup uses the stored form.
-     * Used by the DEBUG-only import feature to skip duplicates before bulk insertion.
-     */
     suspend fun isIpRuleExists(uid: Int, ipstr: IPAddress, port: Int = 0): Boolean {
         val normalizedIp = padAndNormalize(ipstr)
         return db.getCustomIpDetail(uid, normalizedIp, port) != null
@@ -576,15 +555,7 @@ object IpRulesManager : KoinComponent {
                 ipStr = padIpv4Cidr(ipaddr.toNormalizedString())
             }
             val pair = hostAddr(ipStr)
-            // normalize() (which delegates to treeKey) returns null for wildcard
-            // patterns whose range cannot be expressed as a single CIDR block —
-            // e.g. *.255.255.255 because assignPrefixForSingleBlock()
-            // returns null for such addresses. Collapsing to "" here would
-            // silently corrupt the stored rule (empty ipAddress, displayed as
-            // ":0", and an empty edit field). Fall back to the padded string so
-            // the user-supplied wildcard is preserved in the database.  The rule
-            // will simply be skipped by the CIDR-only ip trie (treeKey returns
-            // null) rather than being silently destroyed.
+            // normalize() returns null for wildcards like *.255.255.255, keep the padded string so the rule isn't lost
             return normalize(pair.first) ?: ipStr
         } catch (e: NullPointerException) {
             Logger.e(Logger.LOG_TAG_VPN, "Invalid IP address added", e)
