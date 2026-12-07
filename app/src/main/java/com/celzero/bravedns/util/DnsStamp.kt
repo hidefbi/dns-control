@@ -17,17 +17,7 @@ package com.celzero.bravedns.util
 
 import java.io.ByteArrayOutputStream
 
-/**
- * Converts DNS stamps (sdns://) for ODoH targets and ODoH relays into https URLs.
- *
- * Supported formats (after base64url decoding), per draft-denis-dns-stamps, all length
- * prefixes are one byte:
- *  - 0x05 ODoH target: props(8), LP(hostname), LP(path)
- *  - 0x85 ODoH relay:  props(8), LP(addr), VLP(certificate hashes), LP(hostname), LP(path),
- *                      optional VLP(bootstrap addresses) which are ignored
- *
- * Any other input (including plain https URLs) returns null.
- */
+// odoh target (0x05) and relay (0x85) stamps per draft-denis-dns-stamps, length prefixes are 1 byte
 object DnsStamp {
     private const val SCHEME = "sdns://"
     private const val PROTO_ODOH_TARGET = 0x05
@@ -37,7 +27,6 @@ object DnsStamp {
     private const val PROPS_LEN = 8
     private const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 
-    /** Returns the https URL for an ODoH target or relay stamp, or null if it is not one. */
     fun toHttpsUrl(input: String): String? {
         val text = input.trim()
         if (!text.startsWith(SCHEME, ignoreCase = true)) return null
@@ -74,10 +63,6 @@ object DnsStamp {
         }
     }
 
-    /**
-     * True when a DNSCrypt resolver (0x01) or relay (0x81) stamp carries an ip literal as its
-     * address, so that reaching it needs no dns lookup. False for any other input.
-     */
     fun dnsCryptAddressIsIp(input: String): Boolean {
         val text = input.trim()
         if (!text.startsWith(SCHEME, ignoreCase = true)) return false
