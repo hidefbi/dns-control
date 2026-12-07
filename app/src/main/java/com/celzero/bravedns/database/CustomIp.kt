@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +24,7 @@ import inet.ipaddr.IPAddress
 import inet.ipaddr.IPAddressString
 import java.io.Serializable
 
-/**
- * The CustomIp table will contain the firewall rules based on IP address, port and protocol.
- *
- * The rules will be added to the database with the combination of uid, ipaddress, port, protocol.
- * Special case: when the uid is assigned as FirewallRules#EVERYBODY_UID then the rules with
- * combination of ipaddress, port, protocol will be applied for all the available apps.
- */
+// one row per uid, ip, port and protocol; uid EVERYBODY_UID applies the rule to all apps
 @Entity(primaryKeys = ["uid", "ipAddress", "port", "protocol"], tableName = "CustomIp")
 class CustomIp : Serializable {
     var uid: Int = UID_EVERYBODY
@@ -40,16 +35,13 @@ class CustomIp : Serializable {
     var proxyId: String = ""
     var proxyCC: String = ""
 
-    // BLOCK(0), WHITELIST(1), NONE(2)
     var status: Int = 0
     var wildcard: Boolean = false
 
     // fixme: Is this needed in database as column?
-    // IPV4(0), IPV4_WILDCARD(1), IPV6(2), IPV6_WILDCARD(3)
     var ruleType: Int = 0
     var modifiedDateTime: Long = INIT_TIME_MS
 
-    // Deep copy to prevent in-place mutation issues with paging diff util
     fun deepCopy(): CustomIp {
         val c = CustomIp()
         c.uid = uid

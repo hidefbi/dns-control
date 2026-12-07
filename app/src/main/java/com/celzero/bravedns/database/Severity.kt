@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,10 +16,6 @@
  */
 package com.celzero.bravedns.database
 
-/**
- * Enum representing the severity level of logged events.
- * Used to categorize events by their importance and impact.
- */
 enum class Severity {
     LOW,        // Minor events, normal background activity
     MEDIUM,     // Noteworthy events, could need attention

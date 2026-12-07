@@ -24,10 +24,7 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-/**
- * Holds only the app event log. Connection, DNS and console logs are no longer persisted; their
- * tables are dropped by [MIGRATION_15_16], and the cached IP metadata table by [MIGRATION_16_17].
- */
+// only the app event log is persisted; older log and IP metadata tables are dropped by migrations
 @Database(
     entities = [Event::class],
     version = 17,
@@ -39,7 +36,7 @@ abstract class LogDatabase : RoomDatabase() {
     companion object {
         const val LOGS_DATABASE_NAME = "rethink_logs.db"
 
-        // Legacy log tables removed in v16. Connection/DNS traffic must not be stored on disk.
+        // connection and DNS traffic must not be stored on disk
         private val LEGACY_LOG_TABLES =
             listOf("ConnectionTracker", "DnsLogs", "DNSLogs", "RethinkLog")
 
@@ -65,7 +62,6 @@ abstract class LogDatabase : RoomDatabase() {
                 }
             }
 
-        // cached IP metadata table removed with the provider information feature
         private val MIGRATION_16_17: Migration =
             object : Migration(16, 17) {
                 override fun migrate(db: SupportSQLiteDatabase) {

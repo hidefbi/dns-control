@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,19 +16,15 @@
  */
 package com.celzero.bravedns.database
 
-/**
- * Enum representing the source component that generated an event.
- * Used to identify which part of the application created the log entry.
- */
 enum class EventSource {
-    UI,        // User interface components
-    VPN,       // VPN service
-    DNS,       // DNS resolver
-    FIREWALL,  // Firewall manager
-    SYSTEM,    // System-level events
-    SERVICE,   // Background services
-    WORKER,    // Background workers
-    MANAGER,    // Manager classes (FirewallManager, DomainRulesManager, etc.)
+    UI,
+    VPN,
+    DNS,
+    FIREWALL,
+    SYSTEM,
+    SERVICE,
+    WORKER,
+    MANAGER,
     PROXY
 }
 

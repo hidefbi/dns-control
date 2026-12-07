@@ -111,10 +111,8 @@ interface CustomIpDao {
 
     @Transaction
     fun updateUid(uid: Int, newUid: Int) {
-        // Use INSERT OR REPLACE to handle conflicts properly
-        // First, insert all entries from oldUid with newUid (this will replace any existing conflicts)
+        // move rows to newUid first, replacing conflicts, then delete the oldUid rows
         insertOrReplaceWithNewUid(uid, newUid)
-        // Then delete the original entries
         deleteRulesByUid(uid)
     }
 

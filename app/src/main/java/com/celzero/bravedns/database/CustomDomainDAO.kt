@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -59,10 +60,8 @@ interface CustomDomainDAO {
 
     @Transaction
     fun updateUid(uid: Int, newUid: Int) {
-        // Use INSERT OR REPLACE to handle conflicts properly
-        // First, insert all entries from oldUid with newUid (this will replace any existing conflicts)
+        // move rows to newUid first, replacing conflicts, then delete the oldUid rows
         insertOrReplaceWithNewUid(uid, newUid)
-        // Then delete the original entries
         deleteRulesByUid(uid)
     }
 

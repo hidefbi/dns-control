@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,13 +16,7 @@
  */
 package com.celzero.bravedns.database
 
-/**
- * Enum representing different types of events that can be logged in the system.
- * These events cover VPN lifecycle, DNS operations, firewall actions, proxy operations,
- * UI interactions, and system-level events.
- */
 enum class EventType {
-    // VPN Events
     VPN_START,
     VPN_STOP,
     VPN_RESTART,
@@ -33,13 +28,11 @@ enum class EventType {
     TUN_CLOSED,
     TUN_UPDATE,
 
-    // DNS Events
     DNS_QUERY,
     DNS_FAIL,
     DNS_BLOCKED,
     DNS_SERVER_CHANGE,
 
-    // Firewall Events
     FW_RULE_ADDED,
     FW_RULE_REMOVED,
     FW_RULE_MODIFIED,
@@ -48,18 +41,15 @@ enum class EventType {
 
     APP_REFRESH,
 
-    // Proxy Events
     PROXY_CONNECT,
     PROXY_ERROR,
     PROXY_SWITCH,
     PROXY_REFRESH,
 
-    // UI Events
     UI_TOGGLE,
     UI_NAVIGATION,
     UI_SETTING_CHANGED,
 
-    // System Events
     SYSTEM_EVENT,
     WORKER_TASK
 }

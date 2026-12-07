@@ -81,7 +81,6 @@ class AppInfo : Serializable {
                 "tempAllowEnabled" -> tempAllowEnabled = (it.value as Int == 1)
                 "tempAllowExpiryTime" -> tempAllowExpiryTime = it.value as Long
                 else -> {
-                    // ignore
                 }
             }
         }

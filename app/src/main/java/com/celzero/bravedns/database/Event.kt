@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,16 +20,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/**
- * Room entity representing a system event log entry.
- * Events are stored with indexing on key fields for efficient querying.
- *
- * Indices are created on:
- * - timestamp: For time-based queries and purging old logs
- * - eventType: For filtering by event type
- * - severity: For filtering by severity level
- * - source: For filtering by event source
- */
+// indexed on timestamp, eventType, severity and source for filtering and purging
 @Entity(
     tableName = "Events",
     indices = [
