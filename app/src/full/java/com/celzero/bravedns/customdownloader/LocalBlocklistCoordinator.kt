@@ -71,7 +71,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
     val appConfig by inject<AppConfig>()
     private val downloadStatuses: ConcurrentHashMap<Long, DownloadStatus> = ConcurrentHashMap()
 
-    // download request status
     enum class DownloadStatus {
         FAILED,
         RUNNING,
@@ -88,19 +87,14 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
         private const val DOWNLOAD_NOTIFICATION_ID = 110
         private const val MAX_RETRY_COUNT = 3
 
-        // Buffer sizes for file download
         private const val BUFFERED_INPUT_STREAM_SIZE = 8192 // 8KB
         private const val BYTE_BUFFER_SIZE = 4096 // 4KB
 
-        // Progress update intervals
         private const val PROGRESS_UPDATE_INTERVAL_MS = 1000 // 1 second
-        // how often the progress is published to the UI (WorkManager progress data)
         private const val PROGRESS_PUBLISH_INTERVAL_MS = 300L
 
-        // Byte conversion constants
         private const val BYTES_PER_MB = 1048576.0 // 1024 * 1024
 
-        // Notification progress constants
         private const val NOTIFICATION_PROGRESS_MAX = 100
 
         // size caps for the downloaded files; the manifest and signature use their own caps
@@ -134,7 +128,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
                     Result.failure()
                 }
                 true -> {
-                    // update the download related persistence status on download success
                     Logger.i(LOG_TAG_DOWNLOAD, "Local blocklist download success, updating ts: $timestamp")
                     updatePersistenceOnCopySuccess(timestamp)
                     Result.success()
@@ -161,7 +154,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
     }
 
     private suspend fun processDownload(timestamp: Long): Boolean {
-        // create a temp folder to download, format (timestamp ==> -timestamp)
         val file = makeTempDownloadDir(timestamp)
 
         if (file == null) {
@@ -176,7 +168,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
             if (isManifestFile(it.filename)) 0 else 1
         }
         var reuseChecked = false
-        // what is left of the set cap, counted in bytes actually written
         var budget = MAX_SET_BYTES
         ordered.forEachIndexed { idx, onDeviceBlocklistsMetadata ->
             if (!reuseChecked && !isManifestFile(onDeviceBlocklistsMetadata.filename)) {
@@ -186,7 +177,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
 
             val filePath = file.absolutePath + onDeviceBlocklistsMetadata.filename
             if (File(filePath).isFile) {
-                // already present: either reused from the installed set or downloaded above
                 Logger.i(LOG_TAG_DOWNLOAD, "Skipping download, file reused: ${onDeviceBlocklistsMetadata.filename}")
                 return@forEachIndexed
             }
@@ -219,7 +209,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
                 }
             }
         }
-        // check if all the files are downloaded, as of now the check if for only number of files
         // downloaded. TODO: Later add checksum matching as well
         if (!isDownloadComplete(file)) {
             Logger.e(
@@ -302,12 +291,10 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
         displayName: String = "",
         maxBytes: Long
     ): Boolean {
-        // enable the OkHttp's logging only in debug mode for testing
         if (DEBUG) OkHttpDebugLogging.enableHttp2()
         if (DEBUG) OkHttpDebugLogging.enableTaskRunner()
 
         try {
-            // create okhttp client with base url
             val retrofit =
                 getBlocklistBaseBuilder().build().create(IBlocklistDownload::class.java)
             Logger.i(LOG_TAG_DOWNLOAD, "Downloading file: $filePath, urlPath: $urlPath")
@@ -417,13 +404,11 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
             output?.close()
             input?.close()
             body.close()
-            // nothing partial is kept
             if (!complete) outputFile.delete()
         }
         return false
     }
 
-    // finished files plus the share of the current one, out of 100 for the whole set
     private fun overallPercent(index: Int, count: Int, filePercent: Int): Int {
         if (filePercent < 0 || count <= 0) return -1
         val done = (index - 1).coerceAtLeast(0) * NOTIFICATION_PROGRESS_MAX + filePercent
@@ -536,7 +521,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
         return result
     }
 
-    // move the files from temp location to actual location (folder name with timestamp)
     private fun moveLocalBlocklistFiles(context: Context, timestamp: Long): Boolean {
         try {
             val from =
@@ -606,7 +590,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
     }
 
     private suspend fun updateTagsToDb(timestamp: Long): Boolean {
-        // write the file tag json file into database
         return RethinkBlocklistManager.readJson(
             context,
             RethinkBlocklistManager.DownloadType.LOCAL,
@@ -642,13 +625,8 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
         builder.color =
             ContextCompat.getColor(context, UIUtils.getAccentColor(persistentState.theme))
 
-        // Secret notifications are not shown on the lock screen.  No need for this app to show
-        // there.
-        // Only available in API >= 21
         builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
 
-        // If true, silences this instance of the notification, regardless of the sounds or
-        // vibrations set on the notification or notification channel.
         builder.setSilent(true)
         builder.setAutoCancel(false)
         return builder
@@ -746,7 +724,6 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
     private fun updatePersistenceOnCopySuccess(timestamp: Long) {
         persistentState.localBlocklistTimestamp = timestamp
         persistentState.blocklistEnabled = true
-        // reset updatable time stamp
         persistentState.newestLocalBlocklistTimestamp = INIT_TIME_MS
     }
 }

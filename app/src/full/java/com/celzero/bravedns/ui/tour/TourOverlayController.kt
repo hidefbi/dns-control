@@ -61,7 +61,6 @@ class TourOverlayController(
     private var currentStepIndex = 0
     private var isAttached = false
 
-    // Views
     private val decorRoot: FrameLayout =
         activity.window.decorView.rootView as FrameLayout
 
@@ -69,7 +68,6 @@ class TourOverlayController(
     private val tooltipView: View = LayoutInflater.from(activity)
         .inflate(R.layout.view_tour_tooltip, decorRoot, false)
 
-    // Tooltip child refs
     private val tvCounter: AppCompatTextView = tooltipView.findViewById(R.id.tour_step_counter)
     private val tvTitle: AppCompatTextView   = tooltipView.findViewById(R.id.tour_title)
     private val tvDesc: AppCompatTextView    = tooltipView.findViewById(R.id.tour_desc)
@@ -88,7 +86,6 @@ class TourOverlayController(
         if (isAttached) return
         isAttached = true
 
-        // Layer order: overlay (dim + cutout) beneath tooltip card
         decorRoot.addView(
             overlayView,
             FrameLayout.LayoutParams(
@@ -104,7 +101,6 @@ class TourOverlayController(
             ),
         )
 
-        // Tooltip is invisible until it knows where to position itself
         tooltipView.alpha = 0f
 
         buildDots()
@@ -112,7 +108,6 @@ class TourOverlayController(
         showStep(0)
     }
 
-    // Step navigation
 
     private fun showStep(index: Int) {
         if (index >= steps.size) { completeTour(); return }
@@ -120,7 +115,6 @@ class TourOverlayController(
         currentStepIndex = index
         val step = steps[index]
 
-        // Bind text content
         tvCounter.text = activity.getString(R.string.tour_step_counter, step.position, step.total)
         tvTitle.text   = activity.getString(step.titleRes)
         tvDesc.text    = activity.getString(step.descRes)
@@ -129,7 +123,6 @@ class TourOverlayController(
         )
         updateDots(index)
 
-        // Premium-step UI: show golden badge + golden card border; restore defaults otherwise
         if (step.isPremium) {
             premiumBadge.visibility = View.VISIBLE
             tooltipCard.strokeColor = goldenColor
@@ -140,7 +133,6 @@ class TourOverlayController(
             tooltipCard.strokeWidth = activity.resources.displayMetrics.density.times(0.5f).toInt()
         }
 
-        // Find the target view; if it's not laid out yet, wait for the global layout pass
         val target = activity.findViewById<View>(step.targetViewId)
         if (target == null) {
             Logger.w("TourOverlay", "$TAG: target view ${step.targetViewId} not found, skipping step")
@@ -164,13 +156,10 @@ class TourOverlayController(
             return
         }
 
-        // Animate spotlight
         overlayView.animateTo(targetRect, step.spotlightShape)
 
-        // Tap inside spotlight → advance; tap outside → same as next
         overlayView.onSpotlightTap = { _ -> advanceOrComplete() }
 
-        // Position tooltip after it is measured
         tooltipView.doOnLayout {
             placeTooltip(targetRect, step.tooltipSide)
         }
@@ -193,7 +182,6 @@ class TourOverlayController(
         }
     }
 
-    // Tooltip positioning
 
     private fun placeTooltip(spotlightRect: Rect, requestedSide: TooltipSide) {
         val screenHeight = decorRoot.height
@@ -215,13 +203,11 @@ class TourOverlayController(
         params.topMargin = topY.toInt()
         tooltipView.layoutParams = params
 
-        // Fade the tooltip in once positioned
         if (tooltipView.alpha == 0f) {
             tooltipView.animate().alpha(1f).setDuration(180).start()
         }
     }
 
-    // Dot indicators
 
     private fun buildDots() {
         dotsContainer.removeAllViews()
@@ -250,7 +236,6 @@ class TourOverlayController(
         }
     }
 
-    // Click listeners
 
     private fun bindClickListeners() {
         btnNext.setOnClickListener  { advanceOrComplete() }
@@ -258,7 +243,6 @@ class TourOverlayController(
         btnClose.setOnClickListener { skipTour() }
     }
 
-    // Cleanup
 
     private fun detachViews() {
         runCatching { decorRoot.removeView(tooltipView) }
@@ -266,7 +250,6 @@ class TourOverlayController(
         isAttached = false
     }
 
-    // Extension helpers
 
     private fun View.globalVisibleRect(): Rect? {
         val r = Rect()

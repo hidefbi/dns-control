@@ -38,7 +38,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
     private var possibleAppName: String? = null
 
     override fun onServiceConnected() {
-        // Service connected
     }
 
     override fun onInterrupt() {
@@ -59,7 +58,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
         // https://developer.android.com/reference/android/accessibilityservice/AccessibilityService.html#lifecycle
         // see:
         // https://stackoverflow.com/questions/40433449/how-can-i-programmatically-start-and-stop-an-accessibilityservice
-        // no need to handle the events when the vpn is not running
         @Suppress("DEPRECATION")
         if (!VpnController.isOn()) return
 
@@ -82,7 +80,6 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
 
         if (!hasContentChanged) return
 
-        // If the package received is Rethink, do nothing.
         if (event.packageName == this.packageName) return
 
         possibleUid = getEventUid(latestTrackedPackage) ?: return
@@ -109,10 +106,7 @@ class BackgroundAccessibilityService : AccessibilityService(), KoinComponent {
     private fun getEventUid(pkgName: String): Int? {
         if (pkgName.isBlank()) return null
 
-        // #428- Issue fix
-        // there is a case where the accessibility services received event from the package
-        // which is not part of Android's packageInfo. This method in utilities will handle the
-        // error in that case and will return null instead of exception
+        // #428: the event can come from a package missing in packageInfo, return null instead of throwing
         return Utilities.getApplicationInfo(this, pkgName)?.uid
     }
 

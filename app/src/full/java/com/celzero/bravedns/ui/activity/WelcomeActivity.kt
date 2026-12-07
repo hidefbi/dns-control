@@ -1,5 +1,6 @@
 /*
  * Copyright 2020 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,7 +61,6 @@ class WelcomeActivity : BaseActivity(R.layout.activity_welcome) {
 
         handleFrostEffectIfNeeded(persistentState.theme)
 
-        // Edge-to-edge support
         enableEdgeToEdge()
 
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { _, insets ->
@@ -78,7 +78,6 @@ class WelcomeActivity : BaseActivity(R.layout.activity_welcome) {
             insets
         }
 
-        // Initialize adapter and dots
         b.viewPager.adapter = WelcomePagerAdapter(layouts)
         setupDots()
 
@@ -96,7 +95,6 @@ class WelcomeActivity : BaseActivity(R.layout.activity_welcome) {
             }
         })
 
-        // Set up button click listeners
         b.btnSkip.setOnClickListener { launchHomeScreen() }
         b.btnNext.setOnClickListener {
             val currentItem = b.viewPager.currentItem

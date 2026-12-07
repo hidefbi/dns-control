@@ -131,7 +131,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
         private const val KEY_THEME_CHANGE = "key_theme_change"
         private const val CLICK_DELAY_SHORT_MS = 500L
 
-        // Biometric type constants
         private const val BIOMETRIC_ACTION_OFF = 0
         private const val BIOMETRIC_ACTION_IMMEDIATE = 1
         private const val BIOMETRIC_ACTION_FIVE_MIN = 2
@@ -184,19 +183,15 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
     private fun initView() {
 
         if (isFdroidFlavour()) {
-            // Hide Firebase error reporting for F-Droid variant
             b.settingsFirebaseErrorReportingRl.visibility = View.GONE
             b.dividerAutoStart.visibility = View.GONE
         } else {
-            // Show Firebase error reporting for play and website variants
             b.settingsFirebaseErrorReportingRl.visibility = View.VISIBLE
             b.dividerAutoStart.visibility = View.VISIBLE
-            // Firebase error reporting
             b.settingsFirebaseErrorReportingSwitch.isChecked = persistentState.firebaseErrorReportingEnabled
         }
 
 
-        // for app locale (default system/user selected locale)
         if (isAtleastT()) {
             try {
                 val localeManager = getSystemService(LocaleManager::class.java)
@@ -220,7 +215,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
                     appLocales.get(0)?.displayName ?: getString(R.string.settings_locale_desc)
                 }
         }
-        // biometric authentication
         if (
             BiometricManager.from(this)
                 .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
@@ -265,7 +259,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
             b.dividerBiometric.visibility = View.GONE
         }
 
-        // Auto start app after reboot
         b.settingsActivityAutoStartSwitch.isChecked = persistentState.prefAutoStartBootUp
 
         displayAppThemeUi()
@@ -430,7 +423,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
             ->
             persistentState.prefAutoStartBootUp = isChecked
             if (isChecked) {
-                // Enable experimental-dependent settings when experimental features are enabled
                 if (persistentState.enableStabilityDependentSettings()) {
                     SnackbarHelper.showStabilityProgram(b.root, persistentState)
                 }
@@ -455,7 +447,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
             })
         }
 
-        // Firebase error reporting toggle
         b.settingsFirebaseErrorReportingRl.setOnClickListener {
             b.settingsFirebaseErrorReportingSwitch.isChecked =
                 !b.settingsFirebaseErrorReportingSwitch.isChecked
@@ -583,13 +574,11 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
 
     private fun handleFirebaseErrorReportingToggle(isChecked: Boolean) {
         if (isChecked) {
-            // enable firebase error reporting
             FirebaseErrorReporting.setEnabled(true)
             b.settingsFirebaseErrorReportingSwitch.isChecked = true
             persistentState.firebaseErrorReportingEnabled = true
             setFirebaseUserId(persistentState.firebaseUserToken)
         } else {
-            // disable firebase error reporting
             FirebaseErrorReporting.setEnabled(false)
             b.settingsFirebaseErrorReportingSwitch.isChecked = false
             persistentState.firebaseErrorReportingEnabled = false
@@ -601,7 +590,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
     private fun showBiometricDialog() {
         val alertBuilder = MaterialAlertDialogBuilder(this, R.style.App_Dialog_NoDim)
         alertBuilder.setTitle(getString(R.string.settings_biometric_dialog_heading))
-        // show an list of options disable, enable immediate, ask after 5 min, ask after 15 min
         val item0 = getString(R.string.settings_biometric_dialog_option_0)
         val item1 = getString(R.string.settings_biometric_dialog_option_1)
         val item2 = getString(R.string.settings_biometric_dialog_option_2)
@@ -692,7 +680,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
         alertBuilder.create().show()
     }
 
-    // read the list of supported languages from locale_config.xml
     private fun getLocalesFromLocaleConfig(): LocaleListCompat {
         val tagsList = mutableListOf<CharSequence>()
         try {
@@ -718,10 +705,8 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
           val localeList = getLocalesFromLocaleConfig()
           val map = mutableMapOf<String, String>()
 
-          // Add default/system locale option first
           map[getString(R.string.settings_locale_dialog_default)] = ""
           
-          // Add all available locales from locale_config.xml
           for (i in 0 until localeList.size()) {
               localeList[i]?.let { locale ->
                   map[locale.displayName] = locale.toLanguageTag()
@@ -757,8 +742,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
               textSize = 16f
           }
 
-          // add a LinearLayout as the single child of the ScrollView, then add the text view and
-          // edit text to the LinearLayout.
           val linearLayout = LinearLayout(context).apply {
               orientation = LinearLayout.VERTICAL
               addView(selectableTextView)
@@ -934,12 +917,10 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
 
     override fun onResume() {
         super.onResume()
-        // app notification permission android 13
         showEnableNotificationSettingIfNeeded()
     }
 
     private fun registerForActivityResult() {
-        // Sets up permissions request launcher for the generic app-notification switch.
         notificationPermissionResult =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) {
                 persistentState.shouldRequestNotificationPermission = it
@@ -959,12 +940,10 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
 
     private fun invokeNotificationPermission() {
         if (!isAtleastT()) {
-            // notification permission is needed for version 13 or above
             return
         }
 
         if (isNotificationPermissionGranted()) {
-            // notification already granted
             invokeAndroidNotificationSetting()
             return
         }
@@ -982,7 +961,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
                 getString(R.string.blocklist_update_check_failure),
                 Toast.LENGTH_SHORT
             )
-            // Fallback: try opening notification settings directly
             invokeAndroidNotificationSetting()
         } catch (e: Exception) {
             Logger.e(
@@ -1023,7 +1001,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
 
     private fun showEnableNotificationSettingIfNeeded() {
         if (!isAtleastT()) {
-            // notification permission and persistent is only needed for version 13 or above
             b.settingsActivityAppNotificationRl.visibility = View.GONE
             b.dividerNotification.visibility = View.GONE
             b.settingsActivityAppNotificationPersistentRl.visibility = View.GONE
@@ -1032,12 +1009,10 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
         }
 
         if (isNotificationPermissionGranted()) {
-            // notification permission is granted to the app, enable switch
             b.settingsActivityAppNotificationRl.visibility = View.VISIBLE
             b.dividerNotification.visibility = View.VISIBLE
             b.settingsActivityAppNotificationSwitch.isChecked = true
             if (!persistentState.shouldRequestNotificationPermission) {
-                // if the user has already granted the permission, set the flag to true
                 persistentState.shouldRequestNotificationPermission = true
             }
         } else {

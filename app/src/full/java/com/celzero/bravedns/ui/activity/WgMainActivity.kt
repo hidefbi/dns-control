@@ -427,12 +427,10 @@ class WgMainActivity :
     }
 
     private fun showDisableDialog(isOneWgToggle: Boolean) {
-        // show alert dialog with don't show again toggle in it
         MaterialAlertDialogBuilder(this, R.style.App_Dialog_NoDim)
             .setTitle(getString(R.string.wireguard_disable_title))
             .setMessage(getString(R.string.wireguard_disable_message))
             .setPositiveButton(getString(R.string.always_on_dialog_positive)) { _, _ ->
-                // disable all configs
                 io {
                     if (WireguardManager.canDisableAllActiveConfigs()) {
                         WireguardManager.disableAllActiveConfigs()
@@ -471,7 +469,6 @@ class WgMainActivity :
                 }
             }
             .setNegativeButton(getString(R.string.lbl_cancel)) { _, _ ->
-                // do nothing
             }
             .create()
             .show()

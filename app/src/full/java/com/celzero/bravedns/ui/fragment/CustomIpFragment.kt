@@ -70,7 +70,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
     private var rules = CustomRulesActivity.RULES.APP_SPECIFIC_RULES
     private lateinit var adapter: CustomIpAdapter
 
-    // ActivityResultLauncher for the document picker (import rules from a text file).
     // Must be registered in onCreate — before onStart — to survive configuration changes.
     private lateinit var importFileLauncher: ActivityResultLauncher<Array<String>>
 
@@ -87,11 +86,8 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Register the document picker launcher here (before onStart) so it survives
-        // configuration changes.
         importFileLauncher =
             registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-                // uri is null when the user dismisses the picker without selecting a file
                 uri ?: return@registerForActivityResult
                 handleImportUri(uri)
             }
@@ -237,9 +233,7 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
 
         b.cipSearchDeleteIcon.setOnClickListener { showIpRulesDeleteDialog() }
 
-        // Import rules from a plain-text file (one rule per line).
         b.cipImportFab.setOnClickListener {
-            // Launch the system document picker; accept plain text files only
             importFileLauncher.launch(arrayOf("text/plain"))
         }
     }
@@ -299,10 +293,8 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
 
             val availableWidth = buttonContainer.width - buttonContainer.paddingStart - buttonContainer.paddingEnd
 
-            // If buttons don't fit horizontally, switch to vertical
             if (totalButtonsWidth > availableWidth) {
                 buttonContainer.orientation = LinearLayout.VERTICAL
-                // Optional: center buttons vertically
                 buttonContainer.gravity = Gravity.CENTER_HORIZONTAL
             } else {
                 buttonContainer.orientation = LinearLayout.HORIZONTAL
@@ -388,7 +380,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         builder.create().show()
     }
 
-    // Import helpers
 
     private fun handleImportUri(uri: Uri) {
         io {
@@ -435,7 +426,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
         dBind.dicValidCount.text = parsed.valid.size.toString()
         dBind.dicIgnoredCount.text = parsed.invalidCount.toString()
 
-        // Mirror the manual add dialog: global rules use BYPASS_UNIVERSAL, app rules use TRUST
         dBind.dicAllowRadio.text =
             if (uid == UID_EVERYBODY) getString(R.string.bypass_universal)
             else getString(R.string.ci_trust_rule)
@@ -447,7 +437,6 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
             val ipStatus = if (isBlock) {
                 IpRulesManager.IpRuleStatus.BLOCK
             } else {
-                // Match the same trust semantics as manual rule creation
                 if (uid == UID_EVERYBODY) IpRulesManager.IpRuleStatus.BYPASS_UNIVERSAL
                 else IpRulesManager.IpRuleStatus.TRUST
             }

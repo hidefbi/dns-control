@@ -81,7 +81,6 @@ class BlocklistDownloadHelper {
             type: RethinkBlocklistManager.DownloadType
         ) {
             if (type != RethinkBlocklistManager.DownloadType.LOCAL) {
-                // Remote blocklists do not use the Android Download Manager temp path.
                 logw(
                     "deleteOldFiles called for non-local type (${type.name}); skipping",
                     IllegalArgumentException("deleteOldFiles for non-local type")
@@ -95,7 +94,6 @@ class BlocklistDownloadHelper {
         }
 
         fun deleteBlocklistResidue(context: Context, which: String, timestamp: Long) {
-            // skip delete anything if timestamp is invalid
             if (timestamp == INIT_TIME_MS) {
                 logw(
                     "deleteBlocklistResidue called with timestamp=0 for $which; aborting",
@@ -110,16 +108,13 @@ class BlocklistDownloadHelper {
             val tempName = (-1L * timestamp).toString()
             dir.listFiles()?.forEach {
                 when (it.name) {
-                    // preserve the active blocklist dir for the current timestamp
                     activeName -> {
                         logd("delete blocklist residue for $which, keeping active: ${it.name}")
                     }
-                    // delete the temp dir (named with negative timestamp) used during download
                     tempName -> {
                         logd("delete blocklist residue for $which, deleting temp: ${it.name}")
                         deleteRecursive(it)
                     }
-                    // delete any other residue dir from prior downloads
                     else -> {
                         logd("delete blocklist residue for $which, deleting: ${it.name}")
                         deleteRecursive(it)
@@ -136,10 +131,7 @@ class BlocklistDownloadHelper {
                 File.separator
         }
 
-        // getExternalFilePath is similar to the above function without use of default external
-        // files dir
-        // case: with usage of default android download manager, api requires path without
-        // external files dir (api: setDestinationInExternalFilesDir)
+        // android download manager api needs a path without the external files dir
         fun getExternalFilePath(timestamp: String): String {
             return Constants.ONDEVICE_BLOCKLIST_DOWNLOAD_PATH +
                 File.separator +

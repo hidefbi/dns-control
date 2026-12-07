@@ -55,15 +55,12 @@ class ServerWgPeersAdapter(
         fun update(wgPeer: Peer, position: Int) {
             val isExpanded = expandedPositions.contains(position)
 
-            // Always show public key
             b.publicKeyText.text = wgPeer.getPublicKey().base64()
 
-            // Toggle expanded/collapsed state
             if (isExpanded) {
                 b.expandedDetailsLayout.visibility = View.VISIBLE
                 b.expandIcon.rotation = 180f
 
-                // Show endpoint
                 if (wgPeer.getEndpoint().isPresent) {
                     b.endpointText.text = wgPeer.getEndpoint().get().toString()
                     b.endpointLabel.visibility = View.VISIBLE
@@ -73,7 +70,6 @@ class ServerWgPeersAdapter(
                     b.endpointText.visibility = View.GONE
                 }
 
-                // Show allowed IPs
                 if (wgPeer.getAllowedIps().isNotEmpty()) {
                     b.allowedIpsText.text = wgPeer.getAllowedIps().joinToString { it.toString() }
                     b.allowedIpsLabel.visibility = View.VISIBLE
@@ -83,7 +79,6 @@ class ServerWgPeersAdapter(
                     b.allowedIpsText.visibility = View.GONE
                 }
 
-                // Show persistent keepalive
                 if (wgPeer.persistentKeepalive.isPresent) {
                     b.persistentKeepaliveText.text =
                         UIUtils.getDurationInHumanReadableFormat(
@@ -102,7 +97,6 @@ class ServerWgPeersAdapter(
                 b.expandIcon.rotation = 0f
             }
 
-            // Click to expand/collapse
             b.root.setOnClickListener {
                 toggleExpanded(position)
                 onPeerExpanded(position, !isExpanded)

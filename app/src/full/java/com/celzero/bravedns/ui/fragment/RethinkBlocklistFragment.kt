@@ -163,17 +163,12 @@ class RethinkBlocklistFragment :
                 if (recomputed.isNotEmpty()) {
                     modifiedStamp = recomputed
                 } else if (it.isNotEmpty()) {
-                    // RDNS unavailable (e.g. Remote DNS configured while the VPN
-                    // is stopped). Keep the previously known good stamp instead
-                    // of overwriting it with "" and losing the user's selection.
-                    // The authoritative selection set is `selectedFileTags`; the
-                    // stamp is recomputed at Apply time (see setStamp/Apply).
+                    // RDNS may be unavailable (remote DNS while VPN is stopped), keep the known stamp instead of writing empty
                     Logger.w(
                         LOG_TAG_UI,
                         "skip stamp overwrite: ${it.size} tags selected but stamp encode failed for ${type.name}; keeping modifiedStamp='${modifiedStamp.take(32)}'"
                     )
                 } else {
-                    // user genuinely cleared the selection
                     modifiedStamp = recomputed
                 }
             }
@@ -200,10 +195,8 @@ class RethinkBlocklistFragment :
             updateFileTagList(flags)
         }
 
-        // update ui based on blocklist availability
         hasBlocklist()
 
-        // be default, select the simple blocklist view
         selectToggleBtnUi(b.lbSimpleToggleBtn)
         unselectToggleBtnUi(b.lbAdvToggleBtn)
 
@@ -268,7 +261,6 @@ class RethinkBlocklistFragment :
     }
 
     private fun isStampChanged(): Boolean {
-        // user modified the blocklists
         return getStamp() != modifiedStamp
     }
 
@@ -286,9 +278,7 @@ class RethinkBlocklistFragment :
         }
 
         b.lbBlocklistApplyBtn.setOnClickListener {
-            // update rethink stamp. Recompute from the authoritative selection
-            // set so that an empty `modifiedStamp` (caused by RDNS being briefly
-            // unavailable while toggling) does not discard the user's selections.
+            // recompute from selectedFileTags, an empty stamp must not drop the user's picks
             io {
                 val tags = getSelectedFileTags()
                 val stampToApply =
@@ -306,7 +296,6 @@ class RethinkBlocklistFragment :
         }
 
         b.lbBlocklistCancelBtn.setOnClickListener {
-            // close the activity associated with the fragment after reverting to old stamp
             io {
                 val stamp = getStamp()
                 val list = RethinkBlocklistManager.getTagsFromStamp(stamp, type)
@@ -339,12 +328,10 @@ class RethinkBlocklistFragment :
     }
 
     private fun cancelDownload() {
-        // cancel the local blocklist download
         appDownloadManager.cancelDownload(type = RethinkBlocklistManager.DownloadType.LOCAL)
     }
 
     private fun downloadBlocklist(type: RethinkBlocklistManager.RethinkBlocklistType) {
-        // Check if VPN is in lockdown mode and custom download manager is disabled
         if (VpnController.isVpnLockdown() && !persistentState.useCustomDownloadManager) {
             showLockdownDownloadDialog(type)
             return
@@ -359,13 +346,11 @@ class RethinkBlocklistFragment :
         builder.setMessage(R.string.lockdown_download_message)
         builder.setCancelable(true)
         builder.setPositiveButton(R.string.lockdown_download_enable_inapp) { _, _ ->
-            // Enable in-app downloader and proceed with download
             persistentState.useCustomDownloadManager = true
             downloadBlocklist(type)
         }
         builder.setNegativeButton(R.string.lbl_cancel) { dialog, _ ->
             dialog.dismiss()
-            // Proceed with Android download manager (useCustomDownloadManager stays false)
             proceedWithBlocklistDownload(type)
         }
         builder.create().show()
@@ -392,21 +377,17 @@ class RethinkBlocklistFragment :
             AppDownloadManager.DownloadManagerStatus.IN_PROGRESS -> {
             }
             AppDownloadManager.DownloadManagerStatus.STARTED -> {
-                // the job of download status stops after initiating the work manager observer
                 observeWorkManager()
             }
             AppDownloadManager.DownloadManagerStatus.NOT_STARTED -> {
             }
             AppDownloadManager.DownloadManagerStatus.SUCCESS -> {
-                // as the download initiated is tracked with this status
                 // download complete status will be from coroutine worker.
-                // the job of download status stops after initiating the work manager observer
             }
             AppDownloadManager.DownloadManagerStatus.FAILURE -> {
                 onDownloadFail()
             }
             AppDownloadManager.DownloadManagerStatus.NOT_REQUIRED -> {
-                // no-op, no need to update any ui in this screen
             }
             AppDownloadManager.DownloadManagerStatus.NOT_AVAILABLE -> {
                 // TODO: Prompt for app update
@@ -472,7 +453,6 @@ class RethinkBlocklistFragment :
         }
 
     private fun showList(id: String) {
-        // change the check based on the tag
         when (BlocklistView.getTag(id)) {
             BlocklistView.PACKS -> {
                 b.lbSimpleRecyclerPacks.visibility = View.VISIBLE
@@ -552,7 +532,6 @@ class RethinkBlocklistFragment :
     }
 
     private suspend fun updateSelectedFileTags(selectedTags: MutableSet<Int>) {
-        // clear the residues if the selected tags are empty
         if (selectedTags.isEmpty()) {
             RethinkBlocklistManager.clearTagsSelectionLocal()
             return
@@ -561,9 +540,7 @@ class RethinkBlocklistFragment :
         RethinkBlocklistManager.clearTagsSelectionLocal()
         RethinkBlocklistManager.updateFiletagsLocal(selectedTags, 1 /* isSelected: true */)
         val list = RethinkBlocklistManager.getSelectedFileTagsLocal().toSet()
-        // guard: never replace a non-empty selection with an empty read
-        // (happens when the stamp contained a phantom "0" or when RDNS was
-        // unavailable while decoding). Keep the caller's selection intact.
+        // never replace a non-empty selection with an empty read
         updateFileTagList(if (list.isEmpty()) selectedTags.toSet() else list)
     }
 
@@ -594,7 +571,6 @@ class RethinkBlocklistFragment :
             return
         }
 
-        // asserting, as there is a null check
         a.value!!.query = formatQuery(query)
         filters.postValue(a.value)
     }
@@ -688,7 +664,6 @@ class RethinkBlocklistFragment :
     private fun observeWorkManager() {
         val workManager = WorkManager.getInstance(requireContext().applicationContext)
 
-        // observer for custom download manager worker
         workManager.getWorkInfosByTagLiveData(CUSTOM_DOWNLOAD).observe(viewLifecycleOwner) {
             workInfoList ->
             val workInfo = workInfoList?.getOrNull(0) ?: return@observe
@@ -716,7 +691,6 @@ class RethinkBlocklistFragment :
             }
         }
 
-        // observer for Androids default download manager
         workManager.getWorkInfosByTagLiveData(DOWNLOAD_TAG).observe(viewLifecycleOwner) {
             workInfoList ->
             val workInfo = workInfoList?.getOrNull(0) ?: return@observe
@@ -779,7 +753,6 @@ class RethinkBlocklistFragment :
     }
 
     private fun onDownloadStart() {
-        // update ui for download start
         showDownloadUi()
         b.lbDownloadProgress.visibility = View.VISIBLE
         b.lbDownloadBtn.text = getString(R.string.rt_download_start)
@@ -787,7 +760,6 @@ class RethinkBlocklistFragment :
     }
 
     private fun onDownloadFail() {
-        // update ui for download fail
         b.lbDownloadProgress.visibility = View.GONE
         b.lbDownloadBtn.visibility = View.VISIBLE
         b.lbDownloadBtn.isEnabled = true
@@ -797,7 +769,6 @@ class RethinkBlocklistFragment :
     }
 
     private fun onDownloadSuccess() {
-        // update ui for download success
         b.lbDownloadProgress.visibility = View.GONE
         b.lbDownloadBtn.text = getString(R.string.rt_download)
         hideDownloadUi()

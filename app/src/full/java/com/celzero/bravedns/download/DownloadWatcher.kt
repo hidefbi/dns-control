@@ -36,8 +36,6 @@ class DownloadWatcher(val context: Context, workerParameters: WorkerParameters) 
         // The time out value is set as 40 minutes.
         val ONDEVICE_BLOCKLIST_DOWNLOAD_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(40)
 
-        // various download status used as part of Work manager. see
-        // DownloadWatcher#checkForDownload()
         const val DOWNLOAD_FAILURE = -1
         const val DOWNLOAD_SUCCESS = 1
         const val DOWNLOAD_RETRY = 0
@@ -66,7 +64,6 @@ class DownloadWatcher(val context: Context, workerParameters: WorkerParameters) 
                 return Result.failure()
             }
             DOWNLOAD_SUCCESS -> {
-                // Clear the stored download IDs on successful completion
                 clearStoredDownloadIds()
                 return Result.success()
             }
@@ -85,7 +82,6 @@ class DownloadWatcher(val context: Context, workerParameters: WorkerParameters) 
     }
 
     private fun checkForDownload(context: Context, downloadIds: MutableList<Long>?): Int {
-        // check for the download success from the receiver
         val downloadIdsIterator = downloadIds?.iterator()
 
         while (downloadIdsIterator?.hasNext() == true) {
@@ -132,16 +128,12 @@ class DownloadWatcher(val context: Context, workerParameters: WorkerParameters) 
             }
         }
 
-        // send the status as success when the download ids are cleared
         if (downloadIds?.isEmpty() == true) {
             Logger.i(LOG_TAG_DOWNLOAD, "files downloaded successfully")
             return DOWNLOAD_SUCCESS
         }
 
-        // occasionally, the download-manager observer fires without a download having
-        // been enqueued and download-ids populated into persistent-state, which keep in
-        // mind, is also eventually consistent with its state propagation. In this case,
-        // count(download-ids) is zero. So: Ask for a retry regardless of the download-status
+        // the observer can fire before any download id is enqueued, so ask for a retry
         return DOWNLOAD_RETRY
     }
 }

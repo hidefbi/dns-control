@@ -141,7 +141,6 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
 
     private fun updateSelectedStatus() {
         io {
-            // always use the id as Dnsx.Preffered as it is the primary dns id for now
             val id = Backend.Preferred
             val state = VpnController.getDnsStatus(id)
             val working =

@@ -103,7 +103,6 @@ class PauseActivity : BaseActivity(R.layout.activity_pause) {
 
     private fun observeTimer() {
         VpnController.getPauseCountDownObserver()?.observe(this) {
-            // 'it' is expected to be in milliseconds
             val ss = (TimeUnit.MILLISECONDS.toSeconds(it) % 60).toString().padStart(2, '0')
             val mm = (TimeUnit.MILLISECONDS.toMinutes(it) % 60).toString().padStart(2, '0')
             val hh = TimeUnit.MILLISECONDS.toHours(it).toString().padStart(2, '0')
@@ -162,7 +161,6 @@ class PauseActivity : BaseActivity(R.layout.activity_pause) {
     }
 
     private fun openHomeScreenAndFinish() {
-        // refrain from calling start activity multiple times
         if (
             SystemClock.elapsedRealtime() - lastStopActivityInvokeTime <
                 TimeUnit.SECONDS.toMillis(1L)

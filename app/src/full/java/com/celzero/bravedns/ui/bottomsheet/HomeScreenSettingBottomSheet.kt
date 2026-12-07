@@ -99,7 +99,6 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
     override fun onStart() {
         super.onStart()
         dialog?.useTransparentNoDimBackground()
-        // open fully expanded so the content at the bottom of the sheet is reachable
         (dialog as? BottomSheetDialog)?.behavior?.apply {
             skipCollapsed = true
             state = BottomSheetBehavior.STATE_EXPANDED
@@ -210,19 +209,16 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
             if (VpnController.isVpnLockdown()) {
                 openVpnProfile(requireContext())
             } else if (appConfig.isProxyEnabled()) {
-                // show proxy settings
                 if (appConfig.isWireGuardEnabled()) {
                     openProxySettings(SCREEN_WG)
                 } else {
                     openProxySettings(SCREEN_PROXY)
                 }
             } else {
-                // do nothing
             }
         }
 
         b.bsHomeScreenRefreshIcon.setOnClickListener {
-            // prevent overlapping refreshes
             if (!b.bsHomeScreenRefreshIcon.isEnabled) return@setOnClickListener
             b.bsHomeScreenRefreshIcon.isEnabled = false
             b.bsHomeScreenRefreshIcon.startAnimation(animation)
@@ -233,15 +229,11 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
             ui {
                 var success = false
                 try {
-                    // run the refresh off the main thread; keep the spin animation
-                    // visible for at least the minimum duration even if the refresh
-                    // completes almost instantly
                     val start = System.currentTimeMillis()
                     ioCtx {
                         VpnController.refreshResolvers()
                         VpnController.refreshProxies()
                     }
-                    // ensure the animation stays visible for a minimum duration
                     val elapsed = System.currentTimeMillis() - start
                     if (elapsed < MIN_ANIMATION_DURATION_MS) {
                         delay((MIN_ANIMATION_DURATION_MS - elapsed).milliseconds)
@@ -278,7 +270,6 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
         this.dismiss()
     }
 
-    // disable dns and firewall mode, show user that vpn in lockdown mode indicator if needed
     private fun handleLockdownModeIfNeeded() {
         val isLockdown = VpnController.isVpnLockdown()
         val isProxyEnabled = appConfig.isProxyEnabled()
@@ -342,7 +333,6 @@ class HomeScreenSettingBottomSheet : BottomSheetDialogFragment() {
         val now = System.currentTimeMillis()
         val mtu = VpnController.mtu().toString()
 
-        // returns a string describing 'time' as a time relative to 'now'
         val t =
             DateUtils.getRelativeTimeSpanString(
                 now - uptimeMs,

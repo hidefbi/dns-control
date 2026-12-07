@@ -43,7 +43,6 @@ object NewSettingsManager: KoinComponent {
         val now = System.currentTimeMillis()
         val diff = now - appUpdatedTs
         if (appUpdatedTs == 0L) {
-            // if app update time is not set, consider it as expired
             return true
         }
         return diff >= EXPIRY_DAYS * 24 * 60 * 60 * 1000L
@@ -57,7 +56,6 @@ object NewSettingsManager: KoinComponent {
 
     fun handleNewSettings() {
         if (isExpired()) {
-            // reset all new settings
             clearAll()
             Logger.v(LOG_TAG_UI, "NewSettingsManager: new settings expired, resetting all settings")
         }

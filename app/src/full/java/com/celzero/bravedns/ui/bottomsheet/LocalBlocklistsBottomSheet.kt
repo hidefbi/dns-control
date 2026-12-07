@@ -77,7 +77,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
     private var dismissListener: OnBottomSheetDialogFragmentDismiss? = null
 
     companion object {
-        // Alpha values for button states
         private const val BUTTON_ALPHA_DISABLED = 0.5f
         private const val TAG = "LocalBlocklistsBottomSheet"
     }
@@ -340,7 +339,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun downloadLocalBlocklist(isRedownload: Boolean) {
-        // Check if VPN is in lockdown mode and custom download manager is disabled
         if (VpnController.isVpnLockdown() && !persistentState.useCustomDownloadManager) {
             showLockdownDownloadDialog(isRedownload)
             return
@@ -355,13 +353,11 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
         builder.setMessage(R.string.lockdown_download_message)
         builder.setCancelable(true)
         builder.setPositiveButton(R.string.lockdown_download_enable_inapp) { _, _ ->
-            // Enable in-app downloader and proceed with download
             persistentState.useCustomDownloadManager = true
             downloadLocalBlocklist(isRedownload)
         }
         builder.setNegativeButton(R.string.lbl_cancel) { dialog, _ ->
             dialog.dismiss()
-            // Proceed with Android download manager (useCustomDownloadManager stays false)
             proceedWithDownload(isRedownload)
         }
         val alertDialog: AlertDialog = builder.create()
@@ -388,7 +384,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
             b.lbbsCheckDownload.isEnabled = false
 
             ioCtx {
-                // delete the whole local blocklist folder
                 val path =
                     blocklistCanonicalPath(requireContext(), LOCAL_BLOCKLIST_DOWNLOAD_FOLDER_NAME)
                 val dir = File(path)
@@ -416,7 +411,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
                 ui { showCheckDownloadProgressUi() }
             }
             AppDownloadManager.DownloadManagerStatus.STARTED -> {
-                // the job of download status stops after initiating the work manager observer
                 ui {
                     observeWorkManager()
                     showCheckDownloadProgressUi()
@@ -562,11 +556,9 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
                 if (isLocalBlocklistStampAvailable()) {
                     updateLocalBlocklistUi()
                 } else {
-                    // stamp is not available, show user the configure screen
                     invokeRethinkActivity()
                 }
             } else {
-                // no local blocklists found, prompt user to download
                 invokeRethinkActivity()
             }
         }
@@ -608,7 +600,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
     private fun observeWorkManager() {
         val workManager = WorkManager.getInstance(requireContext().applicationContext)
 
-        // observer for custom download manager worker
         workManager.getWorkInfosByTagLiveData(LocalBlocklistCoordinator.CUSTOM_DOWNLOAD).observe(
             viewLifecycleOwner
         ) { workInfoList ->
@@ -639,7 +630,6 @@ class LocalBlocklistsBottomSheet : BottomSheetDialogFragment() {
             }
         }
 
-        // observer for Androids default download manager
         workManager.getWorkInfosByTagLiveData(DownloadConstants.DOWNLOAD_TAG).observe(
             viewLifecycleOwner
         ) { workInfoList ->

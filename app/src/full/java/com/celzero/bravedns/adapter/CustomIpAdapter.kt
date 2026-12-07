@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -86,7 +87,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
             }
     }
 
-    // ui component to update/toggle the buttons
     data class ToggleBtnUi(val txtColor: Int, val bgColor: Int)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -124,7 +124,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
     }
 
     override fun getItemViewType(position: Int): Int {
-        // in case of app specific rules, the header is not required.
         if (type == CustomRulesActivity.RULES.APP_SPECIFIC_RULES) {
             return R.layout.list_item_custom_ip
         }
@@ -143,8 +142,7 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
     fun clearSelection() {
         selectedItems.clear()
         isSelectionMode = false
-        // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged for PagingDataAdapter
-        // to avoid IndexOutOfBoundsException from adapter inconsistency
+        // notifyDataSetChanged can throw IndexOutOfBounds with PagingDataAdapter
         try {
             if (itemCount > 0) {
                 notifyItemRangeChanged(0, itemCount)
@@ -246,9 +244,7 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                 )
             val status = findSelectedIpRule(customIp.status) ?: return
 
-            // update flag for the available ips
             updateFlagIfAvailable(customIp)
-            // update status in desc and status flag (N/B/W)
             updateStatusUi(status)
 
             b.customIpEditIcon.setOnClickListener { showEditIpDialog(customIp) }
@@ -268,7 +264,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                     isSelectionMode = true
                 }
                 toggleSelection(customIp)
-                // Fix: Use notifyItemChanged for single item instead of notifyDataSetChanged
                 val position = absoluteAdapterPosition
                 if (position != RecyclerView.NO_POSITION && position < itemCount) {
                     notifyItemChanged(position)
@@ -280,7 +275,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
             b.customIpContainer.setOnLongClickListener {
                 isSelectionMode = true
                 selectedItems.add(customIp)
-                // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged
                 try {
                     if (itemCount > 0) {
                         notifyItemRangeChanged(0, itemCount)
@@ -355,7 +349,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
         private fun updateStatusUi(status: IpRulesManager.IpRuleStatus) {
             val now = System.currentTimeMillis()
             val uptime = System.currentTimeMillis() - customIp.modifiedDateTime
-            // returns a string describing 'time' as a time relative to 'now'
             val time =
                 DateUtils.getRelativeTimeSpanString(
                     now - uptime,
@@ -403,7 +396,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                 }
             }
 
-            // update the background color and text color of the status icon
             val t = getToggleBtnUiParams(status)
             b.customIpStatusIcon.setTextColor(t.txtColor)
             b.customIpStatusIcon.backgroundTintList = ColorStateList.valueOf(t.bgColor)
@@ -428,9 +420,7 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                 )
             val status = findSelectedIpRule(customIp.status) ?: return
 
-            // update flag for the available ips
             updateFlagIfAvailable(customIp)
-            // update status in desc and status flag (N/B/W)
             updateStatusUi(status)
 
             b.customIpEditIcon.setOnClickListener { showEditIpDialog(customIp) }
@@ -450,7 +440,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                     isSelectionMode = true
                 }
                 toggleSelection(customIp)
-                // Fix: Use notifyItemChanged for single item instead of notifyDataSetChanged
                 val position = absoluteAdapterPosition
                 if (position != RecyclerView.NO_POSITION && position < itemCount) {
                     notifyItemChanged(position)
@@ -460,7 +449,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
             b.customIpContainer.setOnLongClickListener {
                 isSelectionMode = true
                 selectedItems.add(customIp)
-                // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged
                 try {
                     if (itemCount > 0) {
                         notifyItemRangeChanged(0, itemCount)
@@ -502,7 +490,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
         private fun updateStatusUi(status: IpRulesManager.IpRuleStatus) {
             val now = System.currentTimeMillis()
             val uptime = System.currentTimeMillis() - customIp.modifiedDateTime
-            // returns a string describing 'time' as a time relative to 'now'
             val time =
                 DateUtils.getRelativeTimeSpanString(
                     now - uptime,
@@ -550,7 +537,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
                 }
             }
 
-            // update the background color and text color of the status icon
             val t = getToggleBtnUiParams(status)
             b.customIpStatusIcon.setTextColor(t.txtColor)
             b.customIpStatusIcon.backgroundTintList = ColorStateList.valueOf(t.bgColor)
@@ -618,7 +604,6 @@ class CustomIpAdapter(private val context: Context, private val type: CustomRule
             var ip: IPAddress? = null
             var port: Int? = null
 
-            // chances of creating NetworkOnMainThread exception, handling with io operation
             ioCtx {
                 val ipPair = IpRulesManager.getIpNetPort(ipString)
                 ip = ipPair.first

@@ -147,8 +147,6 @@ class DohListFragment : Fragment(R.layout.fragment_doh_list) {
 
         heading.text = getString(R.string.cd_doh_dialog_heading)
 
-        // fetch the count from repository and increment by 1 to show the
-        // next doh name in the dialog
         io {
             val nextIndex = appConfig.getDohCount().plus(1)
             uiCtx {

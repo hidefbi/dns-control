@@ -91,26 +91,18 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
         super.onResume()
         io { handleProxyDnsUi() }
         io { handlePreventDnsLeaksUi() }
-        // update local blocklist ui
         updateLocalBlocklistUi()
-        // update allowed record types ui
         updateAllowedRecordTypesUi()
-        // update block-free dns ui
     }
 
 
     private fun initView() {
-        // init animation
         initAnimation()
-        // enable per-app domain rules (dns alg)
         b.dcAlgSwitch.isChecked = persistentState.enableDnsAlg
-        // periodically check for blocklist update
         b.dcCheckUpdateSwitch.isChecked = persistentState.periodicallyCheckBlocklistUpdate
         b.dcCheckUpdateDesc.text =
             getString(R.string.dc_check_update_desc, WorkScheduler.BLOCKLIST_UPDATE_CHECK_INTERVAL_DAYS)
-        // use custom download manager
         b.dcDownloaderSwitch.isChecked = persistentState.useCustomDownloadManager
-        // enable dns caching in tunnel
         b.dcEnableCacheSwitch.isChecked = persistentState.enableDnsCache
         b.connectedStatusTitle.text = getConnectedDnsType()
         b.dcBlockUnknownSwitch.isChecked = persistentState.blockDnsForUnknownApp
@@ -120,10 +112,8 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
     }
 
     private suspend fun handleProxyDnsUi() {
-        // proxy dns
         uiCtx { b.dcProxyDnsSwitch.isChecked = !persistentState.proxyDns }
 
-        // if dns proxy enabled with any app, disable never proxy dns
         if (!appConfig.isDnsProxyActive()) {
             return
         }
@@ -139,7 +129,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
 
                 b.dcProxyDnsRl.alpha = 1f
             } else {
-                // disable proxy dns
                 b.dcProxyDnsSwitch.isEnabled = false
                 b.dcProxyDnsSwitch.isClickable = false
 
@@ -152,11 +141,8 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
     }
 
     private suspend fun handlePreventDnsLeaksUi() {
-        // prevent dns leaks
         uiCtx { b.dcPreventDnsLeaksSwitch.isChecked = persistentState.preventDnsLeaks }
 
-        // if dns proxy enabled with any app and loopback proxy frwdr is true, then disable
-        // prevent dns leaks
         if (!appConfig.isDnsProxyActive()) {
             return
         }
@@ -174,7 +160,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
             } else {
                 if (persistentState.excludeAppsInProxy) return@uiCtx
 
-                // disable prevent dns leaks
                 b.dcPreventDnsLeaksSwitch.isEnabled = false
                 b.dcPreventDnsLeaksSwitch.isClickable = false
 
@@ -286,8 +271,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
 
     private fun updateSpiltDns() {
         if (isAtleastR()) {
-            // no-op, no need to depend of alg when device is running on Android 11 or above
-            // as split dns option is shown to user regardless of dns alg
             b.dcSplitDnsRl.visibility = View.VISIBLE
             b.dividerSplitDns.visibility = View.VISIBLE
             b.dcSplitDnsSwitch.isChecked = persistentState.splitDns
@@ -399,7 +382,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
             enableAfterDelay(TimeUnit.SECONDS.toMillis(1), b.dcAlgSwitch)
             persistentState.enableDnsAlg = enabled
             if (enabled) {
-                // Enable experimental-dependent settings when experimental features are enabled
                 if (persistentState.enableStabilityDependentSettings()) {
                     SnackbarHelper.showStabilityProgram(b.root, persistentState)
                 }
@@ -429,7 +411,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
 
         b.customDnsRb.setOnCheckedChangeListener(null)
         b.customDnsRb.setOnClickListener {
-            // custom dns
             showCustomDns()
         }
 
@@ -497,7 +478,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
                     persistentState.enableDnsAlg = true
                     b.dcAlgSwitch.isChecked = true
                 }
-                // Enable experimental-dependent settings when experimental features are enabled
                 if (persistentState.enableStabilityDependentSettings()) {
                     SnackbarHelper.showStabilityProgram(b.root, persistentState)
                 }
@@ -530,7 +510,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
 
     private fun showDnsRecordTypesBottomSheet() {
         val bottomSheet = DnsRecordTypesBottomSheet()
-        // Update UI when bottom sheet is dismissed
         parentFragmentManager.setFragmentResultListener("dns_record_types_updated", viewLifecycleOwner) { _, _ ->
             updateAllowedRecordTypesUi()
         }
@@ -551,7 +530,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
         animation.duration = ANIMATION_DURATION
     }
 
-    // open local blocklist bottom sheet
     private fun openLocalBlocklist() {
         val bottomSheetFragment = LocalBlocklistsBottomSheet()
         bottomSheetFragment.setDismissListener(this)
@@ -589,7 +567,6 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
         if (!isAdded) return
 
         updateLocalBlocklistUi()
-        // update custom download manager switch
         b.dcDownloaderSwitch.isChecked = persistentState.useCustomDownloadManager
     }
 }

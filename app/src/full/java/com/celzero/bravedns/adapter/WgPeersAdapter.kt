@@ -92,7 +92,6 @@ class WgPeersAdapter(
     }
 
     private fun openEditPeerDialog(wgPeer: Peer) {
-        // send 0 as peerId to indicate that it is a new peer
         if (Themes.isFrostTheme(themeId)) {
             themeId = R.style.App_Dialog_NoDim
         }

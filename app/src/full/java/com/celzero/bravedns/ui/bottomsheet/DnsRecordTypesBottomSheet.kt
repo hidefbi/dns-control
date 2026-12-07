@@ -1,5 +1,6 @@
 /*
  * Copyright 2025 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -81,7 +82,6 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
 
     override fun onDismiss(dialog: android.content.DialogInterface) {
         super.onDismiss(dialog)
-        // Notify parent fragment to update UI
         parentFragmentManager.setFragmentResult("dns_record_types_updated", android.os.Bundle())
     }
 
@@ -91,20 +91,16 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun initView() {
-        // Load Auto mode state
         isAutoMode = persistentState.dnsRecordTypesAutoMode
 
-        // Load manually selected types (only used when Auto mode is off)
         manuallySelectedTypes.clear()
         if (!isAutoMode) {
             manuallySelectedTypes.addAll(persistentState.getAllowedDnsRecordTypes())
         } else {
-            // Load stored manual selection for when user switches to manual mode
             val storedSelection = persistentState.allowedDnsRecordTypesString
             if (storedSelection.isNotEmpty()) {
                 manuallySelectedTypes.addAll(storedSelection.split(",").filter { it.isNotEmpty() })
             } else {
-                // Default selection
                 manuallySelectedTypes.addAll(setOf(
                     ResourceRecordTypes.A.name,
                     ResourceRecordTypes.AAAA.name,
@@ -115,10 +111,8 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
             }
         }
 
-        // Get all enum entries except UNKNOWN
         val allTypes = ResourceRecordTypes.entries.filter { it != ResourceRecordTypes.UNKNOWN }
 
-        // Sort types - selected first, then alphabetically
         val sortedTypes = allTypes.sortedWith(compareByDescending<ResourceRecordTypes> {
             if (isAutoMode) true else manuallySelectedTypes.contains(it.name)
         }.thenBy {
@@ -129,12 +123,10 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
         b.drbsRecycler.layoutManager = LinearLayoutManager(requireContext())
         b.drbsRecycler.adapter = adapter
 
-        // Update UI based on Auto mode state
         updateAutoModeUI(isAutoMode, animate = false)
     }
 
     private fun setupAutoModeCard() {
-        // Set initial checked button based on mode
         if (isAutoMode) {
             b.drbsModeToggleGroup.check(b.drbsAutoModeBtn.id)
             selectToggleBtnUi(b.drbsAutoModeBtn)
@@ -145,13 +137,11 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
             unselectToggleBtnUi(b.drbsAutoModeBtn)
         }
 
-        // Listen for toggle changes
         b.drbsModeToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
 
             when (checkedId) {
                 b.drbsAutoModeBtn.id -> {
-                    // Switch to Auto mode
                     isAutoMode = true
                     selectToggleBtnUi(b.drbsAutoModeBtn)
                     unselectToggleBtnUi(b.drbsManualModeBtn)
@@ -161,7 +151,6 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
                     adapter.notifyDataSetChanged()
                 }
                 b.drbsManualModeBtn.id -> {
-                    // Switch to Manual mode
                     isAutoMode = false
                     selectToggleBtnUi(b.drbsManualModeBtn)
                     unselectToggleBtnUi(b.drbsAutoModeBtn)
@@ -189,7 +178,6 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
 
     private fun updateAutoModeUI(autoMode: Boolean, animate: Boolean) {
         if (autoMode) {
-            // Auto mode is ACTIVE - dim and disable manual section
             if (animate) {
                 b.drbsManualSection.animate()
                     .alpha(0.4f)
@@ -201,7 +189,6 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
             b.drbsManualSection.isEnabled = false
 
         } else {
-            // Manual mode is ACTIVE - enable manual section
             if (animate) {
                 b.drbsManualSection.animate()
                     .alpha(1f)
@@ -222,14 +209,12 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
 
         fun updateAutoMode(newAutoMode: Boolean) {
             autoMode = newAutoMode
-            // Re-sort when switching modes
             if (!newAutoMode) {
                 sortBySelection()
             }
         }
 
         fun sortBySelection() {
-            // Sort: selected items first, then alphabetically
             types = types.sortedWith(compareByDescending<ResourceRecordTypes> {
                 selected.contains(it.name)
             }.thenBy {
@@ -245,22 +230,18 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
                 itemBinding.itemDnsRecordTypeDesc.text = type.desc
 
                 if (isLocked) {
-                    // Auto mode - all items are checked and locked
                     itemBinding.itemDnsRecordTypeCheckbox.isChecked = true
                     itemBinding.itemDnsRecordTypeCheckbox.isEnabled = false
                     itemBinding.root.isClickable = false
                     itemBinding.root.alpha = 0.6f
 
-                    // Disable ripple effect
                     itemBinding.root.background = null
                 } else {
-                    // Manual mode - items are selectable
                     itemBinding.itemDnsRecordTypeCheckbox.isChecked = selected.contains(type.name)
                     itemBinding.itemDnsRecordTypeCheckbox.isEnabled = true
                     itemBinding.root.isClickable = true
                     itemBinding.root.alpha = 1f
 
-                    // Re-enable ripple effect
                     val typedValue = android.util.TypedValue()
                     itemBinding.root.context.theme.resolveAttribute(
                         android.R.attr.selectableItemBackground,
@@ -279,10 +260,8 @@ class DnsRecordTypesBottomSheet : BottomSheetDialogFragment() {
                             selected.remove(type.name)
                         }
 
-                        // Save manual selection
                         persistentState.setAllowedDnsRecordTypes(selected)
 
-                        // Re-sort and refresh the list to show selected items at top
                         sortBySelection()
                         notifyDataSetChanged()
                     }

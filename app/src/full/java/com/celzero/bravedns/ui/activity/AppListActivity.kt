@@ -96,7 +96,6 @@ class AppListActivity :
         private const val QUERY_TEXT_DELAY: Long = 1000
     }
 
-    // enum class for bulk ui update
     enum class BlockType {
         UNMETER,
         METER,
@@ -114,8 +113,6 @@ class AppListActivity :
         fun getLabel(context: Context): String {
             return when (this) {
                 ALL -> {
-                    // getLabel is used only to show the filtered details in ui,
-                    // no need to show "all" tag.
                     ""
                 }
                 INSTALLED -> {
@@ -351,7 +348,6 @@ class AppListActivity :
                 R.string.bypass_dns_firewall_tooltip, getString(R.string.bypass_dns_firewall)))
 
         b.ffaToggleAllBypassDnsFirewall.setOnClickListener {
-            // show tooltip once the user clicks on the button
             if (showBypassToolTip) {
                 showBypassToolTip = false
                 b.ffaToggleAllBypassDnsFirewall.performLongClick()
@@ -589,7 +585,6 @@ class AppListActivity :
                 applyFirewallFilter(button.tag)
                 colorUpChipIcon(chip)
             } else {
-                // no action needed for checkState: false
             }
         }
 
@@ -618,7 +613,6 @@ class AppListActivity :
     }
 
     private fun resetFirewallIcons(type: BlockType) {
-        // reset all icons to default state based on selection
         when (type) {
             BlockType.UNMETER -> {
                 b.ffaToggleAllMobileData.setImageResource(R.drawable.ic_firewall_data_on_grey)
@@ -801,7 +795,6 @@ class AppListActivity :
 
                 if (!isShown) {
                     if (b.ffaSearch.hasFocus()) {
-                        // clear focus from search view when keyboard is closed
                         b.ffaSearch.clearFocus()
                     }
                 }

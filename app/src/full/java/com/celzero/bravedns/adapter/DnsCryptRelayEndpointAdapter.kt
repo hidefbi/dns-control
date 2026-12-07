@@ -138,7 +138,6 @@ class DnsCryptRelayEndpointAdapter(
 
         private fun updateSelectedStatus() {
             io {
-                // always use the id as Dnsx.Preffered as it is the primary dns id for now
                 val state = VpnController.getDnsStatus(Backend.Preferred)
                 val status = UIUtils.getDnsStatusStringRes(state)
                 uiCtx {

@@ -57,7 +57,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
 
         setContentView(R.layout.activity_fragment_host)
 
-        // Retrieve fragment class name from savedInstanceState or intent
         fragmentClassName = savedInstanceState?.getString(STATE_FRAGMENT_CLASS_NAME)
             ?: intent.getStringExtra(EXTRA_FRAGMENT_CLASS_NAME)
 
@@ -70,7 +69,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
         handleOnBackPressed()
 
         if (savedInstanceState == null) {
-            // Only create fragment on first launch, not on recreation
             val arguments = intent.getBundleExtra(EXTRA_FRAGMENT_ARGUMENTS)
 
             if (!isAllowedFragmentClass(fragmentClassName!!)) {
@@ -80,7 +78,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
             }
 
             try {
-                // Instantiate fragment from class name
                 val fragment = supportFragmentManager.fragmentFactory.instantiate(
                     classLoader,
                     fragmentClassName!!
@@ -97,7 +94,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
                 finish()
             }
         } else {
-            // Fragment will be automatically restored by FragmentManager
             Logger.i(LOG_TAG_UI, "Restoring fragment: $fragmentClassName from savedInstanceState")
         }
     }
@@ -118,10 +114,8 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
                     if (supportFragmentManager.backStackEntryCount > 0) {
-                        // Pop the top fragment from the back stack (nested navigation).
                         supportFragmentManager.popBackStack()
                     } else {
-                        // Nothing left to pop, finish and return to the calling Activity.
                         finish()
                     }
                 }
@@ -131,7 +125,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        // Save fragment class name to restore after process death
         fragmentClassName?.let {
             outState.putString(STATE_FRAGMENT_CLASS_NAME, it)
         }

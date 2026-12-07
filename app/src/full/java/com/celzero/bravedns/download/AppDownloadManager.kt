@@ -52,11 +52,8 @@ class AppDownloadManager(
 
     private lateinit var downloadManager: DownloadManager
 
-    // live data to initiate the download, contains time stamp if the download is required,
-    // else will have
     val downloadRequired: MutableLiveData<DownloadManagerStatus> = MutableLiveData()
 
-    // various download status used as part of Work manager.
     enum class DownloadManagerStatus(val id: Int) {
         NOT_AVAILABLE(STATUS_NOT_AVAILABLE),
         NOT_STARTED(STATUS_NOT_STARTED),
@@ -70,7 +67,6 @@ class AppDownloadManager(
     companion object {
         private const val INVALID_DOWNLOAD_ID = -1L
 
-        // Download status constants
         private const val STATUS_NOT_AVAILABLE = -5
         private const val STATUS_NOT_STARTED = -4
         private const val STATUS_FAILURE = -3
@@ -79,7 +75,6 @@ class AppDownloadManager(
         private const val STATUS_STARTED = 0
         private const val STATUS_SUCCESS = 1
 
-        // WorkManager delay constant
         private const val WORK_INITIAL_DELAY_SECONDS = 10L
     }
 
@@ -87,7 +82,6 @@ class AppDownloadManager(
         downloadRequired.postValue(DownloadManagerStatus.IN_PROGRESS)
         val ts = getCurrentBlocklistTimestamp(type)
         val response = checkBlocklistUpdate(ts, persistentState.appVersion, retryCount = 0)
-        // if received response for update is null
         if (response == null) {
             Logger.w(
                 LOG_TAG_DNS,
@@ -97,9 +91,7 @@ class AppDownloadManager(
             return
         }
 
-        // new case: timestamp value is greater than current & update is set to false
-        // in this case, we need to prompt user stating that the update for blocklist
-        // is available but not suitable for the current version of the app
+        // newer timestamp but not usable on this version, prompt the user
         if (!response.update && ts < response.timestamp) {
             downloadRequired.postValue(DownloadManagerStatus.NOT_AVAILABLE)
             return
@@ -133,9 +125,7 @@ class AppDownloadManager(
             WorkManager.getInstance(context.applicationContext)
                 .cancelAllWorkByTag(LocalBlocklistCoordinator.CUSTOM_DOWNLOAD)
         } else {
-            // can android download manager downloads
             cancelAndroidDownloadManagerDownloads()
-            // cancel the download check workers
             WorkManager.getInstance(context.applicationContext).cancelAllWorkByTag(DOWNLOAD_TAG)
             WorkManager.getInstance(context.applicationContext).cancelAllWorkByTag(FILE_TAG)
         }
@@ -188,13 +178,11 @@ class AppDownloadManager(
         currentTs: Long,
         isRedownload: Boolean
     ): DownloadManagerStatus {
-        // local blocklist available only in fdroid and website version
         if (!Utilities.isWebsiteFlavour() && !Utilities.isFdroidFlavour()) {
             return DownloadManagerStatus.FAILURE
         }
 
         val response = checkBlocklistUpdate(currentTs, persistentState.appVersion, retryCount = 0)
-        // if received response for update is null
         if (response == null) {
             Logger.w(
                 LOG_TAG_DNS,
@@ -206,7 +194,6 @@ class AppDownloadManager(
         val updatableTs = getDownloadableTimestamp(response)
         val isBlocklistAvailable = hasLocalBlocklists(context, updatableTs)
 
-        // no need to proceed if the current and received timestamp is same
         if (updatableTs <= currentTs && isBlocklistAvailable && !isRedownload) {
             Logger.i(
                 LOG_TAG_DNS,
@@ -240,14 +227,12 @@ class AppDownloadManager(
         val downloadIds = LongArray(ONDEVICE_BLOCKLISTS_ADM.count())
         ONDEVICE_BLOCKLISTS_ADM.forEachIndexed { i, it ->
             val fileName = it.filename
-            // url: <download host>/blocklists
             Logger.d(LOG_TAG_DOWNLOAD, "v: ($timestamp), f: $fileName, u: $it.url")
             downloadIds[i] = enqueueDownload(it.url, fileName, timestamp.toString())
             if (downloadIds[i] == INVALID_DOWNLOAD_ID) {
                 return DownloadManagerStatus.FAILURE
             }
         }
-        // Store download IDs for later cancellation
         persistentState.androidDownloadManagerIds = downloadIds.joinToString(",")
         initiateDownloadStatusCheck(downloadIds, timestamp)
         return DownloadManagerStatus.STARTED

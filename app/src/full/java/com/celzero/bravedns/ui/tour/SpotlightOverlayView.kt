@@ -42,11 +42,9 @@ class SpotlightOverlayView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
-    // Callback
 
     var onSpotlightTap: ((insideSpotlight: Boolean) -> Unit)? = null
 
-    // Paint / drawing state
 
     private val overlayColor: Int = resolveAttrColor(R.attr.tourOverlayColor, Color.parseColor("#D1000000"))
     private val strokeColor: Int  = resolveAttrColor(R.attr.tourStrokeColor,  Color.parseColor("#FF18ffff"))
@@ -55,7 +53,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
         color = overlayColor
     }
     private val eraserPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        // Clears pixels inside the spotlight rect to make it transparent
         xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
     }
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -78,7 +75,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
     private var offscreenBitmap: Bitmap? = null
     private var offscreenCanvas: Canvas? = null
 
-    // Public API
 
     fun animateTo(destRect: Rect, destShape: SpotlightShape = SpotlightShape.ROUNDED_RECT) {
         shape = destShape
@@ -88,10 +84,8 @@ class SpotlightOverlayView @JvmOverloads constructor(
         animator?.cancel()
 
         if (currentRect.isEmpty) {
-            // First appearance: start from the centre point of the destination
             currentRect.set(destRectF.centerX(), destRectF.centerY(),
                             destRectF.centerX(), destRectF.centerY())
-            // Also fade in the overlay
             alpha = 0f
             animate().alpha(1f).setDuration(FADE_DURATION_MS).start()
         }
@@ -134,11 +128,9 @@ class SpotlightOverlayView @JvmOverloads constructor(
             .start()
     }
 
-    // Drawing
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        // Recreate the offscreen bitmap whenever the view size changes
         offscreenBitmap?.recycle()
         if (w > 0 && h > 0) {
             offscreenBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -150,11 +142,9 @@ class SpotlightOverlayView @JvmOverloads constructor(
         val bmp = offscreenBitmap ?: return
         val oCanvas = offscreenCanvas ?: return
 
-        // 1. Fill the offscreen bitmap with the scrim colour
         oCanvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR)
         oCanvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), scrimPaint)
 
-        // 2. Erase (punch out) the spotlight area
         if (!currentRect.isEmpty) {
             when (shape) {
                 SpotlightShape.ROUNDED_RECT ->
@@ -166,10 +156,8 @@ class SpotlightOverlayView @JvmOverloads constructor(
             }
         }
 
-        // 3. Blit the composited bitmap to the real canvas
         canvas.drawBitmap(bmp, 0f, 0f, null)
 
-        // 4. Draw the subtle spotlight ring on top
         if (!currentRect.isEmpty) {
             when (shape) {
                 SpotlightShape.ROUNDED_RECT ->
@@ -182,7 +170,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
         }
     }
 
-    // Touch handling
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.action == MotionEvent.ACTION_DOWN) {
@@ -190,7 +177,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
             onSpotlightTap?.invoke(inside)
             if (inside) performClick()
         }
-        // Consume all touches so they don't pass through to underlying views
         return true
     }
 
@@ -199,7 +185,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
         return true
     }
 
-    // Memory management
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
@@ -210,7 +195,6 @@ class SpotlightOverlayView @JvmOverloads constructor(
         offscreenCanvas = null
     }
 
-    // Helpers
 
     private fun resolveAttrColor(attrRes: Int, fallback: Int): Int {
         val tv = TypedValue()

@@ -128,7 +128,6 @@ object AppUpdateChecker {
             val asset = assets?.optJSONObject(i) ?: continue
             val name = asset.optString("name")
             val url = asset.optString("browser_download_url")
-            // accept only assets served from this project's own release downloads
             if (!url.startsWith(RELEASE_DOWNLOAD_PREFIX)) continue
             if (apkName == null && name.endsWith(".apk")) {
                 apkName = name
@@ -223,7 +222,6 @@ object AppUpdateChecker {
         val b = OkHttpClient.Builder()
         b.connectTimeout(CONNECT_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
         b.readTimeout(READ_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
-        // same as blocklist downloads
         TorRoute.applyTo(b)
         return b.build()
     }

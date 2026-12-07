@@ -79,14 +79,12 @@ class AppLockActivity : BaseActivity(R.layout.activity_app_lock) {
         if (!isBiometricEnabled() || isAppRunningOnTv()) {
             Logger.v(LOG_TAG_UI, "$TAG biometric authentication disabled or running on TV")
 
-            // if the app lock alias is enabled, switch to home alias
             if (!LauncherSwitcher.isAliasEnabled(applicationContext, APP_LOCK_ALIAS)) {
                 Logger.v(LOG_TAG_UI, "$TAG switching launcher alias to home")
                 startHomeActivity()
                 return
             }
 
-            // if the app lock alias is not enabled, switch to home alias
             LauncherSwitcher.switchLauncherAlias(applicationContext, HOME_ALIAS, APP_LOCK_ALIAS)
 
             startHomeActivity()
@@ -95,7 +93,6 @@ class AppLockActivity : BaseActivity(R.layout.activity_app_lock) {
 
         val lastAuthTime = persistentState.biometricAuthTime
 
-        // if the biometric authentication is already done in the last configured mins, then skip
         var delay = MiscSettingsActivity.BioMetricType.fromValue(persistentState.biometricAuthType).mins
 
         // this is for backward compatibility with older versions
@@ -175,11 +172,9 @@ class AppLockActivity : BaseActivity(R.layout.activity_app_lock) {
 
     private fun isBiometricEnabled(): Boolean {
         val type = MiscSettingsActivity.BioMetricType.fromValue(persistentState.biometricAuthType)
-        // use the biometricAuth flag for backward compatibility with older version
         return type.enabled()
     }
 
-    // check if app running on TV
     private fun isAppRunningOnTv(): Boolean {
         return try {
             val uiModeManager: UiModeManager = getSystemService(UI_MODE_SERVICE) as UiModeManager

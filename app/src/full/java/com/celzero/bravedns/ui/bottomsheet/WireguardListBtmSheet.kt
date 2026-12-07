@@ -72,7 +72,6 @@ class WireguardListBtmSheet :
                 is CustomIp -> args.putSerializable(ARG_OBJECT, obj as java.io.Serializable)
                 is AppInfo -> args.putSerializable(ARG_OBJECT, obj as java.io.Serializable)
             }
-            // Store the list as Serializable (ArrayList is Serializable)
             args.putSerializable(ARG_CONFS, ArrayList(data))
             fragment.arguments = args
             return fragment
@@ -119,7 +118,6 @@ class WireguardListBtmSheet :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Retrieve arguments
         val typeId = arguments?.getInt(ARG_INPUT_TYPE) ?: run {
             Logger.e(LOG_TAG_UI, "$TAG InputType not found in arguments, dismissing")
             dismiss()

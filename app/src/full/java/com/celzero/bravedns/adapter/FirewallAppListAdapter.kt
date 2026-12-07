@@ -120,7 +120,6 @@ class FirewallAppListAdapter(
                     b.firewallAppToggleOther.text = getFirewallText(appStatus, connStatus)
                     displayIcon(
                         getIcon(context, appInfo.packageName, appInfo.appName), b.firewallAppIconIv)
-                    // set the alpha based on internet permission
                     if (appInfo.hasInternetPermission(packageManager)) {
                         b.firewallAppLabelTv.alpha = ALPHA_FULL
                         b.firewallAppIconIv.alpha = ALPHA_FULL
@@ -132,11 +131,9 @@ class FirewallAppListAdapter(
                     b.firewallAppToggleMobileData.visibility = View.VISIBLE
                     b.firewallAppLabelTv.paint.isStrikeThruText = false
                     if (appInfo.uid == rethinkUid) {
-                        // do not show the wi-fi and mobile data icons for RethinkDNS
                         b.firewallAppToggleWifi.visibility = View.GONE
                         b.firewallAppToggleMobileData.visibility = View.GONE
                     } else {
-                        // show the wi-fi and mobile data icons for other apps
                         b.firewallAppToggleWifi.visibility = View.VISIBLE
                         b.firewallAppToggleMobileData.visibility = View.VISIBLE
                         displayConnectionStatus(appStatus, connStatus)
@@ -161,7 +158,6 @@ class FirewallAppListAdapter(
                 return
             }
 
-            // show key icon in drawable right of b.firewallAppDataUsage
             val proxy = ProxyManager.getProxyIdForApp(appInfo.uid)
             if (proxy.isEmpty() || (proxy.size == 1 && proxy[0] == ID_NONE)) {
                 return
@@ -477,14 +473,12 @@ class FirewallAppListAdapter(
     }
 
     override fun getSectionName(position: Int): String {
-        // Check if position is valid to prevent IndexOutOfBoundsException
         if (position !in 0..<itemCount) {
             return ""
         }
         
         val appInfo = getItem(position) ?: return ""
         
-        // Handle empty app names safely
         return if (appInfo.appName.isNotEmpty()) {
             appInfo.appName.substring(0, 1)
         } else {

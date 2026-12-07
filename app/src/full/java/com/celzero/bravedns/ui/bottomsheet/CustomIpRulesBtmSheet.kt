@@ -102,7 +102,6 @@ class CustomIpRulesBtmSheet :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Retrieve CustomIp from arguments
         ci = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             arguments?.getSerializable(ARG_CUSTOM_IP, CustomIp::class.java)
         } else {
@@ -230,7 +229,6 @@ class CustomIpRulesBtmSheet :
     private fun updateStatusUi(status: IpRuleStatus, modifiedTs: Long) {
         val now = System.currentTimeMillis()
         val uptime = System.currentTimeMillis() - modifiedTs
-        // returns a string describing 'time' as a time relative to 'now'
         val time =
             DateUtils.getRelativeTimeSpanString(
                 now - uptime,
@@ -296,7 +294,6 @@ class CustomIpRulesBtmSheet :
     private suspend fun byPassUniversal(orig: CustomIp): CustomIp {
         Logger.i(LOG_TAG_UI, "$TAG: set ${orig.ipAddress} to bypass universal")
         val copy = orig.deepCopy()
-        // status and modified time will be set in updateRule
         IpRulesManager.updateBypass(copy)
         logEvent("Set IP ${copy.ipAddress} to bypass universal")
         return copy
@@ -366,13 +363,11 @@ class CustomIpRulesBtmSheet :
     private fun updateToggleGroup(id: IpRuleStatus) {
         val t = getToggleBtnUiParams(id)
 
-        // Unselect all rows first
         unselectRowUi(b.customIpBadgeNoRule, b.customIpRbNoRule)
         unselectRowUi(b.customIpBadgeBlock, b.customIpRbBlock)
         unselectRowUi(b.customIpBadgeBypassUniv, b.customIpRbBypassUniv)
         unselectRowUi(b.customIpBadgeBypassApp, b.customIpRbBypassApp)
 
-        // Select the active row
         when (id) {
             IpRuleStatus.NONE -> selectRowUi(b.customIpBadgeNoRule, b.customIpRbNoRule, t)
             IpRuleStatus.BLOCK -> selectRowUi(b.customIpBadgeBlock, b.customIpRbBlock, t)

@@ -101,7 +101,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
         const val INTENT_UID = "UID"
         private const val TAG = "AppInfoActivity"
 
-        // Temp allow duration constants
         private const val TEMP_ALLOW_DURATION_MINUTES = 15
         private const val MILLIS_PER_MINUTE = 60
         private const val MILLIS_PER_SECOND = 1000L
@@ -183,7 +182,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
     private fun init() {
         io {
             val appInfo = FirewallManager.getAppInfoByUid(uid)
-            // case: app is uninstalled but still available in RethinkDNS database
             if (appInfo == null || uid == INVALID_UID) {
                 uiCtx { showNoAppFoundDialog() }
                 return@io
@@ -199,7 +197,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
                 b.aadPkgName.text = appInfo.packageName
                 b.excludeProxySwitch.isChecked = appInfo.isProxyExcluded
                 
-                // Set temporary allow toggle state
                 val isTempAllowed = FirewallManager.isTempAllowed(appInfo.uid)
                 b.tempAllowSwitch.isChecked = isTempAllowed
                 updateTempAllowDescription(isTempAllowed, appInfo.tempAllowExpiryTime)
@@ -213,7 +210,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
 
                 updateFirewallStatusUi(appStatus, connStatus)
 
-                // disable exclude app option for apps with no package name
                 if (FirewallManager.isUnknownPackage(uid)) {
                     b.aadAppSettingsExclude.alpha = ALPHA_DISABLED
                     b.aadAppSettingsExclude.isEnabled = false
@@ -252,7 +248,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
     private fun displayDataUsage() {
         if (!::appInfo.isInitialized) {
             Logger.w(LOG_TAG_UI, "AppInfo not initialized yet in displayDataUsage")
-            // Set default values when appInfo is not available
             b.aadDataUsageStatus.text = getString(R.string.two_argument,
                 getString(R.string.symbol_upload, "0 B"),
                 getString(R.string.symbol_download, "0 B"))
@@ -407,7 +402,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
 
         b.aadAppSettingsBypassUniv.setOnClickListener {
             guardAppInfoInitialized("aadAppSettingsBypassUniv") {
-                // change the status to allowed if already app is bypassed
                 if (appStatus == FirewallManager.FirewallStatus.BYPASS_UNIVERSAL) {
                     updateFirewallStatus(
                         FirewallManager.FirewallStatus.NONE,
@@ -449,7 +443,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
                         return@io
                     }
 
-                    // change the status to allowed if already app is excluded
                     if (appStatus == FirewallManager.FirewallStatus.EXCLUDE) {
                         updateFirewallStatus(
                             FirewallManager.FirewallStatus.NONE,
@@ -475,7 +468,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
 
         b.aadAppSettingsIsolate.setOnClickListener {
             guardAppInfoInitialized("aadAppSettingsIsolate") {
-                // change the status to allowed if already app is isolated
                 if (appStatus == FirewallManager.FirewallStatus.ISOLATE) {
                     updateFirewallStatus(
                         FirewallManager.FirewallStatus.NONE,
@@ -772,7 +764,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
         setDrawable(R.drawable.ic_firewall_lockdown_off, b.aadAppSettingsIsolate)
     }
 
-    // update the BLOCK status based on connection status (mobile data + wifi + both)
     private fun enableBlock(cStat: FirewallManager.ConnectionStatus) {
         when (cStat) {
             FirewallManager.ConnectionStatus.METERED -> {
@@ -897,7 +888,6 @@ class AppInfoActivity : BaseActivity(R.layout.activity_app_details) {
             .setTitle(this.getString(R.string.close_conns_dialog_title))
             .setMessage(getString(R.string.close_conns_dialog_desc, appName))
             .setPositiveButton(R.string.lbl_proceed) { _, _ ->
-                // close the connection
                 VpnController.closeConnectionsIfNeeded(uid, "app-info-dialog-manual-close")
                 Logger.i(LOG_TAG_UI, "$TAG closed connection for uid: $uid")
                 showToastUiCentered(this, getString(R.string.config_add_success_toast), Toast.LENGTH_LONG)

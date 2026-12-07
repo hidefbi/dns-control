@@ -185,8 +185,6 @@ class DnsProxyEndpointAdapter(
                     Toast.LENGTH_SHORT
                 )
             } else {
-                // no op: Copy functionality is for the Ip of the endpoint, no operation needed
-                // when the ip is not available for endpoint.
             }
         }
         builder.create().show()

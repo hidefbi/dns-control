@@ -55,7 +55,6 @@ class RethinkDnsApplication : Application() {
 
         val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-        // Initialize global exception handler
         GlobalExceptionHandler.initialize(this)
         FirebaseErrorReporting.initialize()
         GoReportingHandler.initialize(appScope, this)
@@ -76,7 +75,6 @@ class RethinkDnsApplication : Application() {
 
     private suspend fun scheduleJobs() {
         Logger.d(LOG_TAG_SCHEDULER, "Schedule job")
-        // database refresh to keep app data up to date
         get<ScheduleManager>().scheduleDatabaseRefreshJob()
         get<WorkScheduler>().scheduleDataUsageJob()
         get<WorkScheduler>().rescheduleBlocklistUpdateCheckIfNeeded(get<PersistentState>())
@@ -84,8 +82,6 @@ class RethinkDnsApplication : Application() {
 
     private fun turnOnStrictMode() {
         if (!DEBUG) return
-        // Uncomment the code below to enable the StrictModes.
-        // To test the apps disk read/writes, network usages.
         StrictMode.setThreadPolicy(
             StrictMode.ThreadPolicy.Builder()
                 .detectAll()

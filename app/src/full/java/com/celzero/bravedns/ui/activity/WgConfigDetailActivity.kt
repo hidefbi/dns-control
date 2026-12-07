@@ -217,7 +217,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             b.mobileSettingsCard.visibility = View.GONE
             b.appsLabel.text = getString(R.string.lbl_all_apps)
         } else {
-            // invalid wireguard type, finish the activity
             finish()
             return
         }
@@ -230,7 +229,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         }
 
         if (mapping != null) {
-            // if catch all is enabled, disable the add apps button and lockdown
             b.catchAllCheck.isChecked = mapping.isCatchAll
             if (mapping.isCatchAll) {
                 b.applicationsBtnX.isEnabled = false
@@ -246,7 +244,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         } else {
             b.applicationsBtnX.isEnabled = false
             b.applicationsBtnX.alpha = 0.5f
-            // texts are updated based on the catch all and one-wg
         }
         io { updateStatusUi(config.getId()) }
         prefillConfig(config)
@@ -274,7 +271,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             }
             uiCtx {
                 if (dnsStatusId != null && isDnsError(dnsStatusId) && ps != UIUtils.ProxyStatus.TPU) {
-                    // check for dns failure cases and update the UI
                     b.statusText.text = getString(R.string.status_failing)
                         .replaceFirstChar(Char::titlecase)
                     b.interfaceDetailCard.strokeWidth = 2
@@ -360,7 +356,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
     private fun applyClientIps(ip4: IPMetadata?, ip6: IPMetadata?) {
         val na = getString(R.string.lbl_not_available_short)
 
-        // client info
         b.shimmerClientInfo.stopShimmer()
         b.shimmerClientInfo.visibility = View.GONE
         b.valueIpv4.visibility = View.VISIBLE
@@ -395,14 +390,12 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             sb.append("  $value")
         }
 
-        // ip
         val ipStart = 0
         sb.append(meta.ip ?: "")
         val ipEnd = sb.length
         sb.setSpan(TypefaceSpan("monospace"), ipStart, ipEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         sb.setSpan(RelativeSizeSpan(1.07f),   ipStart, ipEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
 
-        // asn
         val asnParts = buildList {
             val asn = meta.asn ?: ""
             val org = meta.asnOrg ?: ""
@@ -449,7 +442,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             return txt.replaceFirstChar(Char::titlecase)
         }
 
-        // no need to check for lastOk/since for paused wg
         if (status == UIUtils.ProxyStatus.TPU) {
             return getString(UIUtils.getProxyStatusStringRes(status.id))
                 .replaceFirstChar(Char::titlecase)
@@ -480,7 +472,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             return ""
         }
         val now = System.currentTimeMillis()
-        // returns a string describing 'time' as a time relative to 'now'
         return DateUtils.getRelativeTimeSpanString(
             stats.lastOK,
             now,
@@ -537,7 +528,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             getString(R.string.single_argument_parenthesis, config.getId().toString())
 
         setPeersAdapter()
-        // show dns servers if in one-wg mode
         if (wgType.isOneWg()) {
             b.dnsServersLabel.visibility = View.VISIBLE
             b.dnsServersText.visibility = View.VISIBLE
@@ -566,7 +556,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         b.applicationsBtnX.isEnabled = true
         b.applicationsBtnX.alpha = 1.0f
         mappingViewModel.getAppCountById(id).observe(this) {
-            // Don't override the "All apps" state when catch-all or one-wg is active
             if (b.catchAllCheck.isChecked || wgType.isOneWg()) return@observe
             if (it == 0) {
                 b.appsLabel.setTextColor(fetchColor(this, R.attr.accentBad))
@@ -644,7 +633,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             }
             updateUseOnMobileNetwork(b.useMobileCheck.isChecked)
             if (b.useMobileCheck.isChecked) {
-                // Enable experimental-dependent settings when experimental features are enabled
                 if (persistentState.enableStabilityDependentSettings()) {
                     SnackbarHelper.showStabilityProgram(b.root, persistentState)
                 }
@@ -737,14 +725,12 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
                 return@io
             }
 
-            // checks only for app mode, so show appropriate error message if not enabled
             if (!WireguardManager.canEnableProxy()) {
                 Logger.i(
                     LOG_TAG_PROXY,
                     "not in DNS+Firewall mode, cannot enable WireGuard"
                 )
                 uiCtx {
-                    // reset the check box
                     b.catchAllCheck.isChecked = false
                     Utilities.showToastUiCentered(
                         this,
@@ -756,10 +742,8 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             }
 
             if (WireguardManager.oneWireGuardEnabled()) {
-                // this should not happen, ui is disabled if one wireGuard is enabled
                 Logger.w(LOG_TAG_PROXY, "one wireGuard is already enabled")
                 uiCtx {
-                    // reset the check box
                     b.catchAllCheck.isChecked = false
                     Utilities.showToastUiCentered(
                         this,
@@ -775,7 +759,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             if (config == null) {
                 Logger.e(LOG_TAG_PROXY, "updateCatchAll: config not found for $configId")
                 uiCtx {
-                    // reset the check box
                     b.catchAllCheck.isChecked = false
                     showInvalidConfigInfoDialog()
                 }

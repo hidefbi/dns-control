@@ -42,7 +42,6 @@ import java.util.WeakHashMap
 import java.util.function.Consumer
 
 
-// Extension function to handle frost effect for any activity
 fun AppCompatActivity.handleFrostEffectIfNeeded(themeId: Int) {
     if (!Themes.isFrostTheme(themeId)) return
 
@@ -89,24 +88,16 @@ private fun AppCompatActivity.setupWindowBlurListener(windowBackgroundDrawable: 
     )
 }
 
-// Blur radius in dp for density-independent blur strength across devices.
-// Converted to px at point of use. 150dp is the platform maximum; 120dp
-// gives a strong frosted blur while leaving some headroom.
+// 150dp is the platform max, 120dp leaves some headroom
 private const val BACKGROUND_BLUR_RADIUS_DP = 120f
 private const val BLUR_BEHIND_RADIUS_DP = 120f
-// Stronger dim to reduce background visibility while still letting the blur
-// show through. 0.7f was too aggressive; 0.45f strikes a balance between
-// obscuring background content and retaining the glass aesthetic.
+// 0.7f was too aggressive, 0.45f keeps the glass look
 private const val DIM_AMOUNT_WITH_BLUR = 0.45f
 // Frost theme is only selectable on S+, so the no-blur path is a safeguard only.
 // No dim is applied; the nearly-opaque window background acts as the backdrop.
 private const val DIM_AMOUNT_NO_BLUR = 0.0f
-// ~59 % opacity of the dark surface colour — strong frosted tint that
-// significantly reduces background visibility without fully hiding the blur.
 private const val WINDOW_BACKGROUND_ALPHA_WITH_BLUR = 40
-// Nearly-opaque fallback when blur is unavailable on S+.
 private const val WINDOW_BACKGROUND_ALPHA_NO_BLUR = 230
-// Legacy Frost constants (API 23-30)
 private const val LEGACY_FROST_DIM_AMOUNT = 0.5f
 private const val LEGACY_FROST_BACKGROUND_ALPHA = 180 // ~70% opacity
 
@@ -115,13 +106,10 @@ private fun AppCompatActivity.updateWindowForBlurs(
     blursEnabled: Boolean,
 ) {
     if (isAtleastS()) {
-        // Adjust the frosted-glass tint overlay: low opacity when the blur is doing its job,
-        // nearly-opaque as a solid fallback when blur is unavailable.
         windowBackgroundDrawable?.alpha =
             if (blursEnabled) WINDOW_BACKGROUND_ALPHA_WITH_BLUR
             else WINDOW_BACKGROUND_ALPHA_NO_BLUR
 
-        // Manage FLAG_DIM_BEHIND together with the dim amount so they are always in sync.
         if (blursEnabled) {
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             window.setDimAmount(DIM_AMOUNT_WITH_BLUR)
@@ -130,7 +118,6 @@ private fun AppCompatActivity.updateWindowForBlurs(
             window.setDimAmount(DIM_AMOUNT_NO_BLUR)
         }
 
-        // Convert dp blur radii to px for density-independent blur strength.
         val dm = resources.displayMetrics
         val bgBlurPx = TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP, BACKGROUND_BLUR_RADIUS_DP, dm
@@ -142,7 +129,6 @@ private fun AppCompatActivity.updateWindowForBlurs(
         window.attributes.blurBehindRadius = behindBlurPx
         window.attributes = window.attributes
     } else {
-        // Legacy Frost path (API 23-30)
         windowBackgroundDrawable?.alpha = LEGACY_FROST_BACKGROUND_ALPHA
         window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
         window.setDimAmount(LEGACY_FROST_DIM_AMOUNT)
@@ -152,11 +138,8 @@ private fun AppCompatActivity.updateWindowForBlurs(
 fun Dialog.useTransparentNoDimBackground(
     @ColorInt color: Int = Color.TRANSPARENT
 ) {
-    // clear the dim behind flag so the underlying activity is not dimmed
     window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-    // explicitly set dim amount to 0
     window?.setDimAmount(0f)
-    // set transparent (or given) background
     window?.setBackgroundDrawable(color.toDrawable())
 }
 
@@ -191,14 +174,12 @@ private val frostStateByWindow = WeakHashMap<Window, Boolean>()
 fun AppCompatActivity.disableFrostTemporarily() {
     val blurWasEnabled =
         window.attributes.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND != 0
-    // Persist per-window so that a second activity's call never overwrites this one's state.
     frostStateByWindow[window] = blurWasEnabled
 
     if (blurWasEnabled) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             window.setBackgroundBlurRadius(0)
             window.attributes.blurBehindRadius = 0
-            // Commit the attribute change to WindowManager (was missing in the original).
             window.attributes = window.attributes
         }
         window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)

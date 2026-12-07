@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,7 +53,6 @@ class NotificationHandlerActivity: BaseActivity() {
     companion object {
         private const val SCHEME_PACKAGE = "package"
 
-        // Biometric authentication timeout durations (in milliseconds)
         private const val BIOMETRIC_TIMEOUT_FIVE_MIN_MS = 5L * 60L * 1000L
         private const val BIOMETRIC_TIMEOUT_FIFTEEN_MIN_MS = 15L * 60L * 1000L
     }
@@ -72,12 +72,10 @@ class NotificationHandlerActivity: BaseActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // apply theme before super.onCreate to ensure proper dialog inflation
         theme.applyStyle(getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
         handleFrostEffectIfNeeded(persistentState.theme)
 
-        // This is a trampoline activity that shows dialogs but no actual UI
         setContentView(android.R.layout.activity_list_item)
         window.decorView.alpha = 0f // Make it invisible
 
@@ -98,7 +96,6 @@ class NotificationHandlerActivity: BaseActivity() {
     // firewall activity from notification action. Need to handle the pause state for those cases
     @Suppress("DEPRECATION")
     private fun handleNotificationIntent(intent: Intent) {
-        // app not started launch home screen
         if (!VpnController.isOn()) {
             trampoline(TrampolineType.NONE, intent)
             return
@@ -134,7 +131,6 @@ class NotificationHandlerActivity: BaseActivity() {
                 handleAccessibilitySettings()
             }
             TrampolineType.NEW_APP_INSTALL_DIALOG -> {
-                // navigate to all apps screen
                 launchFirewallActivityAndFinish(intent)
             }
             TrampolineType.HOME_SCREEN_ACTIVITY -> {
@@ -167,7 +163,6 @@ class NotificationHandlerActivity: BaseActivity() {
     }
 
     private fun launchHomeScreenAndFinish() {
-        // handle the app lock state then launch home screen
         val intent = Intent(this, AppLockActivity::class.java)
         intent.setPackage(this.packageName)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

@@ -92,7 +92,6 @@ class GenericHopAdapter(
 
         private fun updateWireGuardHop(item: HopItem.WireGuardHop) {
             val config = item.config
-            // Verify config exists in manager
             if (WireguardManager.getConfigFilesById(config.getId()) == null) return
 
             b.wgHopListNameTv.text = "${config.getName()} (${config.getId()})"

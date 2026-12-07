@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -117,8 +118,6 @@ class LocalSimpleViewAdapter(val context: Context) :
         private fun displayMetaData(map: LocalBlocklistPacksMap, position: Int) {
             setCardBackground(b.crpCard, false)
 
-            // check to show the title and desc, as of now these values are predefined so checking
-            // with those pre defined values.
             if (position == 0 || getItem(position - 1)?.group != map.group) {
                 b.crpTitleLl.visibility = View.VISIBLE
                 b.crpBlocktypeHeadingTv.text = getGroupName(map.group)
@@ -135,11 +134,9 @@ class LocalSimpleViewAdapter(val context: Context) :
                 )
 
             val selectedTags = RethinkBlocklistFragment.getSelectedFileTags()
-            // enable the check box if the stamp contains all the values
             b.crpCheckBox.isChecked = selectedTags.containsAll(map.blocklistIds)
             setCardBackground(b.crpCard, b.crpCheckBox.isChecked)
 
-            // show level indicator
             showLevelIndicator(b.crpLevelIndicator, map.level)
         }
 
@@ -175,7 +172,6 @@ class LocalSimpleViewAdapter(val context: Context) :
             }
         }
 
-        // handle the group name (filetag.json)
         private fun getGroupName(group: String): String {
             return if (group.equals(RethinkBlocklistManager.PARENTAL_CONTROL.name, true)) {
                 context.getString(RethinkBlocklistManager.PARENTAL_CONTROL.label)

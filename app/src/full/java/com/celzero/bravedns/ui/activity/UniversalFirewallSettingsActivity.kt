@@ -125,7 +125,6 @@ class UniversalFirewallSettingsActivity :
             b.firewallUdpConnectionModeCheck.isChecked = !b.firewallUdpConnectionModeCheck.isChecked
         }
 
-        // Background mode toggle
         b.firewallBackgroundModeTxt.setOnClickListener {
             recheckFirewallBackgroundMode(!b.firewallBackgroundModeCheck.isChecked)
         }

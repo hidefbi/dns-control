@@ -169,7 +169,6 @@ class FirewallAppFilterBottomSheet : BottomSheetDialogFragment() {
                 applyParentFilter(button.tag)
                 colorUpChipIcon(chip)
             } else {
-                // no action needed for checkState: false
             }
         }
 
@@ -216,7 +215,6 @@ class FirewallAppFilterBottomSheet : BottomSheetDialogFragment() {
         b.ffaChipGroup.removeAllViews()
         for (c in categories) {
             if (filters.categoryFilters.contains(c)) {
-                // if the category is already selected, check the chip
                 b.ffaChipGroup.addView(makeChildChip(c, true))
             } else {
                 b.ffaChipGroup.addView(makeChildChip(c, false))

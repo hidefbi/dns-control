@@ -152,7 +152,6 @@ class DnsCryptEndpointAdapter(private val context: Context, private val appConfi
         }
 
         private fun updateSelectedStatus() {
-            // if the view is not active then cancel the job
             if (
                 lifecycleOwner
                     ?.lifecycle

@@ -219,7 +219,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 return@setOnCheckedChangeListener
             }
             io {
-                // initiate the refresh database, so that newly added apps can be listed
                 rdb.refresh(RefreshDatabase.ACTION_REFRESH_FORCE)
                 val endpoint = appConfig.getSocks5ProxyDetails()
                 if (endpoint == null) {
@@ -318,7 +317,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 return@setOnCheckedChangeListener
             }
             io {
-                // initiate the refresh database, so that newly added apps can be listed
                 rdb.refresh(RefreshDatabase.ACTION_REFRESH_FORCE)
                 val endpoint =
                     try {
@@ -523,7 +521,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         animateExpand(b.orbotDetails, b.settingsActivityOrbotImg, !expanded)
     }
 
-    // slides the panel open or closed and turns the chevron to match the new state
     private fun animateExpand(panel: View, chevron: View, expand: Boolean) {
         (panel.parent as? ViewGroup)?.let {
             TransitionManager.beginDelayedTransition(it, AutoTransition())
@@ -659,7 +656,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             }
             val m = ProxyManager.ProxyMode.get(endpoint.proxyMode) ?: return@io
 
-            // only update below ui if its custom http proxy
             if (!m.isCustomHttp()) return@io
 
             uiCtx {
@@ -693,10 +689,8 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                         getString(UIUtils.getProxyStatusStringRes(UIUtils.ProxyStatus.TPU.id))
                             .replaceFirstChar(Char::titlecase)
                     } else if (dnsStatusId != null && isDnsError(dnsStatusId)) {
-                        // DNS is failing, show failing status
                         getString(R.string.status_failing).replaceFirstChar(Char::titlecase)
                     } else {
-                        // DNS is okay, show proxy status
                         getProxyStatusText(statusPair, stats)
                     }
 
@@ -798,7 +792,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             }
             val m = ProxyManager.ProxyMode.get(endpoint.proxyMode) ?: return@io
 
-            // only update below ui if its custom http proxy
             if (!m.isCustomSocks5()) return@io
 
             if (
@@ -840,9 +833,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
     }
 
     private fun refreshOrbotUi() {
-        // Checks whether the Orbot is installed.
-        // If not, then prompt the user for installation.
-        // Else, enable the Orbot bottom sheet fragment.
         io {
             val isOrbotInstalled = FirewallManager.isOrbotInstalled()
             val isOrbotDns = appConfig.isOrbotDns()
@@ -1039,7 +1029,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             val userName: String = userNameEditText.text.toString()
             val password: String = passwordEditText.text.toString()
             if (isValid && isIPValid) {
-                // Do the Socks5 Proxy setting there
                 persistentState.setUdpBlocked(udpBlockCheckBox.isChecked)
                 val app = appNameSpinner.selectedItem.toString()
                 insertSocks5Endpoint(endpoint.id, ip, port, app, userName, password, isUDPBlock)
@@ -1079,7 +1068,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         // lockdown. WireGuard remains available (it is the lockdown proxy itself).
         val canUseOtherProxies = canEnableProxy && !isProxyLockdown
 
-        // Show the lockdown / DNS-mode description. Proxy lockdown takes precedence.
         if (!canEnableProxy || isProxyLockdown) {
             b.settingsActivityVpnLockdownDesc.visibility = View.VISIBLE
             b.settingsActivityVpnLockdownDesc.text =
@@ -1102,11 +1090,9 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
             b.settingsActivityHttpProxyContainer.alpha = 0.5f
         }
 
-        // Wireguard (gated only on canEnableProxy; it remains usable under proxy lockdown)
         b.settingsActivityWireguardImg.isEnabled = canEnableProxy
         b.settingsActivityWireguardContainer.isEnabled = canEnableProxy
         b.settingsActivityWireguardContainer.alpha = if (canEnableProxy) 1f else 0.5f
-        // Orbot (container/img kept enabled so tapping surfaces the lockdown toast)
         b.settingsActivityOrbotImg.isEnabled = canEnableProxy
         b.settingsActivityOrbotContainer.isEnabled = canEnableProxy
         // SOCKS5 (row kept clickable so tapping surfaces the lockdown toast; switch disabled)
@@ -1152,11 +1138,8 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
         val excludeAppLayout: LinearLayout = dialogBinding.dialogProxyExcludeAppsHeader
         val excludeAppCheckBox: CheckBox = dialogBinding.dialogProxyExcludeAppsCheck
 
-        // do not show the UDP block option for HTTP proxy
         udpBlockLl.visibility = View.GONE
-        // do not show the port option for HTTP proxy
         portLl.visibility = View.GONE
-        // do not show the username/password option for HTTP proxy
         userNameLl.visibility = View.GONE
         passwordLl.visibility = View.GONE
         excludeAppCheckBox.isChecked = !persistentState.excludeAppsInProxy
@@ -1282,7 +1265,6 @@ class ProxySettingsActivity : BaseActivity(R.layout.fragment_proxy_configure) {
                 )
 
             if (proxyEndpoint != null) {
-                // insertSocks5Endpoint: 127.0.0.1, 10808, SOCKS5, Socks5, false
                 appConfig.updateCustomSocks5Proxy(proxyEndpoint)
             }
         }

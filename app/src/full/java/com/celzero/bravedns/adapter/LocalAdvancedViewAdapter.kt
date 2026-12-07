@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -138,7 +139,6 @@ class LocalAdvancedViewAdapter(val context: Context) :
             }
         }
 
-        // handle the group name (filetag.json)
         private fun getGroupName(group: String): String {
             return if (group.equals(RethinkBlocklistManager.PARENTAL_CONTROL.name, true)) {
                 context.getString(RethinkBlocklistManager.PARENTAL_CONTROL.label)

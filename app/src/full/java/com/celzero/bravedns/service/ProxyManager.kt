@@ -48,7 +48,6 @@ object ProxyManager : KoinComponent {
     // and hash method implementation is overridden and cannot be used for the pamSet
     data class ProxyAppMapTuple(val uid: Int, val packageName: String, val proxyId: String)
 
-    // Proxy mode values
     private const val PROXY_MODE_SOCKS5 = 0
     private const val PROXY_MODE_HTTP = 1
     private const val PROXY_MODE_ORBOT_SOCKS5 = 2
@@ -146,7 +145,6 @@ object ProxyManager : KoinComponent {
     }
 
     suspend fun updateProxyNameForProxyId(proxyId: String, proxyName: String) {
-        // pamSet does not store proxy-name, so nothing to update there
         db.updateProxyNameForProxyId(proxyId, proxyName)
     }
 
@@ -155,14 +153,11 @@ object ProxyManager : KoinComponent {
             Logger.e(LOG_TAG_PROXY, "Invalid proxy id: $proxyId")
             return
         }
-        // add this proxy only to apps that do not yet have it. Iterate FirewallManager (source of
-        // truth) instead of the proxy cache so missing apps are backfilled too.
         val toAdd = FirewallManager.getAllApps()
         toAdd.forEach { app ->
             val ai = FirewallManager.getAppInfoByUidAndPackage(app.uid, app.packageName) ?: return@forEach
             val existing = pamSet.any { it.uid == app.uid && it.packageName == app.packageName && it.proxyId == proxyId }
             if (!existing) {
-                // ensure visibility even if the base row was lost
                 ensureBaseRow(app.uid, app.packageName, ai.appName)
                 pamSet.add(ProxyAppMapTuple(app.uid, app.packageName, proxyId))
                 val pam = ProxyApplicationMapping(app.uid, app.packageName, ai.appName, proxyName, true, proxyId)
@@ -173,11 +168,9 @@ object ProxyManager : KoinComponent {
     }
 
     suspend fun setNoProxyForAllAppsForProxy(proxyId: String) {
-        // remove only this proxyId from every app
         val toRemove = pamSet.filter { it.proxyId == proxyId }.toSet()
         if (toRemove.isEmpty()) return
         pamSet.removeAll(toRemove)
-        // delete only the rows for this proxy from DB
         toRemove.forEach {
             db.deleteMapping(it.uid, it.packageName, it.proxyId)
         }
@@ -185,7 +178,6 @@ object ProxyManager : KoinComponent {
     }
 
     suspend fun removeProxyId(proxyId: String) {
-        // alias to removing this proxy mapping from all apps
         setNoProxyForAllAppsForProxy(proxyId)
     }
 
@@ -207,7 +199,6 @@ object ProxyManager : KoinComponent {
     }
 
     suspend fun updateApp(uid: Int, packageName: String) {
-        // filter only entries with a different uid; these are the stale ones
         val m = pamSet.filter { it.packageName == packageName && it.uid != uid }.toSet()
         if (m.isEmpty()) {
             // either already up-to-date or no entries at all
@@ -281,7 +272,6 @@ object ProxyManager : KoinComponent {
 
     suspend fun deleteAppIfNeeded(uid: Int, packageName: String) {
         val fm = FirewallManager.getAppInfoByPackage(packageName)
-        // if there is no app info for the package, then delete the app from the mapping
         if (fm == null) {
             deleteApp(uid, packageName)
         }
@@ -294,7 +284,6 @@ object ProxyManager : KoinComponent {
             return
         }
         pamSet.removeAll(toRemove.toSet())
-        // delete the app from the database
         db.deleteAppByPkgName(packageName)
         Logger.i(LOG_TAG_PROXY, "deleting app for mapping by package name: $packageName")
     }
@@ -326,7 +315,6 @@ object ProxyManager : KoinComponent {
 
     fun isNonLocalProxy(ipnProxyId: String): Boolean {
         if (ipnProxyId.isEmpty()) return false
-        // check if the proxy id is not the base, block, exit, auto or ingress
         // all these are special cases and should not be considered as proxied traffic
         return ipnProxyId != Backend.Base &&
             ipnProxyId != Backend.Block &&
@@ -356,7 +344,6 @@ object ProxyManager : KoinComponent {
         if (ipnProxyId.isEmpty()) return false
 
         val pid = if (ipnProxyId.startsWith(Backend.CT)) ipnProxyId.substringAfter(Backend.CT) else ipnProxyId
-        // check if the proxy id is not the base, block, exit, auto or ingress
         // all these are special cases and should not be considered as proxied traffic
         return pid == Backend.Auto
     }

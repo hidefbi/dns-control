@@ -150,7 +150,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 b.acRadioNeverSplit.isChecked = true
             }
             DialStrategies.SPLIT_AUTO.mode -> {
-                // both auto and tcp proxy use the same dial strategy from go(Settings.SplitAuto)
                 if (persistentState.autoProxyEnabled) {
                     b.acRadioTcpProxy.isChecked = true
                 } else {
@@ -190,7 +189,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
         }
 
         b.acNeverSplitRl.setOnClickListener {
-            // Only toggle if not already checked
             if (!b.acRadioNeverSplit.isChecked) {
                 b.acRadioNeverSplit.isChecked = true
             }
@@ -217,7 +215,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
         }
 
         b.acTcpProxyRl.setOnClickListener {
-            // Only toggle if not already checked
             if (!b.acRadioTcpProxy.isChecked) {
                 b.acRadioTcpProxy.isChecked = true
             }
@@ -228,7 +225,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioSplitAuto.isChecked) {
                 b.acRadioSplitAuto.isChecked = true
             }
@@ -239,7 +235,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioSplitTcp.isChecked) {
                 b.acRadioSplitTcp.isChecked = true
             }
@@ -250,7 +245,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioSplitTls.isChecked) {
                 b.acRadioSplitTls.isChecked = true
             }
@@ -261,7 +255,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioDesync.isChecked) {
                 b.acRadioDesync.isChecked = true
             }
@@ -284,14 +277,12 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioRetryWithSplit.isChecked) {
                 b.acRadioRetryWithSplit.isChecked = true
             }
         }
 
         b.acRetryNeverRl.setOnClickListener {
-            // Only toggle if not already checked
             if (!b.acRadioNeverRetry.isChecked) {
                 b.acRadioNeverRetry.isChecked = true
             }
@@ -302,7 +293,6 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 Utilities.showToastUiCentered(this, getString(R.string.lockdown_check_setting_disabled), Toast.LENGTH_SHORT)
                 return@setOnClickListener
             }
-            // Only toggle if not already checked
             if (!b.acRadioRetryAfterSplit.isChecked) {
                 b.acRadioRetryAfterSplit.isChecked = true
             }
@@ -323,15 +313,12 @@ class AntiCensorshipActivity : BaseActivity(R.layout.activity_anti_censorship) {
                 updateDialStrategy(persistentState.dialStrategy)
                 return
             }
-            // set auto proxy to true if split auto is selected (Settings.AutoModeRemote)
             persistentState.autoProxyEnabled = ds == DialStrategies.TCP_PROXY
             persistentState.dialStrategy = ds.mode
             disableRadioButtons(ds)
             if (ds == DialStrategies.NEVER_SPLIT) {
-                // disable retry radio buttons for never split
                 handleRetryMode(true, RetryStrategies.RETRY_NEVER.mode, showToast = false)
             } else if (ds == DialStrategies.SPLIT_AUTO || ds == DialStrategies.TCP_PROXY) {
-                // set retry to retry with split for split auto and tcp proxy by default;
                 // under proxy lockdown, hybrid (TCP_PROXY) must use never retry
                 val defaultRetry = if (persistentState.wgGlobalLockdown)
                     RetryStrategies.RETRY_NEVER.mode

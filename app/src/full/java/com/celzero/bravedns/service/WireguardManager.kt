@@ -57,17 +57,14 @@ object WireguardManager : KoinComponent {
     // contains db values of wg configs (db stores path of the config file)
     private var mappings: CopyOnWriteArraySet<WgConfigFilesImmutable> = CopyOnWriteArraySet()
 
-    // contains parsed wg configs
     private val configs: CopyOnWriteArraySet<Config> = CopyOnWriteArraySet()
 
     // mutex for the migration so that concurrent load() calls
     // do not race while decrypting and overwriting the same files
     private val migrationMutex = Mutex()
 
-    // retrieve last added config id
     private var lastAddedConfigId = 0
 
-    // invalid config id
     const val INVALID_CONF_ID = -1
 
     const val WARP_ID = 1
@@ -81,7 +78,6 @@ object WireguardManager : KoinComponent {
     }
 
     suspend fun load(forceRefresh: Boolean): Int {
-        // migration: old encrypted wg configs to plain text files.
         // must run before any config read so that the rest of this always uses plaintext files
         migrateEncryptedConfigsIfNeeded()
 
@@ -89,9 +85,6 @@ object WireguardManager : KoinComponent {
             Logger.i(LOG_TAG_PROXY, "configs already loaded; returning...")
             return configs.size
         }
-        // go through all files in the wireguard directory and load them
-        // parse the files as those are now plain text
-        // increment the id by 1, as the first config id is 0
         lastAddedConfigId = db.getLastAddedConfigId()
         val m = db.getWgConfigs().map { it.toImmutable() }
         mappings = CopyOnWriteArraySet(m)
@@ -312,7 +305,6 @@ object WireguardManager : KoinComponent {
         return mappings.any { it.oneWireGuard && it.isActive && it.id != id }
     }
 
-    // disables every active One-WireGuard config except the one with id == currentId
     suspend fun disableOtherOneWireGuardConfigs(currentId: Int) {
         val others = mappings.filter { it.oneWireGuard && it.isActive && it.id != currentId }
         if (others.isEmpty()) return
@@ -376,7 +368,6 @@ object WireguardManager : KoinComponent {
             return
         }
 
-        // disable the config, update to db, cache and tunnel
         // also update mappings https://pl.kotl.in/g0mVapn4x
         mappings.remove(m)
         val newMap =
@@ -400,13 +391,11 @@ object WireguardManager : KoinComponent {
             val proxyProvider = AppConfig.ProxyProvider.WIREGUARD
             appConfig.removeProxy(proxyType, proxyProvider)
         }
-        // directly remove the proxy from the tunnel, instead of calling updateTun
         io { VpnController.removeWireGuardProxy(newMap.id) }
         Logger.i(LOG_TAG_PROXY, "disable wg config: ${newMap.id}, ${newMap.name}")
         return
     }
 
-    // pair - first: proxyId, second - can proceed for next check
     private fun canUseConfig(idStr: String, type: String, usesMobileNw: Boolean): Boolean {
         if (idStr.isEmpty()) {
             return false
@@ -426,7 +415,6 @@ object WireguardManager : KoinComponent {
             return true // no need to proceed further for lockdown
         }
 
-        // check if the config is active and if it can be used on this network
         if (config.isActive && isEligibleForNetwork(usesMobileNw, config.useOnlyOnMetered)) {
             Logger.d(LOG_TAG_PROXY, "active wg for $type => add $idStr")
             return true
@@ -454,7 +442,6 @@ object WireguardManager : KoinComponent {
         return conf?.isLockdown ?: false
     }
 
-    // no need to check for app excluded from proxy here, expected to call this fn after that
     suspend fun getAllPossibleConfigIdsForApp(uid: Int, ip: String, port: Int, domain: String, usesMobileNw: Boolean, default: String): List<String> {
         val proxyIds: MutableList<String> = mutableListOf()
 
@@ -473,11 +460,9 @@ object WireguardManager : KoinComponent {
             return proxyIds
         }
 
-        // collect all proxy-ids for this uid and keep only WireGuard ones (wgX)
         val allProxyIdsForApp = ProxyManager.getProxyIdsForApp(uid)
         val wgProxyIdsForApp = allProxyIdsForApp.filter { isWgProxyId(it) }
 
-        // app-specific configs may be empty if the app is not configured
         if (wgProxyIdsForApp.isNotEmpty()) {
             for (pid in wgProxyIdsForApp) {
                 val canUse = canUseConfig(pid, "app($uid)", usesMobileNw)
@@ -501,8 +486,6 @@ object WireguardManager : KoinComponent {
             return proxyIds
         }
 
-        // once the app-specific config is added, check if any catch-all config is enabled
-        // if catch-all config is enabled, then add the config id to the list
         val cac = mappings.filter { it.isActive && it.isCatchAll }
         cac.forEach {
             if (isEligibleForNetwork(usesMobileNw, it.useOnlyOnMetered) &&
@@ -524,7 +507,7 @@ object WireguardManager : KoinComponent {
             return if (default.isEmpty()) emptyList() else listOf(default)
         }
 
-        // see if any id is part of lockdown, if so, then return the list, cac's can have lockdown
+        // see if any id is part of lockdown, if so, then return the list
         val isAnyIdLockdown = proxyIds.any { id ->
             val confId = convertStringIdToId(id)
             val conf = mappings.find { it.id == confId }
@@ -568,7 +551,6 @@ object WireguardManager : KoinComponent {
             Logger.e(LOG_TAG_PROXY, "err adding config")
             return null
         }
-        // increment the id and add the config
         lastAddedConfigId += 1
         val id = lastAddedConfigId
         val n = name.ifEmpty { "${Backend.WG}$id" }
@@ -597,7 +579,6 @@ object WireguardManager : KoinComponent {
     }
 
     private suspend fun addInterface(configName: String, wgInterface: WgInterface): Config {
-        // create a new config and add the interface
         lastAddedConfigId += 1
         val id = lastAddedConfigId
         val name = configName.ifEmpty { "wg$id" }
@@ -613,7 +594,6 @@ object WireguardManager : KoinComponent {
         wgInterface: WgInterface
     ): Config? {
         val cfg: Config
-        // update the interface for the config
         val config = configs.find { it.getId() == configId }
         if (config == null) {
             Logger.e(LOG_TAG_PROXY, "updateInterface: wg not found, id: $configId, ${configs.size}")
@@ -643,7 +623,6 @@ object WireguardManager : KoinComponent {
         val cf = mappings.find { it.id == id }
         Logger.i(LOG_TAG_PROXY, "deleteConfig start: $id, ${cf?.name}, ${cf?.configPath}")
 
-        // delete the config file
         val config = configs.find { it.getId() == id }
         if (cf?.isActive == true) {
             Logger.e(LOG_TAG_PROXY, "wg config is active for id: $id")
@@ -654,7 +633,6 @@ object WireguardManager : KoinComponent {
             val fileName = getConfigFileName(id)
             val file = File(getConfigFilePath(), fileName)
             WireguardConfigFileManager.delete(file)
-            // delete the config from the database
             db.deleteConfig(id)
             val proxyId = ID_WG_BASE + id
             ProxyManager.removeProxyId(proxyId)
@@ -789,7 +767,6 @@ object WireguardManager : KoinComponent {
     }
 
     suspend fun addPeer(id: Int, peer: Peer) {
-        // add the peer to the config
         val cfg: Config
         val config = configs.find { it.getId() == id }
         if (config == null) {
@@ -811,7 +788,6 @@ object WireguardManager : KoinComponent {
     }
 
     suspend fun deletePeer(id: Int, peer: Peer) {
-        // delete the peer from the config
         val cfg: Config
         val config = configs.find { it.getId() == id }
         if (config == null) {
@@ -852,13 +828,11 @@ object WireguardManager : KoinComponent {
     }
 
     private suspend fun writeConfigAndUpdateDb(cfg: Config, serverResponse: String = "") {
-        // write the contents to a plain text file
         val parsedCfg = cfg.toWgQuickString()
         val fileName = getConfigFileName(cfg.getId())
         try {
             WireguardConfigFileManager.write(applicationContext, parsedCfg, fileName)
         } catch (e: java.io.IOException) {
-            // I/O failure - cannot save config
             Logger.e(LOG_TAG_PROXY, "I/O failure writing wg config: ${cfg.getId()}", e)
             throw e // Bubble up to caller
         }

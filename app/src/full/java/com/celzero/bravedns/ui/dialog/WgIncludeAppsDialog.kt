@@ -129,7 +129,6 @@ class WgIncludeAppsDialog(
     }
 
     private fun observeApps() {
-        // observe DB-backed count so heading stays in sync as mappings change
         viewModel.getAppCountById(proxyId).observe(activity as LifecycleOwner) { count ->
             val safeCount = count ?: 0
             b.wgIncludeAppDialogHeading.text =
@@ -177,7 +176,6 @@ class WgIncludeAppsDialog(
                 applyFilter(button.tag)
                 colorUpChipIcon(chip)
             } else {
-                // no action needed for checkState: false
             }
         }
 
@@ -287,9 +285,7 @@ class WgIncludeAppsDialog(
                     Logger.i(LOG_TAG_PROXY, "Removing all apps from proxy $proxyId, $proxyName")
                     ProxyManager.setNoProxyForAllAppsForProxy(proxyId)
                 }
-                // re-apply current filter to force Paging source reload and UI refresh
                 withContext(Dispatchers.Main) {
-                    // Update checkbox state to match the action taken
                     b.wgIncludeAppSelectAllCheckbox.isChecked = toAdd
                     refreshPagingAdapter()
                 }
@@ -297,7 +293,6 @@ class WgIncludeAppsDialog(
         }
 
         builder.setNegativeButton(context.getString(R.string.lbl_cancel)) { _, _ ->
-            // Revert checkbox state on cancel
             b.wgIncludeAppSelectAllCheckbox.isChecked = !toAdd
         }
 
@@ -313,7 +308,6 @@ class WgIncludeAppsDialog(
             io {
                 Logger.i(LOG_TAG_PROXY, "Adding remaining apps to proxy $proxyId, $proxyName")
                 ProxyManager.setProxyIdForUnselectedApps(proxyId, proxyName)
-                // refresh paging / adapter after bulk add
                 withContext(Dispatchers.Main) {
                     refreshPagingAdapter()
                 }

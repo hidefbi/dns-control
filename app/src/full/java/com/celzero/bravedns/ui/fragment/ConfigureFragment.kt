@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -82,42 +83,34 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure) {
 
     private fun setupClickListeners() {
         b.fsAppsCard.setOnClickListener {
-            // open apps configuration
             startActivity(ScreenType.APPS)
         }
 
         b.fsDnsCard.setOnClickListener {
-            // open dns configuration
             startActivity(ScreenType.DNS)
         }
 
         b.fsFirewallCard.setOnClickListener {
-            // open firewall configuration
             startActivity(ScreenType.FIREWALL)
         }
 
         b.fsProxyCard.setOnClickListener {
-            // open proxy configuration
             startActivity(ScreenType.PROXY)
         }
 
         b.fsNetworkCard.setOnClickListener {
-            // open vpn configuration
             startActivity(ScreenType.VPN)
         }
 
         b.fsOthersCard.setOnClickListener {
-            // open others configuration
             startActivity(ScreenType.OTHERS)
         }
 
         b.fsAntiCensorshipCard.setOnClickListener {
-            // open developer options configuration
             startActivity(ScreenType.ANTI_CENSORSHIP)
         }
 
         b.fsAdvancedCard.setOnClickListener {
-            // open developer options configuration
             startActivity(ScreenType.ADVANCED)
         }
     }

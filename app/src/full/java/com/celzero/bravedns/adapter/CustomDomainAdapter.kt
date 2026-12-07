@@ -142,8 +142,7 @@ class CustomDomainAdapter(
     fun clearSelection() {
         selectedItems.clear()
         isSelectionMode = false
-        // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged for PagingDataAdapter
-        // to avoid IndexOutOfBoundsException from adapter inconsistency
+        // notifyDataSetChanged can throw IndexOutOfBounds with PagingDataAdapter
         try {
             if (itemCount > 0) {
                 notifyItemRangeChanged(0, itemCount)
@@ -314,7 +313,6 @@ class CustomDomainAdapter(
 
     // fixme: same as extractHost in CustomDomainFragment, should be moved to a common place
     private fun extractHost(input: String): String? {
-        // Use centralized domain extraction logic from DomainRulesManager
         return DomainRulesManager.extractHost(input)
     }
 
@@ -365,7 +363,6 @@ class CustomDomainAdapter(
 
                     b.customDomainLabelTv.text = customDomain.domain
 
-                    // update status in desc and status flag (N/B/W)
                     updateStatusUi(
                         DomainRulesManager.Status.getStatus(cd.status),
                         cd.modifiedTs
@@ -394,7 +391,6 @@ class CustomDomainAdapter(
                     b.customDomainContainer.setOnLongClickListener {
                         isSelectionMode = true
                         selectedItems.add(cd)
-                        // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged
                         try {
                             if (itemCount > 0) {
                                 notifyItemRangeChanged(0, itemCount)
@@ -454,7 +450,6 @@ class CustomDomainAdapter(
         private fun updateStatusUi(status: DomainRulesManager.Status, modifiedTs: Long) {
             val now = System.currentTimeMillis()
             val uptime = System.currentTimeMillis() - modifiedTs
-            // returns a string describing 'time' as a time relative to 'now'
             val time =
                 DateUtils.getRelativeTimeSpanString(
                     now - uptime,
@@ -494,7 +489,6 @@ class CustomDomainAdapter(
                 }
             }
 
-            // update the background color and text color of the status icon
             val t = toggleBtnUi(status)
             b.customDomainStatusIcon.setTextColor(t.txtColor)
             b.customDomainStatusIcon.backgroundTintList = ColorStateList.valueOf(t.bgColor)
@@ -512,7 +506,6 @@ class CustomDomainAdapter(
             b.customDomainCheckbox.visibility = if (isSelectionMode) View.VISIBLE else View.GONE
             b.customDomainLabelTv.text = customDomain.domain
 
-            // update status in desc and status flag (N/B/W)
             updateStatusUi(
                 DomainRulesManager.Status.getStatus(customDomain.status),
                 customDomain.modifiedTs
@@ -539,7 +532,6 @@ class CustomDomainAdapter(
             b.customDomainContainer.setOnLongClickListener {
                 isSelectionMode = true
                 selectedItems.add(cd)
-                // Fix: Use notifyItemRangeChanged instead of notifyDataSetChanged
                 try {
                     if (itemCount > 0) {
                         notifyItemRangeChanged(0, itemCount)
@@ -564,7 +556,6 @@ class CustomDomainAdapter(
         private fun updateStatusUi(status: DomainRulesManager.Status, modifiedTs: Long) {
             val now = System.currentTimeMillis()
             val uptime = System.currentTimeMillis() - modifiedTs
-            // returns a string describing 'time' as a time relative to 'now'
             val time =
                 DateUtils.getRelativeTimeSpanString(
                     now - uptime,
@@ -604,7 +595,6 @@ class CustomDomainAdapter(
                 }
             }
 
-            // update the background color and text color of the status icon
             val t = toggleBtnUi(status)
             b.customDomainStatusIcon.setTextColor(t.txtColor)
             b.customDomainStatusIcon.backgroundTintList = ColorStateList.valueOf(t.bgColor)

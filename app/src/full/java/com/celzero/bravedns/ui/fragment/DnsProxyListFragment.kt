@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -118,13 +119,10 @@ class DnsProxyListFragment : Fragment(R.layout.fragment_dns_proxy_list) {
         b.dohFabAddServerIcon.bringToFront()
         b.dohFabAddServerIcon.setOnClickListener {
             io {
-                // initiate the refresh database, so that newly added apps can be listed
                 rdb.refresh(RefreshDatabase.ACTION_REFRESH_FORCE)
                 val appNames: MutableList<String> = ArrayList()
                 appNames.add(getString(R.string.settings_app_list_default_app))
                 appNames.addAll(FirewallManager.getAllAppNamesSortedByVpnPermission(requireContext()))
-                // fetch the count from repository and increment by 1 to show the
-                // next doh name in the dialog
                 val nextIndex = appConfig.getDnsProxyCount().plus(1)
                 uiCtx { showAddDnsProxyDialog(appNames, nextIndex) }
             }
@@ -198,7 +196,6 @@ class DnsProxyListFragment : Fragment(R.layout.fragment_dns_proxy_list) {
 
             val appName = appNameSpinner.selectedItem.toString()
 
-            // Split comma-separated IP addresses and trim whitespace
             val ipAddresses = ipInput.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
             if (ipAddresses.isEmpty()) {
@@ -206,7 +203,6 @@ class DnsProxyListFragment : Fragment(R.layout.fragment_dns_proxy_list) {
                 return@setOnClickListener
             }
 
-            // Validate all IP addresses (both IPv4 and IPv6)
             val invalidIps = mutableListOf<String>()
             val validIps = mutableListOf<String>()
 
@@ -226,7 +222,6 @@ class DnsProxyListFragment : Fragment(R.layout.fragment_dns_proxy_list) {
             try {
                 port = portEditText.text.toString().toInt() // can cause NumberFormatException
 
-                // Validate port for each valid IP (check if LAN IP)
                 isPortValid = true
                 for (ip in validIps) {
                     if (Utilities.isLanIpv4(ip)) {
@@ -247,7 +242,6 @@ class DnsProxyListFragment : Fragment(R.layout.fragment_dns_proxy_list) {
             }
 
             if (isPortValid && validIps.isNotEmpty()) {
-                // Store all valid IPs as comma-separated string in one endpoint
                 val ipString = validIps.joinToString(",")
                 Logger.d(Logger.LOG_TAG_UI, "new values inserted into DNSProxy: $name with ${validIps.size} IPs")
                 io {

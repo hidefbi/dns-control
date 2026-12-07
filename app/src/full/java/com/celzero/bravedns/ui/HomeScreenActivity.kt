@@ -68,7 +68,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
     private val appConfig by inject<AppConfig>()
 
     // TODO: see if this can be replaced with a more robust solution
-    // keep track of when app went to background
     private var appInBackground = false
 
     // TODO - #324 - Usage of isDarkTheme() in all activities.
@@ -120,14 +119,12 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
 
     override fun onResume() {
         super.onResume()
-        // if app is coming from background, don't reset the activity stack
         if (appInBackground) {
             appInBackground = false
             Logger.d(LOG_TAG_UI, "app restored from background, maintaining activity stack")
         }
     }
 
-    // check if app running on TV
     private fun isAppRunningOnTv(): Boolean {
         return try {
             val uiModeManager: UiModeManager = getSystemService(UI_MODE_SERVICE) as UiModeManager
@@ -167,15 +164,11 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
     private fun removeThisMethod() {
         persistentState.goMaxMemory = -1L
 
-        // change the persistent state for defaultDnsUrl, if its google.com (only for v055d)
+        // v055d/v055o fixup: dns.google.com was renamed to dns.google, reset the default url
         // TODO: remove this post v054.
-        // this is to fix the default dns url, as the default dns url is changed from
-        // dns.google.com to dns.google. In servers.xml default ips available for dns.google
-        // so changing the default dns url to dns.google
         if (persistentState.defaultDnsUrl.contains("dns.google.com")) {
             persistentState.defaultDnsUrl = ""
         }
-        // if biometric auth is enabled, then set the biometric auth type to 3 (15 minutes)
         if (persistentState.biometricAuth) {
             persistentState.biometricAuthType =
                 MiscSettingsActivity.BioMetricType.FIFTEEN_MIN.action
@@ -201,9 +194,7 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
         if (!isNewVersion()) return
 
         val prevVersion = persistentState.appVersion
-        // no need to show new settings on first time launch
         if (persistentState.appVersion != 0) {
-            // if app version is not 0, then it means the app is updated
             NewSettingsManager.initializeNewSettings()
             Logger.i(LOG_TAG_UI, "app version already set, so its update, showing new settings")
         }
@@ -239,7 +230,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
 
     override fun onStop() {
         super.onStop()
-        // mark that app is going to background
         appInBackground = true
         Logger.v(LOG_TAG_UI, "home screen activity is stopped, app going to background")
     }
@@ -260,8 +250,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
                             finish()
                         }
                         else -> {
-                            // Any other non-home top-level destination (statistics, configure,
-                            // about, rethinkPlus), navigate to home and clear the back stack.
                             val btmNavView = findViewById<BottomNavigationView>(R.id.nav_view)
                             btmNavView.selectedItemId = homeId
                             navController?.navigate(
@@ -297,8 +285,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
             when (destination.id) {
                 R.id.homeScreenFragment,
                 R.id.configureFragment -> {
-                    // These are direct menu items: BottomNavigationView updates isChecked
-                    // automatically when selectedItemId is set; nothing extra needed here.
                 }
                 else -> { /* other destinations: no bottom-nav highlight change */ }
             }
@@ -307,7 +293,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
         btmNavView.setOnItemSelectedListener { item ->
             val currentId = navController.currentDestination?.id
 
-            // Prevent re-navigating if we are already on this destination (or its child).
             // For rethinkPlus this also covers rethinkPlusDashboardFragment.
             val alreadyThere = currentId == item.itemId
             if (alreadyThere) return@setOnItemSelectedListener false
@@ -333,7 +318,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
             }
         }
 
-        // Tapping an already-selected tab is a no-op (don't re-navigate or recreate).
         btmNavView.setOnItemReselectedListener { /* intentional no-op */ }
     }
 

@@ -162,8 +162,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
             )
         heading.text = title
 
-        // fetch the count from repository and increment by 1 to show the
-        // next doh name in the dialog
         io {
             val nextIndex = appConfig.getODoHCount().plus(1)
             uiCtx {
@@ -177,7 +175,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
         customName.setText(getString(R.string.lbl_odoh), TextView.BufferType.EDITABLE)
         applyURLBtn.setOnClickListener {
             val name = customName.text.toString()
-            // the target may be given as an https:// URL or as an sdns:// stamp
             val resolver = resolveUrl(customResolver.text.toString())
 
             if (resolver != null) {
@@ -196,7 +193,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
         dialog.show()
     }
 
-    // Returns the https URL for an sdns:// stamp or an https:// URL, or null if neither is valid.
     private fun resolveUrl(raw: String): String? {
         val text = raw.trim()
         return DnsStamp.toHttpsUrl(text) ?: text.takeIf { checkUrl(it) }
@@ -223,7 +219,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
             if (name.isBlank()) {
                 odohName = resolver
             }
-            // relays are managed in the relay list; the selected relay is used for this target
             val endpoint =
                 ODoHEndpoint(
                     id = 0,
@@ -280,7 +275,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
     private fun addRelay(url: String) {
         val list = relayList()
         if (url !in list) saveRelays(list + url)
-        // the first relay added is selected automatically
         if (persistentState.odohSelectedRelay.isBlank()) persistentState.odohSelectedRelay = url
         renderRelays()
         io { appConfig.onOdohRelayChanged() }
@@ -308,7 +302,6 @@ class ODoHListFragment : Fragment(R.layout.fragment_odoh_list) {
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val input = db.dialogRelayEditText.text.toString().trim()
-                // a relay is given as an sdns:// stamp or an https:// URL, stored as https
                 val relay = DnsStamp.toHttpsUrl(input) ?: input.takeIf { checkUrl(it) }
                 if (relay == null) {
                     db.textInputLayoutRelay.error = getString(R.string.odoh_relay_invalid)

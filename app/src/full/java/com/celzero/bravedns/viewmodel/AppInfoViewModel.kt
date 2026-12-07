@@ -63,7 +63,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
 
     private fun getAppInfo(searchString: String): LiveData<PagingData<AppInfo>> {
         return when (topLevelFilter) {
-            // get the app info based on the filter
             AppListActivity.TopLevelFilter.ALL -> {
                 allApps(searchString)
             }
@@ -169,7 +168,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
         }
     }
 
-    // apply the firewall rules to the filtered apps
     suspend fun updateUnmeteredStatus(blocked: Boolean) {
         val appList = getFilteredApps()
         appList
@@ -196,9 +194,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
 
     suspend fun updateBypassStatus(bypass: Boolean) {
         val appList = getFilteredApps()
-        // update the bypass status for the filtered apps
-        // if the app is already in the bypass list, remove it
-        // else add it to the bypass list
         val appStatus =
             if (bypass) {
                 AppState(
@@ -219,9 +214,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
 
     suspend fun updateBypassDnsFirewall(bypass: Boolean) {
         val appList = getFilteredApps()
-        // update the bypass status for the filtered apps
-        // if the app is already in the bypass list, remove it
-        // else add it to the bypass list
         val appStatus =
             if (bypass) {
                 AppState(
@@ -242,9 +234,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
 
     suspend fun updateExcludeStatus(exclude: Boolean) {
         val appList = getFilteredApps()
-        // update the exclude status for the filtered apps
-        // if the app is already in the exclude list, remove it
-        // else add it to the exclude list
         val appStatus =
             if (exclude) {
                 AppState(
@@ -265,9 +254,6 @@ class AppInfoViewModel(private val appInfoDAO: AppInfoDAO) : ViewModel() {
 
     suspend fun updateLockdownStatus(lockdown: Boolean) {
         val appList = getFilteredApps()
-        // update the lockdown status for the filtered apps
-        // if the app is already in the lockdown list, remove it
-        // else add it to the lockdown list
         val appStatus =
             if (lockdown) {
                 AppState(

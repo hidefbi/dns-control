@@ -32,7 +32,6 @@ import java.util.concurrent.TimeUnit
 class RetrofitManager {
 
     init {
-        // enable the OkHttp's logging only in debug mode for testing
         if (DEBUG) OkHttpDebugLogging.enableHttp2()
         if (DEBUG) OkHttpDebugLogging.enableTaskRunner()
     }
@@ -50,7 +49,6 @@ class RetrofitManager {
             val request = chain.request()
             val reqTime = System.currentTimeMillis()
 
-            // Log request line asynchronously
             logScope.launch {
                 val ts = Utilities.convertLongToTime(reqTime, Constants.TIME_FORMAT_4)
                 val msg = "$ts --> ${request.method} ${request.url}"

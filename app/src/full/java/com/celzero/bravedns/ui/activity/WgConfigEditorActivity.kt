@@ -183,7 +183,6 @@ class WgConfigEditorActivity : BaseActivity(R.layout.activity_wg_config_editor) 
                         finish()
                     }
                 } else {
-                    // no-op, addWgInterface() will show the error message
                 }
             }
         }
@@ -218,7 +217,6 @@ class WgConfigEditorActivity : BaseActivity(R.layout.activity_wg_config_editor) 
         privateKey: String
     ): Config? {
         try {
-            // parse the wg interface to check for errors
             val wgInterface =
                 WgInterface.Builder()
                     .parsePrivateKey(privateKey)

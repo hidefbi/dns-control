@@ -134,45 +134,35 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     companion object {
         private const val TAG = "HSFragment"
 
-        // UI interaction delays (milliseconds)
         private const val UI_DELAY_MS = 500L
 
-        // Proxy / dns resolver status polling delays (milliseconds).
-        // The next poll is delayed by however long the previous status check took, clamped
-        // to this range. If the library is slow (e.g. 6 s for a far-away server) we back
-        // off to the same duration so we never have overlapping in-flight requests, but we
-        // cap at MAX so the card never goes stale for too long.
+        // delay follows how slow the last status check was, so polls never overlap
         private const val MIN_POLL_DELAY_MS = 2500L
         private const val MAX_PROXY_POLL_DELAY_MS = 10_000L
         private const val TEXT_FADE_DURATION_MS = 150L
 
         private const val SECONDS_PER_MINUTE = 60L
-        // DNS latency thresholds (milliseconds)
         private const val LATENCY_VERY_FAST_MAX = 19L
         private const val LATENCY_FAST_MIN = 20L
         private const val LATENCY_FAST_MAX = 50L
         private const val LATENCY_SLOW_MIN = 50L
         private const val LATENCY_SLOW_MAX = 100L
 
-        // Traffic display rotation
         private const val TRAFFIC_DISPLAY_CYCLE_MODULO = 3
         private const val TRAFFIC_DISPLAY_STATS_RATE = 0
         private const val TRAFFIC_DISPLAY_BANDWIDTH = 1
         private const val TRAFFIC_DISPLAY_DELAY_MS = 2500L
 
-        // Byte conversion constants (KB, MB, GB, TB)
         private const val BYTES_PER_KB = 1024.0
         private const val BYTES_PER_MB = 1024.0 * 1024.0
         private const val BYTES_PER_GB = 1024.0 * 1024.0 * 1024.0
         private const val BYTES_PER_TB = 1024.0 * 1024.0 * 1024.0 * 1024.0
 
-        // Byte conversion thresholds (Long)
         private const val KB_THRESHOLD = 1024L
         private const val MB_THRESHOLD = 1024L * 1024L
         private const val GB_THRESHOLD = 1024L * 1024L * 1024L
         private const val TB_THRESHOLD = 1024L * 1024L * 1024L * 1024L
 
-        // Shimmer animation constants
         private const val SHIMMER_DURATION_MS = 2000L
         private const val SHIMMER_BASE_ALPHA = 0.85f
         private const val SHIMMER_DROP_OFF = 1f
@@ -216,8 +206,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
         appConfig.getBraveModeObservable().postValue(appConfig.getBraveMode().mode)
 
-        // Show "α" badge in the title when running an alpha build so testers can
-        // immediately identify they are on a pre-release version.
         if (Utilities.isAlphaBuild()) {
             b.fhsTitleRethink.setText(R.string.app_name_alpha)
             b.fhsTitleRethink.isAllCaps = false
@@ -490,7 +478,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun onXraySwitchChanged(checked: Boolean) {
-        // xray runs only while the VPN is up, the same way the other proxies do
         if (checked && !VpnController.hasTunnel()) {
             showToastUiCentered(
                 requireContext(),
@@ -546,7 +533,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
 
         VpnController.connectionStatus.observe(viewLifecycleOwner) {
-            // No need to handle states in Home screen fragment for pause state
             if (VpnController.isAppPaused()) return@observe
 
             syncDnsStatus()
@@ -595,7 +581,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
 
     private fun enableAppsCardIfNeeded() {
-        // apps screen can be accessible on all app modes.
         if (isVpnActivated) {
             observeAppStates()
         } else {
@@ -634,15 +619,10 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private var proxyStateListenerJob: Job? = null
     private var dnsStateListenerJob: Job? = null
-    // Cache the distinctUntilChanged() LiveData so the same observer instance is reused and
-    // unobserveProxyStates() can actually remove it. Without this, every call to
-    // observeProxyStates() creates a NEW MediatorLiveData wrapper and registers a brand-new
-    // observer – they accumulate silently and all fire together on the next state change.
+    // cached so unobserveProxyStates() can remove this same observer, else they pile up
     private var proxyStatusLiveData: androidx.lifecycle.LiveData<Int>? = null
 
-    // Guard flag: prevents observeDnsStates() from registering duplicate observers on
-    // connectedDns / regionLiveData across the multiple updateCardsUi() call sites within a
-    // single view-lifecycle.  Reset in unobserveDnsStates() and onDestroyView().
+    // guard against duplicate observers, reset in unobserveDnsStates() and onDestroyView()
     private var dnsObserverActive: Boolean = false
 
     private fun observeProxyStates() {
@@ -667,7 +647,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             if (resId != -1) {
                 startProxyStatePolling(resId)
             } else {
-                // Check if view is available before accessing binding
                 if (view != null && isAdded) {
                     b.fhsCardProxyCount.setTextAnimated(getString(R.string.lbl_inactive))
                     b.fhsCardOtherProxyCount.visibility = View.VISIBLE
@@ -743,16 +722,9 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
         proxyStateListenerJob = ui("proxyStates") {
             while (isAdded && view != null) {
-                // updateUiWithProxyStates is now suspend: the while-loop awaits its
-                // completion before the next delay, so no overlapping IO coroutines.
                 val checkStart = SystemClock.elapsedRealtime()
                 updateUiWithProxyStates(resId)
                 val elapsed = SystemClock.elapsedRealtime() - checkStart
-                // Adaptive delay: if the library status call was slow (e.g. 6 s for a
-                // distant server), wait at least that long before the next check.
-                // This prevents back-to-back in-flight requests while still staying
-                // responsive when the service is fast. Capped at MAX_PROXY_POLL_DELAY_MS
-                // so the card never goes stale for too long.
                 val nextDelay = elapsed.coerceIn(MIN_POLL_DELAY_MS, MAX_PROXY_POLL_DELAY_MS)
                 Logger.v(LOG_TAG_UI, "$TAG proxy poll: check took ${elapsed}ms, next delay ${nextDelay}ms")
                 kotlinx.coroutines.delay(nextDelay.milliseconds)
@@ -761,10 +733,8 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
     }
 
-    // suspend so the while-loop in observeProxyStates awaits completion before the next delay,
-    // and so withContext(IO) is a structured child of proxyStateListenerJob (cancellable).
+    // suspend so the poll loop awaits completion and IO work cancels with the job
     private suspend fun updateUiWithProxyStates(resId: Int) {
-        // These checks run on the Main thread (called from ui("proxyStates") coroutine).
         if (view == null || !isAdded) {
             proxyStateListenerJob?.cancel()
             return
@@ -785,7 +755,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             return
         }
 
-        // get proxy type from app config
         val proxyType = AppConfig.ProxyType.of(appConfig.getProxyType())
 
         if (proxyType.isProxyTypeWireguard()) {
@@ -799,7 +768,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 val now = System.currentTimeMillis()
                 Logger.v(LOG_TAG_UI, "$TAG active proxies; wg: ${proxies.size}")
 
-                // If no proxies are configured but WireGuard is enabled, show appropriate message
                 if (proxies.isEmpty()) {
                     uiCtx {
                         if (!isAdded || view == null) return@uiCtx
@@ -822,7 +790,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     if (!isAdded || view == null) return@uiCtx
                     b.fhsCardOtherProxyCount.visibility = View.VISIBLE
                     var text = ""
-                    // show as 3 active 1 failing 1 idle, prioritize showing something if any proxy exists
                     if (active > 0) {
                         text = getString(
                             R.string.two_argument_space,
@@ -856,7 +823,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     }
                     Logger.v(LOG_TAG_UI, "$TAG overall wg proxy status: $text, proxies: ${proxies.size}, active: $active, failing: $failing, idle: $idle")
 
-                    // If we have proxies but no status text, something went wrong - show a fallback
                     if (text.isEmpty() && proxies.isNotEmpty()) {
                         b.fhsCardProxyCount.setTextAnimated(getString(R.string.lbl_active))
                         Logger.w(LOG_TAG_UI, "$TAG proxy status empty but proxies exist, showing fallback active status")
@@ -870,7 +836,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 }
             }
         } else {
-            // For non-WireGuard proxies, show active if any proxy is enabled
             if (view == null || !isAdded) return
 
             if (appConfig.isProxyEnabled()) {
@@ -900,13 +865,11 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             null
         }
 
-        // Handle paused state as idle (TPU is the pause status)
         if (status == UIUtils.ProxyStatus.TPU) {
             idle++
             return Triple(active, failing, idle)
         }
 
-        // DNS error check (WireGuard only – dnsStats is null for RPN)
         if (dnsStats != null && isDnsError(dnsStats)) {
             failing++
             return Triple(active, failing, idle)
@@ -939,7 +902,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     }
                 }
                 UIUtils.ProxyStatus.TUP -> {
-                    // Starting / connecting – optimistically count as active
                     active++
                 }
                 UIUtils.ProxyStatus.TZZ -> {
@@ -952,12 +914,9 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     }
                 }
                 UIUtils.ProxyStatus.TNT -> {
-                    // Waiting / not-yet-started
                     idle++
                 }
-                // UIUtils.ProxyStatus.TPU handled above
                 else -> {
-                    // Explicitly bad states (TKO, END, unknown)
                     failing++
                 }
             }
@@ -968,8 +927,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun isSplitDns(): Boolean {
-        // by default, the split dns is enabled for android R and above, as we know the app
-        // which sends dns queries
         if (isAtleastR()) return true
 
         return persistentState.splitDns
@@ -1032,8 +989,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
 
     private fun observeDnsStates() {
-        // The latency check is a one-shot IO call that refreshes the displayed latency every time
-        // this function is called (e.g. on each brave-mode observer or onResume() cycle).
         io {
             var dnsId = if (WireguardManager.oneWireGuardEnabled()) {
                 val id = WireguardManager.getOneWireGuardProxyId()
@@ -1090,11 +1045,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             }
         }
 
-        // Guard: only register the LiveData observers once per view-lifecycle.  Without this,
-        // every call to updateCardsUi() → enableDnsCardIfNeeded() → observeDnsStates() adds a
-        // NEW lambda observer to connectedDns, causing duplicate updateUiWithDnsStates() calls and
-        // accumulating IO coroutines. The latency block above still runs on every call so the
-        // displayed latency is always fresh. Reset in unobserveDnsStates() / onDestroyView().
         if (dnsObserverActive) {
             Logger.v(LOG_TAG_UI, "$TAG dns observer already registered")
             return
@@ -1110,7 +1060,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun updateUiWithDnsStates(dnsStatus: Int? = null) {
-        // Check if view is available before accessing binding
         if (view == null || !isAdded) return
 
 
@@ -1121,7 +1070,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         b.fhsCardDnsConnectedDns.isSelected = true
     }
 
-    // unregister all dns related observers
     private fun unobserveDnsStates() {
         dnsObserverActive = false
         dnsStateListenerJob?.cancel()
@@ -1129,7 +1077,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         VpnController.getRegionLiveData().removeObservers(viewLifecycleOwner)
     }
 
-    // remove firewall card related observers
     private fun observeAppStates() {
         FirewallManager.getApplistObserver().observe(viewLifecycleOwner) {
             io {
@@ -1231,7 +1178,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         b.fhsCardFirewallSummary.isSelected = true
     }
 
-    // unregister all firewall related observers
     private fun unobserveAppStates() {
         FirewallManager.getApplistObserver().removeObservers(viewLifecycleOwner)
     }
@@ -1244,7 +1190,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             }
         }
 
-        // prompt user to disable battery optimization and restrict background data
         // disabled the battery optimization check as it's confusing for users
         if (isRestrictBackgroundActive(requireContext()) && batteryOptimizationActive(requireContext()) && !isVpnActivated) {
             showBatteryOptimizationDialog()
@@ -1264,7 +1209,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun batteryOptimizationActive(context: Context): Boolean {
-        // check whether or not Battery Permission is Available for Device
         val bph = batteryPermissionHelper.isBatterySaverPermissionAvailable(context = context, onlyIfSupported = true)
         Logger.d(LOG_TAG_UI, "battery optimization available: $bph")
         return bph
@@ -1424,7 +1368,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             ui("trafficStatsTicker") {
                 var counter = 0
                 while (true) {
-                    // make it as 3 options and add the protos
                     if (!isAdded) return@ui
 
                     if (counter % TRAFFIC_DISPLAY_CYCLE_MODULO == TRAFFIC_DISPLAY_STATS_RATE) {
@@ -1434,7 +1377,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     } else {
                         displayProtos()
                     }
-                    // show protos
                     kotlinx.coroutines.delay(TRAFFIC_DISPLAY_DELAY_MS.milliseconds)
                     counter++
                 }
@@ -1562,7 +1504,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
     }
 
-    // set the app mode to dns+firewall mode when vpn in lockdown state
     private fun handleLockdownModeIfNeeded() {
         if (VpnController.isVpnLockdown() && !appConfig.getBraveMode().isDnsFirewallMode()) {
             io { appConfig.changeBraveMode(AppConfig.BraveMode.DNS_FIREWALL.mode) }
@@ -1589,7 +1530,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     override fun onDestroyView() {
-        // Cancel any running jobs before the view is destroyed
         proxyStateListenerJob?.cancel()
         proxyStateListenerJob = null
         proxyStatusLiveData = null
@@ -1629,8 +1569,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     private fun startAppsActivity() {
         Logger.d(LOG_TAG_VPN, "Status : $isVpnActivated , BraveMode: ${appConfig.getBraveMode()}")
 
-        // no need to check for app modes to open this activity
-        // one use case:
         val intent = Intent(requireContext(), AppListActivity::class.java)
         startActivity(intent)
     }
@@ -1652,8 +1590,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         proceedWithVpnStart()
     }
 
-    // Resumes the VPN start flow (VpnService.prepare + start) once the local network
-    // permission requirement has been satisfied (or is not required).
     private fun proceedWithVpnStart() {
         if (prepareVpnService()) {
             startVpnService()
@@ -1681,14 +1617,12 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun startVpnService() {
-        // runtime permission for notification (Android 13)
         getNotificationPermissionIfNeeded()
         VpnController.start(requireContext(), true)
     }
 
     private fun getNotificationPermissionIfNeeded() {
         if (!Utilities.isAtleastT()) {
-            // notification permission is needed for version 13 or above
             return
         }
 
@@ -1698,12 +1632,10 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
         ) {
-            // notification permission is granted to the app, do nothing
             return
         }
 
         if (!persistentState.shouldRequestNotificationPermission) {
-            // user rejected notification permission
             Logger.w(LOG_TAG_VPN, "User rejected notification permission for the app")
             return
         }
@@ -1760,7 +1692,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 // In some cases, the intent used to register the VPN service does not open the
                 // application (from Android settings). This happens in some of the Android
                 // versions.
-                // VpnService.prepare() is now registered with requireContext() instead of context.
                 // Issue #469
                 Logger.i(LOG_TAG_VPN, "Preparing VPN service")
                 VpnService.prepare(requireContext())
@@ -1771,8 +1702,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 Logger.e(LOG_TAG_VPN, "Device does not support system-wide VPN mode.", e)
                 return false
             }
-        // If the VPN.prepare() is not null, then the first time VPN dialog is shown, Show info
-        // dialog before that.
         if (prepareVpnIntent != null) {
             Logger.i(LOG_TAG_VPN, "VPN service is prepared")
             showFirstTimeVpnDialog(prepareVpnIntent)
@@ -1825,7 +1754,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                 }
             }
 
-        // Sets up permissions request launcher.
         notificationPermissionResult =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) {
                 persistentState.shouldRequestNotificationPermission = it
@@ -1843,7 +1771,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             }
     }
 
-    // Sets the UI DNS status on/off.
     private fun syncDnsStatus() {
         if (canRethinkBlockItself) {
             b.fhsProtectionLevelTxt.setTextColor(fetchTextColor(R.attr.accentWarning))
@@ -1851,7 +1778,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             return
         }
         val vpnState = VpnController.state()
-        // Change status and explanation text
         var statusId: Int
         var colorId: Int
         val privateDnsMode: Utilities.PrivateDnsMode = getPrivateDnsMode(requireContext())
@@ -1949,12 +1875,10 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
                     return false
             capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
         } catch (e: SecurityException) {
-            // Fix: Handle SecurityException that can occur when calling getNetworkCapabilities()
-            // on certain devices/Android versions or when app lacks proper permissions
+            // getNetworkCapabilities() can throw SecurityException on some devices or without permissions
             Logger.e(LOG_TAG_VPN, "SecurityException checking VPN status: ${e.message}", e)
             false
         } catch (e: Exception) {
-            // Catch any other unexpected exceptions
             Logger.e(LOG_TAG_VPN, "err checking VPN status: ${e.message}", e)
             false
         }

@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,13 +48,11 @@ class RethinkPlusFilterBottomSheet : BottomSheetDialogFragment() {
 
     private var filters: RethinkBlocklistFragment.Filters? = null
 
-    // Store activity reference (not in constructor to allow no-arg constructor)
     private var fragmentActivity: RethinkBlocklistFragment? = null
 
     companion object {
         private const val ARG_FILE_TAGS = "file_tags"
         
-        // Factory method to create instance with parameters
         fun newInstance(
             activity: RethinkBlocklistFragment?,
             fileTags: List<FileTag>

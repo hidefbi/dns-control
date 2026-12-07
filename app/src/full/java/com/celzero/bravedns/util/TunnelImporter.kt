@@ -172,7 +172,6 @@ object TunnelImporter : KoinComponent {
             message = context.getString(R.string.import_error, error)
             Logger.e(LOG_TAG_PROXY, message)
         }
-        // trim the message and take string after ":"
         val idx = message.indexOf(':')
         if (idx >= 0) {
             message = message.substring(idx + 1).trim { it <= ' ' }

@@ -175,7 +175,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
         }
 
         private suspend fun updateStatus(config: WgConfigFiles) {
-            // if the view is not active then cancel the job
             if (
                 lifecycleOwner
                     ?.lifecycle
@@ -187,7 +186,7 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
             }
 
             if (config.isActive && !VpnController.hasTunnel()) {
-                // Fix: disableInterface() modifies UI, must run on main thread
+                // disableInterface() touches UI, keep it on the main thread
                 uiCtx { disableInterface() }
                 return
             }
@@ -226,17 +225,14 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
                 b.interfaceAppsCount.text = context.getString(R.string.one_wg_apps_added)
 
                 if (dnsStatusId != null) {
-                    // check for dns failure cases and update the UI
                     if (isDnsError(dnsStatusId)) {
                         b.interfaceDetailCard.strokeColor = fetchColor(context, R.attr.chipTextNegative)
                         b.interfaceStatus.text =
                             context.getString(R.string.status_failing).replaceFirstChar(Char::titlecase)
                     } else {
-                        // if dns status is not failing, then update the proxy status
                         updateProxyStatusUi(statusPair, stats)
                     }
                 } else {
-                    // in one wg mode, if dns status should be available, this is a fallback case
                     updateProxyStatusUi(statusPair, stats)
                 }
 
@@ -335,7 +331,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
                 return ""
             }
             val now = System.currentTimeMillis()
-            // returns a string describing 'time' as a time relative to 'now'
             return DateUtils.getRelativeTimeSpanString(
                 stats.since,
                 now,
@@ -367,7 +362,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
                 return ""
             }
             val now = System.currentTimeMillis()
-            // returns a string describing 'time' as a time relative to 'now'
             return DateUtils.getRelativeTimeSpanString(
                 stats.lastOK,
                 now,
@@ -400,7 +394,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
                             context.getString(R.string.settings_socks5_vpn_disabled_error),
                         Toast.LENGTH_LONG
                     )
-                    // reset the check box
                     b.oneWgCheck.isChecked = false
                 }
                 return
@@ -409,7 +402,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
             if (WireguardManager.isXrayEnabled()) {
                 Logger.i(LOG_TAG_PROXY, "xray is enabled, cannot enable WireGuard")
                 uiCtx {
-                    // reset the check box
                     b.oneWgCheck.isChecked = false
                     Utilities.showToastUiCentered(
                         context,
@@ -420,11 +412,9 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
                 return
             }
 
-            // checks only for app mode, so show appropriate error message if not enabled
             if (!WireguardManager.canEnableProxy()) {
                 Logger.i(LOG_TAG_PROXY, "not in DNS+Firewall mode, cannot enable WireGuard")
                 uiCtx {
-                    // reset the check box
                     b.oneWgCheck.isChecked = false
                     Utilities.showToastUiCentered(
                         context,
@@ -438,7 +428,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
             if (!WireguardManager.isValidConfig(config.id)) {
                 Logger.i(LOG_TAG_PROXY, "invalid WireGuard config")
                 uiCtx {
-                    // reset the check box
                     b.oneWgCheck.isChecked = false
                     showInvalidConfigDialog()
                 }
@@ -495,7 +484,6 @@ class OneWgConfigAdapter(private val context: Context, private val listener: Dns
             if (!VpnController.hasTunnel()) {
                 Logger.i(LOG_TAG_PROXY, "VPN not active, cannot disable WireGuard")
                 uiCtx {
-                    // reset the check box
                     b.oneWgCheck.isChecked = true
                     Utilities.showToastUiCentered(
                         context, context.getString(R.string.settings_socks5_vpn_disabled_error),

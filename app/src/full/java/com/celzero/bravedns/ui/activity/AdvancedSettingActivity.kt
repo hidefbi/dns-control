@@ -97,7 +97,6 @@ class AdvancedSettingActivity : BaseActivity(R.layout.activity_advanced_setting)
     }
 
     private fun showPtModeDialog() {
-        // "None" as first item means no debug override (normal computed mode)
         val noneLabel = "No override"
         val modeLabels = AppConfig.ProtoTranslationMode.entries.map { it.name }
         val items = (listOf(noneLabel) + modeLabels).toTypedArray()

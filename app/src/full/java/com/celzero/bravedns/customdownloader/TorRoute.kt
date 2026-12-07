@@ -57,7 +57,6 @@ object TorRoute : KoinComponent {
         b.socketFactory(TorSocketFactory(gate))
     }
 
-    // hands the hostname back as is, so nothing is looked up locally
     private object NoLocalDns : Dns {
         override fun lookup(hostname: String): List<InetAddress> {
             return listOf(InetAddress.getByAddress(hostname, ByteArray(4)))

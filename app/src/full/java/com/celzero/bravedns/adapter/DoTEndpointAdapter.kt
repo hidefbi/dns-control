@@ -125,7 +125,6 @@ class DoTEndpointAdapter(private val context: Context, private val appConfig: Ap
                 b.endpointDesc.visibility = View.GONE
             }
 
-            // Shows either the info/delete icon for the DoH entries.
             showIcon(endpoint)
 
         }
@@ -140,7 +139,6 @@ class DoTEndpointAdapter(private val context: Context, private val appConfig: Ap
         }
 
         private fun updateSelectedStatus() {
-            // if the view is not active then cancel the job
             if (
                 lifecycleOwner
                     ?.lifecycle

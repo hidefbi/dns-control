@@ -45,7 +45,6 @@ object RulesImportHelper {
         val invalid: Int
     )
 
-    // Public API
 
     suspend fun parseFile(
         context: Context,
@@ -64,9 +63,7 @@ object RulesImportHelper {
         } ?: return@withContext null
 
         try {
-            // Stream the file line-by-line with useLines so the whole file is never held in
-            // memory. Each line is validated immediately; only bounded valid entries are
-            // retained, and over-long lines are rejected without being buffered.
+            // streamed line by line so the file is never held whole in memory
             stream.bufferedReader(Charsets.UTF_8).useLines { lines ->
                 val iterator = lines.iterator()
                 while (iterator.hasNext()) {
@@ -77,17 +74,11 @@ object RulesImportHelper {
                     }
                     val line = rawLine.trim()
 
-                    // Skip blank lines and comment lines (lines starting with '#')
                     if (line.isEmpty() || line.startsWith("#")) continue
 
                     when (importType) {
                         ImportType.IP -> {
-                            // Use the same parsing path as manual entry: getIpNetPort returns null
-                            // for the IPAddress component when the string is not a valid IP/CIDR.
                             val (ip, port) = IpRulesManager.getIpNetPort(line)
-                            // splitHostPort returns a non-empty first element when a host:port
-                            // separator was found.  When an explicit port is present, reject
-                            // non-numeric or out-of-range (0-65535) port strings.
                             val hp = IpRulesManager.splitHostPort(line)
                             val explicitPortOk = hp.first.isEmpty() ||
                                 (hp.second.toIntOrNull() != null && port in 0..65535)
@@ -100,13 +91,9 @@ object RulesImportHelper {
                         }
 
                         ImportType.DOMAIN -> {
-                            // extractHost normalises URLs (strips schema, removes www. prefix) and
-                            // returns null for formats we don't support (e.g. wildcards with schema).
                             val host = DomainRulesManager.extractHost(line)
                             if (host != null && isAcceptableDomain(host)) {
                                 if (valid.size >= MAX_IMPORT_ENTRIES) return@useLines
-                                // Same normalisation as the manual add path (CustomDomainFragment):
-                                // trailing dots removed, repeated leading dots reduced to one.
                                 valid.add(removeLeadingAndTrailingDots(host))
                             } else {
                                 invalidCount++
@@ -138,13 +125,10 @@ object RulesImportHelper {
                 ImportType.IP -> {
                     val (ip, port) = IpRulesManager.getIpNetPort(entry)
                     if (ip == null) {
-                        // Guard: should not happen since entries were pre-validated in parseFile,
-                        // but a defensive check prevents any crash from malformed state.
                         invalid++
                         continue
                     }
-                    // isIpRuleExists normalises the IP the same way addIpRule does, so the
-                    // DB lookup reliably detects duplicates regardless of CIDR notation.
+                    // isIpRuleExists normalises like addIpRule, so duplicates are caught
                     if (IpRulesManager.isIpRuleExists(uid, ip, port)) {
                         duplicates++
                     } else {
@@ -154,14 +138,11 @@ object RulesImportHelper {
                 }
 
                 ImportType.DOMAIN -> {
-                    // Entries arriving here are already extracted hosts from parseFile,
-                    // so a leading "*." reliably identifies wildcards.
                     val type = if (entry.startsWith("*.")) {
                         DomainRulesManager.DomainType.WILDCARD
                     } else {
                         DomainRulesManager.DomainType.DOMAIN
                     }
-                    // getObj queries by (uid, domain) primary key — null means no existing rule.
                     if (DomainRulesManager.getObj(uid, entry) != null) {
                         duplicates++
                     } else {
@@ -175,7 +156,6 @@ object RulesImportHelper {
         ImportSummary(imported, duplicates, invalid)
     }
 
-    // Internal helpers
 
     private fun isAcceptableDomain(host: String): Boolean {
         return if (host.startsWith("*.")) {

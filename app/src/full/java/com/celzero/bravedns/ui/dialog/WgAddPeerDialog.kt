@@ -85,7 +85,6 @@ class WgAddPeerDialog(
                 b.keepAliveHint.visibility = View.GONE
             }
         }
-        // re-measure after setting text
         b.root.post {
             triggerExpandNow()
         }
@@ -102,7 +101,6 @@ class WgAddPeerDialog(
     }
 
     private fun adjustMaxLines(et: com.google.android.material.textfield.TextInputEditText) {
-        // post to ensure lineCount updated after layout
         et.post {
             val lines = et.lineCount
             val threshold = 4

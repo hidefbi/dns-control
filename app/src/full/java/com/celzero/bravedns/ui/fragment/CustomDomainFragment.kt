@@ -70,7 +70,6 @@ class CustomDomainFragment :
     private var uid = UID_EVERYBODY
     private var rule = CustomRulesActivity.RULES.APP_SPECIFIC_RULES
 
-    // ActivityResultLauncher for the document picker (import rules from a text file).
     // Must be registered in onCreate — before onStart — to survive configuration changes.
     private lateinit var importFileLauncher: ActivityResultLauncher<Array<String>>
 
@@ -87,11 +86,8 @@ class CustomDomainFragment :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Register the document picker launcher here (before onStart) so it survives
-        // configuration changes.
         importFileLauncher =
             registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-                // uri is null when the user dismisses the picker without selecting a file
                 uri ?: return@registerForActivityResult
                 handleImportUri(uri)
             }
@@ -181,15 +177,12 @@ class CustomDomainFragment :
     }
 
     private fun setupClickListeners() {
-        // see CustomIpFragment#setupClickListeners#bringToFront()
         b.cdaAddFab.bringToFront()
         b.cdaAddFab.setOnClickListener { showAddDomainDialog() }
 
         b.cdaSearchDeleteIcon.setOnClickListener { showDomainRulesDeleteDialog() }
 
-        // Import rules from a plain-text file (one rule per line).
         b.cdaImportFab.setOnClickListener {
-            // Launch the system document picker; accept plain text files only
             importFileLauncher.launch(arrayOf("text/plain"))
         }
     }
@@ -344,7 +337,6 @@ class CustomDomainFragment :
     }
 
     private fun extractHost(input: String): String? {
-        // Use centralized domain extraction logic from DomainRulesManager
         return DomainRulesManager.extractHost(input)
     }
 
@@ -410,7 +402,6 @@ class CustomDomainFragment :
         builder.create().show()
     }
 
-    // Import helpers
 
     private fun handleImportUri(uri: Uri) {
         io {
@@ -457,7 +448,6 @@ class CustomDomainFragment :
         dBind.dicValidCount.text = parsed.valid.size.toString()
         dBind.dicIgnoredCount.text = parsed.invalidCount.toString()
 
-        // Domain rules use the same labels as manual add: Block vs Trust
         dBind.dicAllowRadio.text = getString(R.string.ci_trust_rule)
 
         dBind.dicCancelBtn.setOnClickListener { dialog.dismiss() }

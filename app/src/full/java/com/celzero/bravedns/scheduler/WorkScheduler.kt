@@ -61,7 +61,6 @@ class WorkScheduler(val context: Context) {
             }
         }
 
-        // Check if the job is already scheduled.
         // It will be in either running or enqueued state.
         fun isWorkScheduled(context: Context, tag: String): Boolean {
             val instance = WorkManager.getInstance(context)
@@ -90,9 +89,7 @@ class WorkScheduler(val context: Context) {
         }
     }
 
-    // schedule blocklist update check (based on user settings)
     fun scheduleBlocklistUpdateCheckJob() {
-        // if (isWorkScheduled(context.applicationContext, BLOCKLIST_UPDATE_CHECK_JOB_TAG)) return
 
         Logger.i(LOG_TAG_SCHEDULER, "Scheduled blocklist update check")
         val blocklistUpdateCheck =

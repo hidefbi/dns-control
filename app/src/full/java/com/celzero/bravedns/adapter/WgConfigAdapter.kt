@@ -266,7 +266,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                     false
                 }
 
-            // if the view is not active then cancel the job
             if (
                 lifecycleOwner != null &&
                     lifecycleOwner
@@ -299,7 +298,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
 
         private fun isAmneziaConfig(c: WgInterface): Boolean {
             // TODO: should we add more checks here?
-            // consider the config values jc, jmin, jmax, h1, h2, h3, h4, s1, s2
             return c.getJc().isPresent || c.getJmin().isPresent || c.getJmax().isPresent ||
                     c.getH1().isPresent || c.getH2().isPresent || c.getH3().isPresent ||
                     c.getH4().isPresent || c.getS1().isPresent || c.getS2().isPresent
@@ -329,7 +327,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
             b.chipProperties.visibility = visible
 
             if (!mapping.isActive) {
-                // no need to update the apps count if the config is disabled
                 b.interfaceAppsCount.visibility = View.GONE
                 b.interfaceActiveLayout.visibility = View.GONE
             } else if (mapping.isCatchAll) {
@@ -367,12 +364,10 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                 b.interfaceActiveRxTx.text = rxtx
 
                 if (dnsStatusId != null) {
-                    // check for dns failure cases and update the UI
                     if (isDnsError(dnsStatusId) && statusPair.first != Backend.TPU) {
                         b.interfaceDetailCard.strokeColor =
                             fetchColor(context, R.attr.chipTextNegative)
                         val humanReadableLastOk = getHumanReadableLastOk(stats).toString()
-                        // show last ok time if available
                         if (humanReadableLastOk.isEmpty()) {
                             b.interfaceStatus.text = context.getString(
                                 R.string.status_failing
@@ -389,11 +384,9 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                             "$TAG DNS failing, status updated to failing with stroke color chipTextNegative, lastok:${stats?.lastOK}, since:${stats?.since}, humanReadableLastOk:$humanReadableLastOk"
                         )
                     } else {
-                        // if dns status is not failing, then update the proxy status
                         updateProxyStatusUi(statusPair, stats)
                     }
                 } else {
-                    // in one wg mode, if dns status should be available, this is a fallback case
                     updateProxyStatusUi(statusPair, stats)
                 }
             } else {
@@ -437,7 +430,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                 return txt.replaceFirstChar(Char::titlecase)
             }
 
-            // no need to check for lastOk/since for paused wg
             if (status == UIUtils.ProxyStatus.TPU) {
                 return context.getString(UIUtils.getProxyStatusStringRes(status.id))
                             .replaceFirstChar(Char::titlecase)
@@ -503,7 +495,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                 return ""
             }
             val now = System.currentTimeMillis()
-            // returns a string describing 'time' as a time relative to 'now'
             return DateUtils.getRelativeTimeSpanString(
                 stats.since,
                 now,
@@ -520,7 +511,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                 return ""
             }
             val now = System.currentTimeMillis()
-            // returns a string describing 'time' as a time relative to 'now'
             return DateUtils.getRelativeTimeSpanString(
                 stats.lastOK,
                 now,
@@ -554,7 +544,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                             context.getString(R.string.settings_socks5_vpn_disabled_error),
                         Toast.LENGTH_LONG
                     )
-                    // reset the check box
                     b.interfaceSwitch.isChecked = true
                 }
                 return
@@ -598,17 +587,14 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
                             context.getString(R.string.settings_socks5_vpn_disabled_error),
                         Toast.LENGTH_LONG
                     )
-                    // reset the check box
                     b.interfaceSwitch.isChecked = false
                 }
                 return
             }
 
-            // checks only for app mode, so show appropriate error message if not enabled
             if (!WireguardManager.canEnableProxy()) {
                 Logger.i(LOG_TAG_PROXY, "$TAG not in DNS+Firewall mode, cannot enable WireGuard")
                 uiCtx {
-                    // reset the check box
                     b.interfaceSwitch.isChecked = false
                     Utilities.showToastUiCentered(
                         context,
@@ -622,7 +608,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
             if (WireguardManager.isXrayEnabled()) {
                 Logger.i(LOG_TAG_PROXY, "$TAG xray is enabled, cannot enable WireGuard")
                 uiCtx {
-                    // reset the check box
                     b.interfaceSwitch.isChecked = false
                     Utilities.showToastUiCentered(
                         context,
@@ -634,10 +619,8 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
             }
 
             if (WireguardManager.oneWireGuardEnabled()) {
-                // this should not happen, ui is disabled if one wireGuard is enabled
                 Logger.w(LOG_TAG_PROXY, "$TAG one wireGuard is already enabled")
                 uiCtx {
-                    // reset the check box
                     b.interfaceSwitch.isChecked = false
                     Utilities.showToastUiCentered(
                         context,
@@ -651,7 +634,6 @@ class WgConfigAdapter(private val context: Context, private val listener: DnsSta
             if (!WireguardManager.isValidConfig(cfg.id)) {
                 Logger.i(LOG_TAG_PROXY, "$TAG invalid WireGuard config")
                 uiCtx {
-                    // reset the check box
                     b.interfaceSwitch.isChecked = false
                     showInvalidConfigDialog()
                 }

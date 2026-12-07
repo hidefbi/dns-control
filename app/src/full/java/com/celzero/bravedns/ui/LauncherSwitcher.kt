@@ -40,7 +40,6 @@ object LauncherSwitcher {
 
         try {
             Logger.i(LOG_TAG_UI, "$TAG disabling alias: $fromAlias, enabling alias: $toAlias")
-            // temporarily enable the new one before disabling the old one
             pm.setComponentEnabledSetting(
                 ComponentName(context.packageName, toAlias),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,

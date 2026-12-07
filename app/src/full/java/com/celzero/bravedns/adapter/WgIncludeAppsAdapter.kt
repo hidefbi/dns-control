@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -110,7 +111,6 @@ class WgIncludeAppsAdapter(
             val itemProxyId = proxyId
 
             io {
-                // all proxies assigned to this uid and package
                 val proxyIdsForApp =
                     ProxyManager.getProxyIdsForApp(mapping.uid, mapping.packageName)
                 val isIncludedInCurrent = proxyIdsForApp.contains(itemProxyId)
@@ -119,9 +119,6 @@ class WgIncludeAppsAdapter(
                 val iconDrawable = getIcon(context, itemPackageName, itemAppName)
                 Logger.d(LOG_TAG_PROXY, "INCLUDE(${mapping.appName}): $isIncludedInCurrent, $isProxyExcluded, $proxyName, $proxyId, $proxyIdsForApp, $isIncludedInCurrent")
                 uiCtx {
-                    // Update UI synchronously on the main thread
-                    // enable/disable UI based on exclusion
-                    // is still valid and bound to the same item
                     if (bindingAdapterPosition == RecyclerView.NO_POSITION) {
                         Logger.w(
                             LOG_TAG_PROXY,
@@ -130,7 +127,6 @@ class WgIncludeAppsAdapter(
                         return@uiCtx
                     }
 
-                    // double-check
                     val currentItem = getItem(bindingAdapterPosition)
                     if (currentItem?.uid != itemUid) {
                         Logger.w(
@@ -158,11 +154,9 @@ class WgIncludeAppsAdapter(
                     b.wgIncludeAppListApkLabelTv.text = itemAppName
                     b.wgIncludeAppListApkLabelTv.alpha = if (hasInternetPerm) 1.0f else 0.4f
 
-                    // checkbox state purely based on membership in this proxyId
                     b.wgIncludeAppListCheckbox.isChecked = isIncludedInCurrent && !isProxyExcluded
                     setCardBackground(isIncludedInCurrent && !isProxyExcluded)
 
-                    // description text logic: show only other proxies (exclude current proxyId)
                     setupClickListeners(mapping, isProxyExcluded)
                     displayIcon(iconDrawable)
                 }
@@ -212,7 +206,6 @@ class WgIncludeAppsAdapter(
 
         private fun updateInterfaceDetails(mapping: ProxyApplicationMapping, include: Boolean) {
             io {
-                // apps that share this packageName but may have multiple uids (multi-user)
                 val appUidList = FirewallManager.getAppNamesByUid(mapping.uid)
                 if (FirewallManager.isAppExcludedFromProxy(mapping.uid)) {
                     uiCtx {
@@ -274,12 +267,10 @@ class WgIncludeAppsAdapter(
             arrayAdapter.addAll(packageList)
             builderSingle.setCancelable(false)
 
-            // show list just for information, we operate on all uids for this package
             builderSingle.setItems(packageList.toTypedArray(), null)
 
             builderSingle
                 .setPositiveButton(positiveTxt) { _: DialogInterface, _: Int ->
-                    // apply change to all UIDs that share this package name
                     io {
                         val packageNames: List<String> =
                             FirewallManager.getPackageNamesByUid(mapping.uid)

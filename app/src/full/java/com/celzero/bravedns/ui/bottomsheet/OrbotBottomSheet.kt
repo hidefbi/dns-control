@@ -76,7 +76,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
     private val mappingViewModel: ProxyAppsMappingViewModel by viewModel()
 
     companion object {
-        // Animation constants
         private const val ROTATION_START_DEGREES = 0.0f
         private const val ROTATION_END_DEGREES = 360.0f
         private const val ROTATION_MULTIPLIER = 4f
@@ -84,7 +83,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         private const val ANIMATION_DURATION_SECONDS = 2L
         private const val ANIMATION_DURATION_MS_MULTIPLIER = 1000L
 
-        // UI dimension constants
         private const val ORBOT_ICON_WIDTH_DIP = 40f
     }
 
@@ -304,9 +302,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
 
         b.orbotInfoIcon.setOnClickListener { showDialogForInfo() }
 
-        // Livedata value which will have the data whether the Orbot connection is initiated
-        // If initiated, show loading animation.
-        // else - allow user to select Orbot options
         persistentState.orbotConnectionStatus.observe(viewLifecycleOwner) {
             if (it) {
                 b.orbotIcon.setImageResource(R.drawable.orbot_disabled)
@@ -466,7 +461,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
     }
 
     // ref: https://stackoverflow.com/questions/4605527/converting-pixels-to-dp
-    // Calculate the width of the icon manually.
     // Invoke this method when the width of the Orbot icon is returned as 0 by viewBinder.
     private fun getCalculatedWidth(): Int {
         val r: Resources = resources

@@ -61,7 +61,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
     private val handler = Handler(Looper.getMainLooper())
     private val refresh = Runnable { refresh() }
 
-    // camera scan; the text goes into the editor the same way a paste does
     private val scanLauncher =
         registerForActivityResult(ScanContract()) { result ->
             val text = result.contents ?: return@registerForActivityResult
@@ -130,7 +129,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
     }
 
     private fun refresh() {
-        // validate first: it sets the error line that the highlight uses
         validate()
         b.xrayInput.text?.let { highlight(it) }
         updateGutter()
@@ -156,7 +154,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         renderProgress(missing)
 
         val pending = problem == XrayConfig.Problem.PLACEHOLDER && !missing.isNullOrEmpty()
-        // the footer only says how many values are still missing; nothing about starting xray
         if (!missing.isNullOrEmpty()) {
             b.xrayFooter.text = getString(R.string.xray_footer_fill, missing.size)
             b.xrayFooter.visibility = View.VISIBLE
@@ -164,7 +161,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
             b.xrayFooter.visibility = View.GONE
         }
 
-        // while values are missing, the progress card already says what is left
         b.xrayProblem.visibility = if (blank || pending) View.GONE else View.VISIBLE
         if (!blank && !pending) {
             b.xrayProblem.text = messageFor(problem, text)
@@ -291,7 +287,6 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         val source = text.toString()
         val keys = KEY.findAll(source).toList()
         val keyStarts = keys.map { it.range.first }.toSet()
-        // values first, then keys, then the error line and placeholders on top
         STRING.findAll(source)
             .filter { it.range.first !in keyStarts }
             .forEach { setFg(text, it.range.first, it.range.last + 1, colors.value) }

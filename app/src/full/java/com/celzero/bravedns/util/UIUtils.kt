@@ -318,9 +318,7 @@ object UIUtils {
         }
     }
 
-    // get time in seconds and add "sec" or "min" or "hr" or "day" accordingly
     fun getDurationInHumanReadableFormat(context: Context, inputSeconds: Int): String {
-        // calculate the time in seconds and return the value in seconds or minutes or hours or days
         val secondsInMinute = 60
         val secondsInHour = 3600
         val secondsInDay = 86400
@@ -354,9 +352,7 @@ object UIUtils {
         if (visible) {
             val badge = ContextCompat.getDrawable(context, R.drawable.ic_new_badge)
             setCompoundDrawablesWithIntrinsicBounds(null, null, badge, null)
-            // set gravity to center to align the dot with the text
             gravity = android.view.Gravity.CENTER_VERTICAL
-            // drawable padding to align the dot with the text
             compoundDrawablePadding = context.resources.getDimensionPixelSize(R.dimen.badge_dot_padding)
         } else {
             setCompoundDrawablesWithIntrinsicBounds(null, null, null, null)
@@ -367,9 +363,7 @@ object UIUtils {
         if (visible) {
             val badge = ContextCompat.getDrawable(context, R.drawable.ic_new_badge)
             setCompoundDrawablesWithIntrinsicBounds(null, null, badge, null)
-            // set gravity to center to align the dot with the text
             gravity = android.view.Gravity.CENTER_VERTICAL
-            // drawable padding to align the dot with the text
             compoundDrawablePadding = context.resources.getDimensionPixelSize(R.dimen.badge_dot_padding)
         } else {
             setCompoundDrawablesWithIntrinsicBounds(null, null, null, null)
@@ -396,7 +390,6 @@ object SnackbarHelper {
     ) {
         val now = System.currentTimeMillis()
 
-        // Throttle: drop identical repeated messages within THROTTLE_MS.
         if (!forceShow &&
             message == lastMessage &&
             (now - lastShownAt) < THROTTLE_MS
@@ -405,23 +398,19 @@ object SnackbarHelper {
             return
         }
 
-        // Dismiss any currently visible Snackbar before showing a new one.
         current?.dismiss()
         current = null
 
         val snackbar = Snackbar.make(bestAnchorFor(view), message, duration)
 
-        // Anchor above BottomNavigationView so the snackbar is never hidden behind it.
         val navView = findBottomNavView(view)
         navView?.let {
             snackbar.anchorView = it
         }
 
-        // Style the container view.
         val snackView = snackbar.view
         styleContainer(snackView, view.context, navView != null)
 
-        // Style the message text.
         val msgTv = snackView.findViewById<TextView>(
             com.google.android.material.R.id.snackbar_text
         )
@@ -431,7 +420,6 @@ object SnackbarHelper {
             it.maxLines = 3
         }
 
-        // Action button.
         if (actionLabel != null && action != null) {
             snackbar.setAction(actionLabel) {
                 current = null
@@ -526,16 +514,13 @@ object SnackbarHelper {
     }
 
     private fun findBottomNavView(view: View): BottomNavigationView? {
-        // Walk up to the root first, then search the entire tree from there.
         val root = view.rootView ?: return null
         
-        // 1. Try finding by ID directly (most reliable if ID is known)
         val navView = root.findViewById<BottomNavigationView>(R.id.nav_view)
         if (navView != null && navView.isShown) {
             return navView
         }
 
-        // 2. Fallback to recursive search
         return (root as? ViewGroup)?.let { searchForBottomNav(it) }
     }
 
@@ -552,20 +537,14 @@ object SnackbarHelper {
     }
 
     private fun styleContainer(snackView: View, context: Context, isAnchored: Boolean) {
-        // First child is always the SnackbarContentLayout.
         val contentView: View = (snackView as? ViewGroup)?.getChildAt(0) ?: snackView
 
-        // Outer container → transparent so the nav-bar insets area is see-through.
         snackView.background = null
 
-        // Content view → themed card background + shadow.
         contentView.background = ContextCompat.getDrawable(context, R.drawable.snackbar_background)
-        // Elevation on the content view so the shadow follows the rounded-rect outline.
         contentView.elevation = context.resources.getDimension(R.dimen.snackbar_elevation)
-        // GradientDrawable provides the rounded-rect outline via BACKGROUND provider.
         contentView.outlineProvider = ViewOutlineProvider.BACKGROUND
 
-        // Outer layout margins: float the bar away from screen edges and off the nav bar.
         val hMargin = context.resources.getDimensionPixelSize(R.dimen.snackbar_horizontal_margin)
         var bMargin = context.resources.getDimensionPixelSize(R.dimen.snackbar_bottom_margin)
 

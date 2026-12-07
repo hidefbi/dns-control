@@ -125,7 +125,6 @@ class DohEndpointAdapter(private val context: Context, private val appConfig: Ap
                 b.endpointDesc.visibility = View.GONE
             }
 
-            // Shows either the info/delete icon for the DoH entries.
             showIcon(endpoint)
 
         }
@@ -140,7 +139,6 @@ class DohEndpointAdapter(private val context: Context, private val appConfig: Ap
         }
 
         private fun updateSelectedStatus() {
-            // if the view is not active then cancel the job
             if (
                 lifecycleOwner
                     ?.lifecycle
@@ -157,7 +155,6 @@ class DohEndpointAdapter(private val context: Context, private val appConfig: Ap
 
         private fun updateDnsStatus() {
             io {
-                // always use the id as Dnsx.Preffered as it is the primary dns id for now
                 val state = VpnController.getDnsStatus(Backend.Preferred)
                 val status = getDnsStatusStringRes(state)
                 uiCtx {

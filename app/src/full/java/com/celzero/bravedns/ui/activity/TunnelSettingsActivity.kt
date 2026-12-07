@@ -72,27 +72,22 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
     private val eventLogger by inject<EventLogger>()
 
     companion object {
-        // Time conversion constants
         private const val SECONDS_PER_MINUTE = 60
         private const val SECONDS_PER_HOUR = 3600
 
-        // Network policy indices
         private const val POLICY_AUTO = 0
         private const val POLICY_SENSITIVE = 1
         private const val POLICY_RELAXED = 2
         private const val POLICY_FIXED = 3
 
-        // IP protocol dialog positions
         private const val IP_DIALOG_POS_IPV4 = 0
         private const val IP_DIALOG_POS_IPV6 = 1
         private const val IP_DIALOG_POS_ALWAYS_V46 = 2
         private const val IP_DIALOG_POS_V46 = 3
 
-        // Alpha values for UI elements
         private const val ALPHA_ENABLED = 1f
         private const val ALPHA_DISABLED = 0.5f
 
-        // Socket buffer size values in bytes: 128 KB, 256 KB, 512 KB, 1 MB, 2 MB, 4 MB, 8 MB, 16 MB
         private val SOCKET_BUFFER_SIZES_BYTES = longArrayOf(
             128 * 1024L,   // 128 KB
             256 * 1024L,   // 256 KB
@@ -108,7 +103,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         theme.applyStyle(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
-        //setTheme(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme))
         super.onCreate(savedInstanceState)
 
         handleFrostEffectIfNeeded(persistentState.theme)
@@ -139,13 +133,9 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
         b.settingsActivityTcpText.text = text.uppercase()
         b.dvWgAllowIncomingTxt.text = getString(R.string.two_argument_space, getString(R.string.settings_allow_incoming_wg_packets), getString(R.string.lbl_experimental))
 
-        // use multiple networks
         b.settingsActivityAllNetworkSwitch.isChecked = persistentState.useMultipleNetworks
-        // route lan traffic
         b.settingsActivityLanTrafficSwitch.isChecked = persistentState.privateIps
-        // show ping ips
         b.settingsActivityPingIpsBtn.visibility = if (persistentState.connectivityChecks) View.VISIBLE else View.GONE
-        // exclude apps in proxy
         b.settingsActivityExcludeProxyAppsSwitch.isChecked = !persistentState.excludeAppsInProxy
         // for protocol translation, enable only on DNS/DNS+Firewall mode
         if (appConfig.getBraveMode().isDnsActive()) {
@@ -167,7 +157,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
 
         b.dvWgSmartPersistentKeepaliveSwitch.isChecked = persistentState.smartPersistentKeepalive
 
-        // endpoint independent mapping (eim) / endpoint independent filtering (eif)
         b.dvEimfSwitch.isChecked = persistentState.endpointIndependence
         if (persistentState.endpointIndependence) {
             b.dvWgAllowIncomingRl.visibility = View.VISIBLE
@@ -200,7 +189,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
         displayRethinkInRethinkUi()
         showNwPolicyDescription(persistentState.vpnBuilderPolicy)
         
-        // If Fixed policy is selected, disable jumbo packets and IP version settings
         if (persistentState.vpnBuilderPolicy == POLICY_FIXED) {
             b.settingsUseMaxMtuRl.isEnabled = false
             b.settingsUseMaxMtuSwitch.isEnabled = false
@@ -591,7 +579,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             }
 
             override fun onStopTrackingTouch(seekBar: SeekBar?) {
-                // When the user stops dragging the seekbar, update the dialer timeout
                 seekBar?.progress?.let { progress ->
                     updateDialerTimeOut(progress)
                 }
@@ -614,7 +601,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             }
         })
 
-        // Custom LAN IPs for VPN
         b.settingsCustomLanIpHeading.text = getString(R.string.custom_lan_ip_title)
         b.settingsCustomLanIpDesc.text = getString(R.string.custom_lan_ip_desc)
         b.settingsCustomLanIpRl.setOnClickListener {
@@ -659,14 +645,11 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             Constants.DEFAULT_DNS_LIST
         }
         val items = dnsList.map { it.name }.toTypedArray()
-        // get the index of the default dns url
-        // if the default dns url is not in the list, then select the first item
         val checkedItem =
             dnsList.firstOrNull { it.url == persistentState.defaultDnsUrl }
                 ?.let { dnsList.indexOf(it) } ?: 0
         alertBuilder.setSingleChoiceItems(items, checkedItem) { dialog, pos ->
             dialog.dismiss()
-            // update the default dns url
             persistentState.defaultDnsUrl = dnsList[pos].url
             logEvent(
                 "default dns changed",
@@ -710,7 +693,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             .setAdapter(adapter) { _, which ->
                 currentSelection = which
                 if (currentSelection == POLICY_FIXED) {
-                    // enable experimental settings prompt
                     if (persistentState.enableStabilityDependentSettings()) {
                         SnackbarHelper.showStabilityProgram(b.root, persistentState)
                     }
@@ -727,25 +709,19 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
         persistentState.vpnBuilderPolicy = which
         showNwPolicyDescription(which)
 
-        // If Fixed policy is selected (index 3), enable jumbo packets and set IPv4 & IPv6
         if (which == POLICY_FIXED) {
-            // Enable jumbo packets
             persistentState.useMaxMtu = true
             b.settingsUseMaxMtuSwitch.isChecked = true
             suggestSocketBufferSize()
 
-            // Set IP version to IPv4 & IPv6 (ALWAYSv46)
             persistentState.internetProtocolType = InternetProtocol.ALWAYSv46.id
 
-            // Disable both settings (jumbo packets and IP version)
             b.settingsUseMaxMtuRl.isEnabled = false
             b.settingsUseMaxMtuSwitch.isEnabled = false
             b.settingsActivityIpRl.isEnabled = false
 
-            // Update UI
             displayInternetProtocolUi()
         } else {
-            // Enable both settings for other policies
             b.settingsUseMaxMtuRl.isEnabled = true
             b.settingsUseMaxMtuSwitch.isEnabled = true
             b.settingsActivityIpRl.isEnabled = true
@@ -917,7 +893,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
                     which
                 }
             }
-            // return if already selected item is same as current item
             if (persistentState.internetProtocolType == selectedItem) {
                 return@setSingleChoiceItems
             }
@@ -925,7 +900,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             val protocolType = InternetProtocol.getInternetProtocol(selectedItem)
             persistentState.internetProtocolType = protocolType.id
 
-            // enable experimental-dependent settings for ALWAYSv46 (experimental)
             if (protocolType.id == InternetProtocol.ALWAYSv46.id) {
                 if (persistentState.enableStabilityDependentSettings()) {
                     SnackbarHelper.showStabilityProgram(b.root, persistentState)
@@ -964,19 +938,16 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             dialog.dismiss()
             when (which) {
                 0 -> {
-                    // none
                     persistentState.performAutoNetworkConnectivityChecks = true
                     persistentState.connectivityChecks = false
                     b.settingsActivityPingIpsBtn.visibility = View.GONE
                 }
                 1 -> {
-                    // auto
                     persistentState.performAutoNetworkConnectivityChecks = true
                     persistentState.connectivityChecks = true
                     b.settingsActivityPingIpsBtn.visibility = View.VISIBLE
                 }
                 2 -> {
-                    // manual
                     persistentState.performAutoNetworkConnectivityChecks = false
                     persistentState.connectivityChecks = true
                     b.settingsActivityPingIpsBtn.visibility = View.VISIBLE
@@ -1122,7 +1093,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
     private suspend fun collectLockdownChecks(): List<LockdownCheckItem> {
         val checks = mutableListOf<LockdownCheckItem>()
 
-        // 1. Bootstrap DNS check
         val isBootstrapSystemDns = persistentState.defaultDnsUrl.isEmpty()
         checks.add(
             LockdownCheckItem(
@@ -1133,7 +1103,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         )
 
-        // 2. DNS Proxy check
         if (appConfig.isDnsProxyActive()) {
             val dnsDetails = appConfig.getSelectedDnsProxyDetails()
             val appName = dnsDetails?.proxyAppName
@@ -1152,7 +1121,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 3. Orbot check
         if (appConfig.isOrbotProxyEnabled()) {
             checks.add(
                 LockdownCheckItem(
@@ -1164,7 +1132,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 4. HTTP Proxy check
         // HTTP proxy cannot be used in lockdown (any HTTP proxy conflicts, not just
         // app-bound ones), since it would override the lockdown proxy.
         if (appConfig.isCustomHttpProxyEnabled()) {
@@ -1179,7 +1146,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 5. SOCKS5 Proxy check
         // SOCKS5 proxy cannot be used in lockdown (any SOCKS5 proxy conflicts, not
         // just app-bound ones), since it would override the lockdown proxy.
         if (appConfig.isCustomSocks5Enabled()) {
@@ -1194,7 +1160,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 6. Anti-Censorship check
         // disable anti-censorship, else only "hybrid" (TCP_PROXY) dial strategy with
         // "never retry" (RETRY_NEVER) is compatible. NEVER_SPLIT (no packet alteration) is also
         // treated as compatible since it does not alter/bypass routing. Any other dial strategy
@@ -1216,7 +1181,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 7. No proxy enabled check
         val anyProxyEnabled = appConfig.isProxyEnabled()
         if (!anyProxyEnabled) {
             checks.add(
@@ -1229,7 +1193,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
             )
         }
 
-        // 8. Rethink bypass check
         if (persistentState.routeRethinkInRethink && FirewallManager.getAppInfoByPackage(this.packageName)?.isProxyExcluded == true) {
             checks.add(
                 LockdownCheckItem(
@@ -1251,7 +1214,6 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
                 if (!check.hasConflict) continue
                 when (check.type) {
                     CheckType.BOOTSTRAP_DNS -> {
-                        // set rethink as the bootstrap dns
                         persistentState.defaultDnsUrl = Constants.DEFAULT_DNS_LIST.getOrNull(1)?.url ?: ""
                     }
                     CheckType.DNS_PROXY -> {
@@ -1276,16 +1238,12 @@ class TunnelSettingsActivity : BaseActivity(R.layout.activity_tunnel_settings) {
                         }
                     }
                     CheckType.ANTI_CENSORSHIP -> {
-                        // Set anti-censorship to the lockdown-compatible "hybrid" state:
-                        // TCP_PROXY (hybrid) dial strategy with RETRY_NEVER retry strategy.
-                        // This keeps anti-censorship functional while remaining compatible
-                        // with proxy lockdown (see collectLockdownChecks compatibility rule).
+                        // hybrid + retry-never keeps anti-censorship working under proxy lockdown
                         persistentState.dialStrategy = AntiCensorshipActivity.DialStrategies.TCP_PROXY.mode
                         persistentState.retryStrategy = AntiCensorshipActivity.RetryStrategies.RETRY_NEVER.mode
                         persistentState.autoProxyEnabled = true
                     }
                     CheckType.NO_PROXY -> {
-                        // No automatic fix; user must enable a proxy
                     }
                     CheckType.RETHINK_BYPASS -> {
                         persistentState.routeRethinkInRethink = false

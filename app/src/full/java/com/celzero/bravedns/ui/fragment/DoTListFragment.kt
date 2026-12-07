@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -147,8 +148,6 @@ class DoTListFragment : Fragment(R.layout.fragment_dot_list) {
                 getString(R.string.lbl_dot)
             )
 
-        // fetch the count from repository and increment by 1 to show the
-        // next doh name in the dialog
         io {
             val nextIndex = appConfig.getDoTCount().plus(1)
             uiCtx {
