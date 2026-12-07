@@ -206,7 +206,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         private const val MAIN_CHANNEL_ID = "vpn"
         private const val WARNING_CHANNEL_ID = "warning"
 
-        // notification request codes
         private const val NOTIF_ACTION_MODE_RESUME = 98
         private const val NOTIF_ACTION_MODE_PAUSE = 99
         internal const val NOTIF_ACTION_MODE_STOP = 100
@@ -216,12 +215,10 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
 
         private const val NOTIF_ID_ACCESSIBILITY_FAILURE = 104
 
-        // IPv4 VPN constants
         // changing the below ip should require a changes in ConnectionTracer, RethinkLogAdapter
         private const val IPV4_TEMPLATE: String = "10.111.222.%d"
         private const val IPV4_PREFIX_LENGTH: Int = 24
 
-        // IPv6 vpn constants
         // Randomly generated unique local IPv6 unicast subnet prefix, as defined by RFC 4193
         // changing the below ip should require a changes in ConnectionTracer, RethinkLogAdapter
         private const val IPV6_TEMPLATE: String = "fd66:f83a:c650::%d"
@@ -233,7 +230,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         const val MIN_MTU: Int = 1280
         private const val MAX_MTU: Int = 10000
 
-        // route v4 in v6 only networks?
         const val ROUTE4IN6 = true
 
         private const val DATA_STALL_THRESHOLD_MS = 30 * 1000L // 30 seconds
@@ -256,7 +252,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     @Volatile
     private var isAccessibilityServiceFunctional: Boolean = false
 
-    // posts the ip mismatch notification once per condition and removes it when it clears
     private val ipMismatchNotifShown = AtomicBoolean(false)
 
     @Volatile
@@ -881,7 +876,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             builder.setOngoing(false)
         }
 
-        // hide the content on the lock screen (API >= 21)
         builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
         val notification = builder.build()
 
@@ -967,7 +961,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         builder.setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
         builder.color = ContextCompat.getColor(this, getAccentColor(persistentState.theme))
 
-        // hide the content on the lock screen (API >= 21)
         builder = builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
 
         builder.setAutoCancel(true)
@@ -1189,7 +1182,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         val underlyingMtu = underlyingNetworks?.minMtu ?: VPN_INTERFACE_MTU
         val minMtu = min(overlayMtu, underlyingMtu)
         Logger.i(LOG_TAG_VPN, "mtu for overlay: $overlayMtu, underlying: $underlyingMtu, min: $minMtu")
-        // min mtu should be at least MIN_MTU (1280)
         if (minMtu <= MIN_MTU) {
             Logger.w(LOG_TAG_VPN, "mtu less than or equal to $MIN_MTU, using $MIN_MTU")
             return MIN_MTU
