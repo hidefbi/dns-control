@@ -85,16 +85,12 @@ import org.koin.core.component.inject
 import java.net.URI
 import java.net.URLEncoder
 
-/**
- * This is a VpnAdapter that captures all traffic and routes it through a go-tun2socks instance with
- * custom logic for Intra.
- */
+// captures all traffic and routes it through go-tun2socks, with custom logic for Intra
 class GoVpnAdapter : KoinComponent {
     private val persistentState by inject<PersistentState>()
     private val appConfig by inject<AppConfig>()
     private val eventLogger by inject<EventLogger>()
 
-    // The Intra session object from go-tun2socks.  Initially null.
     private var tunnel: Tunnel
     private var context: Context
     private var externalScope: CoroutineScope
@@ -136,9 +132,7 @@ class GoVpnAdapter : KoinComponent {
             return
         }
 
-        // setTcpProxyIfNeeded()
         // no need to add default in init as it is already added in connect
-        // addDefaultTransport(appConfig.getDefaultDns())
         // TODO: ideally the values required for transport, alg and rdns should be set in the
         // opts itself.
         setRDNS()
@@ -337,8 +331,6 @@ class GoVpnAdapter : KoinComponent {
                 // add tls to the url if isSecure is true and the url does not start with tls
                 url = "tls://$url"
             }
-            // add replaces the existing transport with the same id if successful
-            // so no need to remove the transport before adding
             Intra.addDoTTransport(tunnel, id, url, ips)
             Logger.i(LOG_TAG_VPN, "$TAG new dot: $id (${dot.name}), url: $url, ips: $ips")
             logEvent(
@@ -382,8 +374,6 @@ class GoVpnAdapter : KoinComponent {
                 return
             }
             val proxyIps = ""
-            // add replaces the existing transport with the same id if successful
-            // so no need to remove the transport before adding
             Intra.addODoHTransport(tunnel, id, proxy, resolver, proxyIps)
             Logger.i(LOG_TAG_VPN, "$TAG new odoh: $id (${odoh.name}), p: $proxy, r: $resolver")
             logEvent(
@@ -419,8 +409,6 @@ class GoVpnAdapter : KoinComponent {
                 refuseXrayResolver(id, url)
                 return
             }
-            // add replaces the existing transport with the same id if successful
-            // so no need to remove the transport before adding
             Intra.addDNSCryptTransport(tunnel, id, url)
             Logger.i(LOG_TAG_VPN, "$TAG new dnscrypt: $id (${dc.dnsCryptName}), url: $url")
             setDnscryptRelaysIfAny() // is expected to catch exceptions
@@ -463,8 +451,6 @@ class GoVpnAdapter : KoinComponent {
             val ipPortCsv = dnsProxy.proxyIP?.split(",")?.joinToString(",") {
                 "${it.trim()}:$port"
             }
-            // add replaces the existing transport with the same id if successful
-            // so no need to remove the transport before adding
             Intra.addDNSProxy(tunnel, id, ipPortCsv)
             Logger.i(LOG_TAG_VPN, "$TAG new dns proxy: $id(${dnsProxy.proxyName}), ip: $ipPortCsv")
             logEvent(
@@ -692,10 +678,7 @@ class GoVpnAdapter : KoinComponent {
         }
     }
 
-    /**
-     * TODO - Move these code to common place and set the tunnel mode and other parameters. Return
-     * the tunnel to the adapter.
-     */
+    // TODO: move this to a common place and set the tunnel mode and other parameters, then return the tunnel to the adapter
     private suspend fun setSocks5Proxy(
         tunProxyMode: AppConfig.TunProxyMode,
         userName: String?,
@@ -750,7 +733,6 @@ class GoVpnAdapter : KoinComponent {
     ): String {
         try {
             // socks5://<username>:<password>@<ip>:<port>
-            // convert string to url
             val proxyUrl = StringBuilder()
             proxyUrl.append("socks5://")
             if (!userName.isNullOrEmpty()) {
@@ -825,7 +807,6 @@ class GoVpnAdapter : KoinComponent {
         val hopConfigs = wgConfigs.filter { it.getId() in hopIds }
         val nonHopConfigs = wgConfigs.filter { it.getId() !in hopIds }
         Logger.i(LOG_TAG_VPN, "$TAG added wireguards with hops: ${hopConfigs.size}")
-        // add hop wireguard first
         hopConfigs.forEach {
             val id = ID_WG_BASE + it.getId()
             addWgProxy(id)
@@ -1117,7 +1098,6 @@ class GoVpnAdapter : KoinComponent {
         } catch (e: Exception) {
             Logger.e(LOG_TAG_VPN, "$TAG err adding wireguard proxy: ${e.message}", e)
             // do not auto remove failed wg proxy, let the user decide hop UI
-            // WireguardManager.disableConfig(id)
             showWireguardFailureToast(
                 e.message ?: context.getString(R.string.wireguard_connection_error)
             )
@@ -1127,13 +1107,11 @@ class GoVpnAdapter : KoinComponent {
 
     suspend fun handleOnWgAdded(id: String) {
         setWireGuardDns(id)
-        // initiate a ping request to the wg proxy
         initiateWgPing(id)
         addHopIfAny(id)
     }
 
     private suspend fun checkAndAddProxyForHopIfNeeded(id: String) {
-        // see if there is hop for this proxy, start the hop-wg if not started
         try {
             val hop = WgHopManager.getHop(id)
             val hopId = hop.substring(ID_WG_BASE.length).toIntOrNull()
@@ -1160,7 +1138,7 @@ class GoVpnAdapter : KoinComponent {
         }
 
         if (connIds.isEmpty()) {
-            val res = tunnel.closeConns("") // closes all connections
+            val res = tunnel.closeConns("")
             Logger.i(LOG_TAG_VPN, "$TAG close all connections($connIds), res: $res")
             return
         }
@@ -1206,7 +1184,6 @@ class GoVpnAdapter : KoinComponent {
             // refresh proxies should never return error/exception
             val res = getProxies()?.refreshProxies()
             Logger.i(LOG_TAG_VPN, "$TAG wg refresh proxies: $res, mobile? $isMobileActive")
-            // re-add the proxies if the not available in the tunnel
             val wgConfigs: List<Config> = WireguardManager.getActiveConfigs()
             if (wgConfigs.isEmpty()) {
                 Logger.i(LOG_TAG_VPN, "$TAG no active wg-configs found")
@@ -1224,12 +1201,6 @@ class GoVpnAdapter : KoinComponent {
         }
     }
 
-    /**
-     * Refreshes or re-adds the wireguard proxies that are missing (null) or in a
-     * degraded state (TNT: proxy UP but not responding).
-     *
-     * Encapsulates the refresh/re-add half of [refreshOrPauseOrResumeOrReAddProxies].
-     */
     private suspend fun refreshOrReAddProxies(wgConfigs: List<Config>) {
         val avoidReaddingProxies = true
         // re-add wireguard proxies in case of failure, consider proxy stats TNT as a failure
@@ -1255,12 +1226,6 @@ class GoVpnAdapter : KoinComponent {
         }
     }
 
-    /**
-     * Pauses or resumes the wireguard proxies based on the active network state
-     * (mobile data active).
-     *
-     * Encapsulates the pause/resume half of [refreshOrPauseOrResumeOrReAddProxies].
-     */
     suspend fun pauseAndResumeProxies(
         wgConfigs: List<Config>,
         isMobileActive: Boolean
@@ -1719,11 +1684,7 @@ class GoVpnAdapter : KoinComponent {
         // in go and so dns request sent to the system dns will be looped back into the tunnel
         return try {
             // TODO: system dns may be non existent; see: AppConfig#updateSystemDnsServers
-            // convert list to comma separated string, as Intra expects as csv
             val sysDnsStr = systemDns.filter { it?.isNotEmpty() == true }.joinToString(",")
-            // below code is commented out, add the code to set the system dns via resolver
-            // val transport = Intra.newDNSProxy("ID", dnsProxy.host, dnsProxy.port.toString())
-            // tunnel?.resolver?.addSystemDNS(transport)
             Logger.i(LOG_TAG_VPN, "$TAG set system dns: $sysDnsStr")
             // no need to send the dnsProxy.port for the below method, as it is not expecting port
             Intra.setSystemDNS(tunnel, sysDnsStr)
@@ -1844,15 +1805,10 @@ class GoVpnAdapter : KoinComponent {
         }
     }
 
-    /**
-     * Updates the DOH server URL for the VPN. If Go-DoH is enabled, DNS queries will be handled in
-     * Go, and will not use the Java DoH implementation. If Go-DoH is not enabled, this method has
-     * no effect.
-     */
+    // with go-doh enabled, dns queries are handled in go and not by the java doh client
     suspend fun updateTun(tunnelOptions: TunnelOptions): Boolean {
         // changes made in connectTunnel()
         if (!tunnel.isConnected) {
-            // Adapter is closed.
             Logger.e(LOG_TAG_VPN, "$TAG updateTun: tunnel is not connected, returning")
             logEvent(
                 Severity.CRITICAL,
@@ -2039,7 +1995,6 @@ class GoVpnAdapter : KoinComponent {
             // depth to include the file trace, 9 - max, 0 - min
             val depth = if (includeFileTrace) 9 else 0
             Intra.logLevel(goLogLevel, consoleLogLevel, depth)
-            //Intra.logLevel(goLogLevel, consoleLogLevel)
             Logger.i(LOG_TAG_VPN, "$TAG set go-log level: $l1, $l2, $depth")
         }
 
@@ -2270,7 +2225,6 @@ class GoVpnAdapter : KoinComponent {
             // modified from overall experimental settings to only wireguard experimental settings
             Intra.experimentalWireGuard(value)
             // refresh proxies on experimental settings change (required for wireguard)
-            //refreshOrReAddProxies()
             Logger.i(LOG_TAG_VPN, "$TAG set experimental settings: $value")
             logEvent(
                 Severity.LOW,
