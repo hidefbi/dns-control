@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,19 +25,12 @@ import java.net.URLEncoder
 import org.json.JSONException
 import org.json.JSONObject
 
-/**
- * Builds an xray-core configuration for a single outbound. Supported: VLESS with REALITY or TLS,
- * Trojan over TLS, and Shadowsocks 2022. VLESS and Trojan can use tcp, ws or grpc.
- *
- * The generated config exposes a local SOCKS5 inbound on [LOCAL_HOST]:[LOCAL_PORT] with UDP
- * enabled, which the VPN tunnel uses as its upstream proxy.
- */
+// local socks5 inbound on LOCAL_HOST:LOCAL_PORT with udp, the tunnel uses it as its upstream
 object XrayConfig {
 
     const val LOCAL_HOST = "127.0.0.1"
     const val LOCAL_PORT = 10808
 
-    /** Credentials the local SOCKS5 inbound requires. A new pair is generated for every run. */
     class LocalAuth(val user: String, val pass: String)
 
     // a direct rule may only cover these; everything else must go through the proxy
@@ -93,21 +87,17 @@ object XrayConfig {
         )
     private val VLESS_TLS_FIELDS = listOf(Field.SERVER_ADDRESS, Field.UUID, Field.SERVER_NAME)
 
-    /** Values the user must replace before the config can be saved. */
     private val PLACEHOLDER = Regex("REPLACE_[A-Z_]+")
 
-    /** A bad link. [problem] says what the input got wrong; the default covers any other fault. */
     class InvalidLinkException(message: String, val problem: Problem = Problem.INVALID_LINK) :
         IllegalArgumentException(message)
 
-    /** A server the config connects to. The subclass says which protocol it speaks. */
     sealed class Server {
         abstract val name: String
         abstract val host: String
         abstract val port: Int
     }
 
-    /** VLESS with REALITY or TLS. [security] is "reality" or "tls"; [network] is tcp, ws or grpc. */
     data class VlessLink(
         override val name: String,
         val uuid: String,
@@ -127,7 +117,6 @@ object XrayConfig {
         val grpcService: String = "",
     ) : Server()
 
-    /** Trojan always runs over TLS. [network] is tcp, ws or grpc. */
     data class TrojanLink(
         override val name: String,
         val password: String,
@@ -142,7 +131,6 @@ object XrayConfig {
         val grpcService: String,
     ) : Server()
 
-    /** Shadowsocks 2022. [method] is one of [SS_KEY_BYTES]; [password] is the base64 key. */
     data class ShadowsocksLink(
         override val name: String,
         val method: String,
@@ -173,7 +161,6 @@ object XrayConfig {
         BAD_RULE,
     }
 
-    /** The values the user must fill in for a server. Which ones apply depends on the protocol. */
     enum class Field {
         SERVER_ADDRESS,
         UUID,
@@ -187,11 +174,7 @@ object XrayConfig {
     // raised while reading a JSON outbound; check() reports the problem it carries
     private class BadServer(val problem: Problem) : RuntimeException()
 
-    /**
-     * Built-in client template for a VLESS+Reality server. Every REPLACE_ value must be filled in
-     * with the server's own data. Routing keeps private networks off the proxy; DNS is left to the
-     * app so that the blocklist keeps intercepting queries.
-     */
+    // REPLACE_ values must be filled in; dns stays with the app so the blocklist still sees queries
     val TEMPLATE: String =
         """
         {
@@ -272,10 +255,8 @@ object XrayConfig {
         }
         """.trimIndent()
 
-    /** Number of REPLACE_ values still left in [input]. */
     fun placeholderCount(input: String): Int = PLACEHOLDER.findAll(input).count()
 
-    /** Ranges of the REPLACE_ values in [input], used to highlight them in the editor. */
     fun placeholderRanges(input: String): List<IntRange> =
         PLACEHOLDER.findAll(input).map { it.range }.toList()
 
@@ -291,7 +272,6 @@ object XrayConfig {
         }
     }
 
-    /** Parses a vless://, trojan:// or ss:// link into the server it describes. */
     fun parseLink(input: String): Server {
         return when (schemeOf(input)) {
             VLESS_SCHEME -> parseVlessLink(input)
@@ -391,10 +371,6 @@ object XrayConfig {
         return link
     }
 
-    /**
-     * ss://BASE64(method:password)@host:port#name, the SIP002 form. The older form, where the
-     * whole part before the host is base64, and a plain method:password@host:port are accepted too.
-     */
     fun parseShadowsocksLink(input: String): ShadowsocksLink {
         val text = input.trim()
         if (!text.startsWith(SHADOWSOCKS_SCHEME, ignoreCase = true)) {
@@ -448,7 +424,6 @@ object XrayConfig {
     // IPv6 literals come back bracketed; xray expects the bare address
     private fun hostOf(uri: URI): String = uri.host.orEmpty().removePrefix("[").removeSuffix("]")
 
-    /** tcp, ws or grpc. xray also calls tcp "raw" and ws "websocket". */
     private fun transportOf(raw: String?): String {
         val value = raw?.takeIf { it.isNotEmpty() } ?: DEFAULT_TRANSPORT
         val network =
@@ -469,7 +444,6 @@ object XrayConfig {
     private fun fingerprintValid(fingerprint: String): Boolean =
         fingerprint.isEmpty() || FINGERPRINT_RE.matches(fingerprint)
 
-    /** Rejects server parameters that are not in the shape REALITY or TLS uses. */
     private fun validateVless(link: VlessLink) {
         if (!UUID_RE.matches(link.uuid)) throw InvalidLinkException("invalid uuid")
         if (!SERVER_NAME_RE.matches(link.serverName)) throw InvalidLinkException("invalid serverName")
@@ -486,7 +460,6 @@ object XrayConfig {
 
     private fun decodeNoPlus(value: String): String = decode(value.replace("+", "%2B"))
 
-    /** Bytes of base64 or base64url text, or null when it is not base64. Padding is optional. */
     private fun base64Bytes(text: String): ByteArray? {
         val clean = text.trimEnd('=').replace('-', '+').replace('_', '/')
         if (clean.isEmpty()) return null
@@ -508,7 +481,6 @@ object XrayConfig {
 
     private fun base64Text(text: String): String? = base64Bytes(text)?.toString(Charsets.UTF_8)
 
-    /** base64url without padding, the form share links use. */
     private fun base64UrlEncode(bytes: ByteArray): String {
         val sb = StringBuilder()
         var i = 0
@@ -526,7 +498,6 @@ object XrayConfig {
         return sb.toString().replace('+', '-').replace('/', '_')
     }
 
-    /** First problem that would keep the input from producing a working config, or null. */
     fun check(input: String): Problem? {
         val text = input.trim()
         if (text.isEmpty()) return Problem.EMPTY
@@ -561,7 +532,6 @@ object XrayConfig {
         }
     }
 
-    /** The first outbound this app can run, or null. Other outbounds in the JSON are ignored. */
     private fun supportedOutbound(root: JSONObject): JSONObject? {
         val outbounds = root.optJSONArray("outbounds") ?: return null
         return (0 until outbounds.length())
@@ -579,7 +549,6 @@ object XrayConfig {
         }
     }
 
-    /** The fields the first outbound needs. Without an outbound yet, the VLESS+REALITY set. */
     fun requiredFields(input: String): List<Field> {
         val outbound = supportedOutboundOf(input) ?: return VLESS_REALITY_FIELDS
         return when (outbound.optString("protocol")) {
@@ -590,10 +559,6 @@ object XrayConfig {
         }
     }
 
-    /**
-     * Required fields that are still empty or still REPLACE_ values. Null when the input is not an
-     * xray JSON object (a link, or JSON that does not parse).
-     */
     fun missingFields(input: String): List<Field>? {
         val text = input.trim()
         if (text.isEmpty() || isLink(text)) return null
@@ -630,14 +595,12 @@ object XrayConfig {
         )
     }
 
-    /** Where a JSON syntax error is, counted from 1. */
     data class ErrorSpot(val line: Int, val column: Int)
 
     // org.json on the JVM reports "... [character 6 line 1]"; Android reports "... at character 5 of"
     private val LINE_AND_COLUMN = Regex("character (\\d+) line (\\d+)")
     private val CHARACTER_INDEX = Regex("character (\\d+)")
 
-    /** Line and column of the JSON syntax error in [input], or null when the JSON is valid. */
     fun errorSpot(input: String): ErrorSpot? {
         val message =
             try {
@@ -669,17 +632,13 @@ object XrayConfig {
     }
 
 
-    /**
-     * True for an IPv4 or IPv6 literal. Domain names are refused on purpose: resolving the server
-     * name would send a query outside the tunnel.
-     */
+    // domain names are refused on purpose, resolving them would send a query outside the tunnel
     fun isIpLiteral(host: String): Boolean {
         if (!NET_RE.matches(host)) return false
         if (!host.contains(':') && host.count { it == '.' } != 3) return false
         return IPAddressString(host).isValid
     }
 
-    /** Reads the first supported outbound of a JSON config. Throws [BadServer] with the reason. */
     private fun jsonServer(root: JSONObject): Server {
         val outbound = supportedOutbound(root) ?: throw BadServer(Problem.NO_SUPPORTED_OUTBOUND)
         return when (outbound.optString("protocol")) {
@@ -689,7 +648,6 @@ object XrayConfig {
         }
     }
 
-    /** The first server entry: vnext for VLESS, servers for the others. */
     private fun serverNode(outbound: JSONObject): JSONObject? {
         val settings = outbound.optJSONObject("settings") ?: return null
         val list =
@@ -702,7 +660,6 @@ object XrayConfig {
 
     private fun securityOf(stream: JSONObject): String = stream.optString("security").ifEmpty { NONE }
 
-    /** Address must be present, an IP literal, with a usable port. */
     private fun checkedHost(node: JSONObject): String {
         val address = node.optString("address")
         if (address.isEmpty()) throw BadServer(Problem.MISSING_SERVER)
@@ -814,10 +771,7 @@ object XrayConfig {
         return ShadowsocksLink("", method, password, host, node.optInt("port"))
     }
 
-    /**
-     * The config xray actually runs. It is built only from the server parameters, so any dns,
-     * routing, logging or other settings the user pasted are dropped. Every start path uses this.
-     */
+    // only server parameters are used, dns, routing and logging pasted by the user are dropped
     fun canonicalConfig(input: String, auth: LocalAuth? = null): String {
         val text = input.trim()
         if (isLink(text)) return buildConfig(parseLink(text), auth = auth)
@@ -829,7 +783,6 @@ object XrayConfig {
         return buildConfig(jsonServer(root), extra, auth)
     }
 
-    /** Routing rules the user wrote, in order. Anything but an object is ignored. */
     private fun userRules(root: JSONObject): List<JSONObject> {
         val rules = root.optJSONObject("routing")?.optJSONArray("rules") ?: return emptyList()
         return (0 until rules.length())
@@ -851,10 +804,7 @@ object XrayConfig {
             "fe80::/10",
         )
 
-    /**
-     * The two rules this app writes into every config. A config copied back from the app keeps
-     * them, so they are recognised and left out of the user rules.
-     */
+    // a config copied back from the app keeps these two rules, they are skipped on import
     private fun isGeneratedRule(rule: JSONObject): Boolean {
         val ips = rule.optJSONArray("ip")
         val nets =
@@ -866,11 +816,7 @@ object XrayConfig {
         }
     }
 
-    /**
-     * A user rule must be narrow: it needs an ip, domain or port selector, and it must send to
-     * proxy or direct. A rule that matches everything would take traffic away from the catch-all.
-     */
-    /** The catch-all that every config ends with; a pasted copy is ignored, never refused. */
+    // a user rule needs an ip, domain or port selector, or it takes traffic from the catch-all
     private fun isCatchAll(rule: JSONObject): Boolean {
         return rule.optString("network") == "tcp,udp" &&
             rule.optString("outboundTag") == "proxy" &&
@@ -889,7 +835,6 @@ object XrayConfig {
         }
     }
 
-    /** Every ip entry must be a literal or CIDR, and every port entry a valid port or range. */
     private fun selectorsValid(rule: JSONObject): Boolean {
         if (rule.has("ip")) {
             val ips = rule.optJSONArray("ip") ?: return false
@@ -920,7 +865,6 @@ object XrayConfig {
         return true
     }
 
-    /** Parses an address or CIDR. Names are never resolved here, so nothing leaves the device. */
     private fun parseNet(text: String): IPAddress? {
         val trimmed = text.trim()
         if (!NET_RE.matches(trimmed)) return null
@@ -949,10 +893,6 @@ object XrayConfig {
         }
     }
 
-    /**
-     * A share link for the server in the input, named [name] when one is given. Takes a link or a
-     * JSON config. Throws when the input is not usable.
-     */
     fun shareLink(input: String, name: String = ""): String {
         val text = input.trim()
         val server = if (isLink(text)) parseLink(text) else jsonServer(JSONObject(text))
@@ -1007,7 +947,6 @@ object XrayConfig {
         return "$SHADOWSOCKS_SCHEME$userinfo@${hostPart(link.host)}:${link.port}"
     }
 
-    /** Joins the non-empty pairs into a query string. */
     private fun query(vararg pairs: Pair<String, String>): String =
         pairs
             .filter { it.second.isNotEmpty() }
@@ -1090,7 +1029,6 @@ object XrayConfig {
             "\"address\": ${jsonString(link.host)}, \"port\": ${link.port}, " +
             "\"method\": ${jsonString(link.method)}, \"password\": ${jsonString(link.password)}}]}}"
 
-    /** The streamSettings object for a VLESS or Trojan outbound, as one line of JSON. */
     private fun streamJson(
         network: String,
         security: String,
@@ -1135,7 +1073,6 @@ object XrayConfig {
             jsonString(it)
         } + "]"
 
-    /** Pretty-prints a JSON config. vless links are returned trimmed and unchanged. */
     fun format(input: String): String {
         val text = input.trim()
         if (isLink(text)) return text
