@@ -538,7 +538,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             addDisallowedApplication(builder, this.packageName)
         } else {
             Logger.i(LOG_TAG_VPN, "builder: route rethink traffic in rethink")
-            // no-op
         }
 
         if (isAppPaused()) { // exclude all non-firewalled apps and be done
@@ -1279,9 +1278,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     override fun onSharedPreferenceChanged(preferences: SharedPreferences?, key: String?) {
-        /* TODO Check on the Persistent State variable
-        Check on updating the values for Package change and for mode change.
-        As of now handled manually */
+        // TODO: check persistent state updates for package and mode change, handled manually for now
         logd("on pref change, key: $key")
         when (key) {
             PersistentState.BRAVE_MODE -> {
@@ -1317,12 +1314,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
             }
 
             PersistentState.DNS_CHANGE -> {
-                /*
-                 * Handles the DNS type changes.
-                 * DNS Proxy - Requires restart of the VPN.
-                 * DNSCrypt - Set the tunnel with DNSCrypt mode once the live servers size is not 0.
-                 * DOH - Overwrites the tunnel values with new values.
-                 */
+                // dns proxy needs a vpn restart, dnscrypt waits for live servers, doh overwrites tunnel values
                 // FIXME: update just that dns proxy, not the entire tunnel
                 io("dnsChange") {
                     when (appConfig.getDnsType()) {
@@ -1426,8 +1418,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 if (persistentState.shouldRequestNotificationPermission) {
                     Logger.i(LOG_TAG_VPN, "notification permission allowed, show notification")
                     notificationManager.notify(SERVICE_ID, updateNotificationBuilder())
-                } else {
-                    // no-op
                 }
             }
 
@@ -1435,8 +1425,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 if (appConfig.isProxyEnabled() || appConfig.isDnsProxyActive()) {
                     val reason = "excludeAppsInProxy: ${persistentState.excludeAppsInProxy}"
                     vpnRestartTrigger.value = reason
-                } else {
-                    // no-op, no need to restart vpn as no proxy/dns proxy is enabled
                 }
             }
 
@@ -1514,8 +1502,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                         val reason = "customIpsChanged: ${System.currentTimeMillis()}"
                         vpnRestartTrigger.value = reason
                     }
-                } else {
-                    // no-op
                 }
             }
 
@@ -1614,11 +1600,9 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
         if (!appConfig.isTorProxyEnabled()) TorRunner(applicationContext).stop()
         when (proxy) {
             AppConfig.ProxyProvider.NONE -> {
-                // no-op
             }
 
             AppConfig.ProxyProvider.TCP -> {
-                //vpnAdapter?.setTcpProxy()
             }
 
             AppConfig.ProxyProvider.WIREGUARD -> {
@@ -1900,7 +1884,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun informVpnControllerForProtoChange(protos: Pair<Boolean, Boolean>) {
-        // update the controller, which will update the UI (home screen btm sheet)
         VpnController.updateProtocol(protos)
     }
 
@@ -1944,7 +1927,6 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                 vpnAdapter?.dupTunfd(firestackMustDupFd)
 
                 if (vpnAdapter == null) {
-                    // create a new vpn adapter
                     val ifaceAddresses = getAddresses()
                     Logger.i(LOG_TAG_VPN, "vpn-adapter doesn't exists, create one, fd: $fd, lockdown: $lockdown, protos: $protos, ifaddr: $ifaceAddresses, opts: $opts, mtu: $mtu, nwMtu: $nwMtu")
                     // release: native (firestack) logging is off (8 = none, console and go).
@@ -1962,12 +1944,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
                     Logger.i(LOG_TAG_VPN, "vpn-adapter exists, fd: $fd, policy: ${restartPolicy.name}, lockdown: $lockdown, protos: $protos, mtu: $mtu, nwMtu: $nwMtu")
                     when (restartPolicy) {
                         VpnBuilderPolicy.GoVpnAdapterBehaviour.NEVER_RESTART -> {
-                            // In vpn lockdown mode, unlink the adapter to close the previous file descriptor (fd)
-                            // and use a new fd after creation. This should only be done in lockdown mode,
-                            // as leaks are not possible.
-                            // doing so also fixes 'endpoint closed' errors which are frequent in lockdown mode
-                            // now unlink happens before creating new tunFd, see restartVpn()
-                            // in case, if vpn-adapter exists, update the existing vpn-adapter
+                            // unlink before the new tunFd is created, see restartVpn(). fixes 'endpoint closed' in lockdown
                             if (vpnAdapter?.updateLinkAndRoutes(fd, mtu, nwMtu, protos) == false) {
                                 Logger.e(LOG_TAG_VPN, "err update vpn-adapter")
                                 return@withContext noTun
