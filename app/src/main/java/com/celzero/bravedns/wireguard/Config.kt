@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -27,27 +28,15 @@ import java.io.InputStream
 import java.io.InputStreamReader
 import java.util.Collections
 
-/**
- * Represents the contents of a wg-quick configuration file, made up of one or more "Interface"
- * sections (combined together), and zero or more "Peer" sections (treated individually).
- *
- * Instances of this class are immutable.
- */
 class Config private constructor(builder: Builder) {
     private val id: Int
     private val name: String
-    /**
-     * Returns the interface section of the configuration.
-     *
-     * @return the interface configuration
-     */
     private val wgInterface: WgInterface?
     private val peers: List<Peer>?
 
     init {
         id = builder.id
         name = builder.name
-        // Validate that interface is not null
         if (builder.wgInterface == null) {
             throw BadConfigException(
                 Section.CONFIG,
@@ -68,20 +57,10 @@ class Config private constructor(builder: Builder) {
         return wgInterface?.equals(obj.wgInterface) == true && peers?.equals(obj.peers) == true
     }
 
-    /**
-     * Returns the interface section of the configuration.
-     *
-     * @return the interface configuration
-     */
     fun getInterface(): WgInterface? {
         return wgInterface
     }
 
-    /**
-     * Returns a list of the configuration's peer sections.
-     *
-     * @return a list of [Peer]s
-     */
     fun getPeers(): List<Peer>? {
         return peers
     }
@@ -98,21 +77,10 @@ class Config private constructor(builder: Builder) {
         return 31 * wgInterface.hashCode() + peers.hashCode()
     }
 
-    /**
-     * Converts the `Config` into a string suitable for debugging purposes. The `Config` is
-     * identified by its interface's public key and the number of peers it has.
-     *
-     * @return a concise single-line identifier for the `Config`
-     */
     override fun toString(): String {
         return "(Config " + wgInterface + " (" + (peers?.size ?: 0) + " peers))"
     }
 
-    /**
-     * Converts the `Config` into a string suitable for use as a `wg-quick` configuration file.
-     *
-     * @return the `Config` represented as one [WgInterface] and zero or more [Peer] sections
-     */
     fun toWgQuickString(): String {
         val sb = StringBuilder()
         sb.append("[Interface]\n").append(wgInterface?.toWgQuickString().orEmpty())
@@ -122,11 +90,6 @@ class Config private constructor(builder: Builder) {
         return sb.toString()
     }
 
-    /**
-     * Serializes the `Config` for use with the WireGuard cross-platform userspace API.
-     *
-     * @return the `Config` represented as a series of "key=value" lines
-     */
     suspend fun toWgUserspaceString(skipListenPort: Boolean = false, isAmz: Boolean = false): String {
         // Skip the listen port if we're in advanced mode or randomize (adv) setting is enabled.
         val sb = StringBuilder()
@@ -141,7 +104,6 @@ class Config private constructor(builder: Builder) {
     class Builder {
         var id = -1
         var name = ""
-        // Defaults to an empty set.
         val peers: ArrayList<Peer> = ArrayList<Peer>()
 
         // No default; must be provided before building.
@@ -196,28 +158,11 @@ class Config private constructor(builder: Builder) {
     }
 
     companion object {
-        /**
-         * Parses an series of "Interface" and "Peer" sections into a `Config`. Throws
-         * [BadConfigException] if the input is not well-formed or contains data that cannot be
-         * parsed.
-         *
-         * @param stream a stream of UTF-8 text that is interpreted as a WireGuard configuration
-         * @return a `Config` instance representing the supplied configuration
-         */
         @Throws(IOException::class, BadConfigException::class)
         fun parse(stream: InputStream?): Config {
             return parse(BufferedReader(InputStreamReader(stream)))
         }
 
-        /**
-         * Parses an series of "Interface" and "Peer" sections into a `Config`. Throws
-         * [BadConfigException] if the input is not well-formed or contains data that cannot be
-         * parsed.
-         *
-         * @param reader a BufferedReader of UTF-8 text that is interpreted as a WireGuard
-         *   configuration
-         * @return a `Config` instance representing the supplied configuration
-         */
         @Throws(IOException::class, BadConfigException::class)
         fun parse(reader: BufferedReader): Config {
             val builder = Builder()
@@ -233,7 +178,6 @@ class Config private constructor(builder: Builder) {
                 line = line.trim { it <= ' ' }
                 if (line.isEmpty()) continue
                 if (line.startsWith("[")) {
-                    // Consume all [Peer] lines read so far.
                     if (inPeerSection) {
                         builder.parsePeer(peerLines)
                         peerLines.clear()
@@ -274,7 +218,6 @@ class Config private constructor(builder: Builder) {
                     Reason.MISSING_SECTION,
                     null
                 )
-            // Combine all [Interface] sections in the file.
             builder.parseInterface(interfaceLines)
             return builder.build()
         }

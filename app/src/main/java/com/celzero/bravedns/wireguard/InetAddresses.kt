@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -25,7 +26,6 @@ import java.net.InetAddress
 import java.net.UnknownHostException
 import java.util.regex.Pattern
 
-/** Utility methods for creating instances of [InetAddress]. */
 object InetAddresses {
     private var PARSER_METHOD: Method? = null
     private val WONT_TOUCH_RESOLVER =
@@ -48,22 +48,10 @@ object InetAddresses {
         PARSER_METHOD = m
     }
 
-    /**
-     * Determines whether input is a valid DNS hostname.
-     *
-     * @param maybeHostname a string that is possibly a DNS hostname
-     * @return whether or not maybeHostname is a valid DNS hostname
-     */
     fun isHostname(maybeHostname: CharSequence?): Boolean {
         return VALID_HOSTNAME.matcher(maybeHostname ?: "").matches()
     }
 
-    /**
-     * Parses a numeric IPv4 or IPv6 address without performing any DNS lookups.
-     *
-     * @param address a string representing the IP address
-     * @return an instance of Inet4Address or Inet6Address, as appropriate
-     */
     @Throws(ParseException::class)
     fun parse(address: String): InetAddress {
         if (address.isEmpty())

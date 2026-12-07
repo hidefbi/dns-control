@@ -32,23 +32,12 @@ import java.util.Objects
 import java.util.Optional
 import java.util.function.Consumer
 
-/**
- * Represents the configuration for a WireGuard peer (a [Peer] block). Peers must have a public key,
- * and may optionally have several other attributes.
- *
- * Instances of this class are immutable.
- */
 class Peer private constructor(builder: Builder) {
     val id: Int = 0
     private val allowedIps: Set<InetNetwork>
     private val endpoint: Optional<InetEndpoint>
     private val unresolvedEndpoint: Optional<String>
 
-    /**
-     * Returns the peer's persistent keepalive.
-     *
-     * @return the persistent keepalive, or `Optional.empty()` if none is configured
-     */
     val persistentKeepalive: Optional<Int>
     private val preSharedKey: Optional<WgKey>
     private val publicKey: WgKey
@@ -76,39 +65,18 @@ class Peer private constructor(builder: Builder) {
                 publicKey == obj.publicKey
     }
 
-    /**
-     * Returns the peer's set of allowed IPs.
-     *
-     * @return the set of allowed IPs
-     */
     fun getAllowedIps(): Set<InetNetwork> {
-        // The collection is already immutable.
         return allowedIps
     }
 
-    /**
-     * Returns the peer's endpoint.
-     *
-     * @return the endpoint, or `Optional.empty()` if none is configured
-     */
     fun getEndpoint(): Optional<InetEndpoint> {
         return endpoint
     }
 
-    /**
-     * Returns the peer's pre-shared key.
-     *
-     * @return the pre-shared key, or `Optional.empty()` if none is configured
-     */
     fun getPreSharedKey(): Optional<WgKey> {
         return preSharedKey
     }
 
-    /**
-     * Returns the peer's public key.
-     *
-     * @return the public key
-     */
     fun getPublicKey(): WgKey {
         return publicKey
     }
@@ -124,12 +92,6 @@ class Peer private constructor(builder: Builder) {
         return hash
     }
 
-    /**
-     * Converts the `Peer` into a string suitable for debugging purposes. The `Peer` is identified
-     * by its public key and (if known) its endpoint.
-     *
-     * @return a concise single-line identifier for the `Peer`
-     */
     override fun toString(): String {
         val sb = StringBuilder("(Peer ")
         sb.append(publicKey.base64())
@@ -140,11 +102,6 @@ class Peer private constructor(builder: Builder) {
         return sb.toString()
     }
 
-    /**
-     * Converts the `Peer` into a string suitable for inclusion in a `wg-quick` configuration file.
-     *
-     * @return the `Peer` represented as a series of "Key = Value" lines
-     */
     fun toWgQuickString(): String {
         val sb = StringBuilder()
         if (allowedIps.isNotEmpty())
@@ -167,12 +124,6 @@ class Peer private constructor(builder: Builder) {
         return sb.toString()
     }
 
-    /**
-     * Serializes the `Peer` for use with the WireGuard cross-platform userspace API. Note that not
-     * all attributes are included in this representation.
-     *
-     * @return the `Peer` represented as a series of "key=value" lines
-     */
     suspend fun toWgUserspaceString(isAmz: Boolean): String {
         val sb = StringBuilder()
         // The order here is important: public_key signifies the beginning of a new peer.
@@ -202,24 +153,18 @@ class Peer private constructor(builder: Builder) {
     }
 
     private fun shouldAmzUseBaseAllowedIps(amz: Boolean): Boolean {
-        // future some more decision making logic can be added here
         return amz && RethinkDnsApplication.DEBUG
     }
 
     class Builder {
-        // Defaults to an empty set.
         val allowedIps: MutableSet<InetNetwork> = LinkedHashSet<InetNetwork>()
 
-        // Defaults to not present.
         var endpoint: Optional<InetEndpoint> = Optional.empty<InetEndpoint>()
 
-        // Defaults to not present.
         var unresolvedEndpoint: Optional<String> = Optional.empty<String>()
 
-        // Defaults to not present.
         var persistentKeepalive = Optional.empty<Int>()
 
-        // Defaults to not present.
         var preSharedKey: Optional<WgKey> = Optional.empty<WgKey>()
 
         // No default; must be provided before building.
@@ -356,13 +301,6 @@ class Peer private constructor(builder: Builder) {
     }
 
     companion object {
-        /**
-         * Parses an series of "KEY = VALUE" lines into a `Peer`. Throws [ParseException] if the
-         * input is not well-formed or contains unknown attributes.
-         *
-         * @param lines an iterable sequence of lines, containing at least a public key attribute
-         * @return a `Peer` with all of its attributes set from `lines`
-         */
         @Throws(BadConfigException::class)
         fun parse(lines: Iterable<CharSequence?>): Peer {
             val builder = Builder()

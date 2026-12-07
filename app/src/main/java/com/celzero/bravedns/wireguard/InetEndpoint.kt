@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -32,11 +33,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/**
- * An external endpoint (host and port) used to connect to a WireGuard [Peer].
- *
- * Instances of this class are externally immutable.
- */
 class InetEndpoint
 private constructor(val host: String, private val isResolved: Boolean, val port: Int) {
     private val mutex = Mutex()
@@ -49,13 +45,6 @@ private constructor(val host: String, private val isResolved: Boolean, val port:
         return host == obj.host && port == obj.port
     }
 
-    /**
-     * Generate an `InetEndpoint` instance with the same port and the host resolved using DNS to a
-     * numeric address. If the host is already numeric, the existing instance may be returned.
-     * Because this function may perform network I/O, it must not be called from the main thread.
-     *
-     * @return the resolved endpoint, or [Optional.empty]
-     */
     suspend fun getResolved(): Optional<InetEndpoint> {
         if (isResolved) return Optional.of(this)
         return mutex.withLock {
@@ -114,10 +103,8 @@ private constructor(val host: String, private val isResolved: Boolean, val port:
                 )
             return try {
                 InetAddresses.parse(uri.host)
-                // Parsing ths host as a numeric address worked, so we don't need to do DNS lookups.
                 InetEndpoint(uri.host, true, uri.port)
             } catch (_: ParseException) {
-                // Failed to parse the host as a numeric address, so it must be a DNS hostname/FQDN.
                 InetEndpoint(uri.host, false, uri.port)
             }
         }

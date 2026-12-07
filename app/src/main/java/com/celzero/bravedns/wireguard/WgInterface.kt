@@ -29,54 +29,22 @@ import java.util.Locale
 import java.util.Objects
 import java.util.Optional
 
-/**
- * Represents the configuration for a WireGuard interface (an [WgInterface] block). Interfaces must
- * have a private key (used to initialize a `KeyPair`), and may optionally have several other
- * attributes.
- *
- * Instances of this class are immutable.
- */
 class WgInterface private constructor(builder: Builder) {
 
 
     // Defensively copy to ensure immutability even if the Builder is reused.
     private val addresses: Set<InetNetwork> =
-        Collections.unmodifiableSet(LinkedHashSet(builder.addresses)) // The collection is already immutable.
+        Collections.unmodifiableSet(LinkedHashSet(builder.addresses))
 
-    /**
-     * Returns the set of DNS servers associated with the interface.
-     *
-     * @return a set of [InetAddress]es
-     */
     val dnsServers: Set<InetAddress> = Collections.unmodifiableSet(LinkedHashSet(builder.dnsServers))
 
-    /**
-     * Returns the set of DNS search domains associated with the interface.
-     *
-     * @return a set of strings
-     */
     val dnsSearchDomains: Set<String> = Collections.unmodifiableSet(LinkedHashSet(builder.dnsSearchDomains))
 
-    /**
-     * Returns the set of applications excluded from using the interface.
-     *
-     * @return a set of package names
-     */
     val excludedApplications: Set<String> = Collections.unmodifiableSet(LinkedHashSet(builder.excludedApplications))
 
-    /**
-     * Returns the set of applications included exclusively for using the interface.
-     *
-     * @return a set of package names
-     */
     val includedApplications: Set<String> = Collections.unmodifiableSet(LinkedHashSet(builder.includedApplications))
     private val keyPair: KeyPair
 
-    /**
-     * Returns the UDP port number that the WireGuard interface will listen on.
-     *
-     * @return a UDP port number, or `Optional.empty()` if none is configured
-     */
     val listenPort: Optional<Int>
 
     private val clientId: Optional<String>
@@ -90,11 +58,6 @@ class WgInterface private constructor(builder: Builder) {
     private val h3: Optional<Long>
     private val h4: Optional<Long>
 
-    /**
-     * Returns the MTU used for the WireGuard interface.
-     *
-     * @return the MTU, or `Optional.empty()` if none is configured
-     */
     val mtu: Optional<Int>
 
     init {
@@ -136,13 +99,7 @@ class WgInterface private constructor(builder: Builder) {
             h4 == obj.h4
     }
 
-    /**
-     * Returns the set of IP addresses assigned to the interface.
-     *
-     * @return a set of [InetNetwork]s
-     */
     fun getAddresses(): Set<InetNetwork> {
-        // The collection is already immutable.
         return addresses
     }
 
@@ -151,15 +108,9 @@ class WgInterface private constructor(builder: Builder) {
     }
 
     fun getAmzProps(): String {
-        // make all the amz props into a single string
         return "jc=${jc.orElse(0)}, jmin=${jmin.orElse(0)}, jmax=${jmax.orElse(0)}, s1=${s1.orElse(0)}, s2=${s2.orElse(0)}, h1=${h1.orElse(0)}, h2=${h2.orElse(0)}, h3=${h3.orElse(0)}, h4=${h4.orElse(0)}"
     }
 
-    /**
-     * Returns the public/private key pair used by the interface.
-     *
-     * @return a key pair
-     */
     fun getKeyPair(): KeyPair {
         return keyPair
     }
@@ -186,12 +137,6 @@ class WgInterface private constructor(builder: Builder) {
         return hash
     }
 
-    /**
-     * Converts the `Interface` into a string suitable for debugging purposes. The `Interface` is
-     * identified by its public key and (if set) the port used for its UDP socket.
-     *
-     * @return A concise single-line identifier for the `Interface`
-     */
     override fun toString(): String {
         val sb = StringBuilder("(Interface ")
         sb.append(keyPair.getPublicKey().base64())
@@ -200,40 +145,6 @@ class WgInterface private constructor(builder: Builder) {
         return sb.toString()
     }
 
-    /**
-     * Converts the `Interface` into a string suitable for inclusion in a `wg-quick` configuration
-     * file.
-     *
-     * @return The `Interface` represented as a series of "Key = Value" lines
-     *
-     * below is the sample file content for the Interface section, similar will be stored in the
-     * wg[0-9].conf file
-     * [Interface]
-     * Address = 100.80.213.126/32
-     * DNS = 10.255.255.3
-     * PrivateKey = KBdV2Iv+poXZkCOZukSo30modVHqyO5+GCdfhP4n40I=
-     *
-     * [Peer]
-     * AllowedIPs = 0.0.0.0/0, ::/0
-     * Endpoint = yul-359-wg.whiskergalaxy.com:443
-     * Endpoint = yul-359-wg.whiskergalaxy.com:443
-     * PreSharedKey = VQoBVQxMmgttgGh9JCBwOPiwnFYV6/Py1tRi/f38DEI=
-     * PublicKey = nfFRpFZ0ZXWVoz8C4gP5ti7V1snFT1gV8EcIxTWJtB4=
-     *
-     * below is converted to wg-quick format
-     * [Interface]
-     * Address = 100.80.213.126/32
-     * DNS = 10.255.255.3
-     * PrivateKey = KBdV2Iv+poXZkCOZukSo30modVHqyO5+GCdfhP4n40I=
-     *
-     * [Peer]
-     * AllowedIPs = 0.0.0.0/0, ::/0
-     * Endpoint = yul-359-wg.whiskergalaxy.com:443
-     * Endpoint = yul-359-wg.whiskergalaxy.com:443
-     * PreSharedKey = VQoBVQxMmgttgGh9JCBwOPiwnFYV6/Py1tRi/f38DEI=
-     * PublicKey = nfFRpFZ0ZXWVoz8C4gP5ti7V1snFT1gV8EcIxTWJtB4=
-     *
-     */
     fun toWgQuickString(): String {
         val sb = StringBuilder()
         if (addresses.isNotEmpty())
@@ -270,52 +181,6 @@ class WgInterface private constructor(builder: Builder) {
         return sb.toString()
     }
 
-    /**
-     * Serializes the `Interface` for use with the WireGuard cross-platform userspace API. Note that
-     * not all attributes are included in this representation.
-     *
-     * @return the `Interface` represented as a series of "KEY=VALUE" lines
-     *
-     * see #toWgQuickString() for more details on the format
-     *
-     * below is the converted format for the userspace string
-     *
-     * private_key=281755d88bfea685d9902399ba44a8df49a87551eac8ee7e18275f84fe27e342
-     * address=100.80.213.126/32
-     * dns=10.255.255.3
-     * mtu=1280
-     * replace_peers=true
-     * public_key=9df151a45674657595a33f02e203f9b62ed5d6c9c54f5815f04708c53589b41e
-     * allowed_ip=0.0.0.0/0
-     * allowed_ip=::/0
-     * endpoint=172.98.68.207:443
-     * endpoint=yul-359-wg.whiskergalaxy.com:443
-     * preshared_key=550a01550c4c9a0b6d80687d24207038f8b09c5615ebf3f2d6d462fdfdfc0c42
-     *
-     * below is converted to amnezia userspace format
-     *
-     * private_key=281755d88bfea685d9902399ba44a8df49a87551eac8ee7e18275f84fe27e342
-     * address=100.80.213.126/32
-     * dns=10.255.255.3
-     * mtu=1280
-     * jc=0
-     * jmin=0
-     * jmax=0
-     * s1=0
-     * s2=0
-     * h1=0
-     * h2=0
-     * h3=0
-     * h4=0
-     * replace_peers=true
-     * public_key=9df151a45674657595a33f02e203f9b62ed5d6c9c54f5815f04708c53589b41e
-     * allowed_ip=0.0.0.0/0
-     * allowed_ip=::/0
-     * endpoint=172.98.68.207:443
-     * endpoint=yul-359-wg.whiskergalaxy.com:443
-     * preshared_key=550a01550c4c9a0b6d80687d24207038f8b09c5615ebf3f2d6d462fdfdfc0c42
-     *
-     */
     fun toWgUserspaceString(skipListenPort: Boolean): String {
         val dnsServerStrings =
             dnsServers
@@ -337,7 +202,6 @@ class WgInterface private constructor(builder: Builder) {
         sb.append("mtu=").append(mtu.orElse(DEFAULT_MTU)).append('\n') // -1 if not present
         // clientId required by warp
         clientId.ifPresent { c: String? -> sb.append("client_id=").append(c).append('\n') }
-        // amnezia specific attributes
         jc.ifPresent { j: Int? -> sb.append("jc=").append(j).append('\n') }
         jmin.ifPresent { j: Int? -> sb.append("jmin=").append(j).append('\n') }
         jmax.ifPresent { j: Int? -> sb.append("jmax=").append(j).append('\n') }
@@ -387,25 +251,19 @@ class WgInterface private constructor(builder: Builder) {
     }
 
     class Builder {
-        // Defaults to an empty set.
         val addresses: MutableSet<InetNetwork> = LinkedHashSet<InetNetwork>()
 
-        // Defaults to an empty set.
         val dnsServers: MutableSet<InetAddress> = LinkedHashSet()
 
-        // Defaults to an empty set.
         val dnsSearchDomains: MutableSet<String> = LinkedHashSet()
 
-        // Defaults to an empty set.
         val excludedApplications: MutableSet<String> = LinkedHashSet()
 
-        // Defaults to an empty set.
         val includedApplications: MutableSet<String> = LinkedHashSet()
 
         // No default; must be provided before building.
         var keyPair: KeyPair? = null
 
-        // Defaults to not present.
         var listenPort = Optional.empty<Int>()
 
         var clientId = Optional.empty<String>()
@@ -420,7 +278,6 @@ class WgInterface private constructor(builder: Builder) {
         var h3 = Optional.empty<Long>()
         var h4 = Optional.empty<Long>()
 
-        // Defaults to not present.
         var mtu = Optional.empty<Int>()
 
         fun addAddress(addr: String): Builder {
@@ -730,13 +587,6 @@ class WgInterface private constructor(builder: Builder) {
         private const val MIN_UDP_PORT = 0
         private const val DEFAULT_MTU = -1 // -1 means not set
 
-        /**
-         * Parses an series of "KEY = VALUE" lines into an `Interface`. Throws [ParseException] if
-         * the input is not well-formed or contains unknown attributes.
-         *
-         * @param lines An iterable sequence of lines, containing at least a private key attribute
-         * @return An `Interface` with all of the attributes from `lines` set
-         */
         @Throws(BadConfigException::class)
         fun parse(lines: Iterable<CharSequence?>): WgInterface {
             val builder = Builder()
@@ -758,7 +608,7 @@ class WgInterface private constructor(builder: Builder) {
                     "listenport" -> builder.parseListenPort(attribute.value)
                     "mtu" -> builder.parseMtu(attribute.value)
                     "privatekey" -> builder.parsePrivateKey(attribute.value)
-                    "publickey" -> {} // Ignore public key
+                    "publickey" -> {}
                     "clientid" -> builder.parseClientId(attribute.value)
                     "jc" -> builder.parseJc(attribute.value)
                     "jmin" -> builder.parseJmin(attribute.value)

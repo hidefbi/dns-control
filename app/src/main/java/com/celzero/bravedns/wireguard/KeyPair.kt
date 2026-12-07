@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -21,39 +22,18 @@ package com.celzero.bravedns.wireguard
 import com.celzero.firestack.backend.Backend
 import com.celzero.firestack.backend.WgKey
 
-/**
- * Represents a Curve25519 key pair as used by WireGuard.
- *
- * Instances of this class are immutable.
- */
 class KeyPair @JvmOverloads constructor(key: WgKey = Backend.newWgPrivateKey()) {
     private val privateKey: WgKey
     private val publicKey: WgKey
-    /**
-     * Creates a key pair using an existing private key.
-     *
-     * @param key a private key, used to derive the public key
-     */
-    /** Creates a key pair using a newly-generated private key. */
     init {
         this.privateKey = key
         publicKey = key.mult()
     }
 
-    /**
-     * Returns the private key from the key pair.
-     *
-     * @return the private key
-     */
     fun getPrivateKey(): WgKey {
         return privateKey
     }
 
-    /**
-     * Returns the public key from the key pair.
-     *
-     * @return the public key
-     */
     fun getPublicKey(): WgKey {
         return publicKey
     }

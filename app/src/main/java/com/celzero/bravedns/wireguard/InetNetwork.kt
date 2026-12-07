@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Copyright © 2017-2023 WireGuard LLC. All Rights Reserved.
  * SPDX-License-Identifier: Apache-2.0
@@ -21,11 +22,6 @@ package com.celzero.bravedns.wireguard
 import java.net.Inet4Address
 import java.net.InetAddress
 
-/**
- * An Internet network, denoted by its address and netmask
- *
- * Instances of this class are immutable.
- */
 class InetNetwork private constructor(val address: InetAddress, val mask: Int) {
 
     @Suppress("PARAMETER_NAME_CHANGED_ON_OVERRIDE")

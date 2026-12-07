@@ -104,7 +104,6 @@ object WgHopManager: KoinComponent {
     suspend fun hop(src: Int, hop: Int):  Pair<Boolean, String> {
         val srcId = ID_WG_BASE + src
         val hopId = ID_WG_BASE + hop
-        // see if the src is mapped with some other hop, if so remove it
         val srcMaps = getMapBySrc(srcId)
         if (srcMaps.isNotEmpty()) {
             srcMaps.forEach {
@@ -148,10 +147,8 @@ object WgHopManager: KoinComponent {
                 possibleHops.add(hopConfig)
             }
         }
-        // get the list of active wgs
         val activeWgs = WireguardManager.getActiveConfigs()
         Logger.d(LOG_TAG_PROXY, "$TAG getHopableWgs activeWgs: $activeWgs")
-        // remove the wireguards which are part of other hops
         val filteredWgs = activeWgs.filter { wg ->
             val wgId = wg.getId()
             val isHop = maps.any { toId(it.src) == wgId }
@@ -162,7 +159,7 @@ object WgHopManager: KoinComponent {
             wg.getId() != toId(srcId) && canRoute(srcId)
         })
         Logger.i(LOG_TAG_PROXY, "$TAG getHopableWgs possibleHops: ${possibleHops.map { it.getName() }}")
-        return possibleHops.toList() // return the immutable list
+        return possibleHops.toList()
     }
 
     fun isAlreadyHop(id: String): Boolean {
@@ -178,7 +175,6 @@ object WgHopManager: KoinComponent {
     }
 
     fun getAllHop(): List<String> {
-        // get all the hop from the maps
         return maps.map { it.hop }
     }
 
