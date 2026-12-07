@@ -16,7 +16,6 @@
  */
 package com.celzero.bravedns.data
 
-/** Network metering of a connection, carried in-memory on ConnTrackerMetaData. */
 enum class ConnType(val id: Int, val value: String) {
     NONE(0, "None"),
     METERED(1, "Metered"),

@@ -72,7 +72,6 @@ internal constructor(
     private var orbotEndpoint: ProxyEndpoint? = null
 
     companion object {
-        // built-in encrypted resolver that replaces the removed system dns mode
         const val QUAD9_DOH_NAME = "Quad9"
         const val QUAD9_DOH_URL = "https://dns.quad9.net/dns-query"
 
@@ -85,8 +84,6 @@ internal constructor(
     }
 
     init {
-        // now connectedDnsName has the dns name and url, extract the dns name and update
-        // csv is <dns-name,url>, url maybe empty
         val dnsName = persistentState.connectedDnsName.split(",").firstOrNull() ?: ""
 
         if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
@@ -222,8 +219,6 @@ internal constructor(
 
     }
 
-    // Provider - Custom - SOCKS5, Http proxy setup.
-    // ORBOT - One touch Orbot integration.
     enum class ProxyProvider {
         NONE,
         CUSTOM,
@@ -262,7 +257,6 @@ internal constructor(
         }
     }
 
-    // Supported Proxy types
     enum class ProxyType {
         NONE,
         HTTP,
@@ -363,7 +357,6 @@ internal constructor(
 
     private fun getDnsMode(): TunDnsMode {
         return when (persistentState.braveMode) {
-            // Case: app mode - firewall, DNS mode should be none.
             BraveMode.FIREWALL.mode -> TunDnsMode.NONE
             BraveMode.DNS.mode,
             BraveMode.DNS_FIREWALL.mode -> determineTunDnsMode()
@@ -379,7 +372,6 @@ internal constructor(
     }
 
     private fun determineTunDnsMode(): TunDnsMode {
-        // app mode - DNS & DNS+Firewall mode
         return if (DnsType.getDnsType(persistentState.dnsType).isValidDnsType()) {
             if (persistentState.preventDnsLeaks) {
                 TunDnsMode.DNS_PORT
@@ -541,12 +533,10 @@ internal constructor(
     }
 
     fun determineFirewallMode(): TunFirewallMode {
-        // app mode - DNS, set the firewall mode as NONE.
         if (persistentState.braveMode == BraveMode.DNS.mode) {
             return TunFirewallMode.NONE
         }
 
-        // app mode - Firewall & DNS+Firewall
         return if (isAtleastQ()) {
             TunFirewallMode.FILTER_ANDROID9_ABOVE
         } else {
@@ -570,7 +560,6 @@ internal constructor(
         )
     }
 
-    // -- DNS Manager --
     suspend fun getSelectedDnsProxyDetails(): DnsProxyEndpoint? {
         return dnsProxyEndpointRepository.getSelectedProxy()
     }
@@ -635,7 +624,6 @@ internal constructor(
     }
 
     suspend fun handleDoHChanges(doHEndpoint: DoHEndpoint) {
-        // if the prev connection was not doh, then remove the connection status from database
         if (getDnsType() != DnsType.DOH) {
             removeConnectionStatus()
         }
@@ -654,7 +642,6 @@ internal constructor(
     }
 
     suspend fun handleDoTChanges(doTEndpoint: DoTEndpoint) {
-        // if the prev connection was not doh, then remove the connection status from database
         if (getDnsType() != DnsType.DOT) {
             removeConnectionStatus()
         }
@@ -669,7 +656,6 @@ internal constructor(
         )
     }
 
-    // invoked when the selected ODoH relay changes; re-applies the transport if ODoH is active
     suspend fun onOdohRelayChanged() {
         if (getDnsType() == DnsType.ODOH) {
             onDnsChange(DnsType.ODOH)
@@ -677,7 +663,6 @@ internal constructor(
     }
 
     suspend fun handleODoHChanges(oDoHEndpoint: ODoHEndpoint) {
-        // if the prev connection was not doh, then remove the connection status from database
         if (getDnsType() != DnsType.ODOH) {
             removeConnectionStatus()
         }
@@ -693,7 +678,6 @@ internal constructor(
     }
 
     suspend fun handleDnsProxyChanges(dnsProxyEndpoint: DnsProxyEndpoint) {
-        // if the prev connection was not dns proxy, then remove the connection status from database
         if (getDnsType() != DnsType.DNS_PROXY) {
             removeConnectionStatus()
         }
@@ -715,7 +699,6 @@ internal constructor(
     }
 
     suspend fun handleDnscryptChanges(dnsCryptEndpoint: DnsCryptEndpoint) {
-        // if the prev connection was not dnscrypt, then remove the connection status from database
         if (getDnsType() != DnsType.DNSCRYPT) {
             removeConnectionStatus()
         }
@@ -751,10 +734,7 @@ internal constructor(
         return persistentState.defaultDnsUrl
     }
 
-    /**
-     * Fallback used when a conflicting option (system DNS / DNS proxy) has to be turned off:
-     * switch to a default DoH endpoint, preferring one that is not RethinkDNS-branded.
-     */
+    // falls back to a default DoH endpoint, preferring one not branded RethinkDNS
     suspend fun enableDefaultDoh() {
         val candidates = doHEndpointRepository.getAllDefaultDoHEndpoints()
         val endpoint =
@@ -867,11 +847,8 @@ internal constructor(
         dnsCryptRelayEndpointRepository.deleteDnsCryptRelayEndpoint(id)
     }
 
-    // -- Proxy Manager --
 
     fun addProxy(proxyType: ProxyType, provider: ProxyProvider) {
-        // When there is a request of add with proxy type or provider as none
-        // then remove all the proxies.
         if (proxyType == ProxyType.NONE || provider == ProxyProvider.NONE) {
             removeAllProxies()
             return
@@ -892,8 +869,6 @@ internal constructor(
             return
         }
 
-        // If add proxy request is custom proxy (either http/socks5), check if the other
-        // proxy is already set. if yes, then make the proxy type as HTTP_SOCKS5.
         val currentProxyType = ProxyType.of(getProxyType())
         if (proxyType.isProxyTypeHttp()) {
             if (currentProxyType.isProxyTypeSocks5()) {
@@ -960,10 +935,6 @@ internal constructor(
         persistentState.updateProxyStatus()
     }
 
-    // Returns the proxymode to set in Tunnel.
-    // Settings.ProxyModeNone
-    // Settings.ProxyModeSOCKS5
-    // Settings.ProxyModeHTTPS
     fun getTunProxyMode(): TunProxyMode {
         val type = persistentState.proxyType
         val provider = persistentState.proxyProvider
@@ -998,7 +969,6 @@ internal constructor(
 
     fun isCustomHttpProxyEnabled(): Boolean {
         val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
-        // return false if the proxy provider is not custom
         if (!proxyProvider.isProxyProviderCustom()) return false
 
         val proxyType = ProxyType.of(persistentState.proxyType)
@@ -1021,7 +991,6 @@ internal constructor(
 
     fun isCustomSocks5Enabled(): Boolean {
         val proxyProvider = ProxyProvider.getProxyProvider(persistentState.proxyProvider)
-        // return false if the proxy provider is not custom
         if (!proxyProvider.isProxyProviderCustom()) return false
 
         val proxyType = ProxyType.of(persistentState.proxyType)
@@ -1056,7 +1025,6 @@ internal constructor(
                 isCustomSocks5Enabled()
     }
 
-    // true when the default dns is not one of the encrypted resolvers in the default dns list
     fun isDefaultDnsNone(): Boolean {
         val url = persistentState.defaultDnsUrl
         return url.isEmpty() ||

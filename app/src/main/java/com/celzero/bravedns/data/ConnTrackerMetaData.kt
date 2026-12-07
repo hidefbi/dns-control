@@ -1,5 +1,6 @@
 /*
  * Copyright 2020 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,7 +35,7 @@ data class ConnTrackerMetaData(
     var query: String?,
     var connId: String,
     var connType: String,
-    var rpid: String = "", // relay proxy id
+    var rpid: String = "",
     var message: String = "",
     var downloadBytes: Long = 0,
     var uploadBytes: Long = 0,
