@@ -24,7 +24,6 @@ import com.celzero.bravedns.data.DataUsage
 class AppInfoRepository(private val appInfoDAO: AppInfoDAO) {
 
     companion object {
-        // No package applications
         const val NO_PACKAGE_PREFIX = "no_package_"
     }
 
@@ -90,7 +89,6 @@ class AppInfoRepository(private val appInfoDAO: AppInfoDAO) {
     }
 
     suspend fun getAllTempAllowedApps(now: Long): List<AppInfo> {
-        // Filter apps where tempAllowExpiryTime is greater than current time
         return appInfoDAO.getTempAllowedApps().filter { it.tempAllowExpiryTime > now }
     }
 
@@ -108,7 +106,6 @@ class AppInfoRepository(private val appInfoDAO: AppInfoDAO) {
     }
 
     fun cpUpdate(appInfo: AppInfo, clause: String): Int {
-        // update only firewall and metered
         // Note: This method updates via raw query so modifiedTs must be included in clause if needed
         return appInfoDAO.cpUpdate(appInfo.firewallStatus, appInfo.connectionStatus, clause)
     }
@@ -142,9 +139,7 @@ class AppInfoRepository(private val appInfoDAO: AppInfoDAO) {
         appInfoDAO.exemptRethinkApp()
     }
 
-    /**
-     * Blocking variant for use from non-coroutine contexts (eg: Guava cache removal listeners).
-     */
+    // blocking, for non-coroutine callers such as Guava cache removal listeners
     fun clearTempAllowByUidIfExpiryBlocking(uid: Int, expectedExpiry: Long): Int {
         return appInfoDAO.clearTempAllowByUidIfExpiry(uid, expectedExpiry, System.currentTimeMillis())
     }
@@ -153,9 +148,7 @@ class AppInfoRepository(private val appInfoDAO: AppInfoDAO) {
         return appInfoDAO.getNearestTempAllowExpiry(now)
     }
 
-    /** Clears all expired temp-allow entries in a single statement; returns rows updated. */
     fun clearAllExpiredTempAllowsBlocking(now: Long): Int {
-        // Clear any temp allow rows whose expiry has passed.
         // (Requires a DAO query; if not present, keep this as best-effort per-uid in worker.)
         return appInfoDAO.clearAllExpiredTempAllows(now, System.currentTimeMillis())
     }

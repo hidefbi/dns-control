@@ -1,5 +1,6 @@
 /*
  * Copyright 2021 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -50,7 +51,6 @@ class Converters {
         return Gson().toJson(set)
     }
 
-    // Event logging type converters
     @TypeConverter
     fun fromEventType(value: EventType): String {
         return value.name
@@ -61,7 +61,7 @@ class Converters {
         return try {
             EventType.valueOf(value)
         } catch (e: IllegalArgumentException) {
-            EventType.SYSTEM_EVENT // Default fallback
+            EventType.SYSTEM_EVENT
         }
     }
 
@@ -75,7 +75,7 @@ class Converters {
         return try {
             Severity.valueOf(value)
         } catch (e: IllegalArgumentException) {
-            Severity.LOW // Default fallback
+            Severity.LOW
         }
     }
 
@@ -89,7 +89,7 @@ class Converters {
         return try {
             EventSource.valueOf(value)
         } catch (e: IllegalArgumentException) {
-            EventSource.SYSTEM // Default fallback
+            EventSource.SYSTEM
         }
     }
 }

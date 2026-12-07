@@ -50,7 +50,6 @@ interface ProxyApplicationMappingDAO {
     @Query("select * from ProxyApplicationMapping")
     fun getWgAppMapping(): List<ProxyApplicationMapping>
 
-    // query to get apps for pager adapter: distinct apps ordered by name
     @Query("SELECT * FROM ProxyApplicationMapping WHERE rowid IN ( SELECT MIN(rowid) FROM ProxyApplicationMapping WHERE appName LIKE :appName AND (proxyId = :proxyId or proxyId = '') GROUP BY uid, packageName) ORDER BY lower(appName)")
     fun getAllAppsMapping(appName: String, proxyId: String): PagingSource<Int, ProxyApplicationMapping>
 
@@ -69,7 +68,6 @@ interface ProxyApplicationMappingDAO {
     @Query("select count(packageName) from ProxyApplicationMapping where proxyId = :id")
     fun getSelectedAppsCountLiveData(id: String): LiveData<Int>
 
-    // unselected: apps in mapping table that are not using this proxyId
     @Query("select count(packageName) from ProxyApplicationMapping where proxyId != :id")
     fun getUnselectedAppsCountLiveData(id: String): LiveData<Int>
 

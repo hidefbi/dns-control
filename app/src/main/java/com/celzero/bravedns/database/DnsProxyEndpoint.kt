@@ -57,8 +57,7 @@ class DnsProxyEndpoint {
         modifiedDataTime: Long,
         latency: Int
     ) {
-        // Room auto-increments id when its set to zero.
-        // A non-zero id overrides and sets caller-specified id instead.
+        // id 0 lets Room auto-increment, a non-zero id is kept as given
         this.id = id
         this.proxyName = proxyName
         this.proxyType = proxyType
@@ -77,10 +76,8 @@ class DnsProxyEndpoint {
     }
 
     fun getExplanationText(context: Context, appName: String): String {
-        // if selected, add forwarding to the text..
         return if (this.isSelected) {
-            // don't show the app name if there is no app selected, earlier "Nobody" was labelled
-            // for no app.
+            // no app selected shows no app name
             if (this.proxyAppName != context.getString(R.string.cd_custom_dns_proxy_default_app)) {
                 context.getString(
                     R.string.settings_socks_forwarding_desc,

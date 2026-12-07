@@ -32,8 +32,7 @@ class WgConfigFiles {
     var oneWireGuard: Boolean = false
     var useOnlyOnMetered: Boolean = false
     var isDeletable: Boolean = true
-    // legacy columns of the removed SSID feature: unused, kept only so that the
-    // Room schema matches the existing WgConfigFiles table (no migration).
+    // legacy SSID columns: unused, kept so the Room schema matches the table (no migration)
     var ssidEnabled: Boolean = false
     var ssids: String = ""
     var modifiedTs: Long = System.currentTimeMillis()

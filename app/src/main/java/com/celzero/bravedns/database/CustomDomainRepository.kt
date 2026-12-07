@@ -61,7 +61,6 @@ class CustomDomainRepository(private val customDomainDAO: CustomDomainDAO) {
     }
 
     fun getUniversalCustomDomainCount(): LiveData<Int> {
-        // get the count of the universal rules
         return customDomainDAO.getAppWiseDomainRulesCount(Constants.UID_EVERYBODY)
     }
 
@@ -86,7 +85,6 @@ class CustomDomainRepository(private val customDomainDAO: CustomDomainDAO) {
     }
 
     fun cpUpdate(customDomain: CustomDomain, clause: String): Int {
-        // update only status of the domain
         return customDomainDAO.cpUpdate(customDomain.status, clause)
     }
 

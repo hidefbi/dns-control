@@ -1,5 +1,6 @@
 /*
  * Copyright 2023 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -63,8 +64,7 @@ class AlertRegistry {
         isCustom: Boolean,
         isNotified: Boolean
     ) {
-        // Room auto-increments id when its set to zero.
-        // A non-zero id overrides and sets caller-specified id instead.
+        // id 0 lets Room auto-increment, a non-zero id is kept as given
         this.id = id
         this.alertTitle = alertTitle
         this.alertType = alertType
