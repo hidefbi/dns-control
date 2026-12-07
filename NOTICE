@@ -1,57 +1,58 @@
 DNS Control
 Copyright 2020-2026 the respective authors of the upstream project and of this fork.
 
-This product is a modified fork of RethinkDNS (Android), licensed under the
-Apache License, Version 2.0. The original copyright notices in the source files
-are retained. This fork is NOT affiliated with, endorsed by, or sponsored by
-RethinkDNS, BraveDNS, Celzero, or Cloudflare, Quad9, Google, or any other DNS
-provider named in the app.
+This is a modified fork of RethinkDNS (Android), licensed under the Apache License,
+Version 2.0. The original copyright notices in the source files are kept. This fork
+is not affiliated with or endorsed by RethinkDNS, BraveDNS, Celzero, Cloudflare,
+Quad9, Google, or any other DNS provider named in the app.
 
-Modifications in this fork (summary):
-- Removed the connection, DNS and console log storage and their viewers.
-- Removed the firewall bubble, alerts screen, WireGuard network-stats screen,
-  per-app domain/IP rule sheets, DNS favicon fetching and the IP-info lookup on
-  socket close.
-- Replaced data-usage accounting with in-memory counters.
-- Replaced the built-in DoH/DoT presets and changed encrypted-DNS failure
-  handling so that it does not fall back to system DNS.
+Changes in this fork:
+- Removed connection, DNS and console log storage and their viewers.
+- Removed the firewall bubble, alerts screen, WireGuard network-stats screen, per-app
+  domain and IP rule sheets, DNS favicon fetching, and the IP-info lookup on socket close.
+- Data-usage accounting is now in-memory counters.
+- Replaced the built-in DoH and DoT presets. Encrypted DNS failures no longer fall
+  back to system DNS.
 - Removed the packet-capture and Go log-level settings.
-- Changed the application ID to com.hidefbi.dnscontrol so the fork is listed
-  separately from the upstream app. The Java namespace is unchanged.
-- Removed the bug-report collector (logcat and app-exit dumps), the Go log and
-  crash file readers, the memory profiler, and the events screen.
-- Replaced the launcher and adaptive icons. The earlier artwork included the
-  Android robot, which is a Google work (CC BY 3.0); the new icon is original.
-  Removed an unused Android-robot vector drawable.
-- Lockdown DNS: under global lockdown, Default, Bootstrap and System DNS go
-  through the lockdown proxy (WireGuard or SOCKS5) and are blocked when there is
-  no proxy.
+- The application ID is com.hidefbi.dnscontrol, so the fork installs next to the
+  upstream app. The Java namespace is unchanged.
+- Removed the bug-report collector (logcat and app-exit dumps), the Go log and crash
+  file readers, the memory profiler, and the events screen.
+- New launcher and adaptive icons. The old artwork had the Android robot, which is a
+  Google work (CC BY 3.0). The new icon is original. Removed an unused Android-robot
+  vector drawable.
+- Lockdown DNS: under global lockdown, Default, Bootstrap and System DNS go through
+  the lockdown proxy (WireGuard or SOCKS5), and are blocked when there is no proxy.
 - Added Xray profiles (VLESS, Trojan, Shadowsocks 2022). Xray-core runs as a local
   process and is used as a local SOCKS5 proxy while it is on.
-- Proxy usernames and passwords are stored encrypted with the Android Keystore.
-  Existing rows are encrypted when the database opens.
+- Proxy usernames and passwords are encrypted with the Android Keystore. Existing
+  rows are encrypted when the database opens.
 - Blocklist downloads have size limits per file and per set.
 - Removed the log line that printed WireGuard configs on import.
-- Added a built-in Tor option. tor runs as a local process and is used as a local
+- Added a built-in Tor option. Tor runs as a local process and is used as a local
   SOCKS5 proxy on 127.0.0.1:9151.
 
 firestack (networking library, bundled in the APK):
 - Source: https://github.com/hidefbi/firestack, commit 26727b7 (see firestack/SOURCES).
-  It is based on celzero/firestack and modified for the lockdown DNS routing.
-- Licensed under the Mozilla Public License 2.0 (MPL-2.0). The license is in the firestack repo.
+  Based on celzero/firestack, modified for lockdown DNS routing.
+- Licensed under the Mozilla Public License 2.0 (MPL-2.0). The license is in the
+  firestack repo.
 - Built from that source at build time with gomobile.
 
 Xray-core (libxray.so, bundled in the APK):
 - Source: https://github.com/XTLS/Xray-core, release v26.7.28, commit
-  5ca6f4b7d4dc20a881d4330e498892697627ec0c. A copy is in xray-core/ (see xray-core/SOURCE).
-- Licensed under the Mozilla Public License 2.0 (MPL-2.0). The license is in xray-core/LICENSE.
+  5ca6f4b7d4dc20a881d4330e498892697627ec0c. A copy is in xray-core/ (see
+  xray-core/SOURCE).
+- Licensed under the Mozilla Public License 2.0 (MPL-2.0). The license is in
+  xray-core/LICENSE.
 - Built from that copy at build time. The Go modules it depends on are vendored in
   xray-core/vendor and keep their own licenses. Not modified.
 
-- Blocklist data: the prepared blocklist set downloaded by the app is published
-  from hidefbi/rules-old and built by hidefbi/dns-rules-builder from the public
-  upstream lists listed in the rules-old README. Upstream lists keep their own
-  licenses. The builder tooling is derived from serverless-dns/blocklists (MPL-2.0).
+Blocklist data:
+- The blocklist set the app downloads is published from hidefbi/rules-old and built by
+  hidefbi/dns-rules-builder from the public upstream lists in the rules-old README.
+  Upstream lists keep their own licenses. The builder tooling is derived from
+  serverless-dns/blocklists (MPL-2.0).
 
 Tor (libtor.so, built from source at build time, see tor/):
 - tor 0.4.9.18, release tarball from https://dist.torproject.org (sha256 in
@@ -62,15 +63,15 @@ Tor (libtor.so, built from source at build time, see tor/):
 - Tor is a registered trademark of The Tor Project, Inc. This fork is not affiliated
   with or endorsed by The Tor Project.
 
-Third-party data:
-- IP geolocation data in app/src/main/assets/dbip.v4 and dbip.v6:
-  "IP Geolocation by DB-IP" (https://db-ip.com), licensed under CC BY 4.0.
-
-Third-party libraries are used under their own licenses as declared in their
-respective packages (including AndroidX, Material Components, Kotlin, Koin,
-Gson, Guava and others).
-
 Pluggable transports (built from source at build time, see pt/):
-- obfs4proxy (lyrebird) obfs4proxy-0.0.14-tor2, commit b9e04fd9e241b0530e05511ec6895e698a25575f.
-  BSD 2-clause, Copyright (c) 2014 Yawning Angel.
-- webtunnel v0.0.7, commit 11334a222c1beeb45759d436b7aef963a10600b2. MIT, Copyright 2022 The Tor Project.
+- obfs4proxy (lyrebird) obfs4proxy-0.0.14-tor2, commit
+  b9e04fd9e241b0530e05511ec6895e698a25575f. BSD 2-clause, Copyright (c) 2014 Yawning Angel.
+- webtunnel v0.0.7, commit 11334a222c1beeb45759d436b7aef963a10600b2. MIT, Copyright
+  2022 The Tor Project.
+
+Third-party data:
+- IP geolocation data in app/src/main/assets/dbip.v4 and dbip.v6: "IP Geolocation by
+  DB-IP" (https://db-ip.com), licensed under CC BY 4.0.
+
+Third-party libraries are used under their own licenses, as declared in their
+packages (including AndroidX, Material Components, Kotlin, Koin, Gson, Guava and others).
