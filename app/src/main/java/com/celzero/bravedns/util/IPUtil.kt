@@ -41,12 +41,10 @@ class IPUtil {
         private const val IPV4_BYTE_MASK = 0xFF
         private const val IPV4_ADDRESS_MASK = 0xFFFFFFFFL
 
-        // Bit shift constants
         private const val BITS_PER_BYTE = 8
 
         fun ip4in6(ip: IPAddress): IPAddress? {
             if (ip.isIPv4) {
-                // already v4; no need to convert
                 return null
             }
             if (isIpV4Compatible(ip)) {
@@ -54,7 +52,6 @@ class IPUtil {
             }
 
             if (isIpv6Prefix64(ip)) {
-                // get the last 4 bytes from the segment and convert into IPv4 address
                 return ip.toIPv6().getEmbeddedIPv4Address(IPV6_EMBEDDED_IPV4_BYTE_POSITION_12)
             }
 
@@ -86,12 +83,8 @@ class IPUtil {
 
         // for IPv6 address with prefix-64
         private fun isIpv6Prefix64(ip: IPAddress): Boolean {
-            // find if there is a valid ipv4 address available for the ipv6 address which
-            // has the first segment value as 64
             val ipv6 = ip.toIPv6()
-            // get the first segment from ipv6 address
             val segment = ipv6.getSegment(0)
-            // Decimal value for the 64(hexa) is 100
             return segment.segmentValue == IPV6_PREFIX_64_SEGMENT_VALUE
         }
 

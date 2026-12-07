@@ -28,31 +28,21 @@ object ConnectivityCheckHelper {
     private const val HTTP_PORT = 80
     private const val DNS_PORT = 53
 
-    /**
-     * Configuration class for probe operations
-     */
     data class ProbeConfig(
         val network: Network?,
         val useKotlinChecks: Boolean,
         val timeout: Int = DEFAULT_TIMEOUT
     ) {
-        // Lazily initialize the ProbeController to avoid multiple creations
         val probeController: ProbeController by lazy {
             createProbeController(network)
         }
     }
 
-    /**
-     * Generic probe result wrapper
-     */
     sealed class ConnectivityResult {
         data class Success(val capabilities: NetworkCapabilities?) : ConnectivityResult()
         data class Failure(val reason: String) : ConnectivityResult()
     }
 
-    /**
-     * Creates a ProbeController based on network configuration
-     */
     private fun createProbeController(nw: Network?): ProbeController {
         return if (nw != null) {
             ProbeController(nw.networkHandle, nw)
@@ -62,9 +52,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Generic logging function for probe results
-     */
     private fun logProbeResult(
         operation: String,
         id: String,
@@ -78,9 +65,6 @@ object ConnectivityCheckHelper {
         )
     }
 
-    /**
-     * Generic fallback check with Kotlin-based reachability
-     */
     private suspend fun performFallbackCheck(
         config: ProbeConfig,
         target: String
@@ -96,9 +80,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Enhanced probe connectivity with better error handling and logging
-     */
     private suspend fun probeConnectivity(
         probes: Collection<String>,
         config: ProbeConfig
@@ -120,9 +101,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Generic probe execution wrapper with async handling
-     */
     private suspend fun executeProbe(
         operation: String,
         config: ProbeConfig,
@@ -140,9 +118,6 @@ object ConnectivityCheckHelper {
         result
     }
 
-    /**
-     * Probes connectivity in automatic mode for a given scheme and protocol
-     */
     suspend fun probeConnectivityInAutoMode(
         nw: Network? = null,
         scheme: String,
@@ -166,9 +141,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Probes connectivity in manual mode
-     */
     suspend fun probeConnectivityInManualMode(
         ipOrUrls: Collection<String>,
         nw: Network? = null,
@@ -189,9 +161,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Enhanced probeIpOrUrl with better error handling
-     */
     suspend fun probeIpOrUrl(
         ipOrUrl: String,
         nws: Set<NetworkProperties>,
@@ -225,9 +194,6 @@ object ConnectivityCheckHelper {
         } ?: ProbeResult(ipOrUrl, false, null)
     }
 
-    /**
-     * Generic TCP connection checker
-     */
     private suspend fun checkTcpConnection(
         nw: Network?,
         host: String,
@@ -262,9 +228,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Checks if the host is reachable via TCP/UDP on the given network
-     */
     private suspend fun isReachableTcpUdp(nw: Network?, host: String): Boolean {
         return try {
             @Suppress("DEPRECATION")
@@ -283,9 +246,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Checks if the host is reachable using ICMP echo request
-     */
     private suspend fun isReachable(host: String): Boolean {
         return try {
             @Suppress("DEPRECATION")
@@ -299,9 +259,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Safe socket closing utility
-     */
     private fun closeQuietly(closeable: Closeable?) {
         try {
             closeable?.close()
@@ -310,9 +267,6 @@ object ConnectivityCheckHelper {
         }
     }
 
-    /**
-     * Extension function for safe Long to Int conversion
-     */
     private fun Long.toIntOrDefault(default: Int = 0): Int {
         return if (this in Int.MIN_VALUE..Int.MAX_VALUE) this.toInt() else default
     }
