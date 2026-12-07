@@ -16,7 +16,7 @@ limitations under the License.
 */
 package com.celzero.bravedns.util
 
-// Hash codes of Play Store category names used for efficient lookups, not magic numbers
+// String.hashCode() of each Play Store category name
 @Suppress("MagicNumber")
 enum class PlayStoreCategory(val rawValue: Int) {
     OTHER(0),

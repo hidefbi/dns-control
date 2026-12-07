@@ -25,7 +25,6 @@ class KnownPorts {
         const val HTTP_PORT: Int = 80
         const val DOT_PORT: Int = 853
 
-        // get protocol desc based on port number
         private var portMap: HashMap<Int, String> = initPortMap()
 
         fun isNtp(port: Int): Boolean {
