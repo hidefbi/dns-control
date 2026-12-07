@@ -105,10 +105,7 @@ internal constructor(
         }
     }
 
-    /**
-     * Need to rewrite the logic for adding the apps in the database and removing it during
-     * uninstall.
-     */
+    // TODO: rewrite the logic for adding apps to the database and removing them on uninstall
     suspend fun refresh(action: Int, cb: suspend () -> Unit = {}) {
         actions.send(Action(action, NOBODY, cb))
     }
@@ -123,14 +120,12 @@ internal constructor(
             val uid = a.uid // may be -1
             Logger.d(LOG_TAG_APP_DB, "Initiated refresh application info $a")
             if (action == ACTION_INSERT_NEW_APP) {
-                // ignore invalid uid (app source could not be determined)
-                // ignore missing uid (protocol unknown or connectivity mgr missing)
+                // skip invalid or missing uids, the app source or protocol could not be determined
                 if (Utilities.isMissingOrInvalidUid(uid)) return
                 maybeInsertApp(uid)
                 return
             }
             val current = SystemClock.elapsedRealtime()
-            // do not auto-refresh and the last refresh was within AUTO_REFRESH_INTERVAL
             if (
                 latestRefreshTime > 0 &&
                     current - latestRefreshTime < FULL_REFRESH_INTERVAL &&
@@ -149,7 +144,6 @@ internal constructor(
             val pxm = ProxyManager.load()
             val wgm = WireguardManager.load(forceRefresh = false)
             val hm = WgHopManager.load(forceRefresh = false)
-            // val tm = TcpProxyHelper.load() // no need to load tcp-proxy mapping now (055v)
 
             Logger.i(
                 LOG_TAG_APP_DB,
@@ -233,7 +227,6 @@ internal constructor(
         old: Set<FirewallManager.AppInfoTuple>,
         latest: Set<FirewallManager.AppInfoTuple>
     ): Set<FirewallManager.AppInfoTuple> {
-        // find old package names that do not appear in latest, and are not non-apps
         val latestPkgs = latest.map { it.packageName }.toSet()
         return old.filter { !latestPkgs.contains(it.packageName) && !isNonApp(it.packageName) }
             .toSet()
@@ -243,10 +236,9 @@ internal constructor(
         old: Set<FirewallManager.AppInfoTuple>,
         latest: Set<FirewallManager.AppInfoTuple>
     ): Set<FirewallManager.AppInfoTuple> {
-        // Sets.intersection(old, latest); need not update apps already tracked
         return old.filter { x ->
             latest.any { y -> y.packageName == x.packageName && y.uid != x.uid }
-        }.toSet() // find old package names that appear in latest with different uid
+        }.toSet()
     }
 
     private suspend fun deletePackages(packagesToDelete: Set<FirewallManager.AppInfoTuple>) {
@@ -254,7 +246,6 @@ internal constructor(
             val appInfo = FirewallManager.getAppInfoByPackage(it.packageName)
             if (appInfo != null) {
                 if (it.uid != Constants.UID_EVERYBODY) {
-                    // remove all the rules related to the packages
                     IpRulesManager.deleteRulesByUid(it.uid)
                     DomainRulesManager.deleteRulesByUid(it.uid)
                     ProxyManager.deleteApp(it.uid, it.packageName)
@@ -297,8 +288,6 @@ internal constructor(
         if (apps.isEmpty()) return
 
         apps.forEach {
-            // no need to avoid adding Rethink app to the database, so commenting the below line
-            // if (it.packageName == context.applicationContext.packageName) return@forEach
             val ai = Utilities.getApplicationInfo(ctx, it.packageName) ?: return@forEach
             insertApp(ai)
         }
@@ -309,7 +298,6 @@ internal constructor(
         if (apps.isEmpty()) return
 
         apps.forEach { old ->
-            // get the latest app info from package manager against existing package name
             val newInfo = Utilities.getApplicationInfo(ctx, old.packageName) ?: return@forEach
             updateApp(old.uid, newInfo.uid, old.packageName)
             // updating the ip/domain/proxy rules with the new uid are handled in caller methods
@@ -388,16 +376,12 @@ internal constructor(
         packagesToDelete: Set<FirewallManager.AppInfoTuple>
     ) {
 
-        // trackedApps is empty, the installed apps are yet to be added to the database; and so,
-        // there's no need to refresh these mappings as apps tracked by FirewallManager is empty
+        // nothing tracked yet, so there are no proxy mappings to refresh
         if (trackedApps.isEmpty()) {
             Logger.i(LOG_TAG_APP_DB, "refreshProxyMapping: trackedApps is empty")
             return
         }
 
-        // ProxyManager.purgeDupsBeforeRefresh()
-        // remove the apps from proxy mapping which are not tracked by app info repository
-        // this will just sync the proxy mapping with the app info repository
         val pxm = ProxyManager.trackedApps()
 
         // snapshot FirewallManager's AppInfo derive currentFwApps from it.
@@ -405,9 +389,7 @@ internal constructor(
         val currentFwApps =
             fwSnapshot.keys.map { FirewallManager.AppInfoTuple(it.first, it.second) }.toSet()
 
-        // apps which are no longer installed are removed from the proxy mapping
         val del = findPackagesToDelete(pxm, currentFwApps)
-        // Compare proxy state against current state so uid changes are detected correctly.
         val update = findPackagesToUpdate(pxm, currentFwApps)
         val add =
             findPackagesToAdd(pxm, currentFwApps).mapNotNull {
@@ -447,10 +429,7 @@ internal constructor(
             if (appInfo != null) {
                 ProxyManager.addNewApp(appInfo)
             } else {
-                // expected only when addMissingPackages() skipped this app (e.g. the package
-                // could not be resolved by PackageManager at insert time); no-op here keeps the
-                // proxy mapping consistent with FirewallManager. Logged for parity with the
-                // add-set above and to surface silent skips during diagnosis.
+                // skipped by addMissingPackages(); no-op keeps the proxy mapping consistent with FirewallManager
                 Logger.w(LOG_TAG_APP_DB, "skip proxy add: app not in fw snapshot; uid: ${it.uid}, pkg: ${it.packageName}")
             }
         }
@@ -508,7 +487,6 @@ internal constructor(
 
         entry.packageName = ai.packageName
         // uid may be different from the one in ai, if the app is installed in a different user
-        // see: fetchApplicationInfo()
         entry.uid = ai.uid
         entry.isSystemApp = isSystemApp
 
@@ -529,22 +507,18 @@ internal constructor(
     }
 
     private suspend fun maybeSendNewAppNotification(apps: Set<FirewallManager.AppInfoTuple>) {
-        // need not notify if "block newly installed apps" is off: insertApp() & insertUnkownApp()
         if (!persistentState.getBlockNewlyInstalledApp()) return
 
         val appCount = apps.count()
-        // Show bulk notification when the app size is greater than NEW_APP_BULK_CHECK_COUNT(5)
         if (appCount > NOTIF_BATCH_NEW_APPS_THRESHOLD) {
             showNewAppsBulkNotificationIfNeeded(appCount)
             return
         }
 
-        // show notification for particular app (less than NEW_APP_BULK_CHECK_COUNT)
         apps.forEach { showNewAppNotificationIfNeeded(it) }
     }
 
     private fun showNewAppsBulkNotificationIfNeeded(appSize: Int) {
-        // no need to notify if the Universal setting is off
         if (!persistentState.getBlockNewlyInstalledApp()) return
 
         val notificationManager =
@@ -586,12 +560,8 @@ internal constructor(
         builder.setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
         builder.color = ContextCompat.getColor(ctx, UIUtils.getAccentColor(persistentState.theme))
 
-        // Secret notifications are not shown on the lock screen.  No need for this app to show
-        // there.
-        // Only available in API >= 21
         builder = builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
 
-        // Cancel the notification after clicking.
         builder.setAutoCancel(true)
 
         notificationManager.notify(
@@ -602,10 +572,8 @@ internal constructor(
     }
 
     private suspend fun showNewAppNotificationIfNeeded(app: FirewallManager.AppInfoTuple) {
-        // no need to notify if the Universal setting is off
         if (!persistentState.getBlockNewlyInstalledApp()) return
 
-        // no need to notify if the vpn is not on
         @Suppress("DEPRECATION")
         if (!VpnController.isOn()) return
 
@@ -702,7 +670,6 @@ internal constructor(
         builder.addAction(notificationAction)
         builder.addAction(notificationAction2)
 
-        // API >= 21 only
         builder.setVisibility(NotificationCompat.VISIBILITY_SECRET)
         builder.setAutoCancel(true)
 
@@ -754,9 +721,6 @@ internal constructor(
             )
         builder.addAction(notificationAction)
 
-        // Secret notifications are not shown on the lock screen.  No need for this app to show
-        // there.
-        // Only available in API >= 21
         builder = builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
 
         builder.build()
@@ -871,9 +835,7 @@ internal constructor(
     }
 
     private fun determineAppCategory(ai: ApplicationInfo): String {
-        // fetchCategory returns  category from an unofficial PlayStore endpoint.
-        // disabled for now until there's clarity on its legality
-        // val category = fetchCategory(appInfo.packageInfo)
+        // unofficial PlayStore category endpoint stays disabled until its legality is clear
         val cat = fetchCategory()
 
         if (!PlayStoreCategory.OTHER.name.equals(cat, ignoreCase = true)) {
@@ -913,7 +875,6 @@ internal constructor(
         c.forEach { Logger.i(LOG_TAG_APP_DB, "$tag: ${it.uid}, ${it.packageName}") }
     }
 
-    /** Below code to fetch the google play service-application category Not in use as of now. */
     private fun fetchCategory(): String {
         return PlayStoreCategory.OTHER.name
 
