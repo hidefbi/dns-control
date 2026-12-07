@@ -1,5 +1,6 @@
 /*
 Copyright 2021 RethinkDNS and its authors
+Modifications Copyright 2026 hidefbi
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -40,16 +41,12 @@ import java.nio.ByteBuffer
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
-/**
- * Defines the options to use when initializing Glide within an application. As of now, limit for
- * memory cache and disk cache is added. By default, Glide uses LRUCache for both memory and disk.
- * Ref - https://bumptech.github.io/glide/doc/configuration.html
- */
+// glide memory and disk cache limits; glide defaults to LRU for both
 @GlideModule
 class RethinkGlideModule : AppGlideModule() {
 
     override fun applyOptions(context: Context, builder: GlideBuilder) {
-        val memoryCacheSizeBytes = 1024 * 1024 * 30L // 30 MB
+        val memoryCacheSizeBytes = 1024 * 1024 * 30L
         builder.setMemoryCache(LruResourceCache(memoryCacheSizeBytes))
 
         // 350M disk cache is enough to store 35K favicons of 10KB size on average.
