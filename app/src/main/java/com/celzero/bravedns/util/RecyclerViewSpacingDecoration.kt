@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,10 +20,6 @@ import android.graphics.Rect
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 
-/**
- * Adds consistent vertical and horizontal spacing between RecyclerView items.
- * Applies the specified spacing to all edges of each item.
- */
 class RecyclerViewSpacingDecoration(
     private val verticalSpacingPx: Int,
     private val horizontalSpacingPx: Int = 0

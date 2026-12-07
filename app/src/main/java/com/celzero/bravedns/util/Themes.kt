@@ -21,7 +21,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.celzero.bravedns.R
 import com.celzero.bravedns.util.Utilities.isAtleastQ
 
-// Application themes enum
 enum class Themes(val id: Int) {
     SYSTEM_DEFAULT(0),
     LIGHT(1),

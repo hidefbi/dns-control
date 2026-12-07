@@ -50,7 +50,6 @@ enum class InternetProtocol(val id: Int) {
         fun byProtos(has4: Boolean, has6: Boolean): InternetProtocol {
             return when {
                 has4 && has6 -> IPv46 // ALWAYSv46
-                //has4 && has6 -> IPv4_IPv6
                 has4 -> IPv4
                 has6 -> IPv6
                 else -> IPv4
