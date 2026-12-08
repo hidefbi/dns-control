@@ -56,7 +56,6 @@ class IPUtil {
             }
 
             if (isIpTeredo(ip)) {
-                // Returns the second and third segments as an IPv4Address
                 // teredo tunnelling will contain the IPv4 address in segment 3 and 4.
                 // 2001::/32 (segment 0 should match 2001, segment 1 should be zero)
                 // sample: 2001:0000:4136:e378:8000:63bf:3fff:fdd2 -> 65.54.227.120

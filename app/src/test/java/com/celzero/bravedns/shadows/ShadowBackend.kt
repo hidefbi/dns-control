@@ -46,7 +46,7 @@ class ShadowBackend {
         @Implementation
         @JvmStatic
         fun `__staticInitializer__`() {
-            // intentionally empty — no native library loading in tests
+            // intentionally empty - no native library loading in tests
         }
 
         /**

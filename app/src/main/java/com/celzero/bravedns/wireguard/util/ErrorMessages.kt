@@ -89,7 +89,6 @@ object ErrorMessages {
                 }
             }
             rootCause is IllegalArgumentException -> {
-                // Handle illegal argument exceptions with their message
                 val message = rootCause.message
                 if (message != null && message.isNotEmpty()) {
                     message

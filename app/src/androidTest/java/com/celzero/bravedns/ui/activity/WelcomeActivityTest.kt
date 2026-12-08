@@ -22,20 +22,15 @@ class WelcomeActivityTest {
 
     @Test
     fun testWelcomeOnboardingFlow() {
-        // Slide 1
         onView(withId(R.id.btn_next)).check(matches(isDisplayed()))
         onView(withId(R.id.btn_next)).check(matches(withText(R.string.next)))
         
-        // Go to Slide 2
         onView(withId(R.id.btn_next)).perform(click())
         
-        // Go to Slide 3
         onView(withId(R.id.btn_next)).perform(click())
         
-        // Go to Slide 4
         onView(withId(R.id.btn_next)).perform(click())
         
-        // Check if button text changed to Finish
         onView(withId(R.id.btn_next)).check(matches(withText(R.string.finish)))
     }
 
@@ -43,7 +38,6 @@ class WelcomeActivityTest {
     fun testSkipButton() {
         onView(withId(R.id.btn_skip)).check(matches(isDisplayed()))
         onView(withId(R.id.btn_skip)).perform(click())
-        // After skip, HomeScreenActivity should be launched.
         // Verifying new activity launch is typically done with Espresso-Intents.
     }
 }

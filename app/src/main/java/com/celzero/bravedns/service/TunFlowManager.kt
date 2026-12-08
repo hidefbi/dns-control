@@ -140,9 +140,7 @@ object TunFlowManager : KoinComponent {
             }
             .build()
 
-    // used to store the conn-ids that need to be closed when device is locked,
-    // this is used to close the connections when the device is locked
-    // list will exclude bypassed apps, domains and ip rules
+    // conn-ids to close when the device is locked, bypassed apps, domains and ip rules excluded
     private val activeClosableCids = Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
     private val activeClosableCidsMutex = Mutex()
 

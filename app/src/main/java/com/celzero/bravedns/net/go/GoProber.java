@@ -33,8 +33,6 @@ public class GoProber extends Prober {
 
     @Override
     public void probe(String url, Callback callback) {
-        // no-op
-        // query()
         /*new Thread(() -> {
             String dohIPs = GoVpnAdapter.Companion.getIpString(context, url);
             try {

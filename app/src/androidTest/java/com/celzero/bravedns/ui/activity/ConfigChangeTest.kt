@@ -19,17 +19,14 @@ class ConfigChangeTest {
     fun testHomeScreenStateRetentionOnRotation() {
         val scenario = ActivityScenario.launch(HomeScreenActivity::class.java)
         
-        // Initial check
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
         
-        // Rotate to landscape
         scenario.onActivity { activity ->
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         }
         
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
         
-        // Rotate back to portrait
         scenario.onActivity { activity ->
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         }

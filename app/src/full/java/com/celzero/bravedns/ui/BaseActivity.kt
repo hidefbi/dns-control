@@ -50,7 +50,7 @@ abstract class BaseActivity(@LayoutRes contentLayoutId: Int = 0) :
             applyAlphaThemeOverlay()
         }
         super.onCreate(savedInstanceState)
-        // Android 15 (API 35) enforces edge-to-edge — the system no longer draws a scrim
+        // Android 15 (API 35) enforces edge-to-edge - the system no longer draws a scrim
         // behind the status bar, so the app must declare whether icons should be dark or
         // light; without this the icons default to white and are invisible on light surfaces.
         applyStatusBarAppearance()

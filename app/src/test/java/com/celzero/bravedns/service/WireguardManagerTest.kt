@@ -896,7 +896,7 @@ class WireguardManagerTest : KoinTest {
         mockkObject(ProxyManager)
         every { ProxyManager.getProxyIdsForApp(any<Int>()) } returns emptySet()
 
-        // On WiFi + metered-only → not eligible
+        // On WiFi + metered-only -> not eligible
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, ""
         )
@@ -936,7 +936,7 @@ class WireguardManagerTest : KoinTest {
         mockkObject(ProxyManager)
         every { ProxyManager.getProxyIdsForApp(100) } returns setOf("${ID_WG_BASE}1")
 
-        // On WiFi: NW false (useOnlyOnMetered=true) → not eligible → block
+        // On WiFi: NW false (useOnlyOnMetered=true) -> not eligible -> block
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, ""
         )
@@ -973,7 +973,7 @@ class WireguardManagerTest : KoinTest {
         mockkObject(ProxyManager)
         every { ProxyManager.getProxyIdsForApp(100) } returns setOf("${ID_WG_BASE}1")
 
-        // metered-only on WiFi → app-specific returns empty (proceed to catch-all)
+        // metered-only on WiFi -> app-specific returns empty (proceed to catch-all)
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, ""
         )
@@ -1010,7 +1010,7 @@ class WireguardManagerTest : KoinTest {
         mockkObject(ProxyManager)
         every { ProxyManager.getProxyIdsForApp(100) } returns setOf("${ID_WG_BASE}1")
 
-        // On WiFi, useOnlyOnMetered=true → NW false → not eligible → block
+        // On WiFi, useOnlyOnMetered=true -> NW false -> not eligible -> block
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, ""
         )
@@ -1029,7 +1029,7 @@ class WireguardManagerTest : KoinTest {
         mockkObject(ProxyManager)
         every { ProxyManager.getProxyIdsForApp(100) } returns emptySet()
 
-        // metered-only on WiFi → not eligible → proxyIds empty → returns default
+        // metered-only on WiFi -> not eligible -> proxyIds empty -> returns default
         val ids = WireguardManager.getAllPossibleConfigIdsForApp(
             100, "1.1.1.1", 80, "", false, "fallback-proxy"
         )

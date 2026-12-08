@@ -565,7 +565,6 @@ class GoVpnAdapter : KoinComponent {
     }
 
     suspend fun setRDNS() {
-        // Set brave dns to tunnel - local blocklist
         Logger.d(LOG_TAG_VPN, "$TAG set brave dns to tunnel (local/remote)")
 
         // enable local blocklist if enabled

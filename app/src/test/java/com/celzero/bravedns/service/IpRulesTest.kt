@@ -46,7 +46,6 @@ class IpRulesTest {
     fun testIpRuleReturnValueDocumentation() {
         // This test documents that when we have an IPv4-in-IPv6 rule match,
         // we should return the rule's status (TRUST, BLOCK, etc.) not NONE.
-        // The fix ensures that statusIpPort4in6 is returned instead of statusIpPort.
         
         // TRUST status should allow the connection
         assertEquals(false, IpRulesManager.IpRuleStatus.TRUST.isBlocked())

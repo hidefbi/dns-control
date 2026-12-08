@@ -527,7 +527,7 @@ object DomainRulesManager : KoinComponent {
             trimmedInput.contains("://") -> {
                 try {
                     // only www. is the common prefix you'd want to strip for cosmetic or
-                    // standardization reasons (like www.google.com → google.com). Other subdomains
+                    // standardization reasons (like www.google.com -> google.com). Other subdomains
                     // (e.g., mail., api., m.) are actually part of the valid hostname and
                     // should not be removed
                     val uri = java.net.URI(trimmedInput)

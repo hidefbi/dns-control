@@ -62,7 +62,6 @@ class AppInfoActivityTest {
         Logger.d(testTag, "Setting up comprehensive test environment")
         context = ApplicationProvider.getApplicationContext()
 
-        // Get a valid UID for testing - use the current app's UID
         testUid = try {
             val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
             packageInfo.applicationInfo?.uid ?: 1000
@@ -77,7 +76,6 @@ class AppInfoActivityTest {
     @After
     fun tearDown() {
         Logger.d(testTag, "Tearing down test environment")
-        // Force garbage collection to clean up after performance tests
         System.gc()
     }
 
@@ -122,7 +120,6 @@ class AppInfoActivityTest {
 
         ActivityScenario.launch<AppInfoActivity>(intent).use {
             try {
-                // Top app details - these should always be present
                 onView(withId(R.id.aad_app_detail_icon))
                     .check(matches(isDisplayed()))
                 onView(withId(R.id.aad_app_detail_name))
@@ -130,21 +127,17 @@ class AppInfoActivityTest {
                 onView(withId(R.id.aad_pkg_name))
                     .check(matches(isDisplayed()))
 
-                // These elements may be conditionally visible
                 checkElementWithFallback(R.id.aad_firewall_status, "firewall status")
                 checkElementWithFallback(R.id.aad_data_usage_status, "data usage status")
                 checkElementWithFallback(R.id.aad_app_info_icon, "app info icon")
                 checkElementWithFallback(R.id.aad_close_conns_chip, "close connections chip")
 
-                // App settings card
                 checkElementWithFallback(R.id.aad_app_settings_card, "app settings card")
 
-                // Proxy settings
                 checkElementWithFallback(R.id.exclude_proxy_icon, "proxy icon")
                 checkElementWithFallback(R.id.exclude_proxy_txt, "proxy text")
                 checkElementWithFallback(R.id.exclude_proxy_switch, "proxy switch")
 
-                // Block cards
                 checkElementWithFallback(R.id.aad_ip_block_card, "IP block card")
                 checkElementWithFallback(R.id.aad_domain_block_card, "domain block card")
 
@@ -169,10 +162,8 @@ class AppInfoActivityTest {
                 onView(withId(R.id.aad_pkg_name))
                     .check(matches(withText(not(isEmptyOrNullString()))))
 
-                // Test switch interactions (with error handling)
                 performSafeClick(R.id.exclude_proxy_switch, "proxy switch")
 
-                // Test clickable elements
                 performSafeClick(R.id.aad_app_info_icon, "app info icon")
                 performSafeClick(R.id.aad_close_conns_chip, "close connections chip")
 
@@ -193,7 +184,6 @@ class AppInfoActivityTest {
 
         ActivityScenario.launch<AppInfoActivity>(intent).use {
             try {
-                // Test various app setting toggles if they exist
                 val settingsIds = listOf(
                     R.id.aad_app_settings_block_wifi,
                     R.id.aad_app_settings_block_md,
@@ -224,7 +214,6 @@ class AppInfoActivityTest {
 
         ActivityScenario.launch<AppInfoActivity>(intent).use { scenario ->
             try {
-                // Simulate configuration change
                 scenario.recreate()
 
                 scenario.onActivity { activity ->
@@ -249,7 +238,6 @@ class AppInfoActivityTest {
     fun testLaunchWithMissingUidExtra() {
         Logger.d(testTag, "Testing launch with missing UID extra")
         val intent = Intent(context, AppInfoActivity::class.java)
-        // Intentionally not setting the UID extra
 
         ActivityScenario.launch<AppInfoActivity>(intent).use { scenario ->
             assertNotNull("Activity scenario should not be null", scenario)
@@ -351,7 +339,6 @@ class AppInfoActivityTest {
                 assertFalse("Activity should not be finishing", activity.isFinishing)
             }
 
-            // Simulate new intent
             val newIntent = Intent(context, AppInfoActivity::class.java).apply {
                 putExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
             }
@@ -373,7 +360,6 @@ class AppInfoActivityTest {
         }
 
         ActivityScenario.launch<AppInfoActivity>(intent).use { scenario ->
-            // Test pause/resume cycle
             scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
             scenario.onActivity { activity ->
                 assertTrue("Activity should be started", activity.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED))
@@ -415,7 +401,6 @@ class AppInfoActivityTest {
     fun testActivityWithEmptyIntentExtras() {
         Logger.d(testTag, "Testing activity with empty intent extras")
         val intent = Intent(context, AppInfoActivity::class.java).apply {
-            // Add empty extras bundle
             putExtras(android.os.Bundle())
         }
 
@@ -487,7 +472,6 @@ class AppInfoActivityTest {
         ActivityScenario.launch<AppInfoActivity>(intent).use { scenario ->
             val renderTime = measureTimeMillis {
                 try {
-                    // Test rendering of key UI elements
                     onView(withId(R.id.aad_app_detail_icon))
                         .check(matches(anyOf(isDisplayed(), not(isDisplayed()))))
                     onView(withId(R.id.aad_app_detail_name))
@@ -572,14 +556,11 @@ class AppInfoActivityTest {
                 val initialMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()
                 Logger.d(testTag, "Initial memory usage: ${initialMemory / 1024 / 1024} MB")
 
-                // Simulate some activity operations
                 repeat(10) {
                     try {
-                        // Trigger some UI operations
                         onView(withId(R.id.aad_app_detail_name))
                             .check(matches(anyOf(isDisplayed(), not(isDisplayed()))))
 
-                        // Small delay to allow operations to complete
                         Thread.sleep(100)
                     } catch (e: Exception) {
                         Logger.w(testTag, "UI operation failed: ${e.message}")
@@ -592,7 +573,6 @@ class AppInfoActivityTest {
                 val memoryIncrease = finalMemory - initialMemory
                 Logger.d(testTag, "Memory increase: ${memoryIncrease / 1024 / 1024} MB")
 
-                // Memory increase should be reasonable (less than 50MB)
                 assertTrue(
                     "Memory increase should be reasonable",
                     memoryIncrease < 50 * 1024 * 1024
@@ -620,7 +600,6 @@ class AppInfoActivityTest {
                             .check(matches(anyOf(isDisplayed(), not(isDisplayed()))))
                             .perform(click())
 
-                        // Small delay to allow response
                         Thread.sleep(100)
                     } catch (e: Exception) {
                         Logger.w(testTag, "Element $elementId not available for interaction: ${e.message}")

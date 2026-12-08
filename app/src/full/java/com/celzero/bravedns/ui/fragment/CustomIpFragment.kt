@@ -70,7 +70,7 @@ class CustomIpFragment : Fragment(R.layout.fragment_custom_ip), SearchView.OnQue
     private var rules = CustomRulesActivity.RULES.APP_SPECIFIC_RULES
     private lateinit var adapter: CustomIpAdapter
 
-    // Must be registered in onCreate — before onStart — to survive configuration changes.
+    // Must be registered in onCreate - before onStart - to survive configuration changes.
     private lateinit var importFileLauncher: ActivityResultLauncher<Array<String>>
 
     companion object {

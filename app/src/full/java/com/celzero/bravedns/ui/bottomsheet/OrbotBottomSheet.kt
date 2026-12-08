@@ -461,7 +461,6 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
     }
 
     // ref: https://stackoverflow.com/questions/4605527/converting-pixels-to-dp
-    // Invoke this method when the width of the Orbot icon is returned as 0 by viewBinder.
     private fun getCalculatedWidth(): Int {
         val r: Resources = resources
         return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ORBOT_ICON_WIDTH_DIP, r.displayMetrics).toInt()

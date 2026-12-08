@@ -58,9 +58,9 @@ class IpRulesManagerWildcardTest {
     @Test
     fun `assignPrefixForSingleBlock is null for non-CIDR-able wildcards`() {
         // *.255.255.255 spans 0.255.255.255..255.255.255.255; the high octet
-        // varies while the low 24 bits are fixed — no single CIDR represents this.
+        // varies while the low 24 bits are fixed - no single CIDR represents this.
         assertNull(IPAddressString("*.255.255.255").address!!.assignPrefixForSingleBlock())
-        // 1.2.*.4 from the code comments — wildcard in a middle octet
+        // 1.2.*.4 from the code comments - wildcard in a middle octet
         assertNull(IPAddressString("1.2.*.4").address!!.assignPrefixForSingleBlock())
     }
 
@@ -77,7 +77,7 @@ class IpRulesManagerWildcardTest {
     @Test
     fun `getIpNetPort returns non-null IP for non-CIDR-able wildcard`() {
         // The validation gate in the UI checks `ip == null`.  Before any fix,
-        // getIpNetPort correctly returns a non-null IPAddress here — the bug is
+        // getIpNetPort correctly returns a non-null IPAddress here - the bug is
         // downstream in padAndNormalize, not in getIpNetPort.
         val (ip, port) = IpRulesManager.getIpNetPort("*.255.255.255")
         assertNotNull("getIpNetPort must return a non-null IPAddress for *.255.255.255", ip)
@@ -113,7 +113,7 @@ class IpRulesManagerWildcardTest {
         assertEquals("*.255.255.255", ipStr)
 
         // padIpv4Cidr is a no-op for 4-segment addresses
-        // (verified separately — see test below)
+        // (verified separately - see test below)
 
         // normalize(pair.first) -> treeKey("*.255.255.255") -> null
         val normalized: String? = null // simulate normalize returning null
@@ -156,7 +156,7 @@ class IpRulesManagerWildcardTest {
     @Test
     fun `padIpv4Cidr does not alter fully-qualified wildcard`() {
         // Replicate padIpv4Cidr for "*.255.255.255":
-        // ipParts = ["*", "255", "255", "255"] — size == 4 → returns input unchanged
+        // ipParts = ["*", "255", "255", "255"] - size == 4 -> returns input unchanged
         val cidr = "*.255.255.255"
         val parts = cidr.split("/")[0].split(".")
         assertEquals(4, parts.size)
@@ -182,7 +182,7 @@ class IpRulesManagerWildcardTest {
     fun `edit dialog shows empty field when stored IP is empty (the bug)`() {
         val storedIp = "" // the corrupt value before the fix
         val port = 0
-        // showEditIpDialog: port == 0 → else branch → setText(storedIp)
+        // showEditIpDialog: port == 0 -> else branch -> setText(storedIp)
         val editText = if (port != 0) "non-empty" else storedIp
         assertEquals("", editText)
     }

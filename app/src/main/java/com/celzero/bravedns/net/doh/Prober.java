@@ -29,7 +29,6 @@ public abstract class Prober {
             0, 0,  // [6-7]   ANCOUNT (number of answers) = 0
             0, 0,  // [8-9]   NSCOUNT (number of authoritative answers) = 0
             0, 0,  // [10-11] ARCOUNT (number of additional records) = 0
-            // Start of first query
             7, 'y', 'o', 'u', 't', 'u', 'b', 'e',
             3, 'c', 'o', 'm',
             0,  // null terminator of FQDN (DNS root)

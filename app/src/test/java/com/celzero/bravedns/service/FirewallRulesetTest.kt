@@ -54,7 +54,5 @@ class FirewallRulesetTest {
         assertEquals(expectedBlockingRuleId, FirewallRuleset.RULE1B.id)
         assertEquals(expectedWhitelistRuleId, FirewallRuleset.RULE8.id)
         
-        // The fix ensures that the UI components use RULE1B.id instead of RULE8.id
-        // for filtering and counting blocked newly installed app connections.
     }
 }

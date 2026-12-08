@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit
 @Config(sdk = [28])
 class MiscSettingsActivityUnitTest {
 
-    // BioMetricType – fromValue()
+    // BioMetricType - fromValue()
 
     @Test
     fun biometricType_fromValue_0_returnsOff() {
@@ -80,7 +80,7 @@ class MiscSettingsActivityUnitTest {
         assertSame("Int.MIN_VALUE must fall back to OFF", BioMetricType.OFF, type)
     }
 
-    // BioMetricType – enabled()
+    // BioMetricType - enabled()
 
     @Test
     fun biometricType_enabled_offType_returnsFalse() {
@@ -102,7 +102,7 @@ class MiscSettingsActivityUnitTest {
         assertTrue("FIFTEEN_MIN must be enabled", BioMetricType.FIFTEEN_MIN.enabled())
     }
 
-    // BioMetricType – enum invariants
+    // BioMetricType - enum invariants
 
     @Test
     fun biometricType_entries_areExactlyFour() {
@@ -141,7 +141,7 @@ class MiscSettingsActivityUnitTest {
         }
     }
 
-    // Companion – constants
+    // Companion - constants
 
     @Test
     fun constant_themeChangedResult_is24() {
@@ -153,7 +153,7 @@ class MiscSettingsActivityUnitTest {
     }
 
 
-    // NotificationActionType – invariants used by MiscSettingsActivity
+    // NotificationActionType - invariants used by MiscSettingsActivity
 
     @Test
     fun notificationActionType_pauseStop_actionIsZero() {
@@ -201,7 +201,7 @@ class MiscSettingsActivityUnitTest {
         assertNotNull("must not return null for unknown action", result)
     }
 
-    // Themes – IDs used by MiscSettingsActivity.displayAppThemeUi()
+    // Themes - IDs used by MiscSettingsActivity.displayAppThemeUi()
 
     @Test
     fun themes_systemDefault_idIsZero() {
@@ -265,9 +265,9 @@ class MiscSettingsActivityUnitTest {
 
     //
     // These test the token-generation rule that lives in MiscSettingsActivity.setupTokenUi():
-    //   • blank token → generate new token
-    //   • token older than 45 days → regenerate
-    //   • fresh valid token → keep as-is
+    //   - blank token -> generate new token
+    //   - token older than 45 days -> regenerate
+    //   - fresh valid token -> keep as-is
     // We replicate the exact logic here to guard against regressions.
 
     private fun simulateSetupTokenUi(

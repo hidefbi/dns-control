@@ -205,7 +205,7 @@ class Constants {
             val type: String
         )
 
-        // all preset dns entries removed per user request — this list intentionally left
+        // all preset dns entries removed per user request - this list intentionally left
         // empty so the "quick pick" screen shows nothing but the custom-DNS entry option.
         // the DefaultDnsServer data class is kept only so any UI code that maps over this
         // list still compiles; it will just render an empty list.

@@ -24,10 +24,8 @@ class ThemeChangeTest : KoinTest {
     fun testThemeChangeRecreation() {
         val scenario = ActivityScenario.launch(HomeScreenActivity::class.java)
         
-        // Initial check
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
         
-        // Change theme to DARK
         scenario.onActivity { 
             persistentState.theme = Themes.DARK.id
             it.recreate()
@@ -35,7 +33,6 @@ class ThemeChangeTest : KoinTest {
         
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
 
-        // Change theme to LIGHT
         scenario.onActivity { 
             persistentState.theme = Themes.LIGHT.id
             it.recreate()

@@ -177,7 +177,6 @@ class HomeScreenActivityDialogInstrumentedTest {
 
         assertTrue("Dialog should be showing", createdDialog!!.isShowing)
 
-        // Click positive button
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val positiveButton = createdDialog.getButton(AlertDialog.BUTTON_POSITIVE)
             positiveButton?.performClick()
@@ -210,7 +209,6 @@ class HomeScreenActivityDialogInstrumentedTest {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         Thread.sleep(500)
 
-        // Verify dialog stays open (user must click button)
         assertTrue("Modal dialog should stay showing", createdDialog!!.isShowing)
 
         Thread.sleep(1000)
@@ -241,7 +239,6 @@ class HomeScreenActivityDialogInstrumentedTest {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         Thread.sleep(500)
 
-        // Click negative button
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val negativeButton = createdDialog?.getButton(AlertDialog.BUTTON_NEGATIVE)
             negativeButton?.performClick()
@@ -282,7 +279,6 @@ class HomeScreenActivityDialogInstrumentedTest {
         assertNotNull("Positive button should exist", positiveButton)
         assertTrue("Positive button should be visible", positiveButton!!.isShown)
 
-        // Negative button should not be visible
         if (negativeButton != null) {
             assertFalse("Negative button should not be visible", negativeButton.isShown)
         }

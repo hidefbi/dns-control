@@ -78,7 +78,7 @@ import org.robolectric.shadows.ShadowLooper
  */
 @ExperimentalCoroutinesApi
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28]) // API 28: isAtleastQ/T both false → simplifies UI state
+@Config(sdk = [28]) // API 28: isAtleastQ/T both false -> simplifies UI state
 class MiscSettingsActivityRobolectricTest : KoinTest {
 
     private lateinit var mockPersistentState: PersistentState
@@ -209,7 +209,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         assertNotNull(GlobalContext.get().get<EventLogger>())
     }
 
-    // 2. SavedInstanceState – isThemeChanged flag
+    // 2. SavedInstanceState - isThemeChanged flag
 
     @Test
     fun onSaveInstanceState_persistsThemeChangedFlagTrue() {
@@ -305,7 +305,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 4. Toggle Switches – RL click delegates to switch; switch updates PersistentState
+    // 4. Toggle Switches - RL click delegates to switch; switch updates PersistentState
 
     @Test
     fun autoStartRl_click_togglesAutoStartSwitch() {
@@ -437,7 +437,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 7. onResume – notification & bubble sections at API 28
+    // 7. onResume - notification & bubble sections at API 28
 
     @Test
     fun onResume_api28_notificationSectionIsHidden() {
@@ -454,7 +454,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 8. isFdroidFlavour – Firebase / check-update sections hidden
+    // 8. isFdroidFlavour - Firebase / check-update sections hidden
 
     @Test
     fun fdroidFlavour_firebaseSectionIsGone() {
@@ -472,7 +472,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
     }
 
 
-    // 10. displayNotificationActionUi – text reflects persisted action type
+    // 10. displayNotificationActionUi - text reflects persisted action type
 
     @Test
     fun displayNotificationActionUi_pauseStop_showsDesc1() {
@@ -513,7 +513,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 11. displayAppThemeUi – text reflects persisted theme id
+    // 11. displayAppThemeUi - text reflects persisted theme id
 
     @Test
     fun displayAppThemeUi_systemDefault_showsTheme1Text() {
@@ -554,7 +554,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 12. enableAfterDelay – view is disabled immediately on click
+    // 12. enableAfterDelay - view is disabled immediately on click
 
     @Test
     fun themeRl_afterClick_isDisabledImmediately() {
@@ -612,7 +612,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 14. setFirebaseUserId – must not propagate exceptions (fdroid: no-op)
+    // 14. setFirebaseUserId - must not propagate exceptions (fdroid: no-op)
 
     @Test
     fun setFirebaseUserId_withValidToken_doesNotThrow() {
@@ -636,7 +636,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 15. Configuration Change – isThemeChanged round-trip
+    // 15. Configuration Change - isThemeChanged round-trip
 
     @Test
     fun activityRecreation_preservesThemeChangedFlag() {

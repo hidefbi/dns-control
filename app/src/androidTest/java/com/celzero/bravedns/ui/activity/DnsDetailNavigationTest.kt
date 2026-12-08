@@ -19,10 +19,8 @@ class DnsDetailNavigationTest {
 
     @Test
     fun testDnsTabsDisplay() {
-        // Ensure initial state: "Configure" tab is displayed
         onView(withText(R.string.dns_act_configure_tab)).check(matches(isDisplayed()))
 
-        // ViewPager should be displayed
         onView(withId(R.id.dns_detail_act_viewpager)).check(matches(isDisplayed()))
     }
 }

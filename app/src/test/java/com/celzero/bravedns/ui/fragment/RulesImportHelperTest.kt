@@ -62,12 +62,12 @@ import org.robolectric.annotation.Config
  *
  * Test groups
  * -----------
- * 1. parseFile — file access failures (null stream, exception)
- * 2. parseFile — file name resolution (cursor, URI path segment fallback)
- * 3. parseFile — IP import type: blank/comment skipping, valid/invalid entries
- * 4. parseFile — DOMAIN import type: blank/comment skipping, valid/invalid entries
- * 5. importRules — IP rules: insertion, duplicate skipping, status mapping
- * 6. importRules — DOMAIN rules: insertion, duplicate skipping, type detection, status mapping
+ * 1. parseFile - file access failures (null stream, exception)
+ * 2. parseFile - file name resolution (cursor, URI path segment fallback)
+ * 3. parseFile - IP import type: blank/comment skipping, valid/invalid entries
+ * 4. parseFile - DOMAIN import type: blank/comment skipping, valid/invalid entries
+ * 5. importRules - IP rules: insertion, duplicate skipping, status mapping
+ * 6. importRules - DOMAIN rules: insertion, duplicate skipping, type detection, status mapping
  * 7. Data-class contracts (equality, toString)
  */
 @ExperimentalCoroutinesApi
@@ -88,9 +88,9 @@ class RulesImportHelperTest {
 
     @Before
     fun setup() {
-        // Wire context → content resolver
+        // Wire context -> content resolver
         every { mockContext.contentResolver } returns mockContentResolver
-        // Default: no display-name cursor → resolveFileName falls back to URI lastPathSegment
+        // Default: no display-name cursor -> resolveFileName falls back to URI lastPathSegment
         every { mockContentResolver.query(any(), any(), any(), any(), any()) } returns null
 
         // Mock the two service singletons so tests never touch native code or the database.
@@ -142,7 +142,7 @@ class RulesImportHelperTest {
         every { DomainRulesManager.isWildCardEntry(any()) } answers { firstArg<String>() in valid }
     }
 
-    // 1. parseFile — file access failures
+    // 1. parseFile - file access failures
 
     @Test
     fun `parseFile returns null when ContentResolver openInputStream returns null`() = runTest {
@@ -172,13 +172,13 @@ class RulesImportHelperTest {
         assertNull("Expected null on RuntimeException", result)
     }
 
-    // 2. parseFile — file name resolution
+    // 2. parseFile - file name resolution
 
     @Test
     fun `parseFile uses URI lastPathSegment when ContentResolver query returns null`() = runTest {
         givenIpValidationFor()
         givenFileContent("")
-        // Default setup: query returns null → fallback to lastPathSegment = "rules.txt"
+        // Default setup: query returns null -> fallback to lastPathSegment = "rules.txt"
         val result = RulesImportHelper.parseFile(mockContext, testUri, RulesImportHelper.ImportType.IP)!!
         assertEquals("rules.txt", result.fileName)
     }
@@ -220,7 +220,7 @@ class RulesImportHelperTest {
         assertEquals("rules.txt", result.fileName)
     }
 
-    // 3. parseFile — IP import type
+    // 3. parseFile - IP import type
 
     @Test
     fun `parseFile IP type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -399,7 +399,7 @@ class RulesImportHelperTest {
         assertEquals(0, result.invalidCount)
     }
 
-    // 4. parseFile — DOMAIN import type
+    // 4. parseFile - DOMAIN import type
 
     @Test
     fun `parseFile DOMAIN type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -452,7 +452,7 @@ class RulesImportHelperTest {
 
     @Test
     fun `parseFile DOMAIN type - URL with schema is normalised to host by extractHost`() = runTest {
-        // extractHost strips the schema and www. prefix — simulate that behavior
+        // extractHost strips the schema and www. prefix - simulate that behavior
         every { DomainRulesManager.extractHost("https://www.google.com") } returns "google.com"
         every { DomainRulesManager.isValidDomain("google.com") } returns true
         givenFileContent("https://www.google.com")
@@ -486,7 +486,7 @@ class RulesImportHelperTest {
     fun `parseFile DOMAIN type - wildcard validated by isWildCardEntry not isValidDomain`() = runTest {
         every { DomainRulesManager.extractHost("*.ads.net") } returns "*.ads.net"
         every { DomainRulesManager.isWildCardEntry("*.ads.net") } returns true
-        // isValidDomain might return false for wildcards — the helper uses isWildCardEntry first
+        // isValidDomain might return false for wildcards - the helper uses isWildCardEntry first
         every { DomainRulesManager.isValidDomain("*.ads.net") } returns false
         givenFileContent("*.ads.net")
         val result = RulesImportHelper.parseFile(mockContext, testUri, RulesImportHelper.ImportType.DOMAIN)!!
@@ -552,7 +552,7 @@ class RulesImportHelperTest {
         assertEquals(80, result.invalidCount)
     }
 
-    // 5. importRules — IP rules
+    // 5. importRules - IP rules
 
     private fun mockIp(): IPAddress = mockk(relaxed = true)
 
@@ -785,7 +785,7 @@ class RulesImportHelperTest {
         assertEquals(listOf("1.1.1.1", "2.2.2.2", "3.3.3.3"), calls)
     }
 
-    // 6. importRules — DOMAIN rules
+    // 6. importRules - DOMAIN rules
 
     private fun fakeDomain(): CustomDomain = mockk(relaxed = true)
 
@@ -869,7 +869,7 @@ class RulesImportHelperTest {
             DomainRulesManager.addDomainRule(
                 "*.example.com",
                 DomainRulesManager.Status.BLOCK,
-                DomainRulesManager.DomainType.WILDCARD,  // ← key assertion
+                DomainRulesManager.DomainType.WILDCARD,  // <- key assertion
                 globalUid
             )
         }
@@ -890,7 +890,7 @@ class RulesImportHelperTest {
             DomainRulesManager.addDomainRule(
                 "reddit.com",
                 any(),
-                DomainRulesManager.DomainType.DOMAIN,  // ← key assertion
+                DomainRulesManager.DomainType.DOMAIN,  // <- key assertion
                 globalUid
             )
         }
@@ -984,7 +984,7 @@ class RulesImportHelperTest {
         coEvery { DomainRulesManager.getObj(any(), any()) } returns null
         coEvery { DomainRulesManager.addDomainRule(any(), any(), any(), any()) } just Runs
 
-        // Call with only the required parameters — domainStatus defaults to BLOCK
+        // Call with only the required parameters - domainStatus defaults to BLOCK
         RulesImportHelper.importRules(
             entries = listOf("default-block.com"),
             importType = RulesImportHelper.ImportType.DOMAIN,

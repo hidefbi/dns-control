@@ -21,15 +21,10 @@ class CoreNavigationTest {
 
     @Test
     fun testBottomNavigation() {
-        // Go to Statistics
         
-        // Go to Configure
         onView(withId(R.id.configureFragment)).perform(click())
-        // onView(withId(R.id.configureFragment)).check(matches(isDisplayed()))
         
-        // Go to About
         
-        // Go back to Home
         onView(withId(R.id.homeScreenFragment)).perform(click())
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
     }

@@ -387,7 +387,7 @@ dependencies {
     //websiteImplementation 'com.stripe:stripe-android:21.21.0'
     //fdroidImplementation 'com.stripe:stripe-android:21.21.0'
 
-    // google play developer api model classes (ProductPurchaseV2, SubscriptionPurchaseV2, …)
+    // google play developer api model classes (ProductPurchaseV2, SubscriptionPurchaseV2, ...)
     // Only model classes + GsonFactory are needed, Apache HTTP transport is excluded.
     // The version v3-rev20240301-2.0.0 cited in the API docs does not exist on Maven Central;
     // v3-rev20260318-2.0.0 is the closest available release with the same model classes.

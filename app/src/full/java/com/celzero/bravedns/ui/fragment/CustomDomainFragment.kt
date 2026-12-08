@@ -70,7 +70,7 @@ class CustomDomainFragment :
     private var uid = UID_EVERYBODY
     private var rule = CustomRulesActivity.RULES.APP_SPECIFIC_RULES
 
-    // Must be registered in onCreate — before onStart — to survive configuration changes.
+    // Must be registered in onCreate - before onStart - to survive configuration changes.
     private lateinit var importFileLauncher: ActivityResultLauncher<Array<String>>
 
     companion object {

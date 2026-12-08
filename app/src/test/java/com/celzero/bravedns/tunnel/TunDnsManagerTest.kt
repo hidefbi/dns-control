@@ -255,7 +255,7 @@ class TunDnsManagerTest {
         every { mode.isDnsMode() } returns false
         every { appConfig.getBraveMode() } returns mode
         // Per-app delegated property `blockDnsForUnknownApp` (booleanPref)
-        // cannot be mocked reliably via MockK — the delegate reads SharedPreferences
+        // cannot be mocked reliably via MockK - the delegate reads SharedPreferences
         // which returns the default (false) in a test environment.
         // The code path proceeds to the firewall check for INVALID_UID.
         every { persistentState.routeRethinkInRethink } returns false
