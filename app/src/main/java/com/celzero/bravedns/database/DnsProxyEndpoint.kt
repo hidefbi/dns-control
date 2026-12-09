@@ -57,7 +57,6 @@ class DnsProxyEndpoint {
         modifiedDataTime: Long,
         latency: Int
     ) {
-        // id 0 lets Room auto-increment, a non-zero id is kept as given
         this.id = id
         this.proxyName = proxyName
         this.proxyType = proxyType

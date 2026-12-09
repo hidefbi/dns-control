@@ -59,7 +59,7 @@ class AppInfoActivityTest {
 
     @Before
     fun setUp() {
-        Logger.d(testTag, "Setting up comprehensive test environment")
+        Logger.d(testTag, "Setting up test environment")
         context = ApplicationProvider.getApplicationContext()
 
         testUid = try {

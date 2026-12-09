@@ -47,7 +47,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Comprehensive unit tests for [RulesImportHelper].
  *
  * Strategy
  * --------
@@ -142,7 +141,6 @@ class RulesImportHelperTest {
         every { DomainRulesManager.isWildCardEntry(any()) } answers { firstArg<String>() in valid }
     }
 
-    // 1. parseFile - file access failures
 
     @Test
     fun `parseFile returns null when ContentResolver openInputStream returns null`() = runTest {
@@ -172,7 +170,6 @@ class RulesImportHelperTest {
         assertNull("Expected null on RuntimeException", result)
     }
 
-    // 2. parseFile - file name resolution
 
     @Test
     fun `parseFile uses URI lastPathSegment when ContentResolver query returns null`() = runTest {
@@ -220,7 +217,6 @@ class RulesImportHelperTest {
         assertEquals("rules.txt", result.fileName)
     }
 
-    // 3. parseFile - IP import type
 
     @Test
     fun `parseFile IP type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -399,7 +395,6 @@ class RulesImportHelperTest {
         assertEquals(0, result.invalidCount)
     }
 
-    // 4. parseFile - DOMAIN import type
 
     @Test
     fun `parseFile DOMAIN type - empty file returns empty valid list and zero invalidCount`() = runTest {
@@ -552,7 +547,6 @@ class RulesImportHelperTest {
         assertEquals(80, result.invalidCount)
     }
 
-    // 5. importRules - IP rules
 
     private fun mockIp(): IPAddress = mockk(relaxed = true)
 
@@ -785,7 +779,6 @@ class RulesImportHelperTest {
         assertEquals(listOf("1.1.1.1", "2.2.2.2", "3.3.3.3"), calls)
     }
 
-    // 6. importRules - DOMAIN rules
 
     private fun fakeDomain(): CustomDomain = mockk(relaxed = true)
 
@@ -1012,7 +1005,6 @@ class RulesImportHelperTest {
         }
     }
 
-    // 7. Data-class contracts
 
     @Test
     fun `ParsedFile data class equality holds for identical instances`() {

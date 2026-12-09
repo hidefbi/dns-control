@@ -166,7 +166,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 1. Activity Lifecycle
 
     @Test
     fun activityCreation_withMockedDependencies_doesNotCrash() {
@@ -209,7 +208,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         assertNotNull(GlobalContext.get().get<EventLogger>())
     }
 
-    // 2. SavedInstanceState - isThemeChanged flag
 
     @Test
     fun onSaveInstanceState_persistsThemeChangedFlagTrue() {
@@ -265,7 +263,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 3. Back-press Behaviour
 
     @Test
     fun backPress_withThemeChanged_setsThemeChangedResult() {
@@ -305,7 +302,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 4. Toggle Switches - RL click delegates to switch; switch updates PersistentState
 
     @Test
     fun autoStartRl_click_togglesAutoStartSwitch() {
@@ -359,7 +355,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 5. Dialog Creation & Dismissal
 
     @Test
     fun themeRl_click_createsAlertDialog() {
@@ -437,7 +432,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 7. onResume - notification & bubble sections at API 28
 
     @Test
     fun onResume_api28_notificationSectionIsHidden() {
@@ -454,7 +448,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 8. isFdroidFlavour - Firebase / check-update sections hidden
 
     @Test
     fun fdroidFlavour_firebaseSectionIsGone() {
@@ -472,7 +465,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
     }
 
 
-    // 10. displayNotificationActionUi - text reflects persisted action type
 
     @Test
     fun displayNotificationActionUi_pauseStop_showsDesc1() {
@@ -513,7 +505,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 11. displayAppThemeUi - text reflects persisted theme id
 
     @Test
     fun displayAppThemeUi_systemDefault_showsTheme1Text() {
@@ -554,7 +545,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 12. enableAfterDelay - view is disabled immediately on click
 
     @Test
     fun themeRl_afterClick_isDisabledImmediately() {
@@ -582,7 +572,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 13. Context / Dialog Leak Prevention
 
     @Test
     fun themeDialog_activityDestroyedWhileShowing_doesNotCrash() {
@@ -612,7 +601,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 14. setFirebaseUserId - must not propagate exceptions (fdroid: no-op)
 
     @Test
     fun setFirebaseUserId_withValidToken_doesNotThrow() {
@@ -636,7 +624,6 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 15. Configuration Change - isThemeChanged round-trip
 
     @Test
     fun activityRecreation_preservesThemeChangedFlag() {
@@ -660,9 +647,7 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
         }
     }
 
-    // 16. Rapid clicks do not create multiple dialogs (enableAfterDelay guard)
 
-    // 17. Switch initial state reflects PersistentState
 
     @Test
     fun autoStartSwitch_initialState_trueWhenPrefAutoStartBootUpTrue() {

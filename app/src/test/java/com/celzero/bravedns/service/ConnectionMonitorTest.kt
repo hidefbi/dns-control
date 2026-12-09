@@ -390,7 +390,6 @@ class ConnectionMonitorTest {
                                     passCount++
                                 } catch (e: Exception) {
                                     failedTests.add("$testId: ${e.message}")
-                                    println("❌ FAILED $testId: ${e.message}")
                                 }
                             }
                         }
@@ -399,17 +398,8 @@ class ConnectionMonitorTest {
             }
         }
 
-        println("\n" + "=".repeat(100))
-        println("🎯 COMBINATORIAL MATRIX TEST RESULTS")
-        println("=".repeat(100))
-        println("Total combinations: $testCount")
-        println("Passed: $passCount")
-        println("Failed: ${testCount - passCount}")
-        println("Success rate: ${(passCount.toDouble() / testCount * 100).toInt()}%")
-        println("=".repeat(100))
 
         failedTests.forEach { failed ->
-            println("  ❌ $failed")
         }
 
         assertEquals("All combinations should pass", testCount, passCount)

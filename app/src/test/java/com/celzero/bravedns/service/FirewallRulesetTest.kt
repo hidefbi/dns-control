@@ -44,9 +44,6 @@ class FirewallRulesetTest {
     @Test
     fun testNewAppBlockingRuleDocumentation() {
         // This test documents that RULE1B should be used for:
-        // 1. Returning from BraveVPNService when blocking newly installed apps
-        // 2. Filtering in UniversalFirewallSettingsActivity for counting blocks
-        // 3. Click listener in UniversalFirewallSettingsActivity for viewing blocked connections
         
         val expectedBlockingRuleId = "Rule #1B"
         val expectedWhitelistRuleId = "Whitelist"

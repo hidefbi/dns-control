@@ -474,22 +474,18 @@ class ProxyAppMappingIntegrityTest {
 
     @Test
     fun `full lifecycle - install, assign, uid-change, uninstall keeps visibility consistent`() = runBlocking {
-        // 1. fresh install: AppInfo has app, mapping has base row -> visible
         insertApp(10001, "com.a")
         insertProxy(10001, "com.a", "")
         assertTrue((10001 to "com.a") in visibleAllApps(wg0))
 
-        // 2. user assigns to wg0 -> visible + selected
         insertProxy(10001, "com.a", wg0)
         assertTrue((10001 to "com.a") in visibleSelected(wg0))
 
-        // 3. app uid changes (reinstall) -> updateUidForApp moves rows
         proxyRepo.updateUidForApp(10001, 20001, "com.a")
         assertTrue((20001 to "com.a") in visibleAllApps(wg0))
         assertTrue((20001 to "com.a") in visibleSelected(wg0))
         assertFalse((10001 to "com.a") in visibleAllApps(wg0))
 
-        // 4. uninstall -> deleteApp removes rows -> invisible
         proxyDao.deleteApp(20001, "com.a")
         assertFalse((20001 to "com.a") in visibleAllApps(wg0))
     }

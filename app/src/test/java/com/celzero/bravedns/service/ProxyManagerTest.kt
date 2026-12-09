@@ -55,7 +55,6 @@ import org.robolectric.annotation.Config
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
- * Comprehensive unit tests for [ProxyManager].
  *
  * ### Key invariants under test
  * - Multi-proxy model: a single app can have multiple [ProxyApplicationMapping] rows, one per
@@ -222,7 +221,6 @@ class ProxyManagerTest : KoinTest {
         return (field.get(ProxyManager) as CopyOnWriteArraySet<*>).size
     }
 
-    // 1. addNewApp
 
     @Test
     fun `addNewApp creates base entry with empty proxyId`() = runBlocking {
@@ -286,7 +284,6 @@ class ProxyManagerTest : KoinTest {
         assertEquals("", capturedPam.captured.proxyName)
     }
 
-    // 2. addProxyToApp
 
     @Test
     fun `addProxyToApp accepts valid WG proxyId and persists`() = runBlocking {
@@ -363,7 +360,6 @@ class ProxyManagerTest : KoinTest {
         assertFalse(ProxyManager.getProxyIdsForApp(uid1).contains(Backend.RpnWin))
     }
 
-    // 3. Multi-proxy model
 
     @Test
     fun `app can belong to multiple WG tunnels simultaneously`() = runBlocking {
@@ -393,7 +389,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(tracked.any { it.uid == uid2 && it.packageName == pkg2 })
     }
 
-    // 4. removeProxyFromApp
 
     @Test
     fun `removeProxyFromApp removes only the targeted proxyId row`() = runBlocking {
@@ -429,7 +424,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.getProxyIdsForApp(uid1).isEmpty())
     }
 
-    // 5. setNoProxyForAllAppsForProxy / removeProxyId
 
     @Test
     fun `removeProxyId (WG delete) removes WG rows and leaves RPN rows`() = runBlocking {
@@ -479,7 +473,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue("uid2 should still be tracked via base entry", ProxyManager.trackedApps().any { it.uid == uid2 })
     }
 
-    // 6. setProxyIdForAllApps
 
     @Test
     fun `setProxyIdForAllApps adds proxy to every tracked app`() = runBlocking {
@@ -525,7 +518,6 @@ class ProxyManagerTest : KoinTest {
         coVerify(exactly = 2) { mockDb.insert(match { it.proxyId == orbotProxyId }) }
     }
 
-    // 7. setProxyIdForUnselectedApps
 
     @Test
     fun `setProxyIdForUnselectedApps only adds to apps not yet in that proxy`() = runBlocking {
@@ -540,7 +532,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.getProxyIdsForApp(uid2).contains(wgProxyId0))
     }
 
-    // 8. deleteApp / deleteApps
 
     @Test
     fun `deleteApp removes all rows for that uid and packageName`() = runBlocking {
@@ -564,7 +555,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.trackedApps().isEmpty())
     }
 
-    // 10. updateApp
 
     @Test
     fun `updateApp reassigns all rows to new uid when uid changes`() = runBlocking {
@@ -636,7 +626,6 @@ class ProxyManagerTest : KoinTest {
         )
     }
 
-    // 11. isValidProxyPrefix
 
     @Test
     fun `isValidProxyPrefix accepts all recognised prefixes`() = runBlocking {
@@ -667,7 +656,6 @@ class ProxyManagerTest : KoinTest {
         }
     }
 
-    // 14. isAnyAppSelected / getAppCountForProxy
 
     @Test
     fun `isAnyAppSelected returns true when at least one app is in that proxy`() {
@@ -699,7 +687,6 @@ class ProxyManagerTest : KoinTest {
         assertEquals(0, ProxyManager.getAppCountForProxy(wgProxyId1))
     }
 
-    // 15. getProxyIdsForApp
 
     @Test
     fun `getProxyIdsForApp excludes base empty proxyId`() {
@@ -718,7 +705,6 @@ class ProxyManagerTest : KoinTest {
         assertFalse(ids.contains(wgProxyId1))
     }
 
-    // 16. getProxyIdForApp (legacy single-proxy lookup)
 
     @Test
     fun `getProxyIdForApp returns ID_NONE when app not tracked`() {
@@ -731,7 +717,6 @@ class ProxyManagerTest : KoinTest {
         assertEquals(listOf(wgProxyId0), ProxyManager.getProxyIdForApp(uid1))
     }
 
-    // 17. load
 
     @Test
     fun `load replaces entire pamSet with fresh DB data`() = runBlocking {
@@ -746,7 +731,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.trackedApps().any { it.uid == uid2 })
     }
 
-    // 18. isAnyUserSetProxy - ANOMALY: RPN matches via WG prefix
 
     @Test
     fun `isAnyUserSetProxy returns true for WG proxyId`() {
@@ -759,7 +743,6 @@ class ProxyManagerTest : KoinTest {
         assertFalse(ProxyManager.isAnyUserSetProxy(ProxyManager.ID_NONE))
     }
 
-    // 19. isRpnProxy - ANOMALY: WIN proxyIds misclassified
 
     @Test
     fun `isRpnProxy returns true for Backend_Auto`() {
@@ -771,7 +754,6 @@ class ProxyManagerTest : KoinTest {
         assertFalse(ProxyManager.isRpnProxy(""))
     }
 
-    // 20. isNonLocalProxy
 
     @Test
     fun `isNonLocalProxy returns false for Go engine sentinel values`() {
@@ -790,7 +772,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.isNonLocalProxy(orbotProxyId))
     }
 
-    // 21. ProxyApplicationMapping entity equality anomaly
 
     @Test
     fun `ANOMALY ProxyApplicationMapping equals ignores proxyId`() {
@@ -802,7 +783,6 @@ class ProxyManagerTest : KoinTest {
         assertEquals("ANOMALY: Set<PAM> collapses multi-proxy rows to one entry", 1, set.size)
     }
 
-    // 22. ProxyAppMapTuple -- correct equality
 
     @Test
     fun `ProxyAppMapTuple equality includes proxyId unlike ProxyApplicationMapping`() {
@@ -815,7 +795,6 @@ class ProxyManagerTest : KoinTest {
         assertEquals("Set<ProxyAppMapTuple> keeps both distinct entries", 2, set.size)
     }
 
-    // 23. Multi-user / shared-package scenario
 
     @Test
     fun `two uids for same package are tracked and operated on independently`() = runBlocking {
@@ -833,7 +812,6 @@ class ProxyManagerTest : KoinTest {
         assertTrue(ProxyManager.getProxyIdsForApp(uid1b, pkg1).contains(rpnProxyId))
     }
 
-    // 24. clear
 
     @Test
     fun `clear removes all in-memory and DB data`() = runBlocking {
@@ -843,7 +821,6 @@ class ProxyManagerTest : KoinTest {
         coVerify(exactly = 1) { mockDb.deleteAll() }
     }
 
-    // 25. updateProxyNameForProxyId
 
     @Test
     fun `updateProxyNameForProxyId delegates to DB only`() = runBlocking {
@@ -852,7 +829,6 @@ class ProxyManagerTest : KoinTest {
         coVerify(exactly = 1) { mockDb.updateProxyNameForProxyId(wgProxyId0, "NewName") }
     }
 
-    // 26. addApps
 
     @Test
     fun `addApps calls addNewApp for each AppInfo`() = runBlocking {
@@ -868,7 +844,6 @@ class ProxyManagerTest : KoinTest {
         coVerify(exactly = 2) { mockDb.insert(any()) }
     }
 
-    // 27. Sync invariant: AppInfo (FirewallManager) <-> ProxyApplicationMapping
     //     Every app that FirewallManager tracks must end up with at least a
     //     proxyId="" base row in the proxy mapping so it is visible in the
     //     WgIncludeAppsAdapter "All Apps" pager query

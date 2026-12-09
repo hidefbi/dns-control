@@ -49,13 +49,10 @@ class AppInfoActivityUnitTest {
 
     @Before
     fun setUp() {
-        println("$testTag: Setting up AppInfoActivityUnitTest environment")
         
         context = RuntimeEnvironment.getApplication()
-        println("$testTag: Created Robolectric context: ${context.javaClass.simpleName}")
         
         shadowPackageManager = shadowOf(context.packageManager)
-        println("$testTag: Created shadow package manager: ${shadowPackageManager.javaClass.simpleName}")
 
         // Set up test package info using Robolectric shadows
         val mockPackageInfo = PackageInfo().apply {
@@ -68,67 +65,50 @@ class AppInfoActivityUnitTest {
 
         // Add the package info to the shadow package manager
         shadowPackageManager.installPackage(mockPackageInfo)
-        println("$testTag: Added test package: ${mockPackageInfo.packageName} with UID: ${mockPackageInfo.applicationInfo?.uid}")
         
-        println("$testTag: Test setup completed successfully")
     }
 
     @Test
     fun testIntentCreationWithValidUid() {
-        println("$testTag: Starting testIntentCreationWithValidUid")
         
         val testUid = 12345
-        println("$testTag: Creating intent with valid UID: $testUid")
         
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, testUid)
         }
         
-        println("$testTag: Intent created successfully")
-        println("$testTag: Intent component: ${intent.component}")
-        println("$testTag: Intent UID extra: ${intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)}")
 
         assertEquals("Intent should contain correct UID", testUid, intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID))
         assertEquals("Intent should target AppInfoActivity", AppInfoActivity::class.java.name, intent.component?.className)
         
-        println("$testTag: testIntentCreationWithValidUid completed successfully")
     }
 
     @Test
     fun testIntentCreationWithInvalidUid() {
-        println("$testTag: Starting testIntentCreationWithInvalidUid")
         
-        println("$testTag: Creating intent with invalid UID: $INVALID_UID")
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
         }
         
         val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, 0)
-        println("$testTag: Extracted UID from intent: $extractedUid")
 
         assertEquals("Intent should contain invalid UID", INVALID_UID, extractedUid)
         
-        println("$testTag: testIntentCreationWithInvalidUid completed successfully")
     }
 
     @Test
     fun testIntentCreationWithoutUid() {
-        println("$testTag: Starting testIntentCreationWithoutUid")
         
-        println("$testTag: Creating intent without UID parameter")
         val intent = Intent(context, AppInfoActivity::class.java)
         
         val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
-        println("$testTag: Extracted UID from intent (should be default): $extractedUid")
 
         assertEquals("Intent without UID should return default value", INVALID_UID, extractedUid)
         
-        println("$testTag: testIntentCreationWithoutUid completed successfully")
     }
 
     @Test
     fun testIntentWithUidExtra() {
-        println("$testTag: Starting testIntentWithUidExtra")
 
         val testUid = 12345
         val intent = Intent(context, AppInfoActivity::class.java).apply {
@@ -138,12 +118,10 @@ class AppInfoActivityUnitTest {
         val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
         assertEquals("UID should match", testUid, extractedUid)
 
-        println("$testTag: testIntentWithUidExtra completed successfully")
     }
 
     @Test
     fun testEdgeCaseUidValues() {
-        println("$testTag: Starting testEdgeCaseUidValues")
         
         val edgeCaseUids = listOf(
             -1,                    // Negative UID
@@ -155,74 +133,52 @@ class AppInfoActivityUnitTest {
             INVALID_UID           // Defined invalid UID constant
         )
         
-        println("$testTag: Testing ${edgeCaseUids.size} edge case UID values: $edgeCaseUids")
 
         edgeCaseUids.forEach { uid ->
-            println("$testTag: Testing UID: $uid")
             
             val intent = Intent(context, AppInfoActivity::class.java).apply {
                 putExtra(AppInfoActivity.INTENT_UID, uid)
             }
 
             val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, -999)
-            println("$testTag:   - Expected: $uid, Extracted: $extractedUid")
 
             assertEquals("UID $uid should be preserved in intent", uid, extractedUid)
         }
         
-        println("$testTag: All edge case UIDs tested successfully")
-        println("$testTag: testEdgeCaseUidValues completed successfully")
     }
 
     @Test
     fun testIntentComponentResolution() {
-        println("$testTag: Starting testIntentComponentResolution")
         
-        println("$testTag: Creating intent and testing component resolution")
         val intent = Intent(context, AppInfoActivity::class.java)
         
         val component = intent.component
-        println("$testTag: Intent component: $component")
-        println("$testTag: Component package name: ${component?.packageName}")
-        println("$testTag: Component class name: ${component?.className}")
-        println("$testTag: Context package name: ${context.packageName}")
 
         assertNotNull("Intent component should not be null", component)
         assertEquals("Package name should match context", context.packageName, component?.packageName)
         assertEquals("Class name should match AppInfoActivity", AppInfoActivity::class.java.name, component?.className)
         
-        println("$testTag: testIntentComponentResolution completed successfully")
     }
 
     @Test
     fun testIntentFlags() {
-        println("$testTag: Starting testIntentFlags")
         
-        println("$testTag: Creating intent and adding flags")
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         
         val flags = intent.flags
-        println("$testTag: Intent flags: $flags")
-        println("$testTag: NEW_TASK flag: ${Intent.FLAG_ACTIVITY_NEW_TASK}")
-        println("$testTag: CLEAR_TOP flag: ${Intent.FLAG_ACTIVITY_CLEAR_TOP}")
-        println("$testTag: Has NEW_TASK: ${flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0}")
-        println("$testTag: Has CLEAR_TOP: ${flags and Intent.FLAG_ACTIVITY_CLEAR_TOP != 0}")
 
         assertTrue("Intent should have NEW_TASK flag", flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
         assertTrue("Intent should have CLEAR_TOP flag", flags and Intent.FLAG_ACTIVITY_CLEAR_TOP != 0)
         
-        println("$testTag: testIntentFlags completed successfully")
     }
 
     @Test
     fun testIntentDataIntegrity() {
-        println("$testTag: Starting testIntentDataIntegrity")
         
         val testUid = 54321
-        println("$testTag: Creating intent with UID: $testUid")
         
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, testUid)
@@ -230,55 +186,43 @@ class AppInfoActivityUnitTest {
 
         // Simulate intent being passed through system
         val bundle = intent.extras
-        println("$testTag: Intent extras bundle: $bundle")
-        println("$testTag: Bundle keys: ${bundle?.keySet()}")
 
         assertNotNull("Intent extras should not be null", bundle)
 
         val extractedUid = bundle?.getInt(AppInfoActivity.INTENT_UID, INVALID_UID)
-        println("$testTag: Extracted UID from bundle: $extractedUid")
         
         assertEquals("UID should remain intact through bundle operations", testUid, extractedUid)
         
-        println("$testTag: testIntentDataIntegrity completed successfully")
     }
 
     @Test
     fun testMultipleIntentCreation() {
-        println("$testTag: Starting testMultipleIntentCreation")
         
         val uids = listOf(1001, 1002, 1003, 1004, 1005)
         val intents = mutableListOf<Intent>()
         
-        println("$testTag: Creating ${uids.size} intents with UIDs: $uids")
 
         uids.forEach { uid ->
-            println("$testTag: Creating intent with UID: $uid")
             val intent = Intent(context, AppInfoActivity::class.java).apply {
                 putExtra(AppInfoActivity.INTENT_UID, uid)
             }
             intents.add(intent)
         }
         
-        println("$testTag: Created ${intents.size} intents successfully")
 
         assertEquals("Should create correct number of intents", uids.size, intents.size)
 
         intents.forEachIndexed { index, intent ->
             val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
-            println("$testTag: Intent $index - Expected UID: ${uids[index]}, Extracted UID: $extractedUid")
             assertEquals("Intent $index should have correct UID", uids[index], extractedUid)
         }
         
-        println("$testTag: testMultipleIntentCreation completed successfully")
     }
 
     @Test
     fun testIntentSerialization() {
-        println("$testTag: Starting testIntentSerialization")
         
         val testUid = 99999
-        println("$testTag: Creating original intent with UID: $testUid")
         
         val originalIntent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, testUid)
@@ -286,11 +230,9 @@ class AppInfoActivityUnitTest {
             putExtra("test_boolean", true)
         }
         
-        println("$testTag: Original intent created with extras: ${originalIntent.extras?.keySet()}")
 
         // Simulate intent serialization/deserialization through bundle
         val bundle = originalIntent.extras
-        println("$testTag: Extracted bundle from original intent")
         
         val recreatedIntent = Intent(context, AppInfoActivity::class.java).apply {
             if (bundle != null) {
@@ -298,65 +240,47 @@ class AppInfoActivityUnitTest {
             }
         }
         
-        println("$testTag: Recreated intent from bundle")
         
         val recreatedUid = recreatedIntent.getIntExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
         val recreatedString = recreatedIntent.getStringExtra("test_string")
         val recreatedBoolean = recreatedIntent.getBooleanExtra("test_boolean", false)
         
-        println("$testTag: Recreated intent values:")
-        println("$testTag:   - UID: $recreatedUid (original: $testUid)")
-        println("$testTag:   - String: $recreatedString (original: test_value)")
-        println("$testTag:   - Boolean: $recreatedBoolean (original: true)")
 
         assertEquals("UID should survive serialization", testUid, recreatedUid)
         assertEquals("String extra should survive serialization", "test_value", recreatedString)
         assertEquals("Boolean extra should survive serialization", true, recreatedBoolean)
         
-        println("$testTag: testIntentSerialization completed successfully")
     }
 
     @Test
     fun testConstantValues() {
-        println("$testTag: Starting testConstantValues")
         
-        println("$testTag: Verifying AppInfoActivity constants:")
-        println("$testTag:   - INTENT_UID: '${AppInfoActivity.INTENT_UID}'")
 
         assertNotNull("INTENT_UID constant should be defined", AppInfoActivity.INTENT_UID)
 
         assertTrue("INTENT_UID should be a non-empty string", AppInfoActivity.INTENT_UID.isNotEmpty())
         
-        println("$testTag: All constants verified successfully")
-        println("$testTag: testConstantValues completed successfully")
     }
 
     @Test
     fun testInvalidUidConstant() {
-        println("$testTag: Starting testInvalidUidConstant")
         
-        println("$testTag: Testing INVALID_UID constant: $INVALID_UID")
         
         val intent = Intent(context, AppInfoActivity::class.java).apply {
             putExtra(AppInfoActivity.INTENT_UID, INVALID_UID)
         }
         
         val extractedUid = intent.getIntExtra(AppInfoActivity.INTENT_UID, -999)
-        println("$testTag: Extracted INVALID_UID from intent: $extractedUid")
-        println("$testTag: INVALID_UID <= 0: ${INVALID_UID <= 0}")
         
         assertEquals("INVALID_UID should be preserved", INVALID_UID, extractedUid)
         assertTrue("INVALID_UID should be a negative value or zero", INVALID_UID <= 0)
         
-        println("$testTag: testInvalidUidConstant completed successfully")
     }
 
     @Test
     fun testPerformanceWithLargeDataSets() {
-        println("$testTag: Starting testPerformanceWithLargeDataSets")
         
         val intentCount = 1000
-        println("$testTag: Performance test: creating $intentCount intents")
         
         val startTime = System.currentTimeMillis()
 
@@ -372,35 +296,25 @@ class AppInfoActivityUnitTest {
             assertEquals("Intent should have correct UID", uid, extractedUid)
             
             if (index % 200 == 0) {
-                println("$testTag: Created ${index + 1} intents so far...")
             }
         }
 
         val endTime = System.currentTimeMillis()
         val duration = endTime - startTime
         
-        println("$testTag: Performance results:")
-        println("$testTag:   - Total intents created: $intentCount")
-        println("$testTag:   - Total time: ${duration}ms")
-        println("$testTag:   - Average time per intent: ${duration.toFloat() / intentCount}ms")
 
         assertTrue("Intent creation should be fast (< 1 second for 1000 intents)", duration < 1000)
-        println("Created 1000 intents in ${duration}ms")
         
-        println("$testTag: testPerformanceWithLargeDataSets completed successfully")
     }
 
     @Test
     fun testMemoryEfficiency() {
-        println("$testTag: Starting testMemoryEfficiency")
         
         val initialMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()
-        println("$testTag: Initial memory usage: ${initialMemory / 1024 / 1024} MB")
         
         val intents = mutableListOf<Intent>()
         val intentCount = 100
 
-        println("$testTag: Creating $intentCount intents with 1KB data each")
 
         // Create many intents and measure memory usage
         repeat(intentCount) { index ->
@@ -411,17 +325,12 @@ class AppInfoActivityUnitTest {
             intents.add(intent)
 
             if (index % 20 == 0) {
-                println("$testTag: Created ${index + 1} intents...")
             }
         }
 
         val finalMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()
         val memoryIncrease = finalMemory - initialMemory
 
-        println("$testTag: Memory usage results:")
-        println("$testTag:   - Final memory usage: ${finalMemory / 1024 / 1024} MB")
-        println("$testTag:   - Memory increase: ${memoryIncrease / 1024 / 1024} MB")
-        println("$testTag:   - Memory per intent: ${memoryIncrease / intentCount} bytes")
 
         // Memory increase should be reasonable (less than 10MB for 100 intents with 1KB each)
         assertTrue("Memory usage should be reasonable", memoryIncrease < 10 * 1024 * 1024)
@@ -429,28 +338,19 @@ class AppInfoActivityUnitTest {
         intents.clear()
         System.gc()
 
-        println("$testTag: Memory cleanup completed")
-        println("$testTag: testMemoryEfficiency completed successfully")
     }
 
     @Test
     fun testRobolectricPackageManagerIntegration() {
-        println("$testTag: Starting testRobolectricPackageManagerIntegration")
 
         // Test that we can properly interact with Robolectric's package manager
         val packageManager = context.packageManager
-        println("$testTag: Package manager: ${packageManager.javaClass.simpleName}")
 
         assertNotNull("Package manager should not be null", packageManager)
 
         try {
-            println("$testTag: Attempting to get package info for: com.test.package")
             val packageInfo = packageManager.getPackageInfo("com.test.package", 0)
 
-            println("$testTag: Package info retrieved successfully:")
-            println("$testTag:   - Package name: ${packageInfo.packageName}")
-            println("$testTag:   - Application info: ${packageInfo.applicationInfo}")
-            println("$testTag:   - UID: ${packageInfo.applicationInfo?.uid}")
 
             assertNotNull("Package info should be available", packageInfo)
             assertEquals("Package name should match", "com.test.package", packageInfo.packageName)
@@ -458,33 +358,25 @@ class AppInfoActivityUnitTest {
             assertEquals("UID should match", 12345, packageInfo.applicationInfo?.uid)
 
         } catch (e: PackageManager.NameNotFoundException) {
-            println("$testTag: ERROR - Package not found: ${e.message}")
             fail("Test package should be available in shadow package manager")
         }
 
-        println("$testTag: testRobolectricPackageManagerIntegration completed successfully")
     }
 
     @Test
     fun testContextPackageNameAccess() {
-        println("$testTag: Starting testContextPackageNameAccess")
 
         val packageName = context.packageName
-        println("$testTag: Context package name: '$packageName'")
 
         assertNotNull("Context package name should not be null", packageName)
         assertTrue("Context package name should not be empty", packageName.isNotEmpty())
 
         // Create intent and verify component resolution works
-        println("$testTag: Testing intent component resolution")
         val intent = Intent(context, AppInfoActivity::class.java)
         val component = intent.component
 
-        println("$testTag: Intent component: $component")
-        println("$testTag: Component resolvable: ${component != null}")
 
         assertNotNull("Intent component should be resolvable", component)
 
-        println("$testTag: testContextPackageNameAccess completed successfully")
     }
 }

@@ -375,7 +375,7 @@ class WgHopManagerTest : KoinTest {
         coVerify { VpnController.createWgHop(TEST_SRC_STRING, TEST_HOP_STRING) }
     }
 
-    // Comprehensive test cases for all WgHopManager functionality
+    // test cases for all WgHopManager functionality
 
     // Tests for load() method edge cases - Fix the failing verification
     @Test
@@ -428,7 +428,7 @@ class WgHopManagerTest : KoinTest {
         coVerify(exactly = 0) { mockRepository.getAllWgs() }
     }
 
-    // Tests for hop() method comprehensive scenarios
+    // Tests for hop() method scenarios
     @Test
     fun `should create hop successfully with valid source and hop configs`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -512,7 +512,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should handle database exception gracefully", result.first)
     }
 
-    // Tests for removeHop() method comprehensive scenarios
+    // Tests for removeHop() method scenarios
     @Test
     fun `should handle removeHop for non-existent map`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -557,7 +557,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should contain not found message", result.second.contains("not found"))
     }
 
-    // Tests for getHop() method comprehensive scenarios
+    // Tests for getHop() method scenarios
     @Test
     fun `should return empty string for getHop with int parameter when no hops exist`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -596,7 +596,7 @@ class WgHopManagerTest : KoinTest {
         assertEquals("Should handle invalid format gracefully", "", result)
     }
 
-    // Tests for getHopableWgs() method comprehensive scenarios
+    // Tests for getHopableWgs() method scenarios
     @Test
     fun `should return empty list when getHopableWgs called with no active configs`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -654,7 +654,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should handle large source ID", result.size >= 0)
     }
 
-    // Tests for isAlreadyHop() comprehensive scenarios
+    // Tests for isAlreadyHop() scenarios
     @Test
     fun `should return false for isAlreadyHop with empty string`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -685,7 +685,7 @@ class WgHopManagerTest : KoinTest {
         assertFalse("Should return false for invalid format", result)
     }
 
-    // Tests for getMaps() comprehensive scenarios
+    // Tests for getMaps() scenarios
     @Test
     fun `should return empty list from getMaps when no maps loaded`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -696,7 +696,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should return empty list when no maps", result.isEmpty())
     }
 
-    // Tests for getMap() comprehensive scenarios
+    // Tests for getMap() scenarios
     @Test
     fun `should return null from getMap with empty parameters`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -737,7 +737,7 @@ class WgHopManagerTest : KoinTest {
         assertNull("Should return null for mixed parameters", result)
     }
 
-    // Tests for getAllHop() comprehensive scenarios
+    // Tests for getAllHop() scenarios
     @Test
     fun `should return empty list from getAllHop when no hops exist`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -748,7 +748,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should return empty list when no hops", result.isEmpty())
     }
 
-    // Tests for getMapBySrc() comprehensive scenarios
+    // Tests for getMapBySrc() scenarios
     @Test
     fun `should return empty list from getMapBySrc when no maps exist`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -779,7 +779,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should return empty list for invalid format", result.isEmpty())
     }
 
-    // Tests for getMapByHop() comprehensive scenarios
+    // Tests for getMapByHop() scenarios
     @Test
     fun `should return empty list from getMapByHop when no maps exist`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -810,7 +810,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should return empty list for invalid format", result.isEmpty())
     }
 
-    // Tests for handleWgDelete() comprehensive scenarios
+    // Tests for handleWgDelete() scenarios
     @Test
     fun `should handle handleWgDelete with negative ID`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -835,7 +835,7 @@ class WgHopManagerTest : KoinTest {
         WgHopManager.handleWgDelete(Integer.MAX_VALUE)
     }
 
-    // Tests for isWgEitherHopOrSrc() comprehensive scenarios
+    // Tests for isWgEitherHopOrSrc() scenarios
     @Test
     fun `should return false for isWgEitherHopOrSrc with negative ID`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -866,7 +866,7 @@ class WgHopManagerTest : KoinTest {
         assertFalse("Should return false for large ID", result)
     }
 
-    // Tests for canRoute() comprehensive scenarios
+    // Tests for canRoute() scenarios
     @Test
     fun `should return true for canRoute with valid string when no conflicts`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -917,7 +917,7 @@ class WgHopManagerTest : KoinTest {
         assertTrue("Should return true for invalid format string", result)
     }
 
-    // Tests for load() method comprehensive error scenarios
+    // Tests for load() method error scenarios
     @Test
     fun `should handle load with repository returning null`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -953,7 +953,7 @@ class WgHopManagerTest : KoinTest {
         }
     }
 
-    // Tests for printMaps() comprehensive scenarios
+    // Tests for printMaps() scenarios
     @Test
     fun `should handle printMaps without crashing`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -977,7 +977,7 @@ class WgHopManagerTest : KoinTest {
         assertFalse("Should handle zero values gracefully", result3.first && result3.second.isEmpty())
     }
 
-    // Stress tests for method robustness
+    // Stress tests
     @Test
     fun `should handle multiple rapid method calls without crashing`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
@@ -1119,7 +1119,7 @@ class WgHopManagerTest : KoinTest {
         assertFalse("Should handle VPN controller parameter validation", result.first)
     }
 
-    // Comprehensive workflow tests
+    // workflow tests
     @Test
     fun `should handle complete hop lifecycle - create then remove`() = runTest {
         coEvery { mockRepository.getAllWgs() } returns emptyList()
