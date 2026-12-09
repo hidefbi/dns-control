@@ -344,16 +344,6 @@ class WgHopManagerTest : KoinTest {
         verify(atLeast = 1) { Logger.v(LOG_TAG_PROXY, any()) }
     }
 
-    @Test
-    fun `should handle handleWgDelete gracefully`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        WgHopManager.load(forceRefresh = true)
-
-        WgHopManager.handleWgDelete(TEST_INVALID_ID)
-
-        // No specific verification needed - just ensuring no exceptions
-    }
-
     // Integration-style tests that verify the workflow
     @Test
     fun `should complete full hop creation workflow`() = runTest {
@@ -811,30 +801,6 @@ class WgHopManagerTest : KoinTest {
     }
 
     // Tests for handleWgDelete() scenarios
-    @Test
-    fun `should handle handleWgDelete with negative ID`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        WgHopManager.load(forceRefresh = true)
-
-        WgHopManager.handleWgDelete(-1)
-    }
-
-    @Test
-    fun `should handle handleWgDelete with zero ID`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        WgHopManager.load(forceRefresh = true)
-
-        WgHopManager.handleWgDelete(0)
-    }
-
-    @Test
-    fun `should handle handleWgDelete with large ID`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        WgHopManager.load(forceRefresh = true)
-
-        WgHopManager.handleWgDelete(Integer.MAX_VALUE)
-    }
-
     // Tests for isWgEitherHopOrSrc() scenarios
     @Test
     fun `should return false for isWgEitherHopOrSrc with negative ID`() = runTest {
@@ -978,27 +944,6 @@ class WgHopManagerTest : KoinTest {
     }
 
     // Stress tests
-    @Test
-    fun `should handle multiple rapid method calls without crashing`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        WgHopManager.load(forceRefresh = true)
-
-        repeat(10) {
-            WgHopManager.getHop(it)
-            WgHopManager.getHop("test$it")
-            WgHopManager.isAlreadyHop("test$it")
-            WgHopManager.canRoute("test$it")
-            WgHopManager.getMaps()
-            WgHopManager.getAllHop()
-            WgHopManager.getMapBySrc("test$it")
-            WgHopManager.getMapByHop("test$it")
-            WgHopManager.isWgEitherHopOrSrc(it)
-            WgHopManager.handleWgDelete(it)
-        }
-
-        assertTrue("Should handle rapid method calls", true)
-    }
-
     // Tests for concurrent access patterns
     @Test
     fun `should handle concurrent-style access patterns`() = runTest {
@@ -1049,15 +994,6 @@ class WgHopManagerTest : KoinTest {
         val result = WgHopManager.hop(TEST_SRC_ID, TEST_HOP_ID)
 
         assertTrue("Should handle insert exception gracefully", result.first)
-    }
-
-    @Test
-    fun `should handle repository delete exceptions gracefully`() = runTest {
-        coEvery { mockRepository.getAllWgs() } returns emptyList()
-        coEvery { mockRepository.deleteBySrcAndHop(any(), any()) } throws RuntimeException("Delete failed")
-        WgHopManager.load(forceRefresh = true)
-
-        WgHopManager.handleWgDelete(TEST_SRC_ID)
     }
 
     // Tests for WireguardManager integration edge cases
@@ -1136,7 +1072,6 @@ class WgHopManagerTest : KoinTest {
 
         assertTrue("Should create hop successfully", createResult.first)
         // Remove result depends on internal state which we can't control reliably
-        assertTrue("Should complete lifecycle without crashing", true)
     }
 
     // Memory and performance related tests

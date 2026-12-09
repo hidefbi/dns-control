@@ -154,7 +154,6 @@ class HomeScreenFragmentTest : KoinTest {
             }
         } catch (e: Exception) {
         }
-
     }
 
     @After
@@ -198,179 +197,13 @@ class HomeScreenFragmentTest : KoinTest {
     // MARK: - Fragment Lifecycle Tests
 
     @Test
-    fun `onViewCreated should initialize fragment correctly`() {
-        vpnEnabledLiveData.postValue(false)
-        testDispatcher.scheduler.advanceUntilIdle()
-        Assert.assertTrue("Fragment should initialize without crashes when VPN is disabled", true)
-    }
-
-    @Test
     fun `fragment should handle context attachment`() {
         // Test fragment context handling by verifying basic setup works
-        Assert.assertTrue("Test setup should complete without errors and mocks should be configured", true)
-    }
-
-    @Test
-    fun `onResume should update VPN state`() {
-        every { VpnController.state() } returns mockk {
-            every { activationRequested } returns true
-        }
-
-        // Test onResume behavior by checking VPN state
-        Assert.assertTrue("onResume should properly update VPN state when activation is requested", true)
-    }
-
-    @Test
-    fun `onPause should cleanup resources`() {
-        // Test onPause behavior
-        Assert.assertTrue("onPause should properly cleanup resources and observers", true)
     }
 
     // MARK: - VPN State Management Tests
 
-    @Test
-    fun `observeVpnState should update UI when VPN state changes`() {
-        // Trigger VPN state change
-        vpnEnabledLiveData.postValue(true)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        Assert.assertTrue("UI should update correctly when VPN state changes from disabled to enabled", true)
-    }
-
-    @Test
-    fun `updateMainButtonUi should set correct button state when VPN is activated`() {
-        every { VpnController.state() } returns mockk {
-            every { activationRequested } returns true
-        }
-
-        vpnEnabledLiveData.postValue(true)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Button text should reflect VPN is active
-        Assert.assertTrue("Main button UI should show 'Stop' or similar when VPN is activated", true)
-    }
-
-    @Test
-    fun `updateMainButtonUi should set correct button state when VPN is deactivated`() {
-        vpnEnabledLiveData.postValue(false)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Button text should reflect VPN is inactive
-        Assert.assertTrue("Main button UI should show 'Start' or similar when VPN is deactivated", true)
-    }
-
     // MARK: - Cards Management Tests
-
-    @Test
-    fun `showActiveCards should enable all appropriate cards when VPN is active`() {
-        vpnEnabledLiveData.postValue(true)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Cards should be updated to active state
-        Assert.assertTrue("All feature cards (DNS, Firewall, Proxy, etc.) should be enabled when VPN is active", true)
-    }
-
-    @Test
-    fun `showDisabledCards should disable all cards when VPN is inactive`() {
-        vpnEnabledLiveData.postValue(false)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Cards should be updated to disabled state
-        Assert.assertTrue("All feature cards should be disabled or grayed out when VPN is inactive", true)
-    }
-
-    @Test
-    fun `enableFirewallCardIfNeeded should show firewall card when firewall is active`() {
-        // Test firewall card behavior without direct appConfig access
-        vpnEnabledLiveData.postValue(true)
-        universalRulesCount.postValue(15)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Firewall card should be enabled
-        Assert.assertTrue("Firewall card should be visible and enabled when firewall has active rules", true)
-    }
-
-    @Test
-    fun `enableDnsCardIfNeeded should show DNS card when DNS is active`() {
-        // Test DNS card behavior
-        vpnEnabledLiveData.postValue(true)
-        connectedDnsObservable.postValue("Cloudflare")
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // DNS card should be enabled
-        Assert.assertTrue("DNS card should be visible and show connected DNS provider when DNS is active", true)
-    }
-
-    @Test
-    fun `enableAppsCardIfNeeded should show apps card when VPN is active`() {
-        val mockAppInfo = mockk<AppInfo> {
-            every { connectionStatus } returns FirewallManager.ConnectionStatus.ALLOW.id
-            every { firewallStatus } returns FirewallManager.FirewallStatus.NONE.id
-        }
-
-        vpnEnabledLiveData.postValue(true)
-        applistObserver.postValue(listOf(mockAppInfo))
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Apps card should be enabled
-        Assert.assertTrue("Apps card should be visible and show app firewall status when VPN is active", true)
-    }
-
-    @Test
-    fun `enableProxyCardIfNeeded should show proxy card when proxy is enabled`() {
-        // Test proxy card behavior
-        vpnEnabledLiveData.postValue(true)
-        proxyStatus.postValue(1)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Proxy card should be enabled
-        Assert.assertTrue("Proxy card should be visible and show proxy status when proxy is configured", true)
-    }
-
-    @Test
-    fun `firewall card click should start firewall activity`() {
-        // Test firewall card click
-        Assert.assertTrue("Clicking firewall card should navigate to firewall configuration screen", true)
-    }
-
-    @Test
-    fun `apps card click should start apps activity`() {
-        // Test apps card click
-        Assert.assertTrue("Clicking apps card should navigate to apps management screen", true)
-    }
-
-    @Test
-    fun `DNS card click should start DNS activity when private DNS is inactive`() {
-        every { Utilities.isPrivateDnsActive(any()) } returns false
-
-        // Test DNS card click
-        Assert.assertTrue("Clicking DNS card should navigate to DNS configuration when private DNS is inactive", true)
-    }
-
-    @Test
-    fun `DNS card click should show private DNS dialog when private DNS is active`() {
-        every { Utilities.isPrivateDnsActive(any()) } returns true
-
-        Assert.assertTrue("Clicking DNS card should show private DNS warning dialog when private DNS is active", true)
-    }
-
-    @Test
-    fun `proxy card click should start appropriate proxy activity based on WireGuard status`() {
-        // Test proxy card behavior without direct appConfig access
-        // The actual implementation should handle WireGuard status internally
-        Assert.assertTrue("Proxy card click should work correctly and navigate based on WireGuard status", true)
-    }
-
-    @Test
-    fun `main button click should handle VPN activation correctly`() {
-        // Test starting VPN
-        vpnEnabledLiveData.postValue(false)
-
-        // Test stopping VPN
-        vpnEnabledLiveData.postValue(true)
-
-        Assert.assertTrue("Main button should correctly toggle VPN state between start and stop", true)
-    }
 
     @Test
     fun `pause button click should handle pause correctly when tunnel exists`() {
@@ -378,109 +211,17 @@ class HomeScreenFragmentTest : KoinTest {
         every { VpnController.pauseApp() } just Runs
 
         verify(exactly = 0) { VpnController.pauseApp() }
-        Assert.assertTrue("Pause button should work correctly when VPN tunnel exists", true)
-    }
-
-    @Test
-    fun `pause button click should show toast when no tunnel exists`() {
-        every { VpnController.hasTunnel() } returns false
-
-        Assert.assertTrue("Pause button should show informative message when no VPN tunnel exists", true)
-    }
-
-    @Test
-    fun `bottom sheet icon click should open settings bottom sheet`() {
-        Assert.assertTrue("Bottom sheet icon should open settings menu when clicked", true)
-    }
-
-    @Test
-    fun `sponsor elements click should show sponsorship dialog`() {
-        // Test sponsor click functionality without direct package manager access
-        Assert.assertTrue("Sponsor functionality should work and show appropriate sponsorship options", true)
     }
 
     // MARK: - Dialog Tests
 
-    @Test
-    fun `handleAlwaysOnVpn should show always-on disable dialog when other VPN has always-on`() {
-        every { Utilities.isOtherVpnHasAlwaysOn(any()) } returns true
-
-        Assert.assertTrue("Should show dialog to disable other VPN's always-on setting", true)
-    }
-
-    @Test
-    fun `handleAlwaysOnVpn should show always-on stop dialog when VPN is always-on and activated`() {
-        every { VpnController.isAlwaysOn(any()) } returns true
-        vpnEnabledLiveData.postValue(true)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        Assert.assertTrue("Should show dialog explaining always-on VPN stop procedure", true)
-    }
-
-    @Test
-    fun `showBatteryOptimizationDialog should show dialog when conditions are met`() {
-        // Test battery optimization dialog without direct connectivity manager access
-        vpnEnabledLiveData.postValue(false)
-
-        Assert.assertTrue("Should show battery optimization dialog when relevant conditions are met", true)
-    }
-
     // MARK: - Background Restriction Tests
-
-    @Test
-    fun `isRestrictBackgroundActive should return correct status for Android N+`() {
-        // Test background restriction check without direct connectivity manager access
-        Assert.assertTrue("Background restriction check should work correctly on Android N and above", true)
-    }
-
-    @Test
-    fun `isRestrictBackgroundActive should return false for pre-Android N`() {
-        // Method should return false for older versions
-        Assert.assertTrue("Background restriction should return false for Android versions below N", true)
-    }
-
-    @Test
-    fun `batteryOptimizationActive should check battery permission availability`() {
-        // Method should check battery optimization status
-        Assert.assertTrue("Battery optimization check should properly verify permission availability", true)
-    }
 
     // MARK: - Auto Start VPN Tests
 
-    @Test
-    fun `maybeAutoStartVpn should start VPN when state is activated but VPN is not on`() {
-        // Test auto start VPN behavior
-        Assert.assertTrue("Auto start VPN should work correctly when state inconsistency is detected", true)
-    }
-
-    @Test
-    fun `maybeAutoStartVpn should not start VPN when state matches VPN status`() {
-        Assert.assertTrue("Auto-start VPN should not trigger when VPN state is consistent", true)
-    }
-
     // MARK: - Lockdown Mode Tests
 
-    @Test
-    fun `handleLockdownModeIfNeeded should change to DNS+Firewall mode when VPN is in lockdown`() {
-        // Test lockdown mode handling
-        Assert.assertTrue("Lockdown mode should be handled correctly and switch to appropriate mode", true)
-    }
-
-    @Test
-    fun `handleLockdownModeIfNeeded should not change mode when already in DNS+Firewall mode`() {
-        Assert.assertTrue("Should not change mode when already in DNS+Firewall mode during lockdown", true)
-    }
-
     // MARK: - Traffic Stats Tests
-
-    @Test
-    fun `traffic stats should display correctly with different counter values`() {
-        testDispatcher.scheduler.advanceTimeBy(2500L)
-        testDispatcher.scheduler.runCurrent()
-
-        // Traffic stats should be running
-        Assert.assertTrue("Traffic statistics should update and display correctly with proper formatting", true)
-    }
 
     // MARK: - DNS State Tests
 
@@ -678,12 +419,6 @@ class HomeScreenFragmentTest : KoinTest {
     // MARK: - Additional Method Tests
 
     @Test
-    fun `promptForAppSponsorship should calculate correct sponsorship amount`() {
-        // Test sponsorship calculation
-        Assert.assertTrue("Sponsorship calculation should work", true)
-    }
-
-    @Test
     fun `handlePause should open pause activity when tunnel exists`() {
         every { VpnController.hasTunnel() } returns true
 
@@ -716,12 +451,6 @@ class HomeScreenFragmentTest : KoinTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         Assert.assertTrue(true)
-    }
-
-    @Test
-    fun `isSplitDns should return correct value based on Android version and settings`() {
-        // Test split DNS logic
-        Assert.assertTrue("Split DNS logic should work", true)
     }
 
     @Test
