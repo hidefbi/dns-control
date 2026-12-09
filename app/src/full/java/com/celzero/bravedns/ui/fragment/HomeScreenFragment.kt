@@ -453,7 +453,7 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private fun renderChips() {
         if (view == null) return
-        setChip(b.fhsCardDnsChip, appConfig.getBraveMode().isDnsActive())
+        setChip(b.fhsCardDnsChip, isVpnActivated && appConfig.getBraveMode().isDnsActive())
         setChip(b.fhsCardProxyChip, appConfig.isProxyEnabled())
         setChip(b.fhsCardXrayChip, XrayRunner.isRunning())
         setChip(b.fhsCardTorChip, isVpnActivated && appConfig.isTorProxyEnabled() && TorRunner.isRunning())
