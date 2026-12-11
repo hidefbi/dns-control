@@ -1,0 +1,4 @@
+Built-in Tor and Xray proxy profiles (VLESS, Trojan, Shadowsocks).
+Lockdown DNS goes through the lockdown proxy. Encrypted DNS failures no longer fall back to system DNS.
+Proxy credentials are encrypted with the Android Keystore.
+Removed the SSID feature and the log collector.

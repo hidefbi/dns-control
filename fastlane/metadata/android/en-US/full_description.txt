@@ -1,0 +1,13 @@
+Proxies: Custom SOCKS5 and HTTP proxies, Orbot (Tor) integration, and Xray-based profiles (VLESS, Trojan, Shadowsocks).
+
+Built-in Tor works with vanilla, obfs4 and webtunnel bridges.
+
+Encrypted DNS: DNS over HTTPS, DNS over TLS, ODoH, and DNSCrypt, including DNSCrypt relays.
+
+Blocklists: Built-in and downloadable blocklist sets. Downloads are checked against a signed manifest before they are applied.
+
+Per-app firewall: Block or allow network access for each installed app.
+
+WireGuard: Import and run WireGuard configs.
+
+Security: Proxy credentials and Xray profiles are encrypted with the Android Keystore. Backups are disabled.
