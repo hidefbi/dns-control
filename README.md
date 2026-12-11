@@ -33,7 +33,7 @@ the [rules-old README](https://github.com/hidefbi/rules-old#readme) for sources.
 - Android 6.0 (API 23) or later
 - Android Studio, or a JDK and the Android SDK
 - Go 1.26 for Xray-core
-- Go 1.27.3 for firestack
+- Go 1.27.1 for firestack
 - Android NDK 28.2.13676358. Set `ANDROID_NDK_HOME` or `ndk.dir` in `local.properties`.
   The firestack and tor scripts stop if the version doesn't match.
 - `make`, for tor
