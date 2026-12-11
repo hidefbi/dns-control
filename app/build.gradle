@@ -171,11 +171,11 @@ android {
     buildTypes {
         release {
             if (releaseKeystorePath) {
-                signingConfig signingConfigs.release
+                signingConfig = signingConfigs.release
             }
             // modified as part of #352, now webview is removed from app, flipping back
             // the setting to true
-            minifyEnabled true
+            minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             ndk {
@@ -327,7 +327,7 @@ dependencies {
     fullImplementation 'com.github.kirich1409:viewbindingpropertydelegate-noreflection:1.5.9'
 
     // firestack, built from source by firestack/build-firestack.sh (see firestack/SOURCES)
-    implementation 'com.hidefbi:firestack:26727b7'
+    implementation files("${layout.buildDirectory.get().asFile}/generated/firestack/firestack.aar")
 
     // Work manager
     implementation('androidx.work:work-runtime-ktx:2.11.2') {
@@ -465,17 +465,14 @@ def resolveNdkHome = { File localProps ->
 def firestackSrcDir = rootProject.file('firestack')
 def firestackOutDir = layout.buildDirectory.dir('generated/firestack').get().asFile
 def firestackWorkDir = layout.buildDirectory.dir('firestack-work').get().asFile
-def firestackRepoDir = layout.buildDirectory.dir('generated/firestack-repo').get().asFile
 
 tasks.register('buildFirestack') {
     def src = firestackSrcDir
     def outDir = firestackOutDir
     def work = firestackWorkDir
-    def repo = firestackRepoDir
     def localProps = rootProject.file('local.properties')
     inputs.dir(src)
     outputs.dir(outDir)
-    outputs.dir(repo)
     doLast {
         def ndk = resolveNdkHome(localProps)
         if (!ndk) {
@@ -505,28 +502,11 @@ tasks.register('buildFirestack') {
             throw new GradleException("firestack build failed:\n${log}")
         }
 
-        // local maven layout, so the AAR can be a normal dependency without flatDir
-        def artDir = new File(repo, 'com/hidefbi/firestack/26727b7')
-        artDir.mkdirs()
-        def aar = new File(artDir, 'firestack-26727b7.aar')
-        aar.bytes = new File(outDir, 'firestack.aar').bytes
-        new File(artDir, 'firestack-26727b7.pom').text = '''<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>com.hidefbi</groupId>
-    <artifactId>firestack</artifactId>
-    <version>26727b7</version>
-    <packaging>aar</packaging>
-</project>
-'''
     }
 }
 
 tasks.named('preBuild') { dependsOn 'buildFirestack' }
 
-repositories {
-    maven { url = firestackRepoDir.toURI() }
-}
 
 tasks.register('buildTor') {
     def src = torSrcDir
