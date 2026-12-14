@@ -887,4 +887,7 @@
     <string name="lbl_copy" translatable="true">複製</string>
     <string name="orbot_open_settings" translatable="true">開啟 Orbot 設定</string>
     <string name="tor_bridges_summary_on" translatable="true">已開啟，%1$d 個網橋</string>
+    <string name="lb_checking_blocklists" translatable="true">正在檢查阻擋名單更新…</string>
+    <string name="lb_download_status" translatable="true">正在下載阻擋名單 %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">正在下載阻擋名單 %1$d/%2$d · 已下載 %3$s</string>
 </resources>

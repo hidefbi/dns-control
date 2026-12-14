@@ -366,6 +366,10 @@ class LocalBlocklistCoordinator(val context: Context, workerParams: WorkerParame
                 fileCount
             )
             while (input.read(buf).also { bytesRead = it } != -1) {
+                if (isStopped) {
+                    Logger.i(LOG_TAG_DOWNLOAD, "$fileName stopped, download cancelled")
+                    return false
+                }
                 doneBytes += bytesRead
                 // counted from the bytes actually read, Content-Length may be missing or wrong
                 if (doneBytes > maxBytes) throw IOException("download over $maxBytes bytes")

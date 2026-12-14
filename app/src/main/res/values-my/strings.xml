@@ -92,4 +92,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">ပိတ်ဆို့စာရင်းများ အပ်ဒိတ်ရှိမရှိ စစ်ဆေးနေသည်…</string>
+    <string name="lb_download_status" translatable="true">ပိတ်ဆို့စာရင်း %1$d/%2$d ဒေါင်းလုဒ်လုပ်နေသည် · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">ပိတ်ဆို့စာရင်း %1$d/%2$d ဒေါင်းလုဒ်လုပ်နေသည် · %3$s ဒေါင်းလုဒ်ပြီး</string>
 </resources>

@@ -1728,8 +1728,6 @@
 
     <!-- Sponsor feature strings -->
 
-    <string name="lb_download_progress">File %1$d of %2$d · %3$d%% · %4$s of %5$s</string>
-    <string name="lb_download_progress_unknown">File %1$d of %2$d · %3$s downloaded</string>
     <!-- External DNSCrypt / ODoH server and relay sources. The app ships with none of these. -->
     <string name="external_dnscrypt_notice" translatable="true">Add a DNSCrypt server or relay as an sdns:// stamp. Copy an entry from the sources below.</string>
     <string name="external_odoh_notice" translatable="true">Add an ODoH target and a relay. Enter each as an https:// URL or an sdns:// stamp. Copy an entry from the sources below.</string>
@@ -1854,4 +1852,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Checking blocklists for updates…</string>
+    <string name="lb_download_status" translatable="true">Downloading blocklist %1$d of %2$d · %3$d%% · %4$s of %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Downloading blocklist %1$d of %2$d · %3$s downloaded</string>
 </resources>

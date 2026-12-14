@@ -939,4 +939,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Перевірка списків блокування на оновлення…</string>
+    <string name="lb_download_status" translatable="true">Завантаження списку блокування %1$d з %2$d · %3$d%% · %4$s з %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Завантаження списку блокування %1$d з %2$d · завантажено %3$s</string>
 </resources>

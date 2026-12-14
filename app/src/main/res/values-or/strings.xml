@@ -94,4 +94,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">ଅପଡେଟ ପାଇଁ ବ୍ଲକଲିଷ୍ଟ ଯାଞ୍ଚ ହେଉଛି…</string>
+    <string name="lb_download_status" translatable="true">ବ୍ଲକଲିଷ୍ଟ ଡାଉନଲୋଡ ହେଉଛି %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">ବ୍ଲକଲିଷ୍ଟ ଡାଉନଲୋଡ ହେଉଛି %1$d/%2$d · %3$s ଡାଉନଲୋଡ ହେଲା</string>
 </resources>

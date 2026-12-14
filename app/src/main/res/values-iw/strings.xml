@@ -693,4 +693,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">בודק עדכונים לרשימות החסימה…</string>
+    <string name="lb_download_status" translatable="true">מוריד רשימת חסימה %1$d מתוך %2$d · %3$d%% · %4$s מתוך %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">מוריד רשימת חסימה %1$d מתוך %2$d · %3$s הורדו</string>
 </resources>

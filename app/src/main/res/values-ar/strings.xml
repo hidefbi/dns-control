@@ -833,4 +833,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">جارٍ التحقق من قوائم الحظر للتحديثات…</string>
+    <string name="lb_download_status" translatable="true">جارٍ تنزيل قائمة الحظر %1$d من %2$d · %3$d%% · %4$s من %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">جارٍ تنزيل قائمة الحظر %1$d من %2$d · تم تنزيل %3$s</string>
 </resources>

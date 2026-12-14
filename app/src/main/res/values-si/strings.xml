@@ -212,4 +212,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">යාවත්කාලීන සඳහා අවහිර ලැයිස්තු පරීක්ෂා කරමින්…</string>
+    <string name="lb_download_status" translatable="true">අවහිර ලැයිස්තුව බාගත වෙමින් %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">අවහිර ලැයිස්තුව බාගත වෙමින් %1$d/%2$d · %3$s බාගත විය</string>
 </resources>

@@ -548,4 +548,7 @@
     <string name="lbl_copy" translatable="true">コピー</string>
     <string name="orbot_open_settings" translatable="true">Orbot の設定を開く</string>
     <string name="tor_bridges_summary_on" translatable="true">有効、ブリッジ %1$d 件</string>
+    <string name="lb_checking_blocklists" translatable="true">ブロックリストの更新を確認しています…</string>
+    <string name="lb_download_status" translatable="true">ブロックリストをダウンロード中 %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">ブロックリストをダウンロード中 %1$d/%2$d · %3$s 取得済み</string>
 </resources>

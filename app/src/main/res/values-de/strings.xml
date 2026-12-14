@@ -974,4 +974,7 @@
     <string name="lbl_copy" translatable="true">Kopieren</string>
     <string name="orbot_open_settings" translatable="true">Orbot-Einstellungen öffnen</string>
     <string name="tor_bridges_summary_on" translatable="true">An, %1$d Bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Blocklisten werden auf Updates geprüft…</string>
+    <string name="lb_download_status" translatable="true">Blockliste %1$d von %2$d wird geladen · %3$d%% · %4$s von %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Blockliste %1$d von %2$d wird geladen · %3$s geladen</string>
 </resources>

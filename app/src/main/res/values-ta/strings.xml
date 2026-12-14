@@ -905,4 +905,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">புதுப்பிப்புகளுக்காக தடுப்புப் பட்டியல்கள் சரிபார்க்கப்படுகின்றன…</string>
+    <string name="lb_download_status" translatable="true">தடுப்புப் பட்டியல் பதிவிறக்கப்படுகிறது %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">தடுப்புப் பட்டியல் பதிவிறக்கப்படுகிறது %1$d/%2$d · %3$s பதிவிறக்கம் செய்யப்பட்டது</string>
 </resources>

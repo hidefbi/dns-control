@@ -203,4 +203,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Tinitingnan ang mga listahan ng block para sa mga update…</string>
+    <string name="lb_download_status" translatable="true">Dina-download ang blocklist %1$d ng %2$d · %3$d%% · %4$s ng %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Dina-download ang blocklist %1$d ng %2$d · %3$s na ang na-download</string>
 </resources>

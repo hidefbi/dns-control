@@ -957,4 +957,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Se verifică listele de blocare pentru actualizări…</string>
+    <string name="lb_download_status" translatable="true">Se descarcă lista de blocare %1$d din %2$d · %3$d%% · %4$s din %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Se descarcă lista de blocare %1$d din %2$d · %3$s descărcați</string>
 </resources>

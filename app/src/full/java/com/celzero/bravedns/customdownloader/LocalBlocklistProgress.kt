@@ -58,9 +58,9 @@ object LocalBlocklistProgress {
         val done = mb(data.getLong(KEY_DONE_BYTES, 0L))
         val total = data.getLong(KEY_TOTAL_BYTES, -1L)
         return if (percent >= 0 && total > 0) {
-            context.getString(R.string.lb_download_progress, index, count, percent, done, mb(total))
+            context.getString(R.string.lb_download_status, index, count, percent, done, mb(total))
         } else {
-            context.getString(R.string.lb_download_progress_unknown, index, count, done)
+            context.getString(R.string.lb_download_status_unknown, index, count, done)
         }
     }
 

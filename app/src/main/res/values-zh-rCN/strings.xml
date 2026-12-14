@@ -995,4 +995,7 @@
     <string name="lbl_copy" translatable="true">复制</string>
     <string name="orbot_open_settings" translatable="true">打开 Orbot 设置</string>
     <string name="tor_bridges_summary_on" translatable="true">已开启，%1$d 个网桥</string>
+    <string name="lb_checking_blocklists" translatable="true">正在检查屏蔽名单更新…</string>
+    <string name="lb_download_status" translatable="true">正在下载屏蔽名单 %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">正在下载屏蔽名单 %1$d/%2$d · 已下载 %3$s</string>
 </resources>

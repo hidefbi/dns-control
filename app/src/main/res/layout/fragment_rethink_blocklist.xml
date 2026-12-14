@@ -267,14 +267,31 @@
             android:layout_marginTop="16dp"
             android:indeterminate="true"
             android:visibility="gone"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="?attr/colorSurfaceVariant"
             app:trackCornerRadius="3dp" />
+
+        <TextView
+            android:id="@+id/lb_download_status_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/lb_download_progress"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/accent_btn_bg"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="?attr/chipTextColor"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/lb_cancel_download_btn"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/lb_download_progress"
+            android:layout_below="@id/lb_download_status_tv"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:minHeight="40dp"

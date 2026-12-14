@@ -134,4 +134,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Pārbauda bloķēšanas sarakstus atjauninājumiem…</string>
+    <string name="lb_download_status" translatable="true">Lejupielādē bloķēšanas sarakstu %1$d no %2$d · %3$d%% · %4$s no %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Lejupielādē bloķēšanas sarakstu %1$d no %2$d · lejupielādēts %3$s</string>
 </resources>

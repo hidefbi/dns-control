@@ -607,4 +607,7 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="lb_checking_blocklists" translatable="true">Tikrinami blokavimo sąrašai, ar yra atnaujinimų…</string>
+    <string name="lb_download_status" translatable="true">Atsisiunčiamas blokavimo sąrašas %1$d iš %2$d · %3$d%% · %4$s iš %5$s</string>
+    <string name="lb_download_status_unknown" translatable="true">Atsisiunčiamas blokavimo sąrašas %1$d iš %2$d · atsisiųsta %3$s</string>
 </resources>

@@ -266,9 +266,7 @@ class RethinkBlocklistFragment :
 
     private fun initClickListeners() {
         b.lbDownloadBtn.setOnClickListener {
-            b.lbDownloadBtn.isEnabled = false
-            b.lbDownloadBtn.isClickable = false
-
+            showCheckingUi()
             downloadBlocklist(type)
         }
 
@@ -345,6 +343,7 @@ class RethinkBlocklistFragment :
         builder.setTitle(R.string.lockdown_download_enable_inapp)
         builder.setMessage(R.string.lockdown_download_message)
         builder.setCancelable(true)
+        builder.setOnCancelListener { resetDownloadUi() }
         builder.setPositiveButton(R.string.lockdown_download_enable_inapp) { _, _ ->
             persistentState.useCustomDownloadManager = true
             downloadBlocklist(type)
@@ -380,6 +379,7 @@ class RethinkBlocklistFragment :
                 observeWorkManager()
             }
             AppDownloadManager.DownloadManagerStatus.NOT_STARTED -> {
+                resetDownloadUi()
             }
             AppDownloadManager.DownloadManagerStatus.SUCCESS -> {
                 // download complete status will be from coroutine worker.
@@ -388,6 +388,12 @@ class RethinkBlocklistFragment :
                 onDownloadFail()
             }
             AppDownloadManager.DownloadManagerStatus.NOT_REQUIRED -> {
+                resetDownloadUi()
+                showToastUiCentered(
+                    requireContext(),
+                    getString(R.string.blocklist_update_check_not_required),
+                    Toast.LENGTH_SHORT
+                )
             }
             AppDownloadManager.DownloadManagerStatus.NOT_AVAILABLE -> {
                 // TODO: Prompt for app update
@@ -746,31 +752,50 @@ class RethinkBlocklistFragment :
         }
     }
 
+    private fun showCheckingUi() {
+        b.lbDownloadRl.visibility = View.GONE
+        b.lbDownloadProgress.isIndeterminate = true
+        b.lbDownloadProgress.visibility = View.VISIBLE
+        b.lbDownloadStatusTv.text = getString(R.string.lb_checking_blocklists)
+        b.lbDownloadStatusTv.visibility = View.VISIBLE
+    }
+
+    private fun resetDownloadUi() {
+        b.lbDownloadProgress.visibility = View.GONE
+        b.lbDownloadStatusTv.visibility = View.GONE
+        b.lbDownloadRl.visibility = View.VISIBLE
+        b.lbDownloadBtn.isEnabled = true
+        b.lbDownloadBtn.isClickable = true
+    }
+
     private fun updateDownloadProgress(data: androidx.work.Data) {
         com.celzero.bravedns.customdownloader.LocalBlocklistProgress.applyTo(b.lbDownloadProgress, data)
-        val percent = data.getInt(com.celzero.bravedns.customdownloader.LocalBlocklistProgress.KEY_PERCENT, -1)
-        b.lbDownloadBtn.text = if (percent >= 0) "$percent%" else getString(R.string.rt_download_start)
+        b.lbDownloadStatusTv.text =
+            com.celzero.bravedns.customdownloader.LocalBlocklistProgress.format(requireContext(), data)
+                ?: getString(R.string.rt_download_start)
     }
 
     private fun onDownloadStart() {
         showDownloadUi()
+        b.lbDownloadRl.visibility = View.GONE
         b.lbDownloadProgress.visibility = View.VISIBLE
-        b.lbDownloadBtn.text = getString(R.string.rt_download_start)
+        b.lbDownloadStatusTv.visibility = View.VISIBLE
         hideConfigureUi()
     }
 
     private fun onDownloadFail() {
-        b.lbDownloadProgress.visibility = View.GONE
-        b.lbDownloadBtn.visibility = View.VISIBLE
-        b.lbDownloadBtn.isEnabled = true
-        b.lbDownloadBtn.text = getString(R.string.rt_download)
+        resetDownloadUi()
         showDownloadUi()
         hideConfigureUi()
+        showToastUiCentered(
+            requireContext(),
+            getString(R.string.blocklist_update_check_failure),
+            Toast.LENGTH_SHORT
+        )
     }
 
     private fun onDownloadSuccess() {
-        b.lbDownloadProgress.visibility = View.GONE
-        b.lbDownloadBtn.text = getString(R.string.rt_download)
+        resetDownloadUi()
         hideDownloadUi()
         hasBlocklist()
         b.lbListToggleGroup.check(R.id.lb_simple_toggle_btn)

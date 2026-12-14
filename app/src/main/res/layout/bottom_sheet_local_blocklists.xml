@@ -165,14 +165,22 @@
             android:layout_marginEnd="10dp"
             android:indeterminate="true"
             android:visibility="gone"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="?attr/colorSurfaceVariant"
             app:trackCornerRadius="3dp" />
 
         <TextView
             android:id="@+id/lbbs_download_progress_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/accent_btn_bg"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="?attr/chipTextColor"
             android:textSize="@dimen/small_font_text_view"
             android:visibility="gone" />
 
