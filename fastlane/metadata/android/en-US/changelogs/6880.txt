@@ -1,0 +1,2 @@
+Blocklist download shows a progress bar and status while it runs.
+Cancelling a blocklist download stops right away.
