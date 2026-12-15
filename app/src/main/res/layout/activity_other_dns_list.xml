@@ -22,14 +22,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_doh"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardElevation="2dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_row1"
                 app:layout_constraintStart_toStartOf="parent"
@@ -109,16 +108,15 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dot"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardElevation="2dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_vertical_row1"
@@ -198,7 +196,7 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <!-- Vertical Guideline (for spacing) -->
             <androidx.constraintlayout.widget.Guideline
@@ -214,14 +212,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dnscrypt"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardElevation="2dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_row2"
                 app:layout_constraintStart_toStartOf="parent"
@@ -307,16 +304,15 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dnsproxy"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardElevation="2dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/guideline_vertical_row2"
@@ -390,7 +386,7 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_vertical_row2"
@@ -405,14 +401,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_odoh"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardElevation="2dp"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
                 app:layout_constraintStart_toStartOf="parent"
@@ -498,7 +493,7 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guideline_vertical"

@@ -1,0 +1,3 @@
+New themes: Blue, Sand, Olive and Pure Black. Frost and the old themes are gone.
+Cards get a raised edge, and Pure Black cards get a teal outline.
+The start button is light blue in every theme.

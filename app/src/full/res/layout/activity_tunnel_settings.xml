@@ -40,10 +40,9 @@
             android:visibility="visible"
             app:drawableStartCompat="@drawable/dis_allowed" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -566,7 +565,7 @@
                 </RelativeLayout>
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/settings_activity_wireguard_text"
@@ -580,10 +579,9 @@
             android:text="@string/settings_proxy_header"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -975,7 +973,7 @@
                 </RelativeLayout>
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/settings_activity_tcp_text"
@@ -989,10 +987,9 @@
             android:text="@string/orbot_status_arg_2"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_marginStart="4dp"
             android:layout_marginEnd="4dp"
             android:layout_marginTop="4dp"
@@ -1666,7 +1663,7 @@
 
                 </LinearLayout>
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -38,14 +38,13 @@
 
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:id="@+id/crp_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/crp_title_ll"
         app:cardBackgroundColor="?attr/background"
-        app:cardCornerRadius="2dp"
-        app:cardElevation="2dp">
+        app:cardCornerRadius="2dp">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/crp_level_indicator"
@@ -94,5 +93,5 @@
 
 
         </RelativeLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 </RelativeLayout>

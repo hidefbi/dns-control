@@ -30,6 +30,7 @@ import com.celzero.bravedns.util.Constants.Companion.INVALID_PORT
 import com.celzero.bravedns.util.FirebaseErrorReporting
 import com.celzero.bravedns.util.InternetProtocol
 import com.celzero.bravedns.util.ResourceRecordTypes
+import com.celzero.bravedns.util.Themes
 import com.celzero.bravedns.util.Utilities
 import com.celzero.bravedns.util.Utilities.isAtleastR
 import hu.autsoft.krate.SimpleKrate
@@ -168,7 +169,13 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
             .withDefault<String>(context.getString(R.string.default_dns_name))
 
     // the current light/dark theme; 0's the default which is "Set by System"
-    var theme by intPref("app_theme").withDefault<Int>(0)
+    private var themeId by intPref("app_theme").withDefault<Int>(0)
+
+    var theme: Int
+        get() = Themes.normalize(themeId)
+        set(value) {
+            themeId = value
+        }
 
     // user selected notification action type, ref: Constants#NOTIFICATION_ACTION_STOP
     var notificationActionType by intPref("notification_action").withDefault<Int>(0)

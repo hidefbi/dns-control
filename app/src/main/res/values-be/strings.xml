@@ -151,4 +151,8 @@
     <string name="lb_checking_blocklists" translatable="true">Праверка спісаў блакіроўкі на абнаўленні…</string>
     <string name="lb_download_status" translatable="true">Спампоўка спісу блакіроўкі %1$d з %2$d · %3$d%% · %4$s з %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Спампоўка спісу блакіроўкі %1$d з %2$d · спампавана %3$s</string>
+    <string name="settings_theme_name_blue" translatable="true">Блакітны</string>
+    <string name="settings_theme_name_sand" translatable="true">Пясочны</string>
+    <string name="settings_theme_name_olive" translatable="true">Аліўкавы</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Чысты чорны</string>
 </resources>

@@ -337,15 +337,6 @@ class HomeScreenFragmentTest : KoinTest {
         Assert.assertTrue(true)
     }
 
-    @Test
-    fun `shimmer should start when VPN is not activated`() {
-        vpnEnabledLiveData.postValue(false)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Shimmer should be active for inactive VPN
-        Assert.assertTrue(true)
-    }
-
     // MARK: - Screen Type Tests
 
     @Test

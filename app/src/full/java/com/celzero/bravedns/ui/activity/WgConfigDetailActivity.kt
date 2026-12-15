@@ -64,7 +64,6 @@ import com.celzero.bravedns.util.UIUtils
 import com.celzero.bravedns.util.UIUtils.fetchColor
 import com.celzero.bravedns.util.Utilities
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import com.celzero.bravedns.viewmodel.ProxyAppsMappingViewModel
 import com.celzero.bravedns.wireguard.Config
 import com.celzero.bravedns.wireguard.Peer
@@ -128,7 +127,6 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         theme.applyStyle(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         isRestoredFromState = savedInstanceState != null
 
@@ -789,10 +787,7 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
         // adapters from dismissed dialogs do not continue to receive paging data.
         mappingViewModel.apps.removeObservers(this)
         mappingViewModel.apps.observe(this) { appsAdapter.submitData(lifecycle, it) }
-        var themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
+        val themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
         val includeAppsDialog =
             WgIncludeAppsDialog(this, appsAdapter, mappingViewModel, themeId, proxyId, proxyName)
         includeAppsDialog.setCanceledOnTouchOutside(false)
@@ -834,10 +829,7 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
             )
             return
         }
-        var themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
+        val themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
         val hopDialog = WgHopDialog(this, themeId, configId, hopables, selectedId)
         hopDialog.setCanceledOnTouchOutside(false)
         hopDialog.setOnDismissListener { refreshHopStatus() }
@@ -888,10 +880,7 @@ class WgConfigDetailActivity : BaseActivity(R.layout.activity_wg_detail) {
     }
 
     private fun openAddPeerDialog() {
-        var themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
+        val themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
         val addPeerDialog = WgAddPeerDialog(this, themeId, configId, null)
         addPeerDialog.setCanceledOnTouchOutside(false)
         addPeerDialog.show()

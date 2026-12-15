@@ -95,11 +95,12 @@
     <string name="settings_socks5_disabled_error" translatable="true">מחובר %1$s. כבה אותו כדי להמשיך.</string>
     <string name="settings_socks5_vpn_disabled_error" translatable="true">הפעל את DNS Control כדי להמשיך.</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">הגדר ע\"פ המערכת</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">כהה</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">שחור אמיתי</string>
+    <string name="settings_theme_name_blue" translatable="true">כחול-ירוק</string>
+    <string name="settings_theme_name_sand" translatable="true">חול</string>
+    <string name="settings_theme_name_olive" translatable="true">ירוק זית</string>
+    <string name="settings_theme_name_pure_black" translatable="true">שחור טהור</string>
     <string name="settings_ip_dialog_title" translatable="true">בחר גרסת IP</string>
     <string name="settings_ip_dialog_ipv46" translatable="true">אוטומטי (ניסיוני)</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">בהירה</string>
     <string name="settings_theme_dialog_title" translatable="true">ערכת נושא</string>
     <string name="settings_ip_text_ipv4" translatable="true">IPv4</string>
     <string name="settings_ip_text_ipv6" translatable="true">IPv6</string>

@@ -221,7 +221,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">Лозинка (опционо)</string>
     <string name="settings_theme_dialog_title" translatable="true">Изглед</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Подешено према систему</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Права црна</string>
+    <string name="settings_theme_name_blue" translatable="true">Plavo-zelena</string>
+    <string name="settings_theme_name_sand" translatable="true">Peščana</string>
+    <string name="settings_theme_name_olive" translatable="true">Maslinasta</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Čista crna</string>
     <string name="settings_ip_dialog_title" translatable="true">Изабери IP верзију</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (подразумевано)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (експериментално)</string>
@@ -599,8 +602,6 @@
     <string name="settings_rinr_desc_disabled" translatable="true">Рутирај DNS Control-ов саобраћај, попут преузимања блоклисти, провере повезивости, DNS конекција, назад у тунел.</string>
     <string name="settings_dns_proxy_dialog_port_number" translatable="true">Број порта</string>
     <string name="settings_socks_forwarding_desc_no_app" translatable="true">Прослеђује се на %1$s:%2$s</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Светла</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Тамна</string>
     <string name="settings_notification_dialog_title" translatable="true">Изабери радњу обавештења</string>
     <string name="settings_notification_dialog_option_2" translatable="true">\nDNS / DNS + заштитни зид:\nПриказује два дугмета за брзо пребацивање на DNS који штеди батерију и стандардни мод DNS + заштитни зид.</string>
     <string name="settings_default_dns_heading" translatable="true">Изабери резервни DNS</string>

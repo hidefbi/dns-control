@@ -375,9 +375,6 @@
     <string name="settings_socks5_dialog_hint_ip" translatable="true">ஐபி முகவரி</string>
     <string name="settings_socks5_dialog_hint_username" translatable="true">பயனர்பெயர் (விரும்பினால்)</string>
     <string name="settings_socks5_dialog_hint_password" translatable="true">கடவுச்சொல் (விரும்பினால்)</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">ஒளி</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">இருள்</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">உண்மையான கருப்பு</string>
     <string name="settings_notification_heading" translatable="true">அறிவிப்பு நடவடிக்கையைத் தேர்வுசெய்க</string>
     <string name="settings_notification_dialog_title" translatable="true">அறிவிப்பு நடவடிக்கையைத் தேர்வுசெய்க</string>
     <string name="settings_default_dns_desc" translatable="true">பயனர்-விருப்பமான டி.என்.எச்சை கண்டறிய முடியாத அரிதான சந்தர்ப்பங்களில், குறைவடையும் டி.என்.எச் பயன்படுத்தப்படுகிறது.</string>
@@ -589,6 +586,10 @@
     <string name="settings_socks_forwarding_default_desc" translatable="true">SOCKS5 இறுதிப்புள்ளிக்கு இணைப்புகளை முன்னோக்கி.</string>
     <string name="settings_socks5_dialog_hint_port" translatable="true">துறைமுகம்</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">கணினி மூலம் அமைக்கப்பட்டது</string>
+    <string name="settings_theme_name_blue" translatable="true">நீல-பச்சை</string>
+    <string name="settings_theme_name_sand" translatable="true">மணல்</string>
+    <string name="settings_theme_name_olive" translatable="true">ஆலிவ்</string>
+    <string name="settings_theme_name_pure_black" translatable="true">தூய கருப்பு</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (இயல்புநிலை)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (சோதனை)</string>
     <string name="settings_ip_text_ipv46" translatable="true">தானி</string>
@@ -746,8 +747,6 @@
     <string name="status_no_network" translatable="true">பிணையம் இல்லை</string>
     <string name="settings_mobile_metered_heading" translatable="true">மீட்டர் மொபைல் நெட்வொர்க்குகள்</string>
     <string name="settings_mobile_metered_desc" translatable="true">மொபைல் நெட்வொர்க்குகளை எப்போதும் மீட்டர் எனக் கருதுங்கள்.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">லைட் பிளச்</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">இருண்ட பிளச்</string>
     <string name="settings_biometric_dialog_heading" translatable="true">பயோமெட்ரிக் ஏற்பு</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">எதுவுமில்லை</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">உடனடியாக</string>

@@ -52,7 +52,7 @@
 
             <requestFocus />
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/cip_search_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -90,7 +90,7 @@
                         android:src="@drawable/ic_delete" />
 
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/cip_recycler"

@@ -145,4 +145,8 @@
     <string name="lb_checking_blocklists" translatable="true">Blok roʻyxatlari yangilanishlari tekshirilmoqda…</string>
     <string name="lb_download_status" translatable="true">Blok roʻyxati yuklab olinmoqda %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Blok roʻyxati yuklab olinmoqda %1$d/%2$d · %3$s yuklab olindi</string>
+    <string name="settings_theme_name_blue" translatable="true">Ko‘k</string>
+    <string name="settings_theme_name_sand" translatable="true">Qum</string>
+    <string name="settings_theme_name_olive" translatable="true">Zaytuniy</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Sof qora</string>
 </resources>

@@ -127,7 +127,6 @@
     <string name="orbot_stop_dialog_negative">停止 Orbot</string>
     <string name="settings_http_proxy_error_text4">服务器连接失败。请重试。</string>
     <string name="settings_dns_proxy_dialog_hostname">域名</string>
-    <string name="settings_theme_dialog_themes_4">纯黑</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
     <string name="settings_selected_theme">当前主题：%1$s</string>
     <string name="vpn_profile_error">无法打开 VPN 配置。</string>
@@ -208,8 +207,6 @@
     <string name="orbot_stop_dialog_message_combo" translatable="false">%1$s \n \n%2$s</string>
     <string name="orbot_stop_dialog_message">DNS Control 已停止向 Orbot 转发连接，但 Orbot 可能仍于后台运行。</string>
     <string name="orbot_install_dialog_positive">安装</string>
-    <string name="settings_theme_dialog_themes_2">亮色</string>
-    <string name="settings_theme_dialog_themes_3">暗色</string>
     <string name="settings_ip_dialog_ipv6">IPv6 （实验性）</string>
     <string name="settings_notification_desc">与 DNS Control 的通知一同显示的操作按钮：%1$s</string>
     <string name="lbl_add">添加</string>
@@ -258,6 +255,10 @@
     <string name="settings_check_update_heading">检查应用更新</string>
     <string name="settings_socks5_dialog_hint_port">端口</string>
     <string name="settings_theme_dialog_themes_1">由系统设置</string>
+    <string name="settings_theme_name_blue" translatable="true">蓝青</string>
+    <string name="settings_theme_name_sand" translatable="true">米黄</string>
+    <string name="settings_theme_name_olive" translatable="true">橄榄绿</string>
+    <string name="settings_theme_name_pure_black" translatable="true">纯黑</string>
     <string name="settings_notification_desc1">暂停 / 停止（默认）</string>
     <string name="apps_icon_content_desc">应用图标</string>
     <string name="hsf_vpn_prepare_failure">可能是丟失 VPN 权限，亦可能是另一应用正处于永久连接 VPN 模式中。</string>
@@ -759,8 +760,6 @@
     <string name="dns_title" translatable="true">通过 DNS 拦截广告与恶意软件</string>
     <string name="dns_desc" translatable="true">从逾 190 条屏蔽名单中选择以拦截广告、追踪器与恶意软件。</string>
     <string name="status_no_network" translatable="true">无网络连接</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">亮色+</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">暗色+</string>
     <string name="settings_biometric_dialog_heading" translatable="true">生物识别认证</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">无</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">立刻</string>
@@ -801,7 +800,6 @@
     <string name="settings_locale_dialog_default" translatable="true">系统默认</string>
     <string name="settings_allow_incoming_wg_packets" translatable="true">WireGuard P2P</string>
     <string name="lbl_criteria" translatable="true">筛选条件</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">霜白</string>
     <string name="firewall_rule_paused_app_desc" translatable="true"><![CDATA[该连接被允许因 <i>应用</i> 处于 <i>暂停</i> 状态。]]></string>
     <string name="firewall_rule_lockdown_wg_desc" translatable="true"><![CDATA[此连接被拦截因 WireGuard 处于 <i>锁定</i> 模式。<br><br>要更改请转到 <i>WireGuard</i> 屏。]]></string>
     <string name="firewall_rule_proxy_error_desc" translatable="true"><![CDATA[此连接被拦截因没有选择为应用所选的 <i>代理</i> 。<br><br> 要更改请从 <i>配置</i> 屏转到 <i>代理</i>。]]></string>

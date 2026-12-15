@@ -25,10 +25,9 @@
             android:text="@string/firewall_act_universal_tab"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -163,7 +162,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/app_wise_heading"
@@ -177,10 +176,9 @@
             android:text="@string/lbl_app_wise"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -241,7 +239,7 @@
 
             </RelativeLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

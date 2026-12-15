@@ -92,7 +92,6 @@
     <string name="blocklist_update_check_not_required">Engelleme listeleri zaten en son sürümde.</string>
     <string name="download_update_dialog_message_success">Blok listesi indirme işlemi başarılı.</string>
     <string name="orbot_http_desc">HTTP BAĞLAN tünelini Orbot’a kurar.</string>
-    <string name="settings_theme_dialog_themes_3">Koyu</string>
     <string name="app_info_error">Uygulama bilgisi başlatılamadı.</string>
     <string name="univ_firewall_rule_8">Port 80 (güvensiz HTTP) trafiğini engelleyin</string>
     <string name="dns_info_neutral">Kopyala</string>
@@ -168,7 +167,6 @@
     <string name="settings_dns_proxy_dialog_password">Parola</string>
     <string name="settings_socks_forwarding_default_desc">Bağlantıları SOCKS5 uç noktasına yönlendirin.</string>
     <string name="settings_socks5_dialog_hint_ip">IP Adresi</string>
-    <string name="settings_theme_dialog_themes_4">Gerçek Siyah</string>
     <string name="firewall_status_block_unmetered">ölçülmemiş (wifi) ağlarda engellendi</string>
     <string name="cd_dns_proxy_error_text_3">Kapı Geçersiz</string>
     <string name="cd_dns_crypt_dialog_stamp">Pul</string>
@@ -268,7 +266,6 @@
     <string name="settings_check_update_heading">Uygulama güncellemelerini kontrol edin</string>
     <string name="settings_http_proxy_toast_success">HTTP proxy ayarlandı</string>
     <string name="settings_socks5_dialog_hint_username">Kullanıcı adı (isteğe bağlı)</string>
-    <string name="settings_theme_dialog_themes_2">Açık</string>
     <string name="settings_ip_text_ipv6">IPv6</string>
     <string name="settings_notification_desc">DNS Control bildirimiyle birlikte gösterilecek eylem düğmeleri: %1$s</string>
     <string name="settings_notification_dialog_title">Bildirim eylemini seçin</string>
@@ -367,6 +364,10 @@
     <string name="lbbs_update_check">Güncellemeleri denetle</string>
     <string name="local_blocklist_redownload">Güncel!</string>
     <string name="settings_theme_dialog_themes_1">Sistem tarafından ayarlanır</string>
+    <string name="settings_theme_name_blue" translatable="true">Mavimsi yeşil</string>
+    <string name="settings_theme_name_sand" translatable="true">Kum</string>
+    <string name="settings_theme_name_olive" translatable="true">Zeytin yeşili</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Saf siyah</string>
     <string name="settings_ip_text_ipv46">Otomatik</string>
     <string name="settings_notification_desc3">Hiçbiri</string>
     <string name="dc_block_heading">Kurallar</string>
@@ -766,9 +767,6 @@
     <string name="lbl_connect" translatable="true">Bağlan</string>
     <string name="lbl_criteria" translatable="true">Kriterler</string>
     <string name="settings_mobile_metered_heading" translatable="true">Mobil ağları ölç</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Açık Plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Koyu Plus</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Buzlu</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Biyometrik Giriş</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Hiçbiri</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Anlık</string>

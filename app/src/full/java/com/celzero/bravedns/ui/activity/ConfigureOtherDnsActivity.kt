@@ -31,7 +31,6 @@ import com.celzero.bravedns.ui.fragment.DohListFragment
 import com.celzero.bravedns.ui.fragment.ODoHListFragment
 import com.celzero.bravedns.util.Themes
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import org.koin.android.ext.android.inject
 
 class ConfigureOtherDnsActivity : BaseActivity(R.layout.activity_configure_other_dns) {
@@ -80,7 +79,6 @@ class ConfigureOtherDnsActivity : BaseActivity(R.layout.activity_configure_other
         theme.applyStyle(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         if (isAtleastQ()) {
             val controller = WindowInsetsControllerCompat(window, window.decorView)

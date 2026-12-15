@@ -1,7 +1,7 @@
 <resources>
 
     <!-- Base application theme. -->
-    <style name="AppThemeInitial" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="AppThemeBase" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowDisablePreview">true</item>
 
         <!-- Use Material 3 Standard Typography -->
@@ -26,682 +26,6 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">false</item>
-    </style>
-
-    <style name="AppTheme" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGood</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorPrimaryContainer">@color/colorPrimary</item>
-        <item name="colorOnPrimaryContainer">@color/primaryText</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="colorSecondaryContainer">@color/colorPrimaryDark</item>
-        <item name="colorOnSecondaryContainer">@color/primaryText</item>
-        <item name="colorTertiary">@color/accentWarning</item>
-        <item name="colorOnTertiary">@android:color/black</item>
-        <item name="colorError">@color/accentBad</item>
-        <item name="colorOnError">@color/primaryText</item>
-
-        <item name="colorSurface">@color/colorSurface</item>
-        <item name="colorOnSurface">@color/primaryText</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantDark</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorText</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerDark</item>
-        <item name="colorSurfaceContainerLow">@color/colorSurface</item>
-        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerDark</item>
-        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariantDark</item>
-        <item name="colorSurfaceContainerLowest">@color/colorSurface</item>
-
-        <item name="colorOutline">@color/border</item>
-        <item name="colorBackgroundFloating">@color/colorBackgroundFloating</item>
-        <item name="android:colorBackgroundFloating">@color/colorBackgroundFloating</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGood</item>
-        <item name="colorAccent">@color/accentGood</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">?attr/colorSurface</item>
-        <item name="navBarColor">@color/navBarColor</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
-        <item name="textViewBackground">@color/textViewBackground</item>
-        <item name="buttonBackground">?attr/colorPrimary</item>
-        <item name="bottomSheetBackground">?attr/colorSurface</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="chipTextColor">?attr/colorOnSurface</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-
-        <item name="switchNormal">@color/switchNormal</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormal</item>
-        <item name="controlActivated">@color/colorControlActivated</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBad</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="tabIndicator">@color/tabIndicator</item>
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-        <item name="android:navigationBarColor">@color/navBarColor</item>
-
-        <item name="svgStrokeColor">?attr/colorOnSurface</item>
-        <item name="svgFillColor">@android:color/transparent</item>
-
-        <item name="selectedCardBg">@color/selectedCardBg</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColor</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutral</item>
-        <item name="chipTextNeutral">@color/chipTextNeutral</item>
-        <item name="chipBgColorPositive">@color/chipBgPositive</item>
-        <item name="chipTextPositive">@color/chipTextPositive</item>
-        <item name="chipBgColorNegative">@color/chipBgNegative</item>
-        <item name="chipTextNegative">@color/chipTextNegative</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormal</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlight</item>
-
-        <item name="fabBackgroundColor">@color/fabBackground</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxt</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBg</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxt</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBg</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxt</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBg</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxt</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBg</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxt</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBg</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryDark</item>
-        <item name="homeScreenBtnGradientStart">@color/colorPrimary</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStart</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenter</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEnd</item>
-        <item name="colorGolden">@color/colorGolden</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayDark</item>
-        <item name="tourTooltipBackground">?attr/colorSurface</item>
-        <item name="tourStrokeColor">@color/tourStrokeDark</item>
-        <item name="tourButtonBackground">@color/buttonBackground</item>
-        <item name="tourButtonTextColor">?attr/colorOnSurface</item>
-    </style>
-
-    <style name="AppThemeWhite" parent="Theme.Material3.Light.NoActionBar">
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGoodLight</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorPrimaryContainer">@color/colorPrimaryLight</item>
-        <item name="colorOnPrimaryContainer">@color/primaryTextLight</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDarkLight</item>
-        <item name="colorSecondary">@color/colorSecondaryLight</item>
-        <item name="colorSecondaryContainer">@color/colorPrimaryDarkLight</item>
-        <item name="colorOnSecondaryContainer">@color/primaryTextLight</item>
-        <item name="colorTertiary">@color/accentWarningLight</item>
-        <item name="colorOnTertiary">@android:color/white</item>
-        <item name="colorError">@color/accentBadLight</item>
-        <item name="colorOnError">@color/primaryTextLight</item>
-
-        <item name="colorSurface">@color/colorSurfaceLight</item>
-        <item name="colorOnSurface">@color/primaryTextLight</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantLight</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextLight</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerLight</item>
-        <item name="colorSurfaceContainerLow">@color/colorSurfaceLight</item>
-        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerLight</item>
-        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariantLight</item>
-        <item name="colorSurfaceContainerLowest">@android:color/white</item>
-
-        <item name="colorOutline">@color/borderLight</item>
-        <item name="colorBackgroundFloating">@color/colorBackgroundFloatingLight</item>
-        <item name="android:colorBackgroundFloating">@color/colorBackgroundFloatingLight</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGoodLight</item>
-        <item name="colorAccent">@color/accentGoodLight</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">?attr/colorSurface</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-        <item name="navBarColor">@color/navBarColorLight</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="textViewBackground">@color/textViewBackgroundLight</item>
-        <item name="homeScreenBtnBackground">@color/homeScreenBtnBackgroundLight</item>
-        <item name="buttonBackground">@color/buttonBackgroundLight</item>
-        <item name="bottomSheetBackground">@color/btmSheetBgColorLight</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="chipTextColor">?attr/colorOnPrimary</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-
-        <item name="switchNormal">@color/switchNormalLight</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalLight</item>
-        <item name="controlActivated">@color/colorControlActivatedLight</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadLight</item>
-        <item name="android:navigationBarColor">@color/switchNormalLight</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="tabIndicator">@color/tabIndicatorLight</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-
-        <item name="svgStrokeColor">@color/strokeLight</item>
-        <item name="svgFillColor">@color/fillLight</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColorLight</item>
-        <item name="chipBgColorPositive">@color/chipBgPositiveLight</item>
-        <item name="chipTextPositive">@color/chipTextPositiveLight</item>
-        <item name="chipBgColorNegative">@color/chipBgNegativeLight</item>
-        <item name="chipTextNegative">@color/chipTextNegativeLight</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutralLight</item>
-        <item name="chipTextNeutral">@color/chipTextNeutralLight</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormalLight</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlightLight</item>
-
-        <item name="fabBackgroundColor">@color/fabBackgroundLight</item>
-        <item name="selectedCardBg">@color/selectedCardBgLight</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtLight</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgLight</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtLight</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgLight</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtLight</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgLight</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtLight</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgLight</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtLight</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgLight</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryDarkLight</item>
-        <item name="homeScreenBtnGradientStart">@color/colorSecondaryLight</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStartLight</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenterLight</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEndLight</item>
-        <item name="colorGolden">@color/colorGoldenLight</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayLight</item>
-        <item name="tourTooltipBackground">@color/colorSurfaceLight</item>
-        <item name="tourStrokeColor">@color/tourStrokeLight</item>
-        <item name="tourButtonBackground">@color/buttonBackgroundLight</item>
-        <item name="tourButtonTextColor">@color/tourBtnTextLight</item>
-    </style>
-
-    <style name="AppThemeTrueBlack" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGoodBlack</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorPrimaryContainer">@color/colorPrimaryBlack</item>
-        <item name="colorOnPrimaryContainer">@color/primaryTextBlack</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDarkBlack</item>
-        <item name="colorSecondary">@color/colorSecondaryBlack</item>
-        <item name="colorSecondaryContainer">@color/selectedCardBgBlack</item>
-        <item name="colorOnSecondaryContainer">@color/primaryTextBlack</item>
-        <item name="colorTertiary">@color/accentWarningBlack</item>
-        <item name="colorOnTertiary">@android:color/black</item>
-        <item name="colorError">@color/accentBadBlack</item>
-        <item name="colorOnError">@color/primaryTextBlack</item>
-
-        <item name="colorSurface">@color/colorSurfaceBlack</item>
-        <item name="colorOnSurface">@color/primaryTextBlack</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlack</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBlack</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerBlack</item>
-        <item name="colorSurfaceContainerLow">@android:color/black</item>
-        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerBlack</item>
-        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariantBlack</item>
-        <item name="colorSurfaceContainerLowest">@android:color/black</item>
-
-        <item name="colorOutline">@color/borderBlack</item>
-        <item name="colorBackgroundFloating">@color/colorPrimaryBlack</item>
-        <item name="android:colorBackgroundFloating">@color/colorPrimaryBlack</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGoodBlack</item>
-        <item name="colorAccent">@color/accentGoodBlack</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">?attr/colorSurface</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-        <item name="navBarColor">@color/navBarColorBlack</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="textViewBackground">@color/textViewBackgroundBlack</item>
-        <item name="buttonBackground">?attr/colorSecondaryContainer</item>
-        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-        <item name="bottomSheetBackground">?attr/colorSurface</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="chipTextColor">?attr/colorOnSurface</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-
-        <item name="switchNormal">@color/switchNormalBlack</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBlack</item>
-        <item name="controlActivated">@color/colorControlActivatedBlack</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBlack</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="android:navigationBarColor">@color/navBarColorBlack</item>
-        <item name="tabIndicator">@color/tabIndicatorBlack</item>
-
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-
-        <item name="svgStrokeColor">@color/strokeBlack</item>
-        <item name="svgFillColor">@color/fillBlack</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColorBlack</item>
-        <item name="chipBgColorPositive">@color/chipBgPositiveBlack</item>
-        <item name="chipTextPositive">@color/chipTextPositiveBlack</item>
-        <item name="chipBgColorNegative">@color/chipBgNegativeBlack</item>
-        <item name="chipTextNegative">@color/chipTextNegativeBlack</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutralBlack</item>
-        <item name="chipTextNeutral">@color/chipTextNeutralBlack</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormalBlack</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlightBlack</item>
-
-        <item name="fabBackgroundColor">@color/fabBackgroundBlack</item>
-        <item name="selectedCardBg">@color/selectedCardBgBlack</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlack</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlack</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlack</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlack</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlack</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlack</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlack</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlack</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlack</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlack</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryBlack</item>
-        <item name="homeScreenBtnGradientStart">@color/colorPrimaryDarkBlack</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStartBlack</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenterBlack</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEndBlack</item>
-        <item name="colorGolden">@color/colorGoldenBlack</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayBlack</item>
-        <item name="tourTooltipBackground">@color/colorSurfaceBlack</item>
-        <item name="tourStrokeColor">@color/tourStrokeBlack</item>
-        <item name="tourButtonBackground">@color/buttonBackgroundBlack</item>
-        <item name="tourButtonTextColor">@color/tourBtnTextDark</item>
-    </style>
-
-    <style name="AppThemeWhitePlus" parent="Theme.Material3.Light.NoActionBar">
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGoodLightPlus</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorPrimaryContainer">@color/colorPrimaryLightPlus</item>
-        <item name="colorOnPrimaryContainer">@color/primaryTextLightPlus</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDarkLightPlus</item>
-        <item name="colorSecondary">@color/colorSecondaryLightPlus</item>
-        <item name="colorSecondaryContainer">@color/colorPrimaryDarkLightPlus</item>
-        <item name="colorOnSecondaryContainer">@color/primaryTextLightPlus</item>
-        <item name="colorTertiary">@color/accentWarningLightPlus</item>
-        <item name="colorOnTertiary">@android:color/white</item>
-        <item name="colorError">@color/accentBadLightPlus</item>
-        <item name="colorOnError">@color/primaryTextLightPlus</item>
-
-        <item name="colorSurface">@color/colorSurfaceLightPlus</item>
-        <item name="colorOnSurface">@color/primaryTextLightPlus</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantLightPlus</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextLightPlus</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerLightPlus</item>
-        <item name="colorSurfaceContainerLow">@color/colorSurfaceLightPlus</item>
-        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerLightPlus</item>
-        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariantLightPlus</item>
-        <item name="colorSurfaceContainerLowest">@android:color/white</item>
-
-        <item name="colorOutline">@color/borderLightPlus</item>
-        <item name="colorBackgroundFloating">@color/colorBackgroundFloatingLightPlus</item>
-        <item name="android:colorBackgroundFloating">@color/colorBackgroundFloatingLightPlus</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGoodLightPlus</item>
-        <item name="colorAccent">@color/accentGoodLightPlus</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">?attr/colorSurface</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-        <item name="navBarColor">@color/navBarColorLightPlus</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="textViewBackground">@color/textViewBackgroundLightPlus</item>
-        <item name="homeScreenBtnBackground">@color/homeScreenBtnBackgroundLightPlus</item>
-        <item name="buttonBackground">@color/buttonBackgroundLightPlus</item>
-        <item name="bottomSheetBackground">@color/btmSheetBgColorLightPlus</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="chipTextColor">?attr/colorOnPrimary</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-
-        <item name="switchNormal">@color/switchNormalLightPlus</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalLightPlus</item>
-        <item name="controlActivated">@color/colorControlActivatedLightPlus</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadLightPlus</item>
-        <item name="android:navigationBarColor">@color/switchNormalLightPlus</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="tabIndicator">@color/tabIndicatorLightPlus</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-
-        <item name="svgStrokeColor">@color/strokeLightPlus</item>
-        <item name="svgFillColor">@color/fillLightPlus</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColorLightPlus</item>
-        <item name="chipBgColorPositive">@color/chipBgPositiveLightPlus</item>
-        <item name="chipTextPositive">@color/chipTextPositiveLightPlus</item>
-        <item name="chipBgColorNegative">@color/chipBgNegativeLightPlus</item>
-        <item name="chipTextNegative">@color/chipTextNegativeLightPlus</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutralLightPlus</item>
-        <item name="chipTextNeutral">@color/chipTextNeutralLightPlus</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormalLightPlus</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlightLightPlus</item>
-
-        <item name="fabBackgroundColor">@color/fabBackgroundLightPlus</item>
-        <item name="selectedCardBg">@color/selectedCardBgLightPlus</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtLightPlus</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgLightPlus</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtLightPlus</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgLightPlus</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtLightPlus</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgLightPlus</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtLightPlus</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgLightPlus</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtLightPlus</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgLightPlus</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryDarkLightPlus</item>
-        <item name="homeScreenBtnGradientStart">@color/colorSecondaryLightPlus</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStartLightPlus</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenterLightPlus</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEndLightPlus</item>
-        <item name="colorGolden">@color/colorGoldenLightPlus</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayLight</item>
-        <item name="tourTooltipBackground">@color/colorSurfaceLightPlus</item>
-        <item name="tourStrokeColor">@color/tourStrokeLight</item>
-        <item name="tourButtonBackground">@color/buttonBackgroundLightPlus</item>
-        <item name="tourButtonTextColor">@color/tourBtnTextLight</item>
-    </style>
-
-    <style name="AppThemeTrueBlackPlus" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGoodBlackPlus</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorPrimaryContainer">@color/colorPrimaryBlackPlus</item>
-        <item name="colorOnPrimaryContainer">@color/primaryTextBlackPlus</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDarkBlackPlus</item>
-        <item name="colorSecondary">@color/colorSecondaryBlackPlus</item>
-        <item name="colorSecondaryContainer">@color/selectedCardBgBlackPlus</item>
-        <item name="colorOnSecondaryContainer">@color/primaryTextBlackPlus</item>
-        <item name="colorTertiary">@color/accentWarningBlackPlus</item>
-        <item name="colorOnTertiary">@android:color/black</item>
-        <item name="colorError">@color/accentBadBlackPlus</item>
-        <item name="colorOnError">@color/primaryTextBlackPlus</item>
-
-        <item name="colorSurface">@color/colorSurfaceBlackPlus</item>
-        <item name="colorOnSurface">@color/primaryTextBlackPlus</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlackPlus</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBlackPlus</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerBlackPlus</item>
-        <item name="colorSurfaceContainerLow">@android:color/black</item>
-        <item name="colorSurfaceContainerHigh">@color/colorSurfaceContainerBlackPlus</item>
-        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariantBlackPlus</item>
-        <item name="colorSurfaceContainerLowest">@android:color/black</item>
-
-        <item name="colorOutline">@color/borderBlackPlus</item>
-        <item name="colorBackgroundFloating">@color/colorPrimaryBlackPlus</item>
-        <item name="android:colorBackgroundFloating">@color/colorPrimaryBlackPlus</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGoodBlackPlus</item>
-        <item name="colorAccent">@color/accentGoodBlackPlus</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">?attr/colorSurface</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-        <item name="navBarColor">@color/navBarColorBlackPlus</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="textViewBackground">@color/textViewBackgroundBlackPlus</item>
-        <item name="buttonBackground">?attr/colorSecondaryContainer</item>
-        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-        <item name="bottomSheetBackground">?attr/colorSurface</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="chipTextColor">?attr/colorOnSurface</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-
-        <item name="switchNormal">@color/switchNormalBlackPlus</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBlackPlus</item>
-        <item name="controlActivated">@color/colorControlActivatedBlackPlus</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBlackPlus</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="android:navigationBarColor">@color/navBarColorBlackPlus</item>
-        <item name="tabIndicator">@color/tabIndicatorBlackPlus</item>
-
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-
-        <item name="svgStrokeColor">@color/strokeBlackPlus</item>
-        <item name="svgFillColor">@color/fillBlackPlus</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColorBlackPlus</item>
-        <item name="chipBgColorPositive">@color/chipBgPositiveBlackPlus</item>
-        <item name="chipTextPositive">@color/chipTextPositiveBlackPlus</item>
-        <item name="chipBgColorNegative">@color/chipBgNegativeBlackPlus</item>
-        <item name="chipTextNegative">@color/chipTextNegativeBlackPlus</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutralBlackPlus</item>
-        <item name="chipTextNeutral">@color/chipTextNeutralBlackPlus</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormalBlackPlus</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlightBlackPlus</item>
-
-        <item name="fabBackgroundColor">@color/fabBackgroundBlackPlus</item>
-        <item name="selectedCardBg">@color/selectedCardBgBlackPlus</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlackPlus</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlackPlus</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlackPlus</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlackPlus</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlackPlus</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlackPlus</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlackPlus</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlackPlus</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlackPlus</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlackPlus</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryDarkBlackPlus</item>
-        <item name="homeScreenBtnGradientStart">@color/colorBackgroundFloatingBlackPlus</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStartBlackPlus</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenterBlackPlus</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEndBlackPlus</item>
-        <item name="colorGolden">@color/colorGoldenBlackPlus</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayBlack</item>
-        <item name="tourTooltipBackground">@color/colorSurfaceBlackPlus</item>
-        <item name="tourStrokeColor">@color/tourStrokeBlack</item>
-        <item name="tourButtonBackground">@color/buttonBackgroundBlackPlus</item>
-        <item name="tourButtonTextColor">@color/tourBtnTextDark</item>
-    </style>
-
-    <style name="AppThemeTrueBlackFrost" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowIsTranslucent">true</item>
-        <!-- M3 Standard Palette -->
-        <item name="colorPrimary">@color/accentGoodBlack</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorPrimaryContainer">@color/colorPrimaryBlack</item>
-        <item name="colorOnPrimaryContainer">@color/primaryTextBlack</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDarkBlack</item>
-        <item name="colorSecondary">@color/colorSecondaryBlack</item>
-        <item name="colorSecondaryContainer">@color/selectedCardBgBlack</item>
-        <item name="colorOnSecondaryContainer">@color/primaryTextBlack</item>
-        <item name="colorTertiary">@color/accentWarningBG</item>
-        <item name="colorOnTertiary">@android:color/black</item>
-        <item name="colorError">@color/accentBadBlack</item>
-        <item name="colorOnError">@color/primaryTextBlack</item>
-
-        <item name="colorSurface">@color/colorSurfaceBlack</item>
-        <item name="colorOnSurface">@color/primaryTextBlack</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlack</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBlack</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerBlack</item>
-
-        <item name="colorOutline">@color/borderBlack</item>
-        <item name="colorBackgroundFloating">@color/colorPrimaryBlack</item>
-        <item name="android:colorBackgroundFloating">@color/colorPrimaryBlack</item>
-
-        <!-- Legacy / Custom Attributes Mapping -->
-        <item name="android:colorAccent">@color/accentGoodBlack</item>
-        <item name="colorAccent">@color/accentGoodBlack</item>
-        <item name="accentGood">?attr/colorPrimary</item>
-        <item name="accentBad">?attr/colorError</item>
-        <item name="accentWarning">?attr/colorTertiary</item>
-
-        <item name="background">@android:color/transparent</item>
-        <item name="cardBackgroundColor">@color/cardBackgroundBG</item>
-        <item name="divider">?attr/colorSurfaceVariant</item>
-        <item name="border">?attr/colorOutline</item>
-        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
-        <item name="textViewBackground">@color/textViewBackgroundBlack</item>
-        <item name="buttonBackground">@color/buttonBackgroundBlack</item>
-        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
-        <item name="bottomSheetBackground">@color/btmSheetBgColorBG</item>
-
-        <item name="primaryTextColor">?attr/colorOnSurface</item>
-        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
-        <item name="chipTextColor">?attr/colorOnSurface</item>
-        <item name="invertedPrimaryTextColor">?attr/colorOnPrimary</item>
-        <item name="secondaryTextColor">?attr/accentGood</item>
-        <item name="textColorAccentBad">?attr/colorError</item>
-
-        <item name="switchNormal">@color/switchNormalBlack</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBlack</item>
-        <item name="controlActivated">@color/colorControlActivatedBlack</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBlack</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="navBarColor">@color/cardBackgroundBG</item>
-        <item name="android:navigationBarColor">@color/navBarColorBlack</item>
-        <item name="tabIndicator">@color/tabIndicatorBlack</item>
-
-        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
-        <item name="android:splitMotionEvents">false</item>
-        <item name="android:windowEnableSplitTouch">false</item>
-        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
-
-        <item name="svgStrokeColor">@color/strokeBlack</item>
-        <item name="svgFillColor">@color/fillBlack</item>
-
-        <item name="chipBackgroundColor">@color/chipBackgroundColorBlack</item>
-        <item name="chipBgColorPositive">@color/chipBgPositiveBlack</item>
-        <item name="chipTextPositive">@color/chipTextPositiveBlack</item>
-        <item name="chipBgColorNegative">@color/chipBgNegativeBlack</item>
-        <item name="chipTextNegative">@color/chipTextNegativeBlack</item>
-        <item name="chipBgColorNeutral">@color/chipBgNeutralBlack</item>
-        <item name="chipTextNeutral">@color/chipTextNeutralBlack</item>
-        <item name="chipColorBgNormal">@color/chipColorBgNormalBlack</item>
-        <item name="chipColorBgHighlight">@color/chipColorBgHighlightBlack</item>
-
-        <item name="fabBackgroundColor">@color/fabBackgroundBlack</item>
-        <item name="selectedCardBg">@color/selectedCardBgBlack</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlack</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlack</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlack</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlack</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlack</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlack</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlack</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlack</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlack</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlack</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/frost_white_10</item>
-        <item name="homeScreenBtnGradientStart">@color/frost_black_30</item>
-        <item name="vpnHeaderGradientStart">@color/vpnHeaderGradientStartBlack</item>
-        <item name="vpnHeaderGradientCenter">@color/vpnHeaderGradientCenterBlack</item>
-        <item name="vpnHeaderGradientEnd">@color/vpnHeaderGradientEndBlack</item>
-        <item name="colorGolden">@color/colorGoldenBlack</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView.Frost</item>
-
-        <!-- Guided Tour -->
-        <item name="tourOverlayColor">@color/tourOverlayBlack</item>
-        <item name="tourTooltipBackground">@color/colorSurfaceBlack</item>
-        <item name="tourStrokeColor">@color/tourStrokeBlack</item>
-        <item name="tourButtonBackground">@color/buttonBackgroundBlack</item>
-        <item name="tourButtonTextColor">@color/tourBtnTextDark</item>
     </style>
 
     <style name="CustomWidget.Material3.CompoundButton.MaterialSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
@@ -772,232 +96,6 @@
         <item name="bottomSheetStyle">@style/BottomSheet</item>
         <item name="android:navigationBarColor">?attr/navBarColor</item>
         <item name="android:windowIsFloating">false</item>
-    </style>
-
-    <style name="BottomSheetDialogTheme" parent="BaseBottomSheetDialog">
-        <!-- Surface / background -->
-        <item name="colorSurface">@color/btmSheetBgColor</item>
-        <item name="colorOnSurface">@color/primaryText</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantDark</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorText</item>
-        <item name="colorSurfaceContainer">@color/btmSheetCardBgColor</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <item name="colorPrimary">@color/accentGood</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorOutline">@color/border</item>
-        <item name="navBarColor">@color/navBarColor</item>
-        <item name="switchNormal">@color/switchNormal</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormal</item>
-        <item name="controlActivated">@color/colorControlActivated</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBad</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColor</item>
-
-        <item name="accentGood">@color/accentGood</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxt</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBg</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxt</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBg</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxt</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBg</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxt</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBg</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxt</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBg</item>
-    </style>
-
-    <style name="BottomSheetDialogThemeWhite" parent="BaseBottomSheetDialog">
-        <!-- Surface / background -->
-        <item name="colorSurface">@color/btmSheetBgColorLight</item>
-        <item name="colorOnSurface">@color/primaryTextLight</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantLight</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextLight</item>
-        <item name="colorSurfaceContainer">@android:color/white</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <item name="colorPrimary">@color/accentGoodLight</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorOutline">@color/borderLight</item>
-        <item name="navBarColor">@color/navBarColorLight</item>
-        <item name="switchNormal">@color/switchNormalLight</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalLight</item>
-        <item name="controlActivated">@color/colorControlActivatedLight</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadLight</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColorLight</item>
-
-        <item name="accentGood">@color/accentGoodLight</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtLight</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgLight</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtLight</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgLight</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtLight</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgLight</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtLight</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgLight</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtLight</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgLight</item>
-    </style>
-
-    <style name="BottomSheetDialogThemeTrueBlack" parent="BaseBottomSheetDialog">
-        <!-- Surface / background -->
-        <item name="colorSurface">@color/btmSheetBgColorBlack</item>
-        <item name="colorOnSurface">@color/primaryTextBlack</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlack</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBlack</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerBlack</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <item name="colorPrimary">@color/accentGoodBlack</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorOutline">@color/borderBlack</item>
-        <item name="navBarColor">@color/navBarColorBlack</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColorBlack</item>
-
-        <item name="accentGood">@color/accentGoodBlack</item>
-
-        <item name="switchNormal">@color/switchNormalBlack</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBlack</item>
-        <item name="controlActivated">@color/colorControlActivatedBlack</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBlack</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlack</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlack</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlack</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlack</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlack</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlack</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlack</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlack</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlack</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlack</item>
-    </style>
-
-    <style name="BottomSheetDialogThemeWhitePlus" parent="BaseBottomSheetDialog">
-        <!-- Surface / background -->
-        <item name="colorSurface">@color/btmSheetBgColorLightPlus</item>
-        <item name="colorOnSurface">@color/primaryTextLightPlus</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantLightPlus</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextLightPlus</item>
-        <item name="colorSurfaceContainer">@color/colorSurfaceContainerLightPlus</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <item name="colorPrimary">@color/accentGoodLightPlus</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorOutline">@color/borderLightPlus</item>
-        <item name="navBarColor">@color/navBarColorLightPlus</item>
-        <item name="switchNormal">@color/switchNormalLightPlus</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalLightPlus</item>
-        <item name="controlActivated">@color/colorControlActivatedLightPlus</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadLightPlus</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColorLightPlus</item>
-
-        <item name="accentGood">@color/accentGoodLightPlus</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtLightPlus</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgLightPlus</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtLightPlus</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgLightPlus</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtLightPlus</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgLightPlus</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtLightPlus</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgLightPlus</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtLightPlus</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgLightPlus</item>
-
-        <item name="homeScreenBtnGradientEnd">@color/colorPrimaryDarkLightPlus</item>
-        <item name="homeScreenBtnGradientStart">@color/accentGoodLightPlus</item>
-    </style>
-
-    <!-- Restore missing bottom sheet theme for BlackPlus -->
-    <style name="BottomSheetDialogThemeTrueBlackPlus" parent="BaseBottomSheetDialog">
-        <item name="colorSurface">@color/btmSheetBgColorBlackPlus</item>
-        <item name="colorOnSurface">@color/primaryTextBlackPlus</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlackPlus</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBlackPlus</item>
-        <item name="colorSurfaceContainer">@color/btmSheetCardBgColorBlackPlus</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
-        <item name="colorPrimary">@color/accentGoodBlackPlus</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorOutline">@color/borderBlackPlus</item>
-        <item name="navBarColor">@color/navBarColorBlackPlus</item>
-        <item name="switchNormal">@color/switchNormalBlackPlus</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBlackPlus</item>
-        <item name="controlActivated">@color/colorControlActivatedBlackPlus</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBlackPlus</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColorBlackPlus</item>
-
-        <item name="accentGood">@color/accentGoodBlackPlus</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlackPlus</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlackPlus</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlackPlus</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlackPlus</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlackPlus</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlackPlus</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlackPlus</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlackPlus</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlackPlus</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlackPlus</item>
-    </style>
-
-    <style name="BottomSheetDialogThemeTrueBlackFrost" parent="BaseBottomSheetDialog">
-        <item name="colorSurface">@color/btmSheetBgColorBG</item>
-        <item name="colorOnSurface">@color/primaryTextBG</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariantBlack</item>
-        <item name="colorOnSurfaceVariant">@color/primaryLightColorTextBG</item>
-        <item name="colorSurfaceContainer">@color/cardBackgroundBG</item>
-        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView.Frost</item>
-        <item name="colorPrimary">@color/accentGoodBG</item>
-        <item name="colorOnPrimary">@android:color/black</item>
-        <item name="colorOutline">@color/borderBG</item>
-        <item name="navBarColor">@color/navBarColorBG</item>
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:navigationBarColor">@color/navBarColorBG</item>
-
-        <item name="accentGood">@color/accentGoodBG</item>
-
-        <item name="switchNormal">@color/switchNormalBG</item>
-        <item name="colorSwitchThumbNormal">@color/colorSwitchThumbNormalBG</item>
-        <item name="controlActivated">@color/colorControlActivatedBG</item>
-        <item name="controlActivatedBad">@color/colorControlActivatedBadBG</item>
-
-        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
-        <item name="switchStyle">@style/CustomMaterialSwitch</item>
-        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
-
-        <item name="firewallNoRuleToggleBtnTxt">@color/firewallNoRuleToggleBtnTxtBlack</item>
-        <item name="firewallNoRuleToggleBtnBg">@color/firewallNoRuleToggleBtnBgBlack</item>
-        <item name="firewallBlockToggleBtnTxt">@color/firewallBlockToggleBtnTxtBlack</item>
-        <item name="firewallBlockToggleBtnBg">@color/firewallBlockToggleBtnBgBlack</item>
-        <item name="firewallWhiteListToggleBtnTxt">@color/firewallWhiteListToggleBtnTxtBlack</item>
-        <item name="firewallWhiteListToggleBtnBg">@color/firewallWhiteListToggleBtnBgBlack</item>
-        <item name="firewallExcludeToggleBtnTxt">@color/firewallExcludeToggleBtnTxtBlack</item>
-        <item name="firewallExcludeToggleBtnBg">@color/firewallExcludeToggleBtnBgBlack</item>
-        <item name="defaultToggleBtnTxt">@color/defaultToggleBtnTxtBlack</item>
-        <item name="defaultToggleBtnBg">@color/defaultToggleBtnBgBlack</item>
     </style>
 
     <style name="SearchView.Custom" parent="Widget.AppCompat.SearchView">
@@ -1108,19 +206,8 @@
 
     <style name="Widget.Rethink.MaterialCardView" parent="Widget.Material3.CardView.Elevated">
         <item name="cardCornerRadius">8dp</item>
-        <item name="cardElevation">2dp</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
-        <item name="cardUseCompatPadding">true</item>
-        <item name="android:clipToPadding">true</item>
-    </style>
-
-    <!-- Frosted Card Style -->
-    <style name="Widget.Rethink.MaterialCardView.Frost" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">?attr/cardBackgroundColor</item>
         <item name="cardElevation">0dp</item>
-        <item name="cardCornerRadius">8dp</item>
-        <item name="strokeWidth">0dp</item>
-        <item name="strokeColor">@android:color/transparent</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
         <item name="cardUseCompatPadding">true</item>
         <item name="android:clipToPadding">true</item>
     </style>
@@ -1155,5 +242,759 @@
     </style>
 
 
+
+    <style name="AppThemeLightBase" parent="Theme.Material3.Light.NoActionBar">
+        <item name="cardEdgeColor">@android:color/transparent</item>
+        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="accentGood">?attr/colorPrimary</item>
+        <item name="accentBad">?attr/colorError</item>
+        <item name="accentWarning">?attr/colorTertiary</item>
+        <item name="background">?attr/colorSurface</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="android:colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="navBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="divider">?attr/colorOutline</item>
+        <item name="border">?attr/colorOutline</item>
+        <item name="bottomSheetBackground">?attr/colorSurface</item>
+        <item name="buttonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonTextColor">?attr/colorOnPrimary</item>
+        <item name="primaryTextColor">?attr/colorOnSurface</item>
+        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
+        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
+        <item name="secondaryTextColor">?attr/colorPrimary</item>
+        <item name="chipTextColor">?attr/colorOnPrimary</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="chipBgColorPositive">?attr/colorPrimaryContainer</item>
+        <item name="chipTextPositive">?attr/colorOnPrimaryContainer</item>
+        <item name="chipBgColorNegative">?attr/colorErrorContainer</item>
+        <item name="chipTextNegative">?attr/colorOnErrorContainer</item>
+        <item name="chipBgColorNeutral">?attr/colorTertiaryContainer</item>
+        <item name="chipTextNeutral">?attr/colorOnTertiaryContainer</item>
+        <item name="chipColorBgNormal">?attr/colorSurfaceVariant</item>
+        <item name="chipColorBgHighlight">?attr/colorSecondaryContainer</item>
+        <item name="firewallNoRuleToggleBtnTxt">?attr/colorOnSurface</item>
+        <item name="firewallNoRuleToggleBtnBg">?attr/colorSurfaceVariant</item>
+        <item name="firewallBlockToggleBtnTxt">?attr/colorOnErrorContainer</item>
+        <item name="firewallBlockToggleBtnBg">?attr/colorErrorContainer</item>
+        <item name="firewallWhiteListToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="firewallWhiteListToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="firewallExcludeToggleBtnTxt">?attr/colorOnSecondaryContainer</item>
+        <item name="firewallExcludeToggleBtnBg">?attr/colorSecondaryContainer</item>
+        <item name="defaultToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="defaultToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="svgStrokeColor">?attr/colorOnSurface</item>
+        <item name="svgFillColor">?attr/colorSurfaceContainer</item>
+        <item name="colorGolden">?attr/colorTertiary</item>
+        <item name="colorSwitchThumbNormal">?attr/colorOutline</item>
+        <item name="switchNormal">?attr/colorOutline</item>
+        <item name="controlActivated">?attr/colorPrimary</item>
+        <item name="controlActivatedBad">?attr/colorError</item>
+        <item name="tourOverlayColor">#B3000000</item>
+        <item name="tourStrokeColor">?attr/colorPrimary</item>
+        <item name="tourTooltipBackground">?attr/colorSurface</item>
+        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
+        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
+        <item name="switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
+        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+    </style>
+
+    <style name="AppThemeDarkBase" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="cardEdgeColor">@android:color/transparent</item>
+        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="accentGood">?attr/colorPrimary</item>
+        <item name="accentBad">?attr/colorError</item>
+        <item name="accentWarning">?attr/colorTertiary</item>
+        <item name="background">?attr/colorSurface</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="android:colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="navBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="divider">?attr/colorOutline</item>
+        <item name="border">?attr/colorOutline</item>
+        <item name="bottomSheetBackground">?attr/colorSurface</item>
+        <item name="buttonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonTextColor">?attr/colorOnPrimary</item>
+        <item name="primaryTextColor">?attr/colorOnSurface</item>
+        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
+        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
+        <item name="secondaryTextColor">?attr/colorPrimary</item>
+        <item name="chipTextColor">?attr/colorOnPrimary</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="chipBgColorPositive">?attr/colorPrimaryContainer</item>
+        <item name="chipTextPositive">?attr/colorOnPrimaryContainer</item>
+        <item name="chipBgColorNegative">?attr/colorErrorContainer</item>
+        <item name="chipTextNegative">?attr/colorOnErrorContainer</item>
+        <item name="chipBgColorNeutral">?attr/colorTertiaryContainer</item>
+        <item name="chipTextNeutral">?attr/colorOnTertiaryContainer</item>
+        <item name="chipColorBgNormal">?attr/colorSurfaceVariant</item>
+        <item name="chipColorBgHighlight">?attr/colorSecondaryContainer</item>
+        <item name="firewallNoRuleToggleBtnTxt">?attr/colorOnSurface</item>
+        <item name="firewallNoRuleToggleBtnBg">?attr/colorSurfaceVariant</item>
+        <item name="firewallBlockToggleBtnTxt">?attr/colorOnErrorContainer</item>
+        <item name="firewallBlockToggleBtnBg">?attr/colorErrorContainer</item>
+        <item name="firewallWhiteListToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="firewallWhiteListToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="firewallExcludeToggleBtnTxt">?attr/colorOnSecondaryContainer</item>
+        <item name="firewallExcludeToggleBtnBg">?attr/colorSecondaryContainer</item>
+        <item name="defaultToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="defaultToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="svgStrokeColor">?attr/colorOnSurface</item>
+        <item name="svgFillColor">?attr/colorSurfaceContainer</item>
+        <item name="colorGolden">?attr/colorTertiary</item>
+        <item name="colorSwitchThumbNormal">?attr/colorOutline</item>
+        <item name="switchNormal">?attr/colorOutline</item>
+        <item name="controlActivated">?attr/colorPrimary</item>
+        <item name="controlActivatedBad">?attr/colorError</item>
+        <item name="tourOverlayColor">#B3000000</item>
+        <item name="tourStrokeColor">?attr/colorPrimary</item>
+        <item name="tourTooltipBackground">?attr/colorSurface</item>
+        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
+        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
+        <item name="switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
+        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+    </style>
+
+    <style name="BottomSheetLightBase" parent="BaseBottomSheetDialog">
+        <item name="cardEdgeColor">@android:color/transparent</item>
+        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="accentGood">?attr/colorPrimary</item>
+        <item name="accentBad">?attr/colorError</item>
+        <item name="accentWarning">?attr/colorTertiary</item>
+        <item name="background">?attr/colorSurface</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="android:colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="navBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="divider">?attr/colorOutline</item>
+        <item name="border">?attr/colorOutline</item>
+        <item name="bottomSheetBackground">?attr/colorSurface</item>
+        <item name="buttonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonTextColor">?attr/colorOnPrimary</item>
+        <item name="primaryTextColor">?attr/colorOnSurface</item>
+        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
+        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
+        <item name="secondaryTextColor">?attr/colorPrimary</item>
+        <item name="chipTextColor">?attr/colorOnPrimary</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="chipBgColorPositive">?attr/colorPrimaryContainer</item>
+        <item name="chipTextPositive">?attr/colorOnPrimaryContainer</item>
+        <item name="chipBgColorNegative">?attr/colorErrorContainer</item>
+        <item name="chipTextNegative">?attr/colorOnErrorContainer</item>
+        <item name="chipBgColorNeutral">?attr/colorTertiaryContainer</item>
+        <item name="chipTextNeutral">?attr/colorOnTertiaryContainer</item>
+        <item name="chipColorBgNormal">?attr/colorSurfaceVariant</item>
+        <item name="chipColorBgHighlight">?attr/colorSecondaryContainer</item>
+        <item name="firewallNoRuleToggleBtnTxt">?attr/colorOnSurface</item>
+        <item name="firewallNoRuleToggleBtnBg">?attr/colorSurfaceVariant</item>
+        <item name="firewallBlockToggleBtnTxt">?attr/colorOnErrorContainer</item>
+        <item name="firewallBlockToggleBtnBg">?attr/colorErrorContainer</item>
+        <item name="firewallWhiteListToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="firewallWhiteListToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="firewallExcludeToggleBtnTxt">?attr/colorOnSecondaryContainer</item>
+        <item name="firewallExcludeToggleBtnBg">?attr/colorSecondaryContainer</item>
+        <item name="defaultToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="defaultToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="svgStrokeColor">?attr/colorOnSurface</item>
+        <item name="svgFillColor">?attr/colorSurfaceContainer</item>
+        <item name="colorGolden">?attr/colorTertiary</item>
+        <item name="colorSwitchThumbNormal">?attr/colorOutline</item>
+        <item name="switchNormal">?attr/colorOutline</item>
+        <item name="controlActivated">?attr/colorPrimary</item>
+        <item name="controlActivatedBad">?attr/colorError</item>
+        <item name="tourOverlayColor">#B3000000</item>
+        <item name="tourStrokeColor">?attr/colorPrimary</item>
+        <item name="tourTooltipBackground">?attr/colorSurface</item>
+        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
+        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
+        <item name="switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
+        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+    </style>
+
+    <style name="BottomSheetDarkBase" parent="BaseBottomSheetDialog">
+        <item name="cardEdgeColor">@android:color/transparent</item>
+        <item name="homeScreenBtnBackground">?attr/colorSecondaryContainer</item>
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="accentGood">?attr/colorPrimary</item>
+        <item name="accentBad">?attr/colorError</item>
+        <item name="accentWarning">?attr/colorTertiary</item>
+        <item name="background">?attr/colorSurface</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="android:colorBackgroundFloating">?attr/colorSurfaceContainer</item>
+        <item name="navBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="divider">?attr/colorOutline</item>
+        <item name="border">?attr/colorOutline</item>
+        <item name="bottomSheetBackground">?attr/colorSurface</item>
+        <item name="buttonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonBackground">?attr/colorPrimary</item>
+        <item name="tourButtonTextColor">?attr/colorOnPrimary</item>
+        <item name="primaryTextColor">?attr/colorOnSurface</item>
+        <item name="primaryLightColorText">?attr/colorOnSurfaceVariant</item>
+        <item name="homeScreenHeaderTextColor">?attr/colorOnSurface</item>
+        <item name="secondaryTextColor">?attr/colorPrimary</item>
+        <item name="chipTextColor">?attr/colorOnPrimary</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="chipBgColorPositive">?attr/colorPrimaryContainer</item>
+        <item name="chipTextPositive">?attr/colorOnPrimaryContainer</item>
+        <item name="chipBgColorNegative">?attr/colorErrorContainer</item>
+        <item name="chipTextNegative">?attr/colorOnErrorContainer</item>
+        <item name="chipBgColorNeutral">?attr/colorTertiaryContainer</item>
+        <item name="chipTextNeutral">?attr/colorOnTertiaryContainer</item>
+        <item name="chipColorBgNormal">?attr/colorSurfaceVariant</item>
+        <item name="chipColorBgHighlight">?attr/colorSecondaryContainer</item>
+        <item name="firewallNoRuleToggleBtnTxt">?attr/colorOnSurface</item>
+        <item name="firewallNoRuleToggleBtnBg">?attr/colorSurfaceVariant</item>
+        <item name="firewallBlockToggleBtnTxt">?attr/colorOnErrorContainer</item>
+        <item name="firewallBlockToggleBtnBg">?attr/colorErrorContainer</item>
+        <item name="firewallWhiteListToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="firewallWhiteListToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="firewallExcludeToggleBtnTxt">?attr/colorOnSecondaryContainer</item>
+        <item name="firewallExcludeToggleBtnBg">?attr/colorSecondaryContainer</item>
+        <item name="defaultToggleBtnTxt">?attr/colorOnPrimaryContainer</item>
+        <item name="defaultToggleBtnBg">?attr/colorPrimaryContainer</item>
+        <item name="svgStrokeColor">?attr/colorOnSurface</item>
+        <item name="svgFillColor">?attr/colorSurfaceContainer</item>
+        <item name="colorGolden">?attr/colorTertiary</item>
+        <item name="colorSwitchThumbNormal">?attr/colorOutline</item>
+        <item name="switchNormal">?attr/colorOutline</item>
+        <item name="controlActivated">?attr/colorPrimary</item>
+        <item name="controlActivatedBad">?attr/colorError</item>
+        <item name="tourOverlayColor">#B3000000</item>
+        <item name="tourStrokeColor">?attr/colorPrimary</item>
+        <item name="tourTooltipBackground">?attr/colorSurface</item>
+        <item name="materialCardViewStyle">@style/Widget.Rethink.MaterialCardView</item>
+        <item name="materialSwitchStyle">@style/CustomMaterialSwitch</item>
+        <item name="switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="android:switchStyle">@style/CustomMaterialSwitch</item>
+        <item name="chipStyle">@style/Widget.Material3.Chip.Assist</item>
+        <item name="android:searchViewStyle">@style/SearchView.Custom</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+    </style>
+
+    <style name="AppThemeBlueLight" parent="AppThemeLightBase">
+        <item name="colorPrimary">#0E7490</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#C8F1F9</item>
+        <item name="colorOnPrimaryContainer">#003641</item>
+        <item name="colorSecondary">#0891B2</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#D3EEF5</item>
+        <item name="colorOnSecondaryContainer">#0F1B2A</item>
+        <item name="colorTertiary">#B7791F</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#FCEBC7</item>
+        <item name="colorOnTertiaryContainer">#3D2A00</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F3F7FA</item>
+        <item name="colorOnSurface">#0F1B2A</item>
+        <item name="colorSurfaceVariant">#E3ECF2</item>
+        <item name="colorOnSurfaceVariant">#3E5061</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F3F7FA</item>
+        <item name="colorSurfaceContainerHigh">#E3ECF2</item>
+        <item name="colorSurfaceContainerHighest">#D9E3EC</item>
+        <item name="colorOutline">#8AA0B2</item>
+        <item name="selectedCardBg">#CDEFF7</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#9FB3C2</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#9FB3C2</item>
+    </style>
+
+    <style name="BottomSheetBlueLight" parent="BottomSheetLightBase">
+        <item name="colorPrimary">#0E7490</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#C8F1F9</item>
+        <item name="colorOnPrimaryContainer">#003641</item>
+        <item name="colorSecondary">#0891B2</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#D3EEF5</item>
+        <item name="colorOnSecondaryContainer">#0F1B2A</item>
+        <item name="colorTertiary">#B7791F</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#FCEBC7</item>
+        <item name="colorOnTertiaryContainer">#3D2A00</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F3F7FA</item>
+        <item name="colorOnSurface">#0F1B2A</item>
+        <item name="colorSurfaceVariant">#E3ECF2</item>
+        <item name="colorOnSurfaceVariant">#3E5061</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F3F7FA</item>
+        <item name="colorSurfaceContainerHigh">#E3ECF2</item>
+        <item name="colorSurfaceContainerHighest">#D9E3EC</item>
+        <item name="colorOutline">#8AA0B2</item>
+        <item name="selectedCardBg">#CDEFF7</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#9FB3C2</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#9FB3C2</item>
+    </style>
+
+    <style name="AppThemeBlueDark" parent="AppThemeDarkBase">
+        <item name="colorPrimary">#22D3EE</item>
+        <item name="colorOnPrimary">#00222B</item>
+        <item name="colorPrimaryContainer">#0E3D4C</item>
+        <item name="colorOnPrimaryContainer">#B6F2FF</item>
+        <item name="colorSecondary">#67D8EA</item>
+        <item name="colorOnSecondary">#00222B</item>
+        <item name="colorSecondaryContainer">#113A47</item>
+        <item name="colorOnSecondaryContainer">#E6F1FA</item>
+        <item name="colorTertiary">#FFC857</item>
+        <item name="colorOnTertiary">#3D2A00</item>
+        <item name="colorTertiaryContainer">#4A3A10</item>
+        <item name="colorOnTertiaryContainer">#FCEBC7</item>
+        <item name="colorError">#FF8A80</item>
+        <item name="colorOnError">#3B0A07</item>
+        <item name="colorErrorContainer">#5C1A14</item>
+        <item name="colorOnErrorContainer">#FFDAD5</item>
+        <item name="colorSurface">#0A111C</item>
+        <item name="colorOnSurface">#E6F1FA</item>
+        <item name="colorSurfaceVariant">#1C2B3D</item>
+        <item name="colorOnSurfaceVariant">#9FB3C6</item>
+        <item name="colorSurfaceContainer">#121C2B</item>
+        <item name="colorSurfaceContainerLowest">#070B12</item>
+        <item name="colorSurfaceContainerLow">#0E1622</item>
+        <item name="colorSurfaceContainerHigh">#1C2B3D</item>
+        <item name="colorSurfaceContainerHighest">#243548</item>
+        <item name="colorOutline">#3B5268</item>
+        <item name="selectedCardBg">#164A5C</item>
+        <item name="reliefLight">#2C4256</item>
+        <item name="reliefDark">#05080D</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="BottomSheetBlueDark" parent="BottomSheetDarkBase">
+        <item name="colorPrimary">#22D3EE</item>
+        <item name="colorOnPrimary">#00222B</item>
+        <item name="colorPrimaryContainer">#0E3D4C</item>
+        <item name="colorOnPrimaryContainer">#B6F2FF</item>
+        <item name="colorSecondary">#67D8EA</item>
+        <item name="colorOnSecondary">#00222B</item>
+        <item name="colorSecondaryContainer">#113A47</item>
+        <item name="colorOnSecondaryContainer">#E6F1FA</item>
+        <item name="colorTertiary">#FFC857</item>
+        <item name="colorOnTertiary">#3D2A00</item>
+        <item name="colorTertiaryContainer">#4A3A10</item>
+        <item name="colorOnTertiaryContainer">#FCEBC7</item>
+        <item name="colorError">#FF8A80</item>
+        <item name="colorOnError">#3B0A07</item>
+        <item name="colorErrorContainer">#5C1A14</item>
+        <item name="colorOnErrorContainer">#FFDAD5</item>
+        <item name="colorSurface">#0A111C</item>
+        <item name="colorOnSurface">#E6F1FA</item>
+        <item name="colorSurfaceVariant">#1C2B3D</item>
+        <item name="colorOnSurfaceVariant">#9FB3C6</item>
+        <item name="colorSurfaceContainer">#121C2B</item>
+        <item name="colorSurfaceContainerLowest">#070B12</item>
+        <item name="colorSurfaceContainerLow">#0E1622</item>
+        <item name="colorSurfaceContainerHigh">#1C2B3D</item>
+        <item name="colorSurfaceContainerHighest">#243548</item>
+        <item name="colorOutline">#3B5268</item>
+        <item name="selectedCardBg">#164A5C</item>
+        <item name="reliefLight">#2C4256</item>
+        <item name="reliefDark">#05080D</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="AppThemeSandLight" parent="AppThemeLightBase">
+        <item name="colorPrimary">#3A7870</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D5E8E4</item>
+        <item name="colorOnPrimaryContainer">#10332F</item>
+        <item name="colorSecondary">#7A6A2E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F2E7C8</item>
+        <item name="colorOnSecondaryContainer">#4A3C14</item>
+        <item name="colorTertiary">#8A6D1E</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#EFE0B0</item>
+        <item name="colorOnTertiaryContainer">#3D2F0A</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F6F4EE</item>
+        <item name="colorOnSurface">#1F2A28</item>
+        <item name="colorSurfaceVariant">#EFEBE0</item>
+        <item name="colorOnSurfaceVariant">#55615E</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F6F4EE</item>
+        <item name="colorSurfaceContainerHigh">#EFEBE0</item>
+        <item name="colorSurfaceContainerHighest">#E6E0CF</item>
+        <item name="colorOutline">#CFC9B6</item>
+        <item name="selectedCardBg">#E2EFEC</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#A89F7E</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#A89F7E</item>
+    </style>
+
+    <style name="BottomSheetSandLight" parent="BottomSheetLightBase">
+        <item name="colorPrimary">#3A7870</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D5E8E4</item>
+        <item name="colorOnPrimaryContainer">#10332F</item>
+        <item name="colorSecondary">#7A6A2E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F2E7C8</item>
+        <item name="colorOnSecondaryContainer">#4A3C14</item>
+        <item name="colorTertiary">#8A6D1E</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#EFE0B0</item>
+        <item name="colorOnTertiaryContainer">#3D2F0A</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F6F4EE</item>
+        <item name="colorOnSurface">#1F2A28</item>
+        <item name="colorSurfaceVariant">#EFEBE0</item>
+        <item name="colorOnSurfaceVariant">#55615E</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F6F4EE</item>
+        <item name="colorSurfaceContainerHigh">#EFEBE0</item>
+        <item name="colorSurfaceContainerHighest">#E6E0CF</item>
+        <item name="colorOutline">#CFC9B6</item>
+        <item name="selectedCardBg">#E2EFEC</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#A89F7E</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#A89F7E</item>
+    </style>
+
+    <style name="AppThemeSandDark" parent="AppThemeDarkBase">
+        <item name="colorPrimary">#7FC4B9</item>
+        <item name="colorOnPrimary">#053A34</item>
+        <item name="colorPrimaryContainer">#1D4D46</item>
+        <item name="colorOnPrimaryContainer">#C5EDE6</item>
+        <item name="colorSecondary">#D9C98F</item>
+        <item name="colorOnSecondary">#3D3620</item>
+        <item name="colorSecondaryContainer">#3D3620</item>
+        <item name="colorOnSecondaryContainer">#F0E2BC</item>
+        <item name="colorTertiary">#E0C46C</item>
+        <item name="colorOnTertiary">#3D2F00</item>
+        <item name="colorTertiaryContainer">#4A3F1E</item>
+        <item name="colorOnTertiaryContainer">#F0E2BC</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="colorSurface">#151A18</item>
+        <item name="colorOnSurface">#E6EDEA</item>
+        <item name="colorSurfaceVariant">#26302D</item>
+        <item name="colorOnSurfaceVariant">#A9B7B2</item>
+        <item name="colorSurfaceContainer">#1E2623</item>
+        <item name="colorSurfaceContainerLowest">#0F1412</item>
+        <item name="colorSurfaceContainerLow">#1A211F</item>
+        <item name="colorSurfaceContainerHigh">#26302D</item>
+        <item name="colorSurfaceContainerHighest">#2F3B37</item>
+        <item name="colorOutline">#44524E</item>
+        <item name="selectedCardBg">#24423D</item>
+        <item name="reliefLight">#3A4A45</item>
+        <item name="reliefDark">#050706</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="BottomSheetSandDark" parent="BottomSheetDarkBase">
+        <item name="colorPrimary">#7FC4B9</item>
+        <item name="colorOnPrimary">#053A34</item>
+        <item name="colorPrimaryContainer">#1D4D46</item>
+        <item name="colorOnPrimaryContainer">#C5EDE6</item>
+        <item name="colorSecondary">#D9C98F</item>
+        <item name="colorOnSecondary">#3D3620</item>
+        <item name="colorSecondaryContainer">#3D3620</item>
+        <item name="colorOnSecondaryContainer">#F0E2BC</item>
+        <item name="colorTertiary">#E0C46C</item>
+        <item name="colorOnTertiary">#3D2F00</item>
+        <item name="colorTertiaryContainer">#4A3F1E</item>
+        <item name="colorOnTertiaryContainer">#F0E2BC</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="colorSurface">#151A18</item>
+        <item name="colorOnSurface">#E6EDEA</item>
+        <item name="colorSurfaceVariant">#26302D</item>
+        <item name="colorOnSurfaceVariant">#A9B7B2</item>
+        <item name="colorSurfaceContainer">#1E2623</item>
+        <item name="colorSurfaceContainerLowest">#0F1412</item>
+        <item name="colorSurfaceContainerLow">#1A211F</item>
+        <item name="colorSurfaceContainerHigh">#26302D</item>
+        <item name="colorSurfaceContainerHighest">#2F3B37</item>
+        <item name="colorOutline">#44524E</item>
+        <item name="selectedCardBg">#24423D</item>
+        <item name="reliefLight">#3A4A45</item>
+        <item name="reliefDark">#050706</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="AppThemeOliveLight" parent="AppThemeLightBase">
+        <item name="colorPrimary">#5E6E25</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E4EBC4</item>
+        <item name="colorOnPrimaryContainer">#222C06</item>
+        <item name="colorSecondary">#6B5F2E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E9E5D0</item>
+        <item name="colorOnSecondaryContainer">#3A3619</item>
+        <item name="colorTertiary">#7A6A2E</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#EFE6BF</item>
+        <item name="colorOnTertiaryContainer">#3A3619</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F6F5EA</item>
+        <item name="colorOnSurface">#1D2212</item>
+        <item name="colorSurfaceVariant">#ECEBDC</item>
+        <item name="colorOnSurfaceVariant">#575D45</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F6F5EA</item>
+        <item name="colorSurfaceContainerHigh">#ECEBDC</item>
+        <item name="colorSurfaceContainerHighest">#E2E3CC</item>
+        <item name="colorOutline">#CACDB2</item>
+        <item name="selectedCardBg">#E4EBC4</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#B3B48F</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#B3B48F</item>
+    </style>
+
+    <style name="BottomSheetOliveLight" parent="BottomSheetLightBase">
+        <item name="colorPrimary">#5E6E25</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E4EBC4</item>
+        <item name="colorOnPrimaryContainer">#222C06</item>
+        <item name="colorSecondary">#6B5F2E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E9E5D0</item>
+        <item name="colorOnSecondaryContainer">#3A3619</item>
+        <item name="colorTertiary">#7A6A2E</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#EFE6BF</item>
+        <item name="colorOnTertiaryContainer">#3A3619</item>
+        <item name="colorError">#B3261E</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#F9DEDC</item>
+        <item name="colorOnErrorContainer">#410E0B</item>
+        <item name="colorSurface">#F6F5EA</item>
+        <item name="colorOnSurface">#1D2212</item>
+        <item name="colorSurfaceVariant">#ECEBDC</item>
+        <item name="colorOnSurfaceVariant">#575D45</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F6F5EA</item>
+        <item name="colorSurfaceContainerHigh">#ECEBDC</item>
+        <item name="colorSurfaceContainerHighest">#E2E3CC</item>
+        <item name="colorOutline">#CACDB2</item>
+        <item name="selectedCardBg">#E4EBC4</item>
+        <item name="reliefLight">#FFFFFF</item>
+        <item name="reliefDark">#B3B48F</item>
+        <item name="brandReliefLight">#FFFFFF</item>
+        <item name="brandReliefDark">#B3B48F</item>
+    </style>
+
+    <style name="AppThemeOliveDark" parent="AppThemeDarkBase">
+        <item name="colorPrimary">#BAD06F</item>
+        <item name="colorOnPrimary">#263007</item>
+        <item name="colorPrimaryContainer">#3C4A18</item>
+        <item name="colorOnPrimaryContainer">#E4EEC2</item>
+        <item name="colorSecondary">#D6C98A</item>
+        <item name="colorOnSecondary">#3A3720</item>
+        <item name="colorSecondaryContainer">#3A3720</item>
+        <item name="colorOnSecondaryContainer">#EEE6C2</item>
+        <item name="colorTertiary">#E6CB7A</item>
+        <item name="colorOnTertiary">#3A2F00</item>
+        <item name="colorTertiaryContainer">#443C1C</item>
+        <item name="colorOnTertiaryContainer">#EEE6C2</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="colorSurface">#13170C</item>
+        <item name="colorOnSurface">#E4EAD0</item>
+        <item name="colorSurfaceVariant">#262D1A</item>
+        <item name="colorOnSurfaceVariant">#B6BD9E</item>
+        <item name="colorSurfaceContainer">#1C2211</item>
+        <item name="colorSurfaceContainerLowest">#0E110A</item>
+        <item name="colorSurfaceContainerLow">#181D0F</item>
+        <item name="colorSurfaceContainerHigh">#262D1A</item>
+        <item name="colorSurfaceContainerHighest">#303823</item>
+        <item name="colorOutline">#4A5235</item>
+        <item name="selectedCardBg">#3C4A18</item>
+        <item name="reliefLight">#4E5A36</item>
+        <item name="reliefDark">#0B0E06</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="BottomSheetOliveDark" parent="BottomSheetDarkBase">
+        <item name="colorPrimary">#BAD06F</item>
+        <item name="colorOnPrimary">#263007</item>
+        <item name="colorPrimaryContainer">#3C4A18</item>
+        <item name="colorOnPrimaryContainer">#E4EEC2</item>
+        <item name="colorSecondary">#D6C98A</item>
+        <item name="colorOnSecondary">#3A3720</item>
+        <item name="colorSecondaryContainer">#3A3720</item>
+        <item name="colorOnSecondaryContainer">#EEE6C2</item>
+        <item name="colorTertiary">#E6CB7A</item>
+        <item name="colorOnTertiary">#3A2F00</item>
+        <item name="colorTertiaryContainer">#443C1C</item>
+        <item name="colorOnTertiaryContainer">#EEE6C2</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="colorSurface">#13170C</item>
+        <item name="colorOnSurface">#E4EAD0</item>
+        <item name="colorSurfaceVariant">#262D1A</item>
+        <item name="colorOnSurfaceVariant">#B6BD9E</item>
+        <item name="colorSurfaceContainer">#1C2211</item>
+        <item name="colorSurfaceContainerLowest">#0E110A</item>
+        <item name="colorSurfaceContainerLow">#181D0F</item>
+        <item name="colorSurfaceContainerHigh">#262D1A</item>
+        <item name="colorSurfaceContainerHighest">#303823</item>
+        <item name="colorOutline">#4A5235</item>
+        <item name="selectedCardBg">#3C4A18</item>
+        <item name="reliefLight">#4E5A36</item>
+        <item name="reliefDark">#0B0E06</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+    </style>
+
+    <style name="AppThemePureBlack" parent="AppThemeDarkBase">
+        <item name="cardEdgeColor">#22D3EE</item>
+        <item name="colorPrimary">#22D3EE</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="colorPrimaryContainer">#0E3D4C</item>
+        <item name="colorOnPrimaryContainer">#B6F2FF</item>
+        <item name="colorSecondary">#C084FC</item>
+        <item name="colorOnSecondary">#000000</item>
+        <item name="colorSecondaryContainer">#1F0F33</item>
+        <item name="colorOnSecondaryContainer">#E9D5FF</item>
+        <item name="colorTertiary">#FFC857</item>
+        <item name="colorOnTertiary">#000000</item>
+        <item name="colorTertiaryContainer">#2A2000</item>
+        <item name="colorOnTertiaryContainer">#FFE8A8</item>
+        <item name="colorError">#FF5C7A</item>
+        <item name="colorOnError">#000000</item>
+        <item name="colorErrorContainer">#2A0A10</item>
+        <item name="colorOnErrorContainer">#FFD6DE</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorOnSurface">#F5F5F5</item>
+        <item name="colorSurfaceVariant">#000000</item>
+        <item name="colorOnSurfaceVariant">#A3A3A3</item>
+        <item name="colorSurfaceContainer">#000000</item>
+        <item name="colorSurfaceContainerLowest">#000000</item>
+        <item name="colorSurfaceContainerLow">#000000</item>
+        <item name="colorSurfaceContainerHigh">#000000</item>
+        <item name="colorSurfaceContainerHighest">#000000</item>
+        <item name="colorOutline">#2A2A2A</item>
+        <item name="selectedCardBg">#0B2A33</item>
+        <item name="reliefLight">#67EAFF</item>
+        <item name="reliefDark">#0A5C6E</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+        <item name="chipBgColorPositive">#4ADE80</item>
+        <item name="chipTextPositive">#000000</item>
+        <item name="chipBgColorNegative">#FF5C7A</item>
+        <item name="chipTextNegative">#000000</item>
+        <item name="chipBgColorNeutral">#FFC857</item>
+        <item name="chipTextNeutral">#000000</item>
+        <item name="chipColorBgNormal">#000000</item>
+        <item name="chipColorBgHighlight">#22D3EE</item>
+        <item name="chipTextColor">#000000</item>
+        <item name="chipBackgroundColor">#000000</item>
+    </style>
+
+    <style name="BottomSheetPureBlack" parent="BottomSheetDarkBase">
+        <item name="cardEdgeColor">#22D3EE</item>
+        <item name="colorPrimary">#22D3EE</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="colorPrimaryContainer">#0E3D4C</item>
+        <item name="colorOnPrimaryContainer">#B6F2FF</item>
+        <item name="colorSecondary">#C084FC</item>
+        <item name="colorOnSecondary">#000000</item>
+        <item name="colorSecondaryContainer">#1F0F33</item>
+        <item name="colorOnSecondaryContainer">#E9D5FF</item>
+        <item name="colorTertiary">#FFC857</item>
+        <item name="colorOnTertiary">#000000</item>
+        <item name="colorTertiaryContainer">#2A2000</item>
+        <item name="colorOnTertiaryContainer">#FFE8A8</item>
+        <item name="colorError">#FF5C7A</item>
+        <item name="colorOnError">#000000</item>
+        <item name="colorErrorContainer">#2A0A10</item>
+        <item name="colorOnErrorContainer">#FFD6DE</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorOnSurface">#F5F5F5</item>
+        <item name="colorSurfaceVariant">#000000</item>
+        <item name="colorOnSurfaceVariant">#A3A3A3</item>
+        <item name="colorSurfaceContainer">#000000</item>
+        <item name="colorSurfaceContainerLowest">#000000</item>
+        <item name="colorSurfaceContainerLow">#000000</item>
+        <item name="colorSurfaceContainerHigh">#000000</item>
+        <item name="colorSurfaceContainerHighest">#000000</item>
+        <item name="colorOutline">#2A2A2A</item>
+        <item name="selectedCardBg">#0B2A33</item>
+        <item name="reliefLight">#67EAFF</item>
+        <item name="reliefDark">#0A5C6E</item>
+        <item name="brandReliefLight">@android:color/transparent</item>
+        <item name="brandReliefDark">@android:color/transparent</item>
+        <item name="chipBgColorPositive">#4ADE80</item>
+        <item name="chipTextPositive">#000000</item>
+        <item name="chipBgColorNegative">#FF5C7A</item>
+        <item name="chipTextNegative">#000000</item>
+        <item name="chipBgColorNeutral">#FFC857</item>
+        <item name="chipTextNeutral">#000000</item>
+        <item name="chipColorBgNormal">#000000</item>
+        <item name="chipColorBgHighlight">#22D3EE</item>
+        <item name="chipTextColor">#000000</item>
+        <item name="chipBackgroundColor">#000000</item>
+    </style>
 
 </resources>

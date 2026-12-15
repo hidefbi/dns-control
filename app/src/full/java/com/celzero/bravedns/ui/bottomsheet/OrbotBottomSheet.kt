@@ -405,10 +405,7 @@ class OrbotBottomSheet : BottomSheetDialogFragment() {
         mappingViewModel.apps.observe(this.viewLifecycleOwner) {
             appsAdapter.submitData(lifecycle, it)
         }
-        var themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
+        val themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
         val includeAppsDialog =
             WgIncludeAppsDialog(
                 requireActivity(),

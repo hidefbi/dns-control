@@ -28,15 +28,39 @@
                 android:paddingBottom="10dp"
                 android:visibility="visible">
 
-                <androidx.appcompat.widget.AppCompatTextView
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.5">
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/app_name"
+                        android:textColor="?attr/brandReliefLight"
+                        android:textStyle="bold"
+                        android:translationX="-2dp"
+                        android:translationY="-2dp"
+                        style="@style/TextAppearance.Heading.HomeScreen" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/app_name"
+                        android:textColor="?attr/brandReliefDark"
+                        android:textStyle="bold"
+                        android:translationX="2dp"
+                        android:translationY="2dp"
+                        style="@style/TextAppearance.Heading.HomeScreen" />
+                    <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/fhs_title_rethink"
                     style="@style/TextAppearance.Heading.HomeScreen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.5"
                     android:gravity="center"
                     android:text="@string/app_name"
                     android:textStyle="bold" />
+                </FrameLayout>
 
             </LinearLayout>
             <androidx.appcompat.widget.AppCompatTextView
@@ -69,7 +93,7 @@
                         android:layout_weight="0.5"
                         android:orientation="vertical">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/fhs_card_dns_ll"
                             android:foreground="?attr/selectableItemBackground"
                             android:layout_width="match_parent"
@@ -78,7 +102,6 @@
                             android:clipToPadding="false"
                             app:cardBackgroundColor="?attr/colorSurface"
                             app:cardCornerRadius="20dp"
-                            app:cardElevation="0dp"
                             app:strokeColor="?attr/colorOutlineVariant"
                             app:strokeWidth="1dp">
 
@@ -175,7 +198,7 @@
                                     android:textSize="@dimen/small_font_text_view" />
                             </LinearLayout>
 
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
                     </LinearLayout>
 
                     <LinearLayout
@@ -184,7 +207,7 @@
                         android:layout_weight="0.5"
                         android:orientation="vertical">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/fhs_card_proxy_ll"
                             android:foreground="?attr/selectableItemBackground"
                             android:layout_width="match_parent"
@@ -192,7 +215,6 @@
                             android:layout_margin="5dp"
                             app:cardBackgroundColor="?attr/colorSurface"
                             app:cardCornerRadius="20dp"
-                            app:cardElevation="0dp"
                             app:strokeColor="?attr/colorOutlineVariant"
                             app:strokeWidth="1dp">
 
@@ -265,7 +287,7 @@
                                     android:textSize="@dimen/small_font_text_view"
                                     android:visibility="visible" />
                             </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
                     </LinearLayout>
                 </LinearLayout>
 
@@ -285,14 +307,13 @@
                         android:layout_weight="0.5"
                         android:orientation="vertical">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/fhs_card_xray_cv"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_margin="5dp"
                             app:cardBackgroundColor="?attr/colorSurface"
                             app:cardCornerRadius="20dp"
-                            app:cardElevation="0dp"
                             app:strokeColor="?attr/colorOutlineVariant"
                             app:strokeWidth="1dp">
 
@@ -367,7 +388,7 @@
                                         android:textSize="@dimen/large_font_text_view" />
                                 </LinearLayout>
                             </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
                     </LinearLayout>
 
                     <LinearLayout
@@ -376,14 +397,13 @@
                         android:layout_weight="0.5"
                         android:orientation="vertical">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/fhs_card_tor_ll"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_margin="5dp"
                             app:cardBackgroundColor="?attr/colorSurface"
                             app:cardCornerRadius="20dp"
-                            app:cardElevation="0dp"
                             app:strokeColor="?attr/colorOutlineVariant"
                             app:strokeWidth="1dp">
 
@@ -477,7 +497,7 @@
                                         android:textSize="@dimen/small_font_text_view" />
                                 </LinearLayout>
                             </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -492,7 +512,7 @@
                 android:orientation="horizontal"
                 android:weightSum="1">
 
-                <com.google.android.material.card.MaterialCardView
+                <com.celzero.bravedns.ui.view.ReliefCardView
                     android:id="@+id/fhs_card_apps_cv"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -780,7 +800,7 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                </com.google.android.material.card.MaterialCardView>
+                </com.celzero.bravedns.ui.view.ReliefCardView>
 
                 <LinearLayout
                     android:id="@+id/fhs_card_alerts_ll"
@@ -798,7 +818,6 @@
                         android:clipToPadding="true"
                         android:orientation="vertical"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp"
                         app:cardUseCompatPadding="true">
 
                         <RelativeLayout
@@ -910,15 +929,10 @@
             android:textColor="?attr/primaryTextColor"
             android:textSize="@dimen/mini_font_text_view" />
 
-        <com.facebook.shimmer.ShimmerFrameLayout
-            android:id="@+id/shimmer_view_container1"
+        <FrameLayout
+            android:id="@+id/fhs_start_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:shimmer_auto_start="false"
-            app:shimmer_base_alpha="0.85"
-            app:shimmer_dropoff="1"
-            app:shimmer_duration="1000"
-            app:shimmer_highlight_alpha="0.35">
+            android:layout_height="wrap_content">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -957,7 +971,7 @@
                     app:iconGravity="textStart"
                     app:iconTint="?attr/primaryTextColor" />
             </FrameLayout>
-        </com.facebook.shimmer.ShimmerFrameLayout>
+        </FrameLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/fhs_protection_level_txt"

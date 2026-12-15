@@ -240,4 +240,8 @@
     <string name="lb_checking_blocklists" translatable="true">Tjekker blokeringslister for opdateringer…</string>
     <string name="lb_download_status" translatable="true">Henter blokeringsliste %1$d af %2$d · %3$d%% · %4$s af %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Henter blokeringsliste %1$d af %2$d · %3$s hentet</string>
+    <string name="settings_theme_name_blue" translatable="true">Blå</string>
+    <string name="settings_theme_name_sand" translatable="true">Sand</string>
+    <string name="settings_theme_name_olive" translatable="true">Oliven</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Ren sort</string>
 </resources>

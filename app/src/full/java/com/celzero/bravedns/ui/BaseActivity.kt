@@ -39,8 +39,7 @@ abstract class BaseActivity(@LayoutRes contentLayoutId: Int = 0) :
         resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == UI_MODE_NIGHT_YES
 
     private fun isLightThemeActive(): Boolean {
-        val resolvedTheme = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        return resolvedTheme == R.style.AppThemeWhite || resolvedTheme == R.style.AppThemeWhitePlus
+        return Themes.isActivityLightTheme(isDarkThemeOn(), persistentState.theme)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

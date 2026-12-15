@@ -417,6 +417,10 @@
     <string name="settings_dns_proxy_dialog_app" translatable="true">แอป</string>
     <string name="settings_socks_forwarding_desc_no_app" translatable="true">ส่งต่อไปยัง %1$s:%2$s</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">ตั้งค่าโดยระบบ</string>
+    <string name="settings_theme_name_blue" translatable="true">น้ำเงินเขียว</string>
+    <string name="settings_theme_name_sand" translatable="true">ทราย</string>
+    <string name="settings_theme_name_olive" translatable="true">มะกอก</string>
+    <string name="settings_theme_name_pure_black" translatable="true">ดำสนิท</string>
     <string name="dc_local_block_heading" translatable="true">รายการบล็อคบนอุปกรณ์</string>
     <string name="cd_dns_crypt_dialog_stamp" translatable="true">แสตมป์</string>
     <string name="univ_firewall_rule_4" translatable="true">บล็อค UDP ยกเว้น DNS และ NTP</string>
@@ -518,9 +522,6 @@
     <string name="settings_socks5_dialog_hint_ip" translatable="true">ที่อยู่ IP</string>
     <string name="settings_socks5_dialog_hint_password" translatable="true">รหัสผ่าน (ไม่จำเป็น)</string>
     <string name="settings_theme_dialog_title" translatable="true">รูปร่าง</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">แสงสว่าง</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">มืด</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">สีดำที่แท้จริง</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (ทดลอง)</string>
     <string name="settings_notification_heading" translatable="true">เลือกการดำเนินการแจ้งเตือน</string>
     <string name="settings_notification_desc" translatable="true">ปุ่มการดำเนินการที่จะแสดงพร้อมกับการแจ้งเตือน DNS Control: %1$s</string>

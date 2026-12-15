@@ -27,14 +27,14 @@ class ThemeChangeTest : KoinTest {
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
         
         scenario.onActivity { 
-            persistentState.theme = Themes.DARK.id
+            persistentState.theme = Themes.PURE_BLACK.id
             it.recreate()
         }
         
         onView(withId(R.id.fhs_dns_on_off_btn)).check(matches(isDisplayed()))
 
         scenario.onActivity { 
-            persistentState.theme = Themes.LIGHT.id
+            persistentState.theme = Themes.BLUE.id
             it.recreate()
         }
         

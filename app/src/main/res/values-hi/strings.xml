@@ -153,9 +153,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">पासवर्ड (वैकल्पिक)</string>
     <string name="settings_theme_dialog_title" translatable="true">दिखावट</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">सिस्टम द्वारा सेट करें</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">गहरा काला</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">काला</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">सफेद</string>
+    <string name="settings_theme_name_blue" translatable="true">नीला-हरा</string>
+    <string name="settings_theme_name_sand" translatable="true">रेत</string>
+    <string name="settings_theme_name_olive" translatable="true">जैतूनी</string>
+    <string name="settings_theme_name_pure_black" translatable="true">शुद्ध काला</string>
     <string name="settings_ip_dialog_title" translatable="true">आईपी संस्करण चुनें</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">आईपीवी4 (डिफ़ॉल्ट)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">आईपीवी6 (प्रयोगात्मक)</string>

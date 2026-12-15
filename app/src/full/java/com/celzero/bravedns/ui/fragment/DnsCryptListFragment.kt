@@ -145,10 +145,7 @@ class DnsCryptListFragment : Fragment(R.layout.fragment_dns_crypt_list) {
             dnsCryptRelayRecyclerAdapter.submitData(viewLifecycleOwner.lifecycle, it)
         }
 
-        var themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
+        val themeId = Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme)
         val customDialog =
             DnsCryptRelaysDialog(requireActivity(), dnsCryptRelayRecyclerAdapter, themeId)
 

@@ -1860,8 +1860,7 @@ class BraveVPNService : VpnService(), ConnectionMonitor.NetworkListener, Network
     }
 
     private fun notifyConnectionStateChangeIfNeeded() {
-        // signal the tunnel is up in every brave mode, the home shimmer waits on hasTunnel()
-        // see HomeScreenFragment.handleShimmer()
+        // signal the tunnel is up in every brave mode
         VpnController.onConnectionStateChanged(State.WORKING)
     }
 

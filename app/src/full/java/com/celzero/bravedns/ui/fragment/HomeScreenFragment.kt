@@ -95,7 +95,6 @@ import com.celzero.bravedns.util.Utilities.isOtherVpnHasAlwaysOn
 import com.celzero.bravedns.util.Utilities.isPrivateDnsActive
 import com.celzero.bravedns.util.Utilities.showToastUiCentered
 import com.celzero.firestack.backend.Backend
-import com.facebook.shimmer.Shimmer
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.waseemsabir.betterypermissionhelper.BatteryPermissionHelper
@@ -120,7 +119,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
 
     private var isVpnActivated: Boolean = false
 
-    private lateinit var themeNames: Array<String>
     private lateinit var startForResult: ActivityResultLauncher<Intent>
     private lateinit var notificationPermissionResult: ActivityResultLauncher<String>
 
@@ -162,11 +160,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         private const val MB_THRESHOLD = 1024L * 1024L
         private const val GB_THRESHOLD = 1024L * 1024L * 1024L
         private const val TB_THRESHOLD = 1024L * 1024L * 1024L * 1024L
-
-        private const val SHIMMER_DURATION_MS = 2000L
-        private const val SHIMMER_BASE_ALPHA = 0.85f
-        private const val SHIMMER_DROP_OFF = 1f
-        private const val SHIMMER_HIGHLIGHT_ALPHA = 0.35f
     }
 
     enum class ScreenType {
@@ -196,14 +189,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     }
 
     private fun initializeValues() {
-        themeNames =
-            arrayOf(
-                getString(R.string.settings_theme_dialog_themes_1),
-                getString(R.string.settings_theme_dialog_themes_2),
-                getString(R.string.settings_theme_dialog_themes_3),
-                getString(R.string.settings_theme_dialog_themes_4)
-            )
-
         appConfig.getBraveModeObservable().postValue(appConfig.getBraveMode().mode)
 
         if (Utilities.isAlphaBuild()) {
@@ -544,23 +529,23 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
             updateCardsUi()
             syncDnsStatus()
             handleRethinkAppStatus()
-            handleShimmer()
         }
 
         VpnController.connectionStatus.observe(viewLifecycleOwner) {
             if (VpnController.isAppPaused()) return@observe
 
             syncDnsStatus()
-            handleShimmer()
         }
     }
 
     private fun updateMainButtonUi() {
         if (isVpnActivated) {
             b.fhsDnsOnOffBtn.setBackgroundResource(R.drawable.home_screen_button_stop_bg)
+            b.fhsDnsOnOffBtn.setTextColor(MaterialColors.getColor(b.fhsDnsOnOffBtn, R.attr.primaryTextColor))
             b.fhsDnsOnOffBtn.text = getString(R.string.hsf_stop_btn_state)
         } else {
             b.fhsDnsOnOffBtn.setBackgroundResource(R.drawable.home_screen_button_start_bg)
+            b.fhsDnsOnOffBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.startBarText))
             b.fhsDnsOnOffBtn.text = getString(R.string.hsf_start_btn_state)
         }
     }
@@ -1336,7 +1321,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
     override fun onResume() {
         super.onResume()
         isVpnActivated = VpnController.state().activationRequested
-        handleShimmer()
         maybeAutoStartVpn()
         updateCardsUi()
         syncDnsStatus()
@@ -1525,20 +1509,8 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         }
     }
 
-    private fun handleShimmer() {
-        if (!isVpnActivated) {
-            startShimmer()
-            return
-        }
-
-        if (VpnController.hasTunnel()) {
-            stopShimmer()
-        }
-    }
-
     override fun onPause() {
         super.onPause()
-        stopShimmer()
         stopTrafficStats()
         proxyStateListenerJob?.cancel()
         dnsStateListenerJob?.cancel()
@@ -1609,22 +1581,6 @@ class HomeScreenFragment : Fragment(R.layout.fragment_home_screen) {
         if (prepareVpnService()) {
             startVpnService()
         }
-    }
-
-    private fun stopShimmer() {
-        if (!b.shimmerViewContainer1.isShimmerStarted) return
-
-        b.shimmerViewContainer1.stopShimmer()
-    }
-
-    private fun startShimmer() {
-        val builder = Shimmer.AlphaHighlightBuilder()
-        builder.setDuration(SHIMMER_DURATION_MS)
-        builder.setBaseAlpha(SHIMMER_BASE_ALPHA)
-        builder.setDropoff(SHIMMER_DROP_OFF)
-        builder.setHighlightAlpha(SHIMMER_HIGHLIGHT_ALPHA)
-        b.shimmerViewContainer1.setShimmer(builder.build())
-        b.shimmerViewContainer1.startShimmer()
     }
 
     private fun stopVpnService() {

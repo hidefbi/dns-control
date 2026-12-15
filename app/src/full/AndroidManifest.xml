@@ -8,7 +8,7 @@
 
     <application
         android:name=".RethinkDnsApplication"
-        android:theme="@style/AppThemeInitial">
+        android:theme="@style/AppThemeBase">
         <meta-data
             android:name="android.webkit.WebView.MetricsOptOut"
             android:value="true" />

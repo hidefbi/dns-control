@@ -95,4 +95,8 @@
     <string name="lb_checking_blocklists" translatable="true">ပိတ်ဆို့စာရင်းများ အပ်ဒိတ်ရှိမရှိ စစ်ဆေးနေသည်…</string>
     <string name="lb_download_status" translatable="true">ပိတ်ဆို့စာရင်း %1$d/%2$d ဒေါင်းလုဒ်လုပ်နေသည် · %3$d%% · %4$s/%5$s</string>
     <string name="lb_download_status_unknown" translatable="true">ပိတ်ဆို့စာရင်း %1$d/%2$d ဒေါင်းလုဒ်လုပ်နေသည် · %3$s ဒေါင်းလုဒ်ပြီး</string>
+    <string name="settings_theme_name_blue" translatable="true">အပြာ</string>
+    <string name="settings_theme_name_sand" translatable="true">သဲရောင်</string>
+    <string name="settings_theme_name_olive" translatable="true">သံလွင်ရောင်</string>
+    <string name="settings_theme_name_pure_black" translatable="true">သန့်စင်သော အနက်</string>
 </resources>

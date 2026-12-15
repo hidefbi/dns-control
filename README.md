@@ -18,6 +18,7 @@ pick, and you decide which apps can get online.
 - Built-in Tor needs DNS + firewall mode and the VPN on. It can't be turned on under lockdown.
 - Xray: VLESS, Trojan and Shadowsocks 2022
 - Lockdown: DNS only goes through a proxy you pick, and is blocked if there's none
+- Four themes: Blue, Sand, Olive and Pure Black
 
 If your encrypted resolver fails, DNS doesn't quietly fall back to system DNS.
 

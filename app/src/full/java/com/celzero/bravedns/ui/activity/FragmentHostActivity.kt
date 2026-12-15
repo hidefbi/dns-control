@@ -28,7 +28,6 @@ import com.celzero.bravedns.R
 import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.ui.BaseActivity
 import com.celzero.bravedns.util.Themes.Companion.getCurrentTheme
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import org.koin.android.ext.android.inject
 
 class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
@@ -53,7 +52,6 @@ class FragmentHostActivity : BaseActivity(R.layout.activity_fragment_host) {
         theme.applyStyle(getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         setContentView(R.layout.activity_fragment_host)
 

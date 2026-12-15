@@ -520,26 +520,26 @@ class MiscSettingsActivityRobolectricTest : KoinTest {
     }
 
     @Test
-    fun displayAppThemeUi_light_showsTheme2Text() {
-        every { mockPersistentState.theme } returns 1
+    fun displayAppThemeUi_blue_showsBlueText() {
+        every { mockPersistentState.theme } returns 10
         try {
             val activity = buildAndStartActivity() ?: return
             val desc = activity.findViewById<TextView>(R.id.gen_settings_theme_desc) ?: return
-            val label = activity.getString(R.string.settings_theme_dialog_themes_2)
-            assertTrue("LIGHT text must contain '$label'", desc.text.contains(label))
+            val label = activity.getString(R.string.settings_theme_name_blue)
+            assertTrue("BLUE text must contain '$label'", desc.text.contains(label))
         } catch (e: Exception) {
             assertTrue("Resource error acceptable: ${e.message}", isExpectedResourceError(e))
         }
     }
 
     @Test
-    fun displayAppThemeUi_dark_showsTheme3Text() {
-        every { mockPersistentState.theme } returns 2
+    fun displayAppThemeUi_pureBlack_showsPureBlackText() {
+        every { mockPersistentState.theme } returns 13
         try {
             val activity = buildAndStartActivity() ?: return
             val desc = activity.findViewById<TextView>(R.id.gen_settings_theme_desc) ?: return
-            val label = activity.getString(R.string.settings_theme_dialog_themes_3)
-            assertTrue("DARK text must contain '$label'", desc.text.contains(label))
+            val label = activity.getString(R.string.settings_theme_name_pure_black)
+            assertTrue("PURE_BLACK text must contain '$label'", desc.text.contains(label))
         } catch (e: Exception) {
             assertTrue("Resource error acceptable: ${e.message}", isExpectedResourceError(e))
         }

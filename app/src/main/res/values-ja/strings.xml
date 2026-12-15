@@ -142,7 +142,6 @@
     <string name="settings_socks5_dialog_hint_username" translatable="true">ユーザ名 (オプション)</string>
     <string name="settings_socks5_dialog_hint_password" translatable="true">パスワード(オプション)</string>
     <string name="settings_theme_dialog_title" translatable="true">外観設定</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">ライト</string>
     <string name="settings_ip_dialog_title" translatable="true">IP バージョンの選択</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (デフォルト)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6(試験的)</string>
@@ -263,10 +262,13 @@
     <string name="orbot_app_issue" translatable="true">Orbotを起動できませんでした。インストールされていますか？</string>
     <string name="settings_socks5_dialog_hint_port" translatable="true">ポート</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">システム設定</string>
+    <string name="settings_theme_name_blue" translatable="true">ティールブルー</string>
+    <string name="settings_theme_name_sand" translatable="true">サンド</string>
+    <string name="settings_theme_name_olive" translatable="true">オリーブ</string>
+    <string name="settings_theme_name_pure_black" translatable="true">ピュアブラック</string>
     <string name="settings_https_desc" translatable="true">この設定はあくまで推奨であり、アプリが無視する可能性があります。HTTP(S)プロキシを使用するアプリは、ファイアウォールとDNSの両方のルールを回避することができます。</string>
     <string name="settings_socks_forwarding_default_desc" translatable="true">接続を SOCKS5 エンドポイントに転送します。</string>
     <string name="settings_socks5_dialog_hint_ip" translatable="true">IPアドレス</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">ダーク</string>
     <string name="settings_locale_desc" translatable="true">ご希望の言語を選択してください</string>
     <string name="settings_notification_dialog_option_2" translatable="true">\n\nDNS / DNS + ファイアウォール。\n\nバッテリーを節約するDNSモードと通常のDNS＋ファイアウォールモードを素早く切り替えるための2つのボタンを表示します。</string>
     <string name="settings_selected_theme" translatable="true">現在のテーマ: %1$s</string>

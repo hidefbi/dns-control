@@ -317,4 +317,8 @@
     <string name="lb_checking_blocklists" translatable="true">Проверка на списъците за блокиране за актуализации…</string>
     <string name="lb_download_status" translatable="true">Изтегляне на списък за блокиране %1$d от %2$d · %3$d%% · %4$s от %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Изтегляне на списък за блокиране %1$d от %2$d · изтеглени %3$s</string>
+    <string name="settings_theme_name_blue" translatable="true">Синьо</string>
+    <string name="settings_theme_name_sand" translatable="true">Пясъчно</string>
+    <string name="settings_theme_name_olive" translatable="true">Маслиненозелено</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Чисто черно</string>
 </resources>

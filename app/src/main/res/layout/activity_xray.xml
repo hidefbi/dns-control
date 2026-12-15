@@ -109,14 +109,13 @@
             </LinearLayout>
 
             <!-- progress: shown while required values are still missing -->
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/xray_progress_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
                 app:cardBackgroundColor="?attr/colorSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
                 app:strokeColor="?attr/colorOutlineVariant"
                 app:strokeWidth="1dp">
 
@@ -165,7 +164,7 @@
                         app:chipSpacingHorizontal="8dp"
                         app:chipSpacingVertical="8dp" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/xray_problem"
@@ -215,13 +214,12 @@
             </LinearLayout>
 
             <!-- code panel: follows the theme; the error line is tinted by the code -->
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
                 app:strokeColor="?attr/colorOutlineVariant"
                 app:strokeWidth="1dp">
 
@@ -260,7 +258,7 @@
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="14sp" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
         </LinearLayout>
     </ScrollView>
 

@@ -41,10 +41,9 @@
                 android:padding="5dp"
                 android:src="@drawable/ic_refresh_white" />
         </RelativeLayout>
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp"
             android:layout_marginTop="5dp">
@@ -111,7 +110,7 @@
                         android:textSize="@dimen/default_font_text_view" />
                 </LinearLayout>
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/dc_blocklist_heading"
@@ -125,10 +124,9 @@
             android:text="@string/dc_block_heading"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -334,7 +332,7 @@
                 </RelativeLayout>
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/dc_filtering_heading"
@@ -348,10 +346,9 @@
             android:text="@string/dc_filtering_heading"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -552,7 +549,7 @@
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/dc_other_settings_heading"
@@ -566,10 +563,9 @@
             android:text="@string/lbl_advanced"
             android:textColor="?attr/colorPrimary" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardElevation="4dp"
             android:layout_margin="4dp"
             app:cardCornerRadius="8dp">
 
@@ -834,7 +830,7 @@
                 </RelativeLayout>
 
                             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <View
             android:layout_width="match_parent"

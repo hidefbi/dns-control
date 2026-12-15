@@ -111,7 +111,6 @@
     <string name="hsf_vpn_dialog_message">DNS Control требуется разрешение на настройку локальной VPN для шифрования DNS-запросов устройства, внедрение сетевого монитора и применение правил брандмауэра. \n \nDNS Control не собирает никакой информации и не шпионит за вами каким-либо образом.</string>
     <string name="other_dns_list_tab1">DoH</string>
     <string name="hybrid_mode_info_title">DNS + Брандмауэр</string>
-    <string name="settings_theme_dialog_themes_3">Темная</string>
     <string name="settings_notification_desc3">Нет</string>
     <string name="cd_dns_proxy_mode_internal">Внутренний</string>
     <string name="dns_proxy_remove_success">DNS-прокси удален.</string>
@@ -163,7 +162,6 @@
     <string name="build__flavor_website">website</string>
     <string name="build__flavor_play_store">play</string>
     <string name="refresh_complete"><!-- use dc_refresh_toast --> Повторная синхронизация списка приложений завершена.</string>
-    <string name="settings_theme_dialog_themes_2">Светлая</string>
     <string name="fapps_filter_categories_heading">Категории</string>
     <string name="firewall_rules">Сетевые правила</string>
     <string name="cd_custom_dns_proxy_default_app">Ничего</string>
@@ -375,6 +373,10 @@
     <string name="settings_socks_forwarding_default_desc">Перенаправление соединений на конечную точку SOCKS5.</string>
     <string name="settings_socks5_dialog_hint_ip">IP-адрес</string>
     <string name="settings_theme_dialog_themes_1">Системная</string>
+    <string name="settings_theme_name_blue" translatable="true">Сине-зелёный</string>
+    <string name="settings_theme_name_sand" translatable="true">Песочный</string>
+    <string name="settings_theme_name_olive" translatable="true">Оливковый</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Чистый чёрный</string>
     <string name="settings_ip_dialog_title">Выберите версию IP</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (по умолчанию)</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (экспериментально)</string>
@@ -491,7 +493,6 @@
     <string name="orbot_install_dialog_title">Установить Orbot?</string>
     <string name="settings_socks5_vpn_disabled_error">Запустите DNS Control, чтобы продолжить работу.</string>
     <string name="settings_orbot_notification_content">Сбой при запуске Tor-as-a-Proxy. Откройте приложение Orbot, чтобы запустить его вручную.</string>
-    <string name="settings_theme_dialog_themes_4">Настоящий черный</string>
     <string name="cd_custom_doh_url_name">DoH %1$s</string>
     <string name="cd_custom_dns_proxy_name">Прокси %1$s</string>
     <string name="cd_dns_proxy_mode_external">Внешний</string>
@@ -761,8 +762,6 @@
     <string name="status_no_network" translatable="true">нет подключения к сети</string>
     <string name="settings_mobile_metered_heading" translatable="true">Платная мобильная сеть</string>
     <string name="settings_mobile_metered_desc" translatable="true">Рассматривать только мобильные сети как платные, остальные - как не платные.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">светлая plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">тёмная plus</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Биометрическая аутентификация</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">нет</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Немедленно</string>
@@ -842,7 +841,6 @@
     <string name="lbl_action" translatable="true">Действие</string>
     <string name="lbl_connect" translatable="true">Подключить</string>
     <string name="lbl_criteria" translatable="true">Критерии</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Холод</string>
     <string name="firewall_rule_proxy_error" translatable="true">Ошибка прокси</string>
     <string name="firewall_rule_proxy_error_desc" translatable="true"><![CDATA[Подключение былл заблокировано потому чтот <i>прокси</i> не выбрано для этого приложения.<br/><br/> Что-бы изменить идите в <i>Прокси</i> из экрана <i>Конфигурация</i> .]]></string>
     <string name="vpn_policy_fixed" translatable="true">Консервативное</string>

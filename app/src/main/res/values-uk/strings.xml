@@ -420,7 +420,6 @@
     <string name="wg_apps_dialog_title_include" translatable="true">Дозволено %1$s додатків</string>
     <string name="wg_apps_dialog_title_exclude" translatable="true">Відключено %1$s додатків</string>
     <string name="settings_http_proxy_desc" translatable="true">Переадресування на %1$s</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Світла</string>
     <string name="cd_doh_dialog_checkbox_desc" translatable="true">Не перевіряти сертифікати TLS [безпеки транспортного рівня] сервера (вмикати, лише якщо ви точно знаєте, що робите)</string>
     <string name="cd_dnscrypt_relay_heading" translatable="true">Ретранслятор</string>
     <string name="invalid_file_error" translatable="true">пошкоджений файл</string>
@@ -437,6 +436,10 @@
     <string name="lbl_peer" translatable="true">Інтер. вузел</string>
     <string name="settings_dns_proxy_dialog_header" translatable="true">Встановленя SOCKS5 проксі</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">З Системи</string>
+    <string name="settings_theme_name_blue" translatable="true">Синьо-зелений</string>
+    <string name="settings_theme_name_sand" translatable="true">Піщаний</string>
+    <string name="settings_theme_name_olive" translatable="true">Оливковий</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Чисто чорний</string>
     <string name="settings_notification_dialog_option_3" translatable="true">\nНемає:\nНе відображає кнопку.\n</string>
     <string name="settings_protocol_translation_dns_inactive" translatable="true">Перемикач режимів DNS/Фаєрвол+DNS, оберіть налаштування</string>
     <string name="about_mail_to_string" translatable="true">Посилання mailTO:</string>
@@ -488,8 +491,6 @@
     <string name="settings_socks_forwarding_desc" translatable="true">Пересилання на %1$s:%2$s, %3$s</string>
     <string name="settings_socks_forwarding_default_desc" translatable="true">Пересилати з’єднання на SOCKS5.</string>
     <string name="settings_socks5_dialog_hint_username" translatable="true">Ім\'я (оционально)</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Темна</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Чорна</string>
     <string name="settings_ip_dialog_title" translatable="true">Оберіть версію IP</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (експериментально)</string>
     <string name="settings_ip_dialog_ipv46" translatable="true">Авто (експериментально)</string>
@@ -748,8 +749,6 @@
     <string name="status_no_network" translatable="true">немає мережі</string>
     <string name="settings_mobile_metered_heading" translatable="true">Лічильник мобільних мереж</string>
     <string name="settings_mobile_metered_desc" translatable="true">Вважати мобільні мережі лише такими, що лімітуються, решту – такими, що не лімітуються.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Світло Плюс</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Темний плюс</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Біометрична автентифікація</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Жоден</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Негайно</string>
@@ -829,7 +828,6 @@
     <string name="lbl_action" translatable="true">Дія</string>
     <string name="lbl_connect" translatable="true">Підключитися</string>
     <string name="lbl_criteria" translatable="true">Критерії</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Мороз</string>
     <string name="firewall_rule_proxy_error" translatable="true">Помилка проксі-сервера</string>
     <string name="firewall_rule_proxy_error_desc" translatable="true"><![CDATA[Це з’єднання було заблоковано, оскільки не вибрано <i>проксі</i>, вибраний для програми.<br/><br/> Щоб змінити, перейдіть до розділу <i>Проксі</i> на екрані <i>Налаштування</i>.]]></string>
     <string name="vpn_policy_fixed" translatable="true">Консервативний</string>

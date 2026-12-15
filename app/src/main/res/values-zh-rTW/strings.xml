@@ -313,9 +313,10 @@
     <string name="settings_socks5_dialog_hint_password">密碼（可選）</string>
     <string name="settings_theme_dialog_title">外觀</string>
     <string name="settings_theme_dialog_themes_1">由系統設定</string>
-    <string name="settings_theme_dialog_themes_2">亮色</string>
-    <string name="settings_theme_dialog_themes_3">暗色</string>
-    <string name="settings_theme_dialog_themes_4">純黑</string>
+    <string name="settings_theme_name_blue" translatable="true">藍青</string>
+    <string name="settings_theme_name_sand" translatable="true">米黃</string>
+    <string name="settings_theme_name_olive" translatable="true">橄欖綠</string>
+    <string name="settings_theme_name_pure_black" translatable="true">純黑</string>
     <string name="settings_ip_dialog_ipv4">IPv4 （預設）</string>
     <string name="settings_ip_dialog_ipv6">IPv6 （實驗性）</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
@@ -769,9 +770,6 @@
     <string name="firewall_desc" translatable="true">控制應用程式網路連線；按應用程式或網路活動限制連線。</string>
     <string name="dns_desc" translatable="true">從逾 190 條攔截清單中選擇以攔截廣告、追蹤器與惡意軟體。</string>
     <string name="settings_mobile_metered_desc" translatable="true">僅將行動數據網路視爲計費，其餘網路皆不視爲計費。</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">亮色+</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">暗色+</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">冰霜</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">無</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">即刻</string>
     <string name="settings_biometric_dialog_option_2" translatable="true">5 分鐘後</string>

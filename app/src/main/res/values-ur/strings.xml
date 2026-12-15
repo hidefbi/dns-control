@@ -124,4 +124,8 @@
     <string name="lb_checking_blocklists" translatable="true">اپ ڈیٹس کے لیے بلاک لسٹس چیک کی جا رہی ہیں…</string>
     <string name="lb_download_status" translatable="true">بلاک لسٹ ڈاؤن لوڈ ہو رہی ہے %1$d از %2$d · %3$d%% · %4$s از %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">بلاک لسٹ ڈاؤن لوڈ ہو رہی ہے %1$d از %2$d · %3$s ڈاؤن لوڈ ہو چکا</string>
+    <string name="settings_theme_name_blue" translatable="true">نیلا</string>
+    <string name="settings_theme_name_sand" translatable="true">ریتیلا</string>
+    <string name="settings_theme_name_olive" translatable="true">زیتونی</string>
+    <string name="settings_theme_name_pure_black" translatable="true">خالص سیاہ</string>
 </resources>

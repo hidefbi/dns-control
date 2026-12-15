@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.google.android.material.card.MaterialCardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -144,6 +144,6 @@
                 tools:text="every 3 seconds" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 
 </LinearLayout>

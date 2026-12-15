@@ -188,9 +188,10 @@
     <string name="settings_socks_forwarding_desc">轉發緊去 %1$s:%2$s，%3$s</string>
     <string name="settings_theme_dialog_title">外觀</string>
     <string name="settings_theme_dialog_themes_1">由系統設定</string>
-    <string name="settings_theme_dialog_themes_2">亮色</string>
-    <string name="settings_theme_dialog_themes_3">暗色</string>
-    <string name="settings_theme_dialog_themes_4">純黑</string>
+    <string name="settings_theme_name_blue" translatable="true">藍青</string>
+    <string name="settings_theme_name_sand" translatable="true">米黃</string>
+    <string name="settings_theme_name_olive" translatable="true">橄欖綠</string>
+    <string name="settings_theme_name_pure_black" translatable="true">純黑</string>
     <string name="settings_ip_dialog_title">揀 IP 版本</string>
     <string name="settings_ip_dialog_ipv4">IPv4（默認）</string>
     <string name="settings_ip_dialog_ipv6">IPv6（實驗性）</string>

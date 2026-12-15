@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.google.android.material.card.MaterialCardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:id="@+id/external_odoh_notice"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -12,7 +12,6 @@
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
         app:cardCornerRadius="12dp"
-        app:cardElevation="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -93,8 +92,8 @@
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
-    <com.google.android.material.card.MaterialCardView
+    </com.celzero.bravedns.ui.view.ReliefCardView>
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:id="@+id/odoh_relay_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -102,7 +101,6 @@
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
         app:cardCornerRadius="12dp"
-        app:cardElevation="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/external_odoh_notice">
@@ -148,7 +146,7 @@
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_odoh"

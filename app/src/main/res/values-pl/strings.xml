@@ -214,7 +214,6 @@
     <string name="settings_socks_forwarding_desc" translatable="true">Przekazywanie do %1$s:%2$s, %3$s</string>
     <string name="settings_socks_forwarding_default_desc" translatable="true">Przekaż połączenia do punktu końcowego SOCKS5.</string>
     <string name="settings_socks5_dialog_hint_ip" translatable="true">Adres IP</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Ciemny</string>
     <string name="settings_notification_heading" translatable="true">Wybierz akcję powiadomienia</string>
     <string name="settings_notification_dialog_title" translatable="true">Wybierz akcję powiadomienia</string>
     <string name="lbl_configure" translatable="true">Skonfiguruj</string>
@@ -227,8 +226,6 @@
     <string name="settings_socks5_dialog_hint_username" translatable="true">Nazwa użytkownika (opcjonalnie)</string>
     <string name="settings_theme_dialog_title" translatable="true">Wygląd</string>
     <string name="settings_socks5_dialog_hint_password" translatable="true">Hasło (opcjonalnie)</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Jasny</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Prawdziwa czerń</string>
     <string name="settings_ip_dialog_title" translatable="true">Wybierz wersję IP</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (domyślnie)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (eksperymentalny)</string>
@@ -562,6 +559,10 @@
     <string name="ci_block" translatable="true">zablokuj</string>
     <string name="rt_filter_hint" translatable="true">Wyświetlanie <u>wszystkich</u> list blokujących</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Ustawiane przez system</string>
+    <string name="settings_theme_name_blue" translatable="true">Niebieskozielony</string>
+    <string name="settings_theme_name_sand" translatable="true">Piaskowy</string>
+    <string name="settings_theme_name_olive" translatable="true">Oliwkowy</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Czysta czerń</string>
     <string name="cd_dns_crypt_title" translatable="true">resolwery</string>
     <string name="ci_bypass_universal_txt" translatable="true">Obejście uniwersalne</string>
     <string name="ci_no_rules_text" translatable="true">Brak reguł IP lub portów.</string>

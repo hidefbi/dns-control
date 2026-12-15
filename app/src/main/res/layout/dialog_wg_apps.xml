@@ -16,12 +16,11 @@
         android:textColor="?attr/accentGood"
         android:textSize="@dimen/large_font_text_view" />
 
-    <androidx.cardview.widget.CardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:id="@+id/wg_include_app_dialog_search_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/wg_include_app_dialog_heading"
-        android:elevation="4dp">
+        android:layout_below="@id/wg_include_app_dialog_heading">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -89,7 +88,7 @@
                     app:singleSelection="true" />
             </HorizontalScrollView>
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 
     <RelativeLayout
         android:id="@+id/wg_include_app_select_all"

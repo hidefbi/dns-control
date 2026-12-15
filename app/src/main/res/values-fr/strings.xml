@@ -88,7 +88,6 @@
     <string name="settings_selected_theme">Thème actuel : %1$s</string>
     <string name="settings_dns_proxy_dialog_port_number">Numéro de port</string>
     <string name="settings_socks5_dialog_hint_ip">Adresse IP</string>
-    <string name="settings_theme_dialog_themes_4">Sombre AMOLED</string>
     <string name="orbot_install_activity_error" translatable="false">Quelque chose s’est mal passé, essayez plus tard</string>
     <string name="settings_socks_forwarding_default_desc">Transférer les connexions vers le point de terminaison SOCKS5.</string>
     <string name="settings_orbot_desc">Orbot en mode non-vpn avec HTTPS/SOCKS5.</string>
@@ -119,9 +118,11 @@
     <string name="settings_socks_forwarding_desc_no_app">Transfert vers %1$s:%2$s</string>
     <string name="settings_socks5_dialog_hint_password">Mot de passe (facultatif)</string>
     <string name="settings_theme_dialog_themes_1">Défini par le système</string>
-    <string name="settings_theme_dialog_themes_2">Clair</string>
+    <string name="settings_theme_name_blue" translatable="true">Bleu sarcelle</string>
+    <string name="settings_theme_name_sand" translatable="true">Sable</string>
+    <string name="settings_theme_name_olive" translatable="true">Olive</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Noir pur</string>
     <string name="settings_ip_text_ipv6">IPv6</string>
-    <string name="settings_theme_dialog_themes_3">Sombre</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (expérimental)</string>
     <string name="settings_ip_dialog_ipv46">Auto (expérimental)</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
@@ -855,9 +856,6 @@
     <string name="lockdown_download_message" translatable="true"><i>Le gestionnaire de téléchargement</i> intégré d\'Android peut rencontrer des problèmes lorsque le VPN est en mode <i>Verrouillage</i>. Souhaitez-vous activer le gestionnaire de téléchargement de DNS Control à la place ?</string>
     <string name="lockdown_download_enable_inapp" translatable="true">Activer le téléchargeur</string>
     <string name="lbl_action" translatable="true">Action</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Plus clair</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Plus sombre</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Givre</string>
     <string name="dns_record_types_auto_mode_status" translatable="true">Auto (Tous types)</string>
     <plurals name="server_count">
         <item quantity="one">%1$d serveur</item>

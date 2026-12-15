@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -100,7 +100,7 @@
                     android:textAlignment="textStart"
                     android:textSize="@dimen/default_font_text_view" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
     </LinearLayout>
 
     <RelativeLayout

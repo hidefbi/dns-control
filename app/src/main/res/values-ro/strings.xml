@@ -145,8 +145,6 @@
     <string name="settings_socks5_dialog_hint_username" translatable="true">Nume utilizator (opțional)</string>
     <string name="settings_socks5_dialog_hint_password" translatable="true">Parola (opțional)</string>
     <string name="settings_theme_dialog_title" translatable="true">Aspect</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Luminos</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Întunecat</string>
     <string name="settings_ip_text_ipv46" translatable="true">Automat</string>
     <string name="settings_notification_desc3" translatable="true">Nimic</string>
     <string name="firewall_status_allow" translatable="true">permise</string>
@@ -298,7 +296,6 @@
     <string name="settings_app_notification_a13_heading" translatable="true">Notificare aplicație</string>
     <string name="settings_app_notification_a13_desc" translatable="true">Activează notificările pentru aplicație</string>
     <string name="settings_app_notification_persistent_heading" translatable="true">Notificare permanentă</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Negru</string>
     <string name="settings_ip_dialog_title" translatable="true">Alege versiunea IP</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (prestabilit)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (experimental)</string>
@@ -349,6 +346,10 @@
     <string name="settings_socks_forwarding_desc_no_app" translatable="true">Înaintare la %1$s:%2$s</string>
     <string name="settings_socks_forwarding_desc" translatable="true">Înaintare la %1$s:%2$s, %3$s</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Setat de sistem</string>
+    <string name="settings_theme_name_blue" translatable="true">Albastru-verzui</string>
+    <string name="settings_theme_name_sand" translatable="true">Nisip</string>
+    <string name="settings_theme_name_olive" translatable="true">Verde măsliniu</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Negru pur</string>
     <string name="settings_biometric_desc" translatable="true">Securizează aplicația prin blocarea ecranului</string>
     <string name="hsf_downtime" translatable="true">(inactiv de %1$s)</string>
     <string name="logs_card_duration" translatable="true">de: %1$s</string>
@@ -745,8 +746,6 @@
     <string name="status_no_network" translatable="true">fără rețea</string>
     <string name="settings_mobile_metered_heading" translatable="true">Contorizează rețelele mobile</string>
     <string name="settings_mobile_metered_desc" translatable="true">Consideră contorizate numai rețelele mobile, iar celelalte necontorizate.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Luminos Plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Întunecat Plus</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Autentificare biometrică</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Nici una</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Imediat</string>
@@ -826,7 +825,6 @@
     <string name="lbl_action" translatable="true">Acțiune</string>
     <string name="lbl_connect" translatable="true">Conectare</string>
     <string name="lbl_criteria" translatable="true">Criteriu</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Înghețat</string>
     <string name="firewall_rule_proxy_error" translatable="true">Eroare Proxy</string>
     <string name="firewall_rule_proxy_error_desc" translatable="true"><![CDATA[Această conexiune a fost blocată pentru că <i>proxy-ul</i> selectat pentru aplicație nu a fost ales.<br/><br/> Pentru a modifica mergi la <i>Proxy</i> din ecranul <i>Configurare</i>.]]></string>
     <string name="vpn_policy_fixed" translatable="true">Conservator</string>

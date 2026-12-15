@@ -576,12 +576,10 @@
 
     <string name="settings_theme_dialog_title" translatable="true">Appearance</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Set by System</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Light</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Dark</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">True Black</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Light Plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Dark Plus</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Frost</string>
+    <string name="settings_theme_name_blue" translatable="true">Blue</string>
+    <string name="settings_theme_name_sand" translatable="true">Sand</string>
+    <string name="settings_theme_name_olive" translatable="true">Olive</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Pure Black</string>
 
     <string name="settings_ip_dialog_title" translatable="true">Choose IP version</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (default)</string>

@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/interface_detail_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -28,7 +28,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
                 app:strokeWidth="0dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -334,9 +333,9 @@
                     </LinearLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/actions_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -344,7 +343,6 @@
                 app:layout_constraintTop_toBottomOf="@id/interface_detail_card"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -464,9 +462,9 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/other_settings_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -474,7 +472,6 @@
                 app:layout_constraintTop_toBottomOf="@id/actions_card"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -598,9 +595,9 @@
 
                 </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/mobile_settings_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -608,7 +605,6 @@
                 app:layout_constraintTop_toBottomOf="@id/other_settings_card"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="18dp"
-                app:cardElevation="4dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -673,7 +669,7 @@
 
                     </RelativeLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/peers_list"

@@ -188,7 +188,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">Mật khẩu (tùy chọn)</string>
     <string name="settings_theme_dialog_title" translatable="true">Ngoại hình</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Đặt theo hệ thống</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Tối</string>
+    <string name="settings_theme_name_blue" translatable="true">Xanh lam ngọc</string>
+    <string name="settings_theme_name_sand" translatable="true">Cát</string>
+    <string name="settings_theme_name_olive" translatable="true">Xanh ô liu</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Đen thuần</string>
     <string name="settings_ip_dialog_title" translatable="true">Chọn phiên bản IP</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (thử nghiệm)</string>
     <string name="settings_ip_dialog_ipv46" translatable="true">Kiểm tra kết nối tự động (thử nghiệm) được gửi để xác định khả năng tiếp cận.</string>
@@ -237,7 +240,6 @@
     <string name="settings_notification_desc3" translatable="true">Không có</string>
     <string name="settings_socks5_dialog_hint_ip" translatable="true">Địa chỉ IP</string>
     <string name="settings_notification_dialog_option_2" translatable="true">\n\nDNS / DNS + Tường lửa:\n\nHiển thị hai nút để chuyển nhanh giữa chế độ DNS tiết kiệm pin và chế độ Tường lửa + DNS thông thường.</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Sáng</string>
     <string name="settings_ip_text_ipv6" translatable="true">IPv6</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (mặc định)</string>
     <string name="firewall_status_whitelisted" translatable="true">bỏ qua các quy tắc tường lửa phổ quát</string>
@@ -338,7 +340,6 @@
     <string name="settings_allow_lan_desc" translatable="true">Loại trừ các tuyến LAN, loopback, link-local khỏi đường hầm VPN của DNS Control.</string>
     <string name="settings_lock_down_mode_desc" translatable="true">Một số tùy chọn bị tắt khi VPN ở chế độ khóa.<u>Xem cài đặt VPN</u></string>
     <string name="settings_dns_proxy_dialog_app_desc" translatable="false">Ứng dụng đã chọn sẽ bị loại trừ khỏi VPN để cho phép ứng dụng đó thay mặt bạn kết nối proxy.</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Đen Thật</string>
     <string name="settings_default_dns_desc" translatable="true">Trong một số ít trường hợp khi không thể xác định được DNS ưa thích của người dùng, DNS dự phòng sẽ được sử dụng.</string>
     <string name="firewall_status_block_unmetered" translatable="true">bị chặn trên các mạng (wifi) không có đồng hồ đo</string>
     <string name="hsf_vpn_prepare_failure" translatable="true">Quyền VPN bị thiếu hoặc một ứng dụng khác đang ở chế độ \"Luôn bật VPN\".</string>
@@ -507,8 +508,6 @@
     <string name="dns_desc" translatable="true">Chọn từ hơn 190 danh sách để chặn quảng cáo, trình theo dõi và phần mềm độc hại.</string>
     <string name="status_no_network" translatable="true">không có mạng</string>
     <string name="settings_mobile_metered_desc" translatable="true">Chỉ coi mạng dữ liệu di động là giới hạn, còn lại là không giới hạn.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Sáng Nâng cao</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Tối Nâng cao</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Xác thực sinh trắc học</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Không</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Ngay lập tức</string>
@@ -545,7 +544,6 @@
     <string name="lbl_criteria" translatable="true">Tiêu chí</string>
     <string name="settings_mobile_metered_heading" translatable="true">Đo lường mạng di động</string>
     <string name="settings_exclude_proxy_apps_heading" translatable="true">Các ứng dụng chuyển tiếp Proxy Vòng lặp ngược</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Đóng băng</string>
     <string name="dc_filtering_heading" translatable="true">Lọc</string>
     <string name="firewall_rule_bypass_dns_firewall" translatable="true">Ứng dụng được bỏ qua</string>
     <string name="firewall_rule_block_app_new_install" translatable="true">Ứng dụng mới</string>

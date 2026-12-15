@@ -122,4 +122,8 @@
     <string name="lb_checking_blocklists" translatable="true">Inakagua orodha za kuzuia kwa masasisho…</string>
     <string name="lb_download_status" translatable="true">Inapakua orodha ya kuzuia %1$d kati ya %2$d · %3$d%% · %4$s kati ya %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Inapakua orodha ya kuzuia %1$d kati ya %2$d · %3$s zimepakuliwa</string>
+    <string name="settings_theme_name_blue" translatable="true">Bluu</string>
+    <string name="settings_theme_name_sand" translatable="true">Mchanga</string>
+    <string name="settings_theme_name_olive" translatable="true">Mzeituni</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Nyeusi safi</string>
 </resources>

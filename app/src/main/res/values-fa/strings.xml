@@ -190,7 +190,6 @@
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (پیش‌فرض)</string>
     <string name="lbl_save" translatable="true">ذخیره</string>
     <string name="lbl_optional" translatable="true">(اختیاری)</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">تاریک</string>
     <string name="lbl_delete" translatable="true">حذف</string>
     <string name="settings_http_proxy_desc" translatable="true">ارسال به %1$s</string>
     <string name="lbl_http_socks5" translatable="true">HTTPS &amp; SOCKS5</string>
@@ -214,7 +213,6 @@
     <string name="settings_theme_desc" translatable="true">تاریک/روشن ظاهر</string>
     <string name="lbl_private_key" translatable="true">کلید خصوصی</string>
     <string name="lbl_preshared_key" translatable="true">کلید از پیش به اشتراک گذاشته شده</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">سیاه واقعی</string>
     <string name="lbl_include" translatable="true">عبارتند از</string>
     <string name="settings_theme_heading" translatable="true">ظاهر</string>
     <string name="lbl_very" translatable="true">خیلی</string>
@@ -297,7 +295,6 @@
     <string name="settings_default_dns_desc" translatable="true">در موارد نادر، هنگامی که نمی‌توان از DNS مورد نظر کاربر استفاده کرد، از DNS پشتیبان استفاده می‌شود.</string>
     <string name="logs_card_duration" translatable="true">از %1$s</string>
     <string name="settings_socks5_dialog_hint_username" translatable="true">نام کاربری (اختیاری)</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">روشن</string>
     <string name="settings_ip_text_ipv6" translatable="true">IPv6</string>
     <string name="settings_notification_desc3" translatable="true">هیچ کدام</string>
     <string name="hsf_vpn_dialog_header" translatable="true">توجه!</string>
@@ -317,6 +314,10 @@
     <string name="hs_biometeric_title" translatable="true">بازکردن DNS Control</string>
     <string name="hsf_downtime" translatable="true">(غیر فعال از %1$s)</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">تنظیم شده توسط System</string>
+    <string name="settings_theme_name_blue" translatable="true">آبی مایل به سبز</string>
+    <string name="settings_theme_name_sand" translatable="true">شنی</string>
+    <string name="settings_theme_name_olive" translatable="true">زیتونی</string>
+    <string name="settings_theme_name_pure_black" translatable="true">مشکی خالص</string>
     <string name="settings_notification_desc2" translatable="true">DNS / DNS + دیوارهٔ آتش</string>
     <string name="settings_notification_dialog_option_1" translatable="true">\n\nمکث / توقف (پیش‌فرض):\n\nدو دکمه را نشان می دهد تا به سرعت مکث کرده و DNS Control را متوقف کنید.</string>
     <string name="settings_locale_desc" translatable="true">زبان مورد نظرتان را انتخاب کنید</string>
@@ -371,9 +372,6 @@
     <string name="status_no_network" translatable="true">بدون شبکه</string>
     <string name="settings_mobile_metered_heading" translatable="true">شبکه‌های موبایل اندازه‌گیری شده</string>
     <string name="settings_mobile_metered_desc" translatable="true">فقط شبکه‌های تلفن همراه را به صورت اندازه‌گیری‌شده در نظر بگیرید، بقیه را بدون اندازه‌گیری در نظر بگیرید.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">روشن اضافی</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">تاریک اضافی</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">یخی</string>
     <string name="settings_biometric_dialog_heading" translatable="true">احراز هویت بیومتریک</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">هیچکدام</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">فوری</string>

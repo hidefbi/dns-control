@@ -230,4 +230,8 @@
     <string name="lb_checking_blocklists" translatable="true">Έλεγχος λιστών αποκλεισμού για ενημερώσεις…</string>
     <string name="lb_download_status" translatable="true">Λήψη λίστας αποκλεισμού %1$d από %2$d · %3$d%% · %4$s από %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Λήψη λίστας αποκλεισμού %1$d από %2$d · ελήφθησαν %3$s</string>
+    <string name="settings_theme_name_blue" translatable="true">Μπλε</string>
+    <string name="settings_theme_name_sand" translatable="true">Άμμος</string>
+    <string name="settings_theme_name_olive" translatable="true">Ελιά</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Καθαρό μαύρο</string>
 </resources>

@@ -292,8 +292,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">Heslo (volitelné)</string>
     <string name="settings_theme_dialog_title" translatable="true">Vzhled</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Podle systému</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Světlý</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Tmavý</string>
+    <string name="settings_theme_name_blue" translatable="true">Modrozelená</string>
+    <string name="settings_theme_name_sand" translatable="true">Písková</string>
+    <string name="settings_theme_name_olive" translatable="true">Olivová</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Čistě černá</string>
     <string name="settings_ip_dialog_ipv46" translatable="true">Auto (experimentální)</string>
     <string name="settings_ip_text_ipv6" translatable="true">IPv6</string>
     <string name="settings_notification_desc1" translatable="true">Pozastavit / Zastavit (výchozí)</string>
@@ -584,7 +586,6 @@
     <string name="settings_custom_downloader_heading" translatable="true">Použít vestavěný stahovač</string>
     <string name="settings_custom_downloader_desc" translatable="true">Je-li vypnuto, používá se integrovaný <i>Download Manager</i> systému Android</string>
     <string name="settings_ip_dialog_title" translatable="true">Vybrat IP verzi</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Opravdu černý</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (výchozí)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (experimentální)</string>
     <string name="settings_ip_text_ipv46" translatable="true">Auto</string>

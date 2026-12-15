@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="5dp">
 
-    <com.google.android.material.card.MaterialCardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -140,7 +140,7 @@
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 
 </LinearLayout>
 

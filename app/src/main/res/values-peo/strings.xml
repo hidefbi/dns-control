@@ -122,4 +122,8 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="settings_theme_name_blue" translatable="true">Nīla</string>
+    <string name="settings_theme_name_sand" translatable="true">Vālukā</string>
+    <string name="settings_theme_name_olive" translatable="true">Zaitūna</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Kāra Pāka</string>
 </resources>

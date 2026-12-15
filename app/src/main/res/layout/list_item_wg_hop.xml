@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.google.android.material.card.MaterialCardView
+    <com.celzero.bravedns.ui.view.ReliefCardView
         android:id="@+id/wg_hop_list_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -178,7 +178,7 @@
 
         </RelativeLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </com.celzero.bravedns.ui.view.ReliefCardView>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/wg_hop_list_progress"

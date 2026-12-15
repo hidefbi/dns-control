@@ -223,7 +223,6 @@
     <string name="search_rethinkplus_file_tag"><font size="12">Cari daftar blokir</font></string>
     <string name="apps_info_title">Aplikasi</string>
     <string name="settings_https_disabled_error">Terhubung ke %1$s. Silahkan tutup dulu.</string>
-    <string name="settings_theme_dialog_themes_2">Terang</string>
     <string name="univ_delete_firewall_dialog_title">Hapus semua aturan IP?</string>
     <string name="ct_ip_details" translatable="false">%1$s (%2$s)</string>
     <string name="cd_no_rule_txt">Tanpa Aturan</string>
@@ -251,7 +250,6 @@
     <string name="firewall_act_universal_tab">Universal</string>
     <string name="cd_dialog_error_invalid_domain">URL atau nama domain tidak valid</string>
     <string name="settings_socks5_dialog_hint_username">Nama pengguna (tidak wajib)</string>
-    <string name="settings_theme_dialog_themes_3">Gelap</string>
     <string name="lbl_proceed">Lanjutkan</string>
     <string name="bypass_universal">Lewati Universal</string>
     <string name="dns_crypt_relay_remove_dialog_title">Hapus Jembatan Penghubung (Relay) DNSCrypt?</string>
@@ -307,6 +305,10 @@
     <string name="accessibility_service_description">DNS Control menggunakan layanan aksesibilitas untuk mendeteksi dan melakukan firewall pada aplikasi latar belakang. DNS Control tidak mengumpulkan atau menjual informasi apapun.</string>
     <string name="orbot_socks5">Proksi Khusus TCP</string>
     <string name="settings_theme_dialog_themes_1">Diatur Sistem</string>
+    <string name="settings_theme_name_blue" translatable="true">Biru Kehijauan</string>
+    <string name="settings_theme_name_sand" translatable="true">Pasir</string>
+    <string name="settings_theme_name_olive" translatable="true">Hijau Zaitun</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Hitam Murni</string>
     <string name="settings_notification_heading">Pilih notifikasi</string>
     <string name="univ_firewall_rule_8">Blokir lalu lintas di port 80 (HTTP tidak aman)</string>
     <string name="rbl_security">Keamanan</string>
@@ -468,7 +470,6 @@
     <string name="settings_https_desc">Meneruskan koneksi ke titik akhir KONEKSI HTTP(S) .</string>
     <string name="orbot_none_desc">Tidak satu pun dari yang di atas.</string>
     <string name="settings_custom_downloader_desc">Jika dinonaktifkan, <i>Pengelola Unduhan</i> bawaan Android digunakan</string>
-    <string name="settings_theme_dialog_themes_4">Hitam Pekat</string>
     <string name="hsf_uptime" translatable="false">(aktif %1$s; protokol: %2$s; tipe: %3$s)</string>
     <string name="dc_entries">%1$s entri »</string>
     <string name="intent_launch_error">Tidak dapat memulai %1$s</string>
@@ -761,8 +762,6 @@
     <string name="status_no_network" translatable="true">tidak ada jaringan</string>
     <string name="settings_mobile_metered_heading" translatable="true">Meter jaringan seluler</string>
     <string name="settings_mobile_metered_desc" translatable="true">Hanya anggap jaringan seluler sebagai jaringan yang dikenakan biaya, sisanya sebagai jaringan yang tidak dikenakan biaya.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Terang Plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Gelap Plus</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Otentikasi Biometrik</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Tidak ada</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Segera</string>
@@ -842,7 +841,6 @@
     <string name="lbl_action" translatable="true">Tindakan</string>
     <string name="lbl_connect" translatable="true">Hubungkan</string>
     <string name="lbl_criteria" translatable="true">Kriteria</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Salju</string>
     <string name="firewall_rule_proxy_error" translatable="true">Kesalahan Proxy</string>
     <string name="firewall_rule_proxy_error_desc" translatable="true"><![CDATA[Koneksi ini diblokir karena proxy yang dipilih untuk aplikasi tidak dipilih.<br/><br/> Untuk mengubahnya, pergi ke <i>Proxy</i> dari layar <i>Konfigurasi</i>.]]></string>
     <string name="vpn_policy_fixed" translatable="true">Konservatif</string>

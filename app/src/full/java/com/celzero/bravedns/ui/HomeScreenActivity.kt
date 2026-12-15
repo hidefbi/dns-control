@@ -56,7 +56,6 @@ import com.celzero.bravedns.util.Themes
 import com.celzero.bravedns.util.Themes.Companion.getCurrentTheme
 import com.celzero.bravedns.util.Utilities.isAtleastO_MR1
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -102,7 +101,6 @@ class HomeScreenActivity : BaseActivity(R.layout.activity_home_screen) {
             return
         }
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         updateNewVersion()
 

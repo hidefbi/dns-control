@@ -108,9 +108,10 @@
     <string name="settings_socks5_dialog_hint_password">Slaptažodis (nebūtinas)</string>
     <string name="settings_theme_dialog_title">Išvaizda</string>
     <string name="settings_theme_dialog_themes_1">Nustatyta pagal sistemą</string>
-    <string name="settings_theme_dialog_themes_2">Šviesi</string>
-    <string name="settings_theme_dialog_themes_3">Tamsi</string>
-    <string name="settings_theme_dialog_themes_4">Visiškai juoda</string>
+    <string name="settings_theme_name_blue" translatable="true">Melsvai žalia</string>
+    <string name="settings_theme_name_sand" translatable="true">Smėlio</string>
+    <string name="settings_theme_name_olive" translatable="true">Alyvuogių</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Grynai juoda</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
     <string name="settings_ip_text_ipv6">IPv6</string>
     <string name="settings_ip_text_ipv46">Automatinis</string>

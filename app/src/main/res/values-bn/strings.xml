@@ -71,6 +71,10 @@
     <string name="settings_http_proxy_error_text1">পোর্ট পরিসীমা 1024-65535 থেকে হওয়া উচিত</string>
     <string name="settings_socks_forwarding_desc">ফরওয়ার্ড করা হচ্ছে %1$s:%2$s, %3$s</string>
     <string name="settings_theme_dialog_themes_1">সিস্টেম দ্বারা সেট</string>
+    <string name="settings_theme_name_blue" translatable="true">নীল-সবুজ</string>
+    <string name="settings_theme_name_sand" translatable="true">বালি</string>
+    <string name="settings_theme_name_olive" translatable="true">জলপাই</string>
+    <string name="settings_theme_name_pure_black" translatable="true">বিশুদ্ধ কালো</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (পরীক্ষামূলক)</string>
     <string name="dc_custom_dns_radio">কাস্টম DNS</string>
     <string name="cd_dns_proxy_error_text_2">পোর্ট পরিসীমা 1024-65535 থেকে হওয়া উচিত</string>
@@ -127,7 +131,6 @@
     <string name="orbot_status_arg_2">TCP</string>
     <string name="settings_orbot_desc">HTTPS/SOCKS5 সহ অ-ভিপিএন মোডে অরবট।</string>
     <string name="settings_app_list_default_app">কেউ না</string>
-    <string name="settings_theme_dialog_themes_2">হালকা</string>
     <string name="firewall_card_status_active">%1$s অ্যাপ</string>
     <string name="dc_block_heading">নিয়ম</string>
     <string name="cd_dns_crypt_error_text_1">স্ট্যাম্প খালি করা যাবে না</string>
@@ -198,7 +201,6 @@
     <string name="orbot_app_issue">অরবট চালু করা যায়নি। এটা ইনস্টল করা হয়?</string>
     <string name="orbot_install_dialog_neutral">ওয়েবসাইট</string>
     <string name="settings_dns_proxy_dialog_hostname">হোস্ট নাম</string>
-    <string name="settings_theme_dialog_themes_4">সত্যিকারের কালো</string>
     <string name="settings_notification_desc2">DNS / DNS + ফায়ারওয়াল</string>
     <string name="about_mail_subject">[DNS Control]:</string>
     <string name="cd_dns_crypt_name">DNSCrypt %1$s</string>
@@ -238,7 +240,6 @@
     <string name="settings_orbot_notification_action">অরবট খুলুন</string>
     <string name="settings_dns_proxy_dialog_username">ব্যবহারকারীর নাম</string>
     <string name="settings_dns_proxy_dialog_positive_btn">সেট</string>
-    <string name="settings_theme_dialog_themes_3">কাল</string>
     <string name="firewall_status_block_unmetered">মিটারবিহীন (ওয়াইফাই) নেটওয়ার্কগুলিতে অবরুদ্ধ</string>
     <string name="univ_firewall_rule_1">ডিভাইস লক হয়ে গেলে সমস্ত অ্যাপ ব্লক করুন</string>
     <string name="univ_firewall_rule_7">IPv6 তে IPv4 ব্লক করুন (পরীক্ষামূলক)</string>

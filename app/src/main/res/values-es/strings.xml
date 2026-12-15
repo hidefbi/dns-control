@@ -55,7 +55,6 @@
     <string name="settings_ip_dialog_ipv46">Auto (experimental)</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
     <string name="settings_ip_text_ipv46">Automático</string>
-    <string name="settings_theme_dialog_themes_4">Negro</string>
     <string name="settings_ip_dialog_title">Elija la versión de IP</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (por defecto)</string>
     <string name="settings_ip_text_ipv6">IPv6</string>
@@ -272,6 +271,10 @@
     <string name="settings_theme_dialog_title">Apariencia</string>
     <string name="settings_socks_forwarding_default_desc">Reenvía las conexiones al punto de acceso SOCKS5.</string>
     <string name="settings_theme_dialog_themes_1">Fijado por el sistema</string>
+    <string name="settings_theme_name_blue" translatable="true">Azul verdoso</string>
+    <string name="settings_theme_name_sand" translatable="true">Arena</string>
+    <string name="settings_theme_name_olive" translatable="true">Verde oliva</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Negro puro</string>
     <string name="settings_socks5_dialog_hint_username">Nombre de usuario (opcional)</string>
     <string name="settings_socks5_dialog_hint_password">Contraseña (opcional)</string>
     <string name="settings_notification_dialog_option_2">\nDNS / DNS + Cortafuegos:\nMuestra dos botones para cambiar rápidamente entre el modo DNS de ahorro de batería y el modo normal DNS + Cortafuegos.</string>
@@ -306,8 +309,6 @@
     <string name="settings_socks_forwarding_desc">Reenviando a %1$s:%2$s, %3$s</string>
     <string name="settings_socks_forwarding_desc_no_app">Reenviando a %1$s:%2$s</string>
     <string name="settings_socks5_dialog_hint_ip">Dirección IP</string>
-    <string name="settings_theme_dialog_themes_2">Claro</string>
-    <string name="settings_theme_dialog_themes_3">Oscuro</string>
     <string name="settings_notification_desc3">Ninguno</string>
     <string name="settings_notification_dialog_title">Elija la acción de notificación</string>
     <string name="settings_notification_dialog_option_1">\nPausa / Parar (por defecto):\nMuestra dos botones, para pausar y detener rápidamente DNS Control.</string>
@@ -789,9 +790,6 @@
     <string name="lbl_connect" translatable="true">Conectar</string>
     <string name="lbl_criteria" translatable="true">Parámetro</string>
     <string name="lbl_hop" translatable="true">Relés</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Claro Plus</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Oscuro Plus</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Escarcha</string>
     
     <string name="cd_split_dns_heading" translatable="true">DNS dividido (experimental)</string>
     <string name="cd_split_dns_desc" translatable="true">Reenviar las consultas DNS de las aplicaciones proxificadas a los servidores DNS del proxy.</string>

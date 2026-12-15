@@ -322,4 +322,8 @@
     <string name="lb_checking_blocklists" translatable="true">Kontrola zoznamov blokovania kvôli aktualizáciám…</string>
     <string name="lb_download_status" translatable="true">Sťahovanie zoznamu blokovania %1$d z %2$d · %3$d%% · %4$s z %5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Sťahovanie zoznamu blokovania %1$d z %2$d · stiahnuté %3$s</string>
+    <string name="settings_theme_name_blue" translatable="true">Modrá</string>
+    <string name="settings_theme_name_sand" translatable="true">Piesková</string>
+    <string name="settings_theme_name_olive" translatable="true">Olivová</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Čistá čierna</string>
 </resources>

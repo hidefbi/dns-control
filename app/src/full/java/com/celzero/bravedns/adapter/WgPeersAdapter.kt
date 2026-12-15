@@ -92,9 +92,6 @@ class WgPeersAdapter(
     }
 
     private fun openEditPeerDialog(wgPeer: Peer) {
-        if (Themes.isFrostTheme(themeId)) {
-            themeId = R.style.App_Dialog_NoDim
-        }
         val addPeerDialog = WgAddPeerDialog(context as Activity, themeId, configId, wgPeer)
         addPeerDialog.setCanceledOnTouchOutside(false)
         addPeerDialog.show()

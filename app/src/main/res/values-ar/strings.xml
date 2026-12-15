@@ -138,7 +138,10 @@
     <string name="orbot_install_activity_error" translatable="false">حدث خطأ ما ، حاول بعد قليل</string>
     <string name="settings_socks5_dialog_hint_port">المنفذ</string>
     <string name="settings_theme_dialog_themes_1">حسب النظام</string>
-    <string name="settings_theme_dialog_themes_3">مظهر داكن</string>
+    <string name="settings_theme_name_blue" translatable="true">أزرق مخضرّ</string>
+    <string name="settings_theme_name_sand" translatable="true">رملي</string>
+    <string name="settings_theme_name_olive" translatable="true">زيتوني</string>
+    <string name="settings_theme_name_pure_black" translatable="true">أسود تام</string>
     <string name="dc_check_update_desc">تحقق من وجود تحديثات لقائمة الحظر مرة واحدة كل <i>%1$d</i> أيام</string>
     <string name="app_info_error">يتعذر تشغيل معلومات التطبيق.</string>
     <string name="cd_dns_proxy_mode_internal">داخلي</string>
@@ -185,7 +188,6 @@
     <string name="orbot_stop_dialog_negative">أوقف Orbot</string>
     <string name="settings_http_proxy_error_text3">اسم المضيف فارغ</string>
     <string name="settings_socks_forwarding_default_desc">أعد توجيه الاتصالات إلى نقطة نهاية SOCKS5.</string>
-    <string name="settings_theme_dialog_themes_4">أسود قاتم</string>
     <string name="dc_block_heading">قواعد</string>
     <string name="dc_local_block_heading">قوائم الحظر على الجهاز</string>
     <string name="univ_firewall_rule_1">حظر جميع التطبيقات عندما يكون الجهاز مقفلًا</string>
@@ -202,7 +204,6 @@
     <string name="settings_dns_proxy_dialog_port_number">رقم المنفذ</string>
     <string name="settings_socks5_dialog_hint_username">اسم المستخدم (اختياري)</string>
     <string name="settings_theme_dialog_title">المظهر</string>
-    <string name="settings_theme_dialog_themes_2">إضاءة</string>
     <string name="hsf_start_btn_state">بداية</string>
     <string name="lbl_proceed">متابعة</string>
     <string name="cd_custom_doh_url_name_default">DoH</string>
@@ -687,8 +688,6 @@
     <string name="settings_exclude_proxy_apps_heading" translatable="true">تطبيقات إعادة توجيه الوكيل الحلقي</string>
     <string name="settings_exclude_proxy_apps_desc" translatable="true">عند تعطيله، يتم استبعاد تطبيقات إعادة التوجيه بالوكيل (SOCKS5، HTTP، DNS) من نفق VPN الخاص بـ DNS Control.</string>
     <string name="settings_rinr_desc_disabled" translatable="true">إعادة النظر في حركة المرور الخاصة بـ DNS Control، مثل تنزيلات القائمة المحظورة، وفحوصات الاتصال، واتصالات DNS، مرة أخرى إلى النفق.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">فاتح بلس</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">داكن بلس</string>
     <string name="settings_default_dns_desc" translatable="true">في الحالات النادرة التي لا يمكن فيها التأكد من DNS المفضل للمستخدم، يتم استخدام DNS الاحتياطي.</string>
     <string name="settings_biometric_dialog_heading" translatable="true">المصادقة البيومترية</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">لا يوجد</string>
@@ -714,7 +713,6 @@
     <string name="lbl_action" translatable="true">الإجراء</string>
     <string name="lbl_connect" translatable="true">اتصل</string>
     <string name="lbl_criteria" translatable="true">معايير</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">صقيع</string>
     <string name="cd_deleted_toast" translatable="true">حُذف كل قواعد النطاق</string>
     <string name="local_blocklist_delete_desc" translatable="true">حذف قائمة حجب على الجهاز محليًا؟</string>
     <string name="hop_add_remove_title" translatable="true">إضافة / إزالة مُرحل</string>

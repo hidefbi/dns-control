@@ -22,7 +22,7 @@
             android:paddingEnd="12dp"
             android:paddingBottom="4dp">
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_doh"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -86,9 +86,9 @@
                             android:src="@drawable/dot_green" />
                     </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dot"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -152,9 +152,9 @@
                             android:src="@drawable/dot_green" />
                     </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dnscrypt"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -224,9 +224,9 @@
                             android:src="@drawable/dot_accent" />
                     </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_dnsproxy"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -284,9 +284,9 @@
                             android:src="@drawable/dot_red" />
                     </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/card_odoh"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -356,7 +356,7 @@
                             android:src="@drawable/dot_accent" />
                     </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
 
             <androidx.constraintlayout.widget.Guideline

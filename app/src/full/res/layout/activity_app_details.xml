@@ -199,7 +199,7 @@
 
             </RelativeLayout>
 
-            <com.google.android.material.card.MaterialCardView
+            <com.celzero.bravedns.ui.view.ReliefCardView
                 android:id="@+id/aad_app_settings_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -334,7 +334,7 @@
                         android:orientation="horizontal"
                         android:weightSum="1">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/aad_ip_block_card"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -375,9 +375,9 @@
                                     android:textSize="@dimen/default_font_text_view" />
 
                             </androidx.appcompat.widget.LinearLayoutCompat>
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.celzero.bravedns.ui.view.ReliefCardView
                             android:id="@+id/aad_domain_block_card"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -417,7 +417,7 @@
                                     android:textSize="@dimen/default_font_text_view" />
 
                             </androidx.appcompat.widget.LinearLayoutCompat>
-                        </com.google.android.material.card.MaterialCardView>
+                        </com.celzero.bravedns.ui.view.ReliefCardView>
                     </androidx.appcompat.widget.LinearLayoutCompat>
 
                     <RelativeLayout
@@ -542,7 +542,7 @@
                     </RelativeLayout>
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
-            </com.google.android.material.card.MaterialCardView>
+            </com.celzero.bravedns.ui.view.ReliefCardView>
 
             <RelativeLayout
                 android:id="@+id/aad_active_conns_rl"

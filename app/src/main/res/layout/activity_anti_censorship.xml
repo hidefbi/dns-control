@@ -48,7 +48,7 @@
             android:textSize="@dimen/default_font_text_view"
             android:visibility="visible" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -389,7 +389,7 @@
 
                 </RelativeLayout>
             </RadioGroup>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/ac_retry_title_text"
@@ -423,7 +423,7 @@
             android:textSize="@dimen/default_font_text_view"
             android:visibility="visible" />
 
-        <com.google.android.material.card.MaterialCardView
+        <com.celzero.bravedns.ui.view.ReliefCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -599,7 +599,7 @@
                 </RelativeLayout>
 
             </RadioGroup>
-        </com.google.android.material.card.MaterialCardView>
+        </com.celzero.bravedns.ui.view.ReliefCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

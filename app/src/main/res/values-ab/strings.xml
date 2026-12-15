@@ -206,9 +206,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">Ашәашәашә (амаҭәымҵәыг)</string>
     <string name="settings_theme_dialog_title" translatable="true">Ашәыпш</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">Шәҟәатәи а sistem</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">Амшын</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">Амш / Ашәа</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">Ақәылашьшь</string>
+    <string name="settings_theme_name_blue" translatable="true">Blue</string>
+    <string name="settings_theme_name_sand" translatable="true">Sand</string>
+    <string name="settings_theme_name_olive" translatable="true">Olive</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Pure Black</string>
     <string name="settings_ip_dialog_title" translatable="true">IP адоубара дыхэуа</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4 (ашәаахәылак)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6 (ашәашәарҧшәа аус аурала)</string>
@@ -711,8 +712,6 @@
     <string name="status_no_network" translatable="true">Аныҿакым</string>
     <string name="settings_mobile_metered_heading" translatable="true">Ашәашақәа рзы агәаҭа</string>
     <string name="settings_mobile_metered_desc" translatable="true">Абажьәаҟны аишь «metered» рхаҵаны, адгьыл аҿы — «unmetered».</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Амшэ Ҟъаба</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Амшын Еисуа</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Биометрик ашәахәҭырақәра</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">None</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Аламыс</string>

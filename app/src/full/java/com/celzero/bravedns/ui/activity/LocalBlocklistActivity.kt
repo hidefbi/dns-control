@@ -29,7 +29,6 @@ import com.celzero.bravedns.ui.BaseActivity
 import com.celzero.bravedns.ui.fragment.RethinkBlocklistFragment
 import com.celzero.bravedns.util.Themes
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import org.koin.android.ext.android.inject
 
 class LocalBlocklistActivity : BaseActivity(R.layout.fragment_rethink_basic) {
@@ -43,7 +42,6 @@ class LocalBlocklistActivity : BaseActivity(R.layout.fragment_rethink_basic) {
         theme.applyStyle(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         if (isAtleastQ()) {
             val controller = WindowInsetsControllerCompat(window, window.decorView)

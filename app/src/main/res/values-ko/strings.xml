@@ -275,7 +275,6 @@
     <string name="settings_default_dns_desc" translatable="true">시작 시에만 암호화된 DNS 서버의 IP 주소를 찾기 위해 사용됩니다.</string>
     <string name="firewall_status_block_metered" translatable="true">종량제(모바일) 네트워크에서 차단됨</string>
     <string name="settings_socks5_dialog_hint_username" translatable="true">사용자이름 (선택)</string>
-    <string name="settings_theme_dialog_themes_3" translatable="true">어둡게</string>
     <string name="settings_ip_dialog_ipv46" translatable="true">자동 (실험적)</string>
     <string name="settings_notification_desc1" translatable="true">일시 정지/중지(기본값)</string>
     <string name="firewall_status_whitelisted" translatable="true">전역 방화벽 규칙 우회</string>
@@ -306,8 +305,10 @@
     <string name="settings_socks5_dialog_hint_password" translatable="true">비밀번호 (선택)</string>
     <string name="settings_theme_dialog_title" translatable="true">외관</string>
     <string name="settings_theme_dialog_themes_1" translatable="true">시스템에서 설정</string>
-    <string name="settings_theme_dialog_themes_2" translatable="true">밝게</string>
-    <string name="settings_theme_dialog_themes_4" translatable="true">검정</string>
+    <string name="settings_theme_name_blue" translatable="true">청록색</string>
+    <string name="settings_theme_name_sand" translatable="true">모래색</string>
+    <string name="settings_theme_name_olive" translatable="true">올리브색</string>
+    <string name="settings_theme_name_pure_black" translatable="true">순수 검정</string>
     <string name="settings_ip_dialog_title" translatable="true">IP 버전 선택</string>
     <string name="settings_ip_dialog_ipv4" translatable="true">IPv4(기본값)</string>
     <string name="settings_ip_dialog_ipv6" translatable="true">IPv6(실험적)</string>
@@ -524,8 +525,6 @@
     <string name="status_no_network" translatable="true">네트워크 연결 없음</string>
     <string name="settings_mobile_metered_heading" translatable="true">모바일 네트워크 사용을 제한</string>
     <string name="settings_mobile_metered_desc" translatable="true">모바일 네트워크만 종량제로 처리하고, 나머지는 비과금 네트워크로 간주합니다.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">밝게 플러스</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">어둡게 플러스</string>
     <string name="settings_biometric_dialog_heading" translatable="true">생체 인증</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">없음</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">즉시</string>
@@ -543,7 +542,6 @@
     <string name="dns_record_types_auto_mode_status" translatable="true">자동 (모든 유형)</string>
     <string name="firewall_rule_private_dns" translatable="true">개인 DNS</string>
     <string name="firewall_rule_proxy_error" translatable="true">프록시 오류</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">서리</string>
     <string name="category_name_non_app_sys" translatable="true">시스템 서비스</string>
     <string name="category_name_installed" translatable="true">설치된 앱</string>
     <string name="build__flavor_website" translatable="true">웹사이트</string>

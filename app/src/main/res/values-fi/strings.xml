@@ -226,4 +226,8 @@
     <string name="lb_checking_blocklists" translatable="true">Tarkistetaan estolistoja päivityksille…</string>
     <string name="lb_download_status" translatable="true">Ladataan estolistaa %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
     <string name="lb_download_status_unknown" translatable="true">Ladataan estolistaa %1$d/%2$d · %3$s ladattu</string>
+    <string name="settings_theme_name_blue" translatable="true">Sininen</string>
+    <string name="settings_theme_name_sand" translatable="true">Hiekka</string>
+    <string name="settings_theme_name_olive" translatable="true">Oliivi</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Puhdas musta</string>
 </resources>

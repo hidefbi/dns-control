@@ -72,7 +72,10 @@
     <string name="settings_socks5_dialog_hint_password">Palavra-passe (opcional)</string>
     <string name="settings_theme_dialog_title">Aparência</string>
     <string name="settings_theme_dialog_themes_1">Definido pelo sistema</string>
-    <string name="settings_theme_dialog_themes_4">Preto profundo</string>
+    <string name="settings_theme_name_blue" translatable="true">Azul-esverdeado</string>
+    <string name="settings_theme_name_sand" translatable="true">Areia</string>
+    <string name="settings_theme_name_olive" translatable="true">Verde-oliva</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Preto puro</string>
     <string name="settings_notification_dialog_option_1">\nPausar/Parar (predefinição):\n\nMostra dois botões, para pausar ou parar DNS Control rapidamente.</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
     <string name="settings_notification_dialog_option_2">\nDNS / DNS + Firewall:\nMostra dois botões para mudar rapidamente entre o modo DNS para poupar bateria e o modo normal DNS + Firewall.</string>
@@ -136,8 +139,6 @@
     <string name="settings_dns_proxy_dialog_password">Palavra-passe</string>
     <string name="settings_dns_proxy_dialog_positive_btn">definir</string>
     <string name="settings_app_list_default_app">Nenhuma</string>
-    <string name="settings_theme_dialog_themes_2">Claro</string>
-    <string name="settings_theme_dialog_themes_3">Escuro</string>
     <string name="settings_ip_dialog_title">Escolher versão do IP</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (padrão)</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (experimental)</string>
@@ -773,7 +774,6 @@
     <string name="dns_title" translatable="true">Bloqueie anúncios e malware com DNS</string>
     <string name="ac_retry_options_with_split_desc" translatable="true">Aplicar técnicas anticensura quando necessário.</string>
     <string name="ac_split_tls_desc" translatable="true">Altere os pacotes TCP ou TLS.</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Escuro Plus</string>
     <string name="lbl_action" translatable="true">Ação</string>
     <string name="lbl_hop" translatable="true">Relés</string>
     <string name="lbl_connect" translatable="true">Conectar</string>
@@ -781,7 +781,6 @@
     <string name="lbl_criteria" translatable="true">Criteria</string>
     <string name="anti_censorship_title" translatable="true">Anticensura</string>
     <string name="config_invalid_desc" translatable="true">Configuração WireGuard Inválida</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Geada</string>
     <string name="ac_retry_options_title" translatable="true">estratégia</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Autenticação Biométrica</string>
     <string name="lbl_manual" translatable="true">Manual</string>
@@ -816,7 +815,6 @@
     <string name="wireguard_desc" translatable="true">Criptografe o seu tráfego de internet com o WireGuard. Escolha rotas diferentes para apps diferentes.</string>
     <string name="univ_delete_domain_dialog_message" translatable="true">Apagar essas regras permitirá que qualquer aplicação conecte aos domínios atualmente bloqueados.</string>
     <string name="status_no_network" translatable="true">sem rede</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Luz Plus</string>
     <string name="ac_split_tcp_desc" translatable="true">Altere os pacotes TCP.</string>
     <string name="firewall_rule_bypass_proxy" translatable="true">Ignorar proxy</string>
     <string name="ac_split_tls" translatable="true">TCP/TLS</string>

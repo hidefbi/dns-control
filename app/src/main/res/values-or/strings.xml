@@ -97,4 +97,8 @@
     <string name="lb_checking_blocklists" translatable="true">ଅପଡେଟ ପାଇଁ ବ୍ଲକଲିଷ୍ଟ ଯାଞ୍ଚ ହେଉଛି…</string>
     <string name="lb_download_status" translatable="true">ବ୍ଲକଲିଷ୍ଟ ଡାଉନଲୋଡ ହେଉଛି %1$d/%2$d · %3$d%% · %4$s/%5$s</string>
     <string name="lb_download_status_unknown" translatable="true">ବ୍ଲକଲିଷ୍ଟ ଡାଉନଲୋଡ ହେଉଛି %1$d/%2$d · %3$s ଡାଉନଲୋଡ ହେଲା</string>
+    <string name="settings_theme_name_blue" translatable="true">ନୀଳ</string>
+    <string name="settings_theme_name_sand" translatable="true">ବାଲି</string>
+    <string name="settings_theme_name_olive" translatable="true">ଜଇତୂନ</string>
+    <string name="settings_theme_name_pure_black" translatable="true">ଶୁଦ୍ଧ କଳା</string>
 </resources>

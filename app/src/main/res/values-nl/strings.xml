@@ -125,8 +125,10 @@
     <string name="settings_socks5_dialog_hint_username">Gebruikersnaam (optioneel)</string>
     <string name="settings_socks5_dialog_hint_password">Wachtwoord (optioneel)</string>
     <string name="settings_theme_dialog_themes_1">Ingesteld door Systeem</string>
-    <string name="settings_theme_dialog_themes_3">Donker</string>
-    <string name="settings_theme_dialog_themes_4">Echt zwart</string>
+    <string name="settings_theme_name_blue" translatable="true">Blauwgroen</string>
+    <string name="settings_theme_name_sand" translatable="true">Zand</string>
+    <string name="settings_theme_name_olive" translatable="true">Olijfgroen</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Puur zwart</string>
     <string name="settings_ip_dialog_title">Kies IP-versie</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (standaard)</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
@@ -270,7 +272,6 @@
     <string name="universal_firewall_explanation">Pas firewallregels toe op alle toepassingen op basis van apparaatgebeurtenissen, bijvoorbeeld firewall wanneer het apparaat is vergrendeld of wanneer een bepaalde app niet in gebruik is.</string>
     <string name="settings_theme_heading">Vormgeving</string>
     <string name="settings_theme_dialog_title">Vormgeving</string>
-    <string name="settings_theme_dialog_themes_2">Licht</string>
     <string name="settings_notification_dialog_title">Notificatieactie kiezen</string>
     <string name="firewall_status_isolate">lockdown</string>
     <string name="firewall_status_block_metered">geblokkeerd op gedoseerde (mobiele) netwerken</string>

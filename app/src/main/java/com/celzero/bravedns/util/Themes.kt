@@ -23,98 +23,47 @@ import com.celzero.bravedns.util.Utilities.isAtleastQ
 
 enum class Themes(val id: Int) {
     SYSTEM_DEFAULT(0),
-    LIGHT(1),
-    DARK(2),
-    TRUE_BLACK(3),
-    LIGHT_PLUS(4),
-    DARK_PLUS(5),
-    DARK_FROST(6);
+    BLUE(10),
+    SAND(11),
+    OLIVE(12),
+    PURE_BLACK(13);
 
     companion object {
-        fun isFrostTheme(id: Int): Boolean {
-            return id == DARK_FROST.id
-        }
-
-        fun getTheme(id: Int): Int {
+        fun normalize(id: Int): Int {
             return when (id) {
-                SYSTEM_DEFAULT.id -> 0 // system default
-                LIGHT.id -> R.style.AppThemeWhite
-                DARK.id -> R.style.AppTheme
-                TRUE_BLACK.id -> R.style.AppThemeTrueBlack
-                LIGHT_PLUS.id -> R.style.AppThemeWhitePlus
-                DARK_PLUS.id -> R.style.AppThemeTrueBlackPlus
-                DARK_FROST.id -> R.style.AppThemeTrueBlackFrost
-                else -> 0
-            }
-        }
-
-        private fun getBottomSheetTheme(id: Int): Int {
-            return when (id) {
-                SYSTEM_DEFAULT.id -> 0 // system default
-                LIGHT.id -> R.style.BottomSheetDialogThemeWhite
-                DARK.id -> R.style.BottomSheetDialogTheme
-                TRUE_BLACK.id -> R.style.BottomSheetDialogThemeTrueBlack
-                LIGHT_PLUS.id -> R.style.BottomSheetDialogThemeWhitePlus
-                DARK_PLUS.id -> R.style.BottomSheetDialogThemeTrueBlackPlus
-                DARK_FROST.id -> R.style.BottomSheetDialogThemeTrueBlackFrost
-                else -> 0
+                SYSTEM_DEFAULT.id, BLUE.id, SAND.id, OLIVE.id, PURE_BLACK.id -> id
+                1, 4 -> BLUE.id
+                2, 3, 5, 6 -> PURE_BLACK.id
+                else -> SYSTEM_DEFAULT.id
             }
         }
 
         fun getCurrentTheme(isDarkThemeOn: Boolean, theme: Int): Int {
-            return if (theme == SYSTEM_DEFAULT.id) {
-                if (isDarkThemeOn) {
-                    getTheme(TRUE_BLACK.id)
-                } else {
-                    getTheme(LIGHT.id)
-                }
-            } else if (theme == LIGHT.id) {
-                getTheme(theme)
-            } else if (theme == DARK.id) {
-                getTheme(theme)
-            } else if (theme == LIGHT_PLUS.id) {
-                getTheme(theme)
-            } else if (theme == DARK_PLUS.id) {
-                getTheme(theme)
-            } else if (theme == DARK_FROST.id) {
-                getTheme(theme)
-            } else {
-                getTheme(TRUE_BLACK.id)
+            return when (normalize(theme)) {
+                BLUE.id -> if (isDarkThemeOn) R.style.AppThemeBlueDark else R.style.AppThemeBlueLight
+                SAND.id -> if (isDarkThemeOn) R.style.AppThemeSandDark else R.style.AppThemeSandLight
+                OLIVE.id -> if (isDarkThemeOn) R.style.AppThemeOliveDark else R.style.AppThemeOliveLight
+                PURE_BLACK.id -> R.style.AppThemePureBlack
+                else -> if (isDarkThemeOn) R.style.AppThemePureBlack else R.style.AppThemeBlueLight
             }
         }
 
         fun getBottomSheetCurrentTheme(isDarkThemeOn: Boolean, theme: Int): Int {
-            return if (theme == SYSTEM_DEFAULT.id) {
-                if (isDarkThemeOn) {
-                    getBottomSheetTheme(TRUE_BLACK.id)
-                } else {
-                    getBottomSheetTheme(LIGHT.id)
-                }
-            } else if (theme == LIGHT.id) {
-                getBottomSheetTheme(theme)
-            } else if (theme == DARK.id) {
-                getBottomSheetTheme(theme)
-            } else if (theme == LIGHT_PLUS.id) {
-                getBottomSheetTheme(theme)
-            } else if (theme == DARK_PLUS.id) {
-                getBottomSheetTheme(theme)
-            } else if (theme == DARK_FROST.id) {
-                getBottomSheetTheme(theme)
-            } else {
-                getBottomSheetTheme(TRUE_BLACK.id)
+            return when (normalize(theme)) {
+                BLUE.id -> if (isDarkThemeOn) R.style.BottomSheetBlueDark else R.style.BottomSheetBlueLight
+                SAND.id -> if (isDarkThemeOn) R.style.BottomSheetSandDark else R.style.BottomSheetSandLight
+                OLIVE.id -> if (isDarkThemeOn) R.style.BottomSheetOliveDark else R.style.BottomSheetOliveLight
+                PURE_BLACK.id -> R.style.BottomSheetPureBlack
+                else -> if (isDarkThemeOn) R.style.BottomSheetPureBlack else R.style.BottomSheetBlueLight
             }
         }
 
-        fun isBottomSheetLightTheme(isDarkThemeOn: Boolean, theme: Int): Boolean {
-            val resolved = getBottomSheetCurrentTheme(isDarkThemeOn, theme)
-            return resolved == R.style.BottomSheetDialogThemeWhite ||
-                resolved == R.style.BottomSheetDialogThemeWhitePlus
+        fun isActivityLightTheme(isDarkThemeOn: Boolean, theme: Int): Boolean {
+            return !isDarkThemeOn && normalize(theme) != PURE_BLACK.id
         }
 
-        fun isActivityLightTheme(isDarkThemeOn: Boolean, theme: Int): Boolean {
-            val resolved = getCurrentTheme(isDarkThemeOn, theme)
-            return resolved == R.style.AppThemeWhite ||
-                resolved == R.style.AppThemeWhitePlus
+        fun isBottomSheetLightTheme(isDarkThemeOn: Boolean, theme: Int): Boolean {
+            return !isDarkThemeOn && normalize(theme) != PURE_BLACK.id
         }
 
         fun applyBottomSheetSystemBarAppearance(

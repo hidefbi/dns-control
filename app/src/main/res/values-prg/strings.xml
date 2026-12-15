@@ -91,4 +91,8 @@
     <string name="lbl_copy" translatable="true">Copy</string>
     <string name="orbot_open_settings" translatable="true">Open Orbot settings</string>
     <string name="tor_bridges_summary_on" translatable="true">On, %1$d bridges</string>
+    <string name="settings_theme_name_blue" translatable="true">Mēlinan</string>
+    <string name="settings_theme_name_sand" translatable="true">Smiltis</string>
+    <string name="settings_theme_name_olive" translatable="true">Alīvā</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Grīns Melns</string>
 </resources>

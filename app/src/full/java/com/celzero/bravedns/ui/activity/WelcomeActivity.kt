@@ -40,7 +40,6 @@ import com.celzero.bravedns.service.PersistentState
 import com.celzero.bravedns.ui.BaseActivity
 import com.celzero.bravedns.ui.HomeScreenActivity
 import com.celzero.bravedns.util.Themes
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import org.koin.android.ext.android.inject
 
 class WelcomeActivity : BaseActivity(R.layout.activity_welcome) {
@@ -59,7 +58,6 @@ class WelcomeActivity : BaseActivity(R.layout.activity_welcome) {
         theme.applyStyle(Themes.getCurrentTheme(isDarkThemeOn(), persistentState.theme), true)
         super.onCreate(savedInstanceState)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         enableEdgeToEdge()
 

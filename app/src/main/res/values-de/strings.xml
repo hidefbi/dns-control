@@ -233,9 +233,10 @@
     <string name="settings_socks5_dialog_hint_ip">IP-Adresse</string>
     <string name="settings_theme_dialog_title">Erscheinungsbild</string>
     <string name="settings_theme_dialog_themes_1">Vom System eingestellt</string>
-    <string name="settings_theme_dialog_themes_2">Hell</string>
-    <string name="settings_theme_dialog_themes_3">Dunkel</string>
-    <string name="settings_theme_dialog_themes_4">Tiefschwarz</string>
+    <string name="settings_theme_name_blue" translatable="true">Blaugrün</string>
+    <string name="settings_theme_name_sand" translatable="true">Sand</string>
+    <string name="settings_theme_name_olive" translatable="true">Olivgrün</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Reines Schwarz</string>
     <string name="settings_ip_dialog_title">IP-Version wählen</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (Standard)</string>
     <string name="settings_ip_text_ipv4">IPv4</string>
@@ -752,7 +753,6 @@
     <string name="lbl_protos" translatable="true">protos</string>
     <string name="firewall_title" translatable="true">Schütze dein Android-Gerät mit einer Firewall</string>
     <string name="status_no_network" translatable="true">Kein Netzwerk</string>
-    <string name="settings_theme_dialog_themes_6" translatable="true">Dunkel Plus</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Biometrische Authentifizierung</string>
     <string name="settings_biometric_dialog_option_2" translatable="true">Nach 5 Minuten</string>
     <string name="settings_biometric_dialog_option_3" translatable="true">Nach 15 Minuten</string>
@@ -766,7 +766,6 @@
     <string name="dns_desc" translatable="true">Wähle aus über 190 Listen, um Werbung, Tracker und Malware zu stoppen.</string>
     <string name="settings_mobile_metered_heading" translatable="true">Getaktetes mobiles Netz</string>
     <string name="settings_mobile_metered_desc" translatable="true">Nur Mobilfunknetze als „getaktet“ behandeln, den Rest als „ungetaktet“.</string>
-    <string name="settings_theme_dialog_themes_5" translatable="true">Hell Plus</string>
     <string name="settings_biometric_dialog_option_0" translatable="true">Nie</string>
     <string name="settings_biometric_dialog_option_1" translatable="true">Immer</string>
     
@@ -842,7 +841,6 @@
     <string name="lbl_action" translatable="true">Aktion</string>
     <string name="lbl_connect" translatable="true">Verbinden</string>
     <string name="lbl_criteria" translatable="true">Kriterien</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Frost</string>
     <string name="firewall_rule_proxy_error" translatable="true">Proxy Fehler</string>
     <string name="settings_jumbo_packets" translatable="true">Bandbreiten-Booster</string>
     <string name="vpn_policy_fixed" translatable="true">Konservativ</string>

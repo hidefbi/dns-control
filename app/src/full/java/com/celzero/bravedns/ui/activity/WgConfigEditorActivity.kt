@@ -36,7 +36,6 @@ import com.celzero.bravedns.util.Themes
 import com.celzero.bravedns.util.UIUtils.clipboardCopy
 import com.celzero.bravedns.util.Utilities
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import com.celzero.bravedns.wireguard.Config
 import com.celzero.bravedns.wireguard.WgInterface
 import com.celzero.bravedns.wireguard.util.ErrorMessages
@@ -73,7 +72,6 @@ class WgConfigEditorActivity : BaseActivity(R.layout.activity_wg_config_editor) 
         // the recents-screen preview.
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         isRestoredFromState = savedInstanceState != null
 

@@ -90,9 +90,6 @@
     <string name="settings_socks5_dialog_hint_username">Brukernavn (valgfritt)</string>
     <string name="settings_socks5_dialog_hint_password">Passord (valgfritt)</string>
     <string name="settings_theme_dialog_title">Utseende</string>
-    <string name="settings_theme_dialog_themes_2">Lys</string>
-    <string name="settings_theme_dialog_themes_3">Mørk</string>
-    <string name="settings_theme_dialog_themes_4">Svart</string>
     <string name="settings_ip_dialog_title">Velg IP-versjon</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (forvalg)</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (eksperimentelt)</string>
@@ -362,6 +359,10 @@
     <string name="relative_time_yesterday">I går</string>
     <string name="settings_http_proxy_error_text1">Portområde skal være fra 1024–65535</string>
     <string name="settings_theme_dialog_themes_1">Satt av systemet</string>
+    <string name="settings_theme_name_blue" translatable="true">Blågrønn</string>
+    <string name="settings_theme_name_sand" translatable="true">Sand</string>
+    <string name="settings_theme_name_olive" translatable="true">Oliven</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Ren svart</string>
     <string name="firewall_status_unknown">ukjent</string>
     <string name="private_dns_dialog_positive">Gå til innstillinger</string>
     <string name="univ_firewall_dialog_message">Fortsett ved å slette denne regelen og la ethvert program koble til denne IP-en?</string>

@@ -209,33 +209,34 @@ class MiscSettingsActivityUnitTest {
     }
 
     @Test
-    fun themes_light_idIsOne() {
-        assertEquals(1, Themes.LIGHT.id)
+    fun themes_blue_idIsTen() {
+        assertEquals(10, Themes.BLUE.id)
     }
 
     @Test
-    fun themes_dark_idIsTwo() {
-        assertEquals(2, Themes.DARK.id)
+    fun themes_sand_idIsEleven() {
+        assertEquals(11, Themes.SAND.id)
     }
 
     @Test
-    fun themes_trueBlack_idIsThree() {
-        assertEquals(3, Themes.TRUE_BLACK.id)
+    fun themes_olive_idIsTwelve() {
+        assertEquals(12, Themes.OLIVE.id)
     }
 
     @Test
-    fun themes_lightPlus_idIsFour() {
-        assertEquals(4, Themes.LIGHT_PLUS.id)
+    fun themes_pureBlack_idIsThirteen() {
+        assertEquals(13, Themes.PURE_BLACK.id)
     }
 
     @Test
-    fun themes_darkPlus_idIsFive() {
-        assertEquals(5, Themes.DARK_PLUS.id)
-    }
-
-    @Test
-    fun themes_darkFrost_idIsSix() {
-        assertEquals(6, Themes.DARK_FROST.id)
+    fun themes_normalize_legacyIdsMapToNewThemes() {
+        assertEquals(Themes.BLUE.id, Themes.normalize(1))
+        assertEquals(Themes.BLUE.id, Themes.normalize(4))
+        assertEquals(Themes.PURE_BLACK.id, Themes.normalize(2))
+        assertEquals(Themes.PURE_BLACK.id, Themes.normalize(3))
+        assertEquals(Themes.PURE_BLACK.id, Themes.normalize(5))
+        assertEquals(Themes.PURE_BLACK.id, Themes.normalize(6))
+        assertEquals(Themes.SYSTEM_DEFAULT.id, Themes.normalize(99))
     }
 
     // Intent construction

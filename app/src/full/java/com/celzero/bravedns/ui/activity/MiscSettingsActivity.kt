@@ -80,12 +80,10 @@ import com.celzero.bravedns.util.Utilities
 import com.celzero.bravedns.util.Utilities.delay
 import com.celzero.bravedns.util.Utilities.getRandomString
 import com.celzero.bravedns.util.Utilities.isAtleastQ
-import com.celzero.bravedns.util.Utilities.isAtleastS
 import com.celzero.bravedns.util.Utilities.isAtleastT
 import com.celzero.bravedns.util.Utilities.isFdroidFlavour
 import com.celzero.bravedns.util.Utilities.showToastUiCentered
 import com.celzero.bravedns.util.UIUtils
-import com.celzero.bravedns.util.handleFrostEffectIfNeeded
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -148,7 +146,6 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
             isThemeChanged = savedInstanceState.getBoolean(KEY_THEME_CHANGE, false)
         }
 
-        handleFrostEffectIfNeeded(persistentState.theme)
 
         if (isAtleastQ()) {
             val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -299,73 +296,17 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
 
     private fun displayAppThemeUi() {
         b.settingsActivityThemeRl.isEnabled = true
-        when (persistentState.theme) {
-            Themes.SYSTEM_DEFAULT.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_1)
-                    )
+        val name =
+            when (persistentState.theme) {
+                Themes.BLUE.id -> R.string.settings_theme_name_blue
+                Themes.SAND.id -> R.string.settings_theme_name_sand
+                Themes.OLIVE.id -> R.string.settings_theme_name_olive
+                Themes.PURE_BLACK.id -> R.string.settings_theme_name_pure_black
+                else -> R.string.settings_theme_dialog_themes_1
             }
-
-            Themes.LIGHT.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_2)
-                    )
-            }
-
-            Themes.DARK.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_3)
-                    )
-            }
-
-            Themes.TRUE_BLACK.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_4)
-                    )
-            }
-
-            Themes.LIGHT_PLUS.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_5)
-                    )
-            }
-
-            Themes.DARK_PLUS.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_6)
-                    )
-            }
-
-            Themes.DARK_FROST.id -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_7)
-                    )
-            }
-
-            else -> {
-                b.genSettingsThemeDesc.text =
-                    getString(
-                        R.string.settings_selected_theme,
-                        getString(R.string.settings_theme_dialog_themes_4)
-                    )
-            }
-        }
+        b.genSettingsThemeDesc.text =
+            getString(R.string.settings_selected_theme, getString(name))
     }
-
     private fun setupClickListeners() {
         b.settingsActivityCheckUpdateRl.setOnClickListener {
             enableAfterDelay(CLICK_DELAY_SHORT_MS, b.settingsActivityCheckUpdateRl)
@@ -777,67 +718,37 @@ class MiscSettingsActivity : BaseActivity(R.layout.activity_misc_settings) {
     private fun showThemeDialog() {
         val alertBuilder = MaterialAlertDialogBuilder(this, R.style.App_Dialog_NoDim)
         alertBuilder.setTitle(getString(R.string.settings_theme_dialog_title))
-        val items = if (isAtleastS()) {
+        val ids =
+            intArrayOf(
+                Themes.SYSTEM_DEFAULT.id,
+                Themes.BLUE.id,
+                Themes.SAND.id,
+                Themes.OLIVE.id,
+                Themes.PURE_BLACK.id
+            )
+        val items =
             arrayOf(
                 getString(R.string.settings_theme_dialog_themes_1),
-                getString(R.string.settings_theme_dialog_themes_2),
-                getString(R.string.settings_theme_dialog_themes_3),
-                getString(R.string.settings_theme_dialog_themes_4),
-                getString(R.string.settings_theme_dialog_themes_5),
-                getString(R.string.settings_theme_dialog_themes_6),
-                getString(R.string.settings_theme_dialog_themes_7)
+                getString(R.string.settings_theme_name_blue),
+                getString(R.string.settings_theme_name_sand),
+                getString(R.string.settings_theme_name_olive),
+                getString(R.string.settings_theme_name_pure_black)
             )
-        } else {
-            arrayOf(
-                getString(R.string.settings_theme_dialog_themes_1),
-                getString(R.string.settings_theme_dialog_themes_2),
-                getString(R.string.settings_theme_dialog_themes_3),
-                getString(R.string.settings_theme_dialog_themes_4),
-                getString(R.string.settings_theme_dialog_themes_5),
-                getString(R.string.settings_theme_dialog_themes_6)
-            )
-        }
-        val checkedItem = persistentState.theme
+        val checkedItem = ids.indexOf(persistentState.theme).coerceAtLeast(0)
         alertBuilder.setSingleChoiceItems(items, checkedItem) { dialog, which ->
             dialog.dismiss()
-            if (persistentState.theme == which) {
+            val picked = ids[which]
+            if (persistentState.theme == picked) {
                 return@setSingleChoiceItems
             }
 
-            persistentState.theme = which
+            persistentState.theme = picked
             isThemeChanged = true
-            logEvent("App theme changed, theme id: $theme")
-            when (which) {
-                Themes.SYSTEM_DEFAULT.id -> {
-                    if (isDarkThemeOn()) {
-                        setThemeRecreate(R.style.AppTheme)
-                    } else {
-                        setThemeRecreate(R.style.AppThemeWhite)
-                    }
-                }
-                Themes.LIGHT.id -> {
-                    setThemeRecreate(R.style.AppThemeWhite)
-                }
-                Themes.DARK.id -> {
-                    setThemeRecreate(R.style.AppTheme)
-                }
-                Themes.TRUE_BLACK.id -> {
-                    setThemeRecreate(R.style.AppThemeTrueBlack)
-                }
-                Themes.LIGHT_PLUS.id -> {
-                    setThemeRecreate(R.style.AppThemeWhitePlus)
-                }
-                Themes.DARK_PLUS.id -> {
-                    setThemeRecreate(R.style.AppThemeTrueBlackPlus)
-                }
-                Themes.DARK_FROST.id -> {
-                    setThemeRecreate(R.style.AppThemeTrueBlackFrost)
-                }
-            }
+            logEvent("App theme changed, theme id: $picked")
+            setThemeRecreate(getCurrentTheme(isDarkThemeOn(), picked))
         }
         alertBuilder.create().show()
     }
-
     private fun setThemeRecreate(theme: Int) {
         setTheme(theme)
         recreate()

@@ -237,14 +237,15 @@
     <string name="settings_socks_forwarding_desc_no_app">Inoltro a %1$s:%2$s</string>
     <string name="settings_socks_forwarding_default_desc">Inoltra le connessioni all\'endpoint SOCKS5.</string>
     <string name="settings_socks5_dialog_hint_ip">Indirizzo IP</string>
-    <string name="settings_theme_dialog_themes_2">Chiaro</string>
     <string name="settings_socks5_dialog_hint_port">Porta</string>
     <string name="settings_socks5_dialog_hint_username">Nome utente (facoltativo)</string>
     <string name="settings_socks5_dialog_hint_password">Password (opzionale)</string>
     <string name="settings_theme_dialog_title">Aspetto</string>
     <string name="settings_theme_dialog_themes_1">Impostato dal sistema</string>
-    <string name="settings_theme_dialog_themes_3">Scuro</string>
-    <string name="settings_theme_dialog_themes_4">Nero</string>
+    <string name="settings_theme_name_blue" translatable="true">Blu verde</string>
+    <string name="settings_theme_name_sand" translatable="true">Sabbia</string>
+    <string name="settings_theme_name_olive" translatable="true">Verde oliva</string>
+    <string name="settings_theme_name_pure_black" translatable="true">Nero puro</string>
     <string name="settings_ip_dialog_title">Scegli la versione IP</string>
     <string name="settings_ip_dialog_ipv4">IPv4 (predefinito)</string>
     <string name="settings_ip_dialog_ipv6">IPv6 (sperimentale)</string>
@@ -704,7 +705,6 @@
     <string name="firewall_title" translatable="true">Proteggi il tuo Android con il Firewall</string>
     <string name="lbl_criteria" translatable="true">Criterio</string>
     <string name="anti_censorship_title" translatable="true">Anti censura</string>
-    <string name="settings_theme_dialog_themes_7" translatable="true">Congelato</string>
     <string name="hop_failure_toast" translatable="true">Errore di trasmissione: %1$s -&gt; %2$s</string>
     <string name="ac_retry_options_title" translatable="true">Strategia</string>
     <string name="settings_biometric_dialog_heading" translatable="true">Autenticazione biometrica</string>
