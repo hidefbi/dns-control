@@ -824,7 +824,7 @@
     <string name="xray_save_failed" translatable="true">儲存設定失敗</string>
     <string name="xray_err_empty" translatable="true">剪貼簿為空，沒有可貼上的內容</string>
     <string name="xray_err_json" translatable="true">JSON 無效：請檢查括號、逗號和引號</string>
-    <string name="xray_err_outbound" translatable="true">沒有可用的出站：請檢查 vless、trojan 或 shadowsocks 的伺服器位址和憑證</string>
+    <string name="xray_err_outbound" translatable="true">沒有可用出站：請檢查 vless、trojan、shadowsocks 或 socks 的伺服器位址和憑證</string>
     <string name="xray_err_link" translatable="true">連結無效：請檢查主機、連接埠、憑證和參數</string>
     <string name="xray_err_security" translatable="true">不支援此安全模式：vless 請用 reality 或 tls，trojan 只能用 tls</string>
     <string name="xray_err_sni" translatable="true">TLS 需要伺服器名稱：請加入 sni 參數</string>
@@ -839,6 +839,7 @@
     <string name="xray_progress_left" translatable="true">还差 %1$d 项</string>
     <string name="xray_field_server" translatable="true">服务器地址</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">使用者名稱</string>
     <string name="xray_field_sni" translatable="true">伪装域名</string>
     <string name="xray_field_pubkey" translatable="true">公钥</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

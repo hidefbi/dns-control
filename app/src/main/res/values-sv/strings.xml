@@ -50,7 +50,7 @@
     <string name="xray_save_failed" translatable="true">Profilen kunde inte sparas</string>
     <string name="xray_err_empty" translatable="true">Inget att klistra in: urklipp är tomt</string>
     <string name="xray_err_json" translatable="true">Ogiltig JSON: kontrollera parenteser, kommatecken och citattecken</string>
-    <string name="xray_err_outbound" translatable="true">Ingen användbar utgång: kontrollera serveradressen och uppgifterna för vless, trojan eller shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Ingen användbar utgång: kontrollera serveradressen och inloggningsuppgifterna för vless, trojan, shadowsocks eller socks</string>
     <string name="xray_err_link" translatable="true">Ogiltig länk: kontrollera värd, port, uppgifter och parametrar</string>
     <string name="xray_err_security" translatable="true">Stödjer inte säkerhetsläget: reality eller tls för vless, bara tls för trojan</string>
     <string name="xray_err_sni" translatable="true">TLS kräver ett servernamn: lägg till parametern sni</string>
@@ -65,6 +65,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Användarnamn</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

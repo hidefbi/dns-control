@@ -815,7 +815,7 @@
     <string name="xray_save_failed" translatable="true">Could not save the profile</string>
     <string name="xray_err_empty" translatable="true">Nothing to paste: the clipboard is empty</string>
     <string name="xray_err_json" translatable="true">Invalid JSON: check brackets, commas and quotes</string>
-    <string name="xray_err_outbound" translatable="true">No usable outbound: check the server address and credentials for vless, trojan or shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Нет подходящего выхода: проверьте адрес сервера и учётные данные для vless, trojan, shadowsocks или socks</string>
     <string name="xray_err_link" translatable="true">Invalid link: check the host, port, credentials and parameters</string>
     <string name="xray_err_security" translatable="true">Unsupported security: reality or tls for vless, tls only for trojan</string>
     <string name="xray_err_sni" translatable="true">TLS needs a server name: add the sni parameter</string>
@@ -830,6 +830,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Имя пользователя</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

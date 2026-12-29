@@ -915,7 +915,7 @@
     <string name="xray_save_failed" translatable="true">프로필을 저장할 수 없습니다</string>
     <string name="xray_err_empty" translatable="true">붙여넣을 내용이 없습니다: 클립보드가 비어 있습니다</string>
     <string name="xray_err_json" translatable="true">잘못된 JSON: 괄호, 쉼표, 따옴표를 확인하세요</string>
-    <string name="xray_err_outbound" translatable="true">사용할 수 있는 아웃바운드가 없습니다. vless, trojan, shadowsocks의 서버 주소와 인증 정보를 확인하세요</string>
+    <string name="xray_err_outbound" translatable="true">사용 가능한 아웃바운드가 없습니다. vless, trojan, shadowsocks 또는 socks의 서버 주소와 자격 증명을 확인하세요</string>
     <string name="xray_err_link" translatable="true">잘못된 링크입니다. 호스트, 포트, 인증 정보와 매개변수를 확인하세요</string>
     <string name="xray_err_security" translatable="true">지원하지 않는 보안 방식입니다. vless는 reality 또는 tls, trojan은 tls만 가능합니다</string>
     <string name="xray_err_sni" translatable="true">TLS에는 서버 이름이 필요합니다. sni 매개변수를 추가하세요</string>
@@ -930,6 +930,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">사용자 이름</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

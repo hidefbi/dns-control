@@ -71,7 +71,7 @@
     <string name="xray_save_failed" translatable="true">പ്രൊഫൈൽ സംരക്ഷിക്കാനായില്ല</string>
     <string name="xray_err_empty" translatable="true">ഒട്ടിക്കാൻ ഒന്നുമില്ല: ക്ലിപ്ബോർഡ് ശൂന്യമാണ്</string>
     <string name="xray_err_json" translatable="true">അസാധുവായ JSON: ബ്രാക്കറ്റുകളും കോമകളും ഉദ്ധരണികളും പരിശോധിക്കുക</string>
-    <string name="xray_err_outbound" translatable="true">ഉപയോഗയോഗ്യമായ ഔട്ട്‌ബൗണ്ട് ഇല്ല: vless, trojan അല്ലെങ്കിൽ shadowsocks-ന്റെ സെർവർ വിലാസവും ക്രെഡൻഷ്യലുകളും പരിശോധിക്കുക</string>
+    <string name="xray_err_outbound" translatable="true">ഉപയോഗയോഗ്യമായ ഔട്ട്‌ബൗണ്ട് ഇല്ല: vless, trojan, shadowsocks അല്ലെങ്കിൽ socks എന്നിവയുടെ സെർവർ വിലാസവും ക്രെഡൻഷ്യലുകളും പരിശോധിക്കുക</string>
     <string name="xray_err_link" translatable="true">അസാധുവായ ലിങ്ക്: ഹോസ്റ്റ്, പോർട്ട്, ക്രെഡൻഷ്യലുകൾ, പാരാമീറ്ററുകൾ എന്നിവ പരിശോധിക്കുക</string>
     <string name="xray_err_security" translatable="true">പിന്തുണയില്ലാത്ത സുരക്ഷ: vless-ന് reality അല്ലെങ്കിൽ tls, trojan-ന് tls മാത്രം</string>
     <string name="xray_err_sni" translatable="true">TLS-ന് സെർവർ പേര് വേണം: sni പാരാമീറ്റർ ചേർക്കുക</string>
@@ -86,6 +86,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">ഉപയോക്തൃനാമം</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

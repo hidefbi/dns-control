@@ -87,7 +87,7 @@
     <string name="xray_save_failed" translatable="true">Не ўдалося захаваць профіль</string>
     <string name="xray_err_empty" translatable="true">Няма чаго ўстаўляць: буфер абмену пусты</string>
     <string name="xray_err_json" translatable="true">Няправільны JSON: праверце дужкі, коскі і двукоссі</string>
-    <string name="xray_err_outbound" translatable="true">Няма прыдатнага выходнага злучэння: праверце адрас сервера і дадзеныя доступу</string>
+    <string name="xray_err_outbound" translatable="true">Няма прыдатнага выхаду: праверце адрас сервера і ўліковыя даныя для vless, trojan, shadowsocks або socks</string>
     <string name="xray_err_link" translatable="true">Няправільная спасылка: праверце хост, порт, дадзеныя доступу і параметры</string>
     <string name="xray_err_security" translatable="true">Непадтрымліваемы рэжым бяспекі: для vless reality або tls, для trojan толькі tls</string>
     <string name="xray_err_sni" translatable="true">Для TLS патрэбна імя сервера: дадайце параметр sni</string>
@@ -102,6 +102,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Імя карыстальніка</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

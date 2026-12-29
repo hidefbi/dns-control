@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 RethinkDNS and its authors
+ * Modifications Copyright 2026 hidefbi
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -608,5 +609,56 @@ class XrayConfigTest {
                 filledJsonWith("\"routing\":{\"rules\":[{\"domain\":[\"example.org\"],\"outboundTag\":\"direct\"}]},")
             )
         )
+    }
+
+    private val socksJson =
+        "{\"outbounds\":[{\"tag\":\"proxy\",\"protocol\":\"socks\",\"settings\":{\"servers\":[" +
+            "{\"address\":\"5.161.234.11\",\"port\":1111,\"users\":[{\"user\":\"alice\",\"pass\":\"s3cret\"}]}]}}]}"
+
+    @Test
+    fun checkAcceptsSocksOutbound() {
+        assertNull(XrayConfig.check(socksJson))
+    }
+
+    @Test
+    fun checkReportsSocksMissingPassword() {
+        val json = socksJson.replace("\"pass\":\"s3cret\"", "\"pass\":\"\"")
+        assertEquals(XrayConfig.Problem.MISSING_PASSWORD, XrayConfig.check(json))
+    }
+
+    @Test
+    fun checkReportsSocksMissingUser() {
+        val json = socksJson.replace("\"user\":\"alice\"", "\"user\":\"\"")
+        assertEquals(XrayConfig.Problem.MISSING_USER, XrayConfig.check(json))
+    }
+
+    @Test
+    fun checkReportsSocksDomainServer() {
+        val json = socksJson.replace("5.161.234.11", "proxy.example.org")
+        assertEquals(XrayConfig.Problem.HOST_NOT_IP, XrayConfig.check(json))
+    }
+
+    @Test
+    fun socksRequiresServerUserAndPassword() {
+        assertEquals(
+            listOf(XrayConfig.Field.SERVER_ADDRESS, XrayConfig.Field.USERNAME, XrayConfig.Field.PASSWORD),
+            XrayConfig.requiredFields(socksJson)
+        )
+        assertEquals(emptyList<XrayConfig.Field>(), XrayConfig.missingFields(socksJson))
+    }
+
+    @Test
+    fun canonicalSocksConfigKeepsCredentials() {
+        val config = XrayConfig.canonicalConfig(socksJson)
+        assertTrue(config.contains("\"protocol\": \"socks\""))
+        assertTrue(config.contains("\"address\": \"5.161.234.11\", \"port\": 1111"))
+        assertTrue(config.contains("\"user\": \"alice\", \"pass\": \"s3cret\""))
+    }
+
+    @Test
+    fun shareLinkForSocksIsSocksUri() {
+        val link = XrayConfig.shareLink(socksJson)
+        assertTrue(link.startsWith("socks://"))
+        assertTrue(link.endsWith("@5.161.234.11:1111"))
     }
 }

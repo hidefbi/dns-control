@@ -73,7 +73,7 @@
     <string name="xray_save_failed" translatable="true">Profilu nevarēja saglabāt</string>
     <string name="xray_err_empty" translatable="true">Nav ko ielīmēt: starpliktuve ir tukša</string>
     <string name="xray_err_json" translatable="true">Nederīgs JSON: pārbaudiet iekavas, komatus un pēdiņas</string>
-    <string name="xray_err_outbound" translatable="true">Nav izmantojama izejas savienojuma: pārbaudiet servera adresi un pieteikšanās datus vless, trojan vai shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Nav derīga izejas savienojuma: pārbaudiet servera adresi un pieteikšanās datus vless, trojan, shadowsocks vai socks</string>
     <string name="xray_err_link" translatable="true">Nederīga saite: pārbaudiet resursdatoru, portu, pieteikšanās datus un parametrus</string>
     <string name="xray_err_security" translatable="true">Neatbalstīta drošība: vless reality vai tls, trojan tikai tls</string>
     <string name="xray_err_sni" translatable="true">TLS nepieciešams servera nosaukums: pievienojiet parametru sni</string>
@@ -88,6 +88,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Lietotājvārds</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

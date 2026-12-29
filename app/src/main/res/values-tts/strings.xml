@@ -30,7 +30,7 @@
     <string name="xray_save_failed" translatable="true">Could not save the profile</string>
     <string name="xray_err_empty" translatable="true">Nothing to paste: the clipboard is empty</string>
     <string name="xray_err_json" translatable="true">Invalid JSON: check brackets, commas and quotes</string>
-    <string name="xray_err_outbound" translatable="true">ไม่มีเอาต์บาวด์ที่ใช้งานได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์และข้อมูลยืนยันตัวตนของ vless, trojan หรือ shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">No hay salida utilizable: revisa la dirección del servidor y las credenciales</string>
     <string name="xray_err_link" translatable="true">ลิงก์ไม่ถูกต้อง ตรวจสอบโฮสต์ พอร์ต ข้อมูลยืนยันตัวตน และพารามิเตอร์</string>
     <string name="xray_err_security" translatable="true">ไม่รองรับความปลอดภัยนี้ vless ใช้ reality หรือ tls ได้ trojan ใช้ได้เฉพาะ tls</string>
     <string name="xray_err_sni" translatable="true">TLS ต้องมีชื่อเซิร์ฟเวอร์ เพิ่มพารามิเตอร์ sni</string>
@@ -45,6 +45,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Nombre de usuario</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

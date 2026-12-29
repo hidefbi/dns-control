@@ -612,7 +612,7 @@
     <string name="xray_save_failed" translatable="true">ذخیره پروفایل ممکن نشد</string>
     <string name="xray_err_empty" translatable="true">چیزی برای چسباندن نیست: کلیپ‌بورد خالی است</string>
     <string name="xray_err_json" translatable="true">JSON نامعتبر: پرانتزها، ویرگول‌ها و نقل‌قول‌ها را بررسی کنید</string>
-    <string name="xray_err_outbound" translatable="true">خروجی قابل استفاده‌ای وجود ندارد: آدرس سرور و اطلاعات ورود vless، trojan یا shadowsocks را بررسی کنید</string>
+    <string name="xray_err_outbound" translatable="true">خروجی قابل استفاده‌ای یافت نشد: نشانی سرور و اطلاعات ورود vless، trojan، shadowsocks یا socks را بررسی کنید</string>
     <string name="xray_err_link" translatable="true">پیوند نامعتبر است: میزبان، پورت، اطلاعات ورود و پارامترها را بررسی کنید</string>
     <string name="xray_err_security" translatable="true">امنیت پشتیبانی نمی‌شود: برای vless از reality یا tls و برای trojan فقط tls</string>
     <string name="xray_err_sni" translatable="true">TLS به نام سرور نیاز دارد: پارامتر sni را اضافه کنید</string>
@@ -627,6 +627,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">نام کاربری</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

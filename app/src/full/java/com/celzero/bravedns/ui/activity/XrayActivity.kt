@@ -210,6 +210,7 @@ class XrayActivity : BaseActivity(R.layout.activity_xray) {
         return when (field) {
             XrayConfig.Field.SERVER_ADDRESS -> R.string.xray_field_server
             XrayConfig.Field.UUID -> R.string.xray_field_uuid
+            XrayConfig.Field.USERNAME -> R.string.xray_field_username
             XrayConfig.Field.SERVER_NAME -> R.string.xray_field_sni
             XrayConfig.Field.PUBLIC_KEY -> R.string.xray_field_pubkey
             XrayConfig.Field.SHORT_ID -> R.string.xray_field_shortid

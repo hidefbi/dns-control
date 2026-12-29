@@ -30,7 +30,7 @@
     <string name="xray_save_failed" translatable="true">Profil yadda saxlanıla bilmədi</string>
     <string name="xray_err_empty" translatable="true">Yapışdırılacaq heç nə yoxdur: bufer boşdur</string>
     <string name="xray_err_json" translatable="true">Yanlış JSON: mötərizələri, vergülləri və dırnaqları yoxlayın</string>
-    <string name="xray_err_outbound" translatable="true">İstifadə oluna bilən çıxış yoxdur: vless, trojan və ya shadowsocks üçün server ünvanını və məlumatları yoxlayın</string>
+    <string name="xray_err_outbound" translatable="true">Uyğun çıxış tapılmadı: vless, trojan, shadowsocks və ya socks üçün server ünvanını və etimadnaməni yoxlayın</string>
     <string name="xray_err_link" translatable="true">Yanlış link: host, port, məlumatlar və parametrləri yoxlayın</string>
     <string name="xray_err_security" translatable="true">Dəstəklənməyən təhlükəsizlik: vless üçün reality və ya tls, trojan üçün yalnız tls</string>
     <string name="xray_err_sni" translatable="true">TLS üçün server adı lazımdır: sni parametrini əlavə edin</string>
@@ -45,6 +45,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">İstifadəçi adı</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

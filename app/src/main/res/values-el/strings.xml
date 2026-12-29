@@ -166,7 +166,7 @@
     <string name="xray_save_failed" translatable="true">Δεν ήταν δυνατή η αποθήκευση του προφίλ</string>
     <string name="xray_err_empty" translatable="true">Τίποτα για επικόλληση: το πρόχειρο είναι κενό</string>
     <string name="xray_err_json" translatable="true">Μη έγκυρο JSON: ελέγξτε τις αγκύλες, τα κόμματα και τα εισαγωγικά</string>
-    <string name="xray_err_outbound" translatable="true">Δεν υπάρχει χρησιμοποιήσιμη έξοδος: ελέγξτε τη διεύθυνση του διακομιστή και τα διαπιστευτήρια για vless, trojan ή shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Δεν υπάρχει χρησιμοποιήσιμη έξοδος: ελέγξτε τη διεύθυνση διακομιστή και τα διαπιστευτήρια για vless, trojan, shadowsocks ή socks</string>
     <string name="xray_err_link" translatable="true">Μη έγκυρος σύνδεσμος: ελέγξτε τον κεντρικό υπολογιστή, τη θύρα, τα διαπιστευτήρια και τις παραμέτρους</string>
     <string name="xray_err_security" translatable="true">Μη υποστηριζόμενη ασφάλεια: reality ή tls για vless, μόνο tls για trojan</string>
     <string name="xray_err_sni" translatable="true">Το TLS απαιτεί όνομα διακομιστή: προσθέστε την παράμετρο sni</string>
@@ -181,6 +181,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Όνομα χρήστη</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

@@ -151,7 +151,7 @@
     <string name="xray_save_failed" translatable="true">පැතිකඩ සුරැකිය නොහැකි විය</string>
     <string name="xray_err_empty" translatable="true">අලවන්න කිසිවක් නැත: පසුරු පුවරුව හිස්ය</string>
     <string name="xray_err_json" translatable="true">වලංගු නොවන JSON: වරහන්, කොමා සහ උද්ධෘත පරීක්ෂා කරන්න</string>
-    <string name="xray_err_outbound" translatable="true">භාවිත කළ හැකි outbound නැත: vless, trojan හෝ shadowsocks සඳහා සේවාදායක ලිපිනය සහ අක්තපත්‍ර පරීක්ෂා කරන්න</string>
+    <string name="xray_err_outbound" translatable="true">භාවිත කළ හැකි outbound නැත: vless, trojan, shadowsocks හෝ socks සඳහා සේවා දායක ලිපිනය සහ අක්තපත්‍ර පරීක්ෂා කරන්න</string>
     <string name="xray_err_link" translatable="true">වලංගු නොවන සබැඳිය: host, port, අක්තපත්‍ර සහ පරාමිති පරීක්ෂා කරන්න</string>
     <string name="xray_err_security" translatable="true">සහාය නැති ආරක්ෂාව: vless සඳහා reality හෝ tls, trojan සඳහා tls පමණයි</string>
     <string name="xray_err_sni" translatable="true">TLS සඳහා සේවාදායක නමක් අවශ්‍යයි: sni පරාමිතිය එක් කරන්න</string>
@@ -166,6 +166,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">පරිශීලක නම</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

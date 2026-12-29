@@ -59,6 +59,7 @@ object XrayConfig {
     private const val VLESS_SCHEME = "vless://"
     private const val TROJAN_SCHEME = "trojan://"
     private const val SHADOWSOCKS_SCHEME = "ss://"
+    private const val SOCKS_SCHEME = "socks://"
     private const val DNS_PORT = 53
     private const val DEFAULT_FINGERPRINT = "chrome"
     private const val DEFAULT_TRANSPORT = "tcp"
@@ -69,7 +70,7 @@ object XrayConfig {
     private const val BASE64_ALPHABET =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
     private val TRANSPORTS = setOf("tcp", "ws", "grpc")
-    private val SUPPORTED_PROTOCOLS = setOf("vless", "trojan", "shadowsocks")
+    private val SUPPORTED_PROTOCOLS = setOf("vless", "trojan", "shadowsocks", "socks")
     // Shadowsocks 2022 ciphers and the key length each one needs, in bytes
     private val SS_KEY_BYTES =
         mapOf(
@@ -139,6 +140,14 @@ object XrayConfig {
         override val port: Int,
     ) : Server()
 
+    data class SocksLink(
+        override val name: String,
+        val username: String,
+        val password: String,
+        override val host: String,
+        override val port: Int,
+    ) : Server()
+
     enum class Problem {
         EMPTY,
         PLACEHOLDER,
@@ -164,6 +173,7 @@ object XrayConfig {
     enum class Field {
         SERVER_ADDRESS,
         UUID,
+        USERNAME,
         PASSWORD,
         METHOD,
         SERVER_NAME,
@@ -554,6 +564,7 @@ object XrayConfig {
         return when (outbound.optString("protocol")) {
             "trojan" -> listOf(Field.SERVER_ADDRESS, Field.PASSWORD, Field.SERVER_NAME)
             "shadowsocks" -> listOf(Field.SERVER_ADDRESS, Field.METHOD, Field.PASSWORD)
+            "socks" -> listOf(Field.SERVER_ADDRESS, Field.USERNAME, Field.PASSWORD)
             else ->
                 if (securityOf(streamOf(outbound)) == TLS) VLESS_TLS_FIELDS else VLESS_REALITY_FIELDS
         }
@@ -583,11 +594,14 @@ object XrayConfig {
         val tls = stream.optJSONObject("tlsSettings")
         val tlsLike = if (securityOf(stream) == REALITY) reality else tls
         val user = node?.optJSONArray("users")?.optJSONObject(0)
+        val socks = outbound.optString("protocol") == "socks"
         val uuid = if (outbound.optString("protocol") == "vless") user?.optString("id").orEmpty() else ""
         return mapOf(
             Field.SERVER_ADDRESS to node?.optString("address").orEmpty(),
             Field.UUID to uuid,
-            Field.PASSWORD to node?.optString("password").orEmpty(),
+            Field.USERNAME to if (socks) user?.optString("user").orEmpty() else "",
+            Field.PASSWORD to
+                if (socks) user?.optString("pass").orEmpty() else node?.optString("password").orEmpty(),
             Field.METHOD to node?.optString("method").orEmpty(),
             Field.SERVER_NAME to tlsLike?.optString("serverName").orEmpty(),
             Field.PUBLIC_KEY to reality?.optString("publicKey").orEmpty(),
@@ -644,6 +658,7 @@ object XrayConfig {
         return when (outbound.optString("protocol")) {
             "vless" -> vlessFromJson(outbound)
             "trojan" -> trojanFromJson(outbound)
+            "socks" -> socksFromJson(outbound)
             else -> shadowsocksFromJson(outbound)
         }
     }
@@ -769,6 +784,17 @@ object XrayConfig {
         if (password.isEmpty()) throw BadServer(Problem.MISSING_PASSWORD)
         if (base64Bytes(password)?.size != keyBytes) throw BadServer(Problem.BAD_KEY)
         return ShadowsocksLink("", method, password, host, node.optInt("port"))
+    }
+
+    private fun socksFromJson(outbound: JSONObject): SocksLink {
+        val node = serverNode(outbound) ?: throw BadServer(Problem.MISSING_SERVER)
+        val host = checkedHost(node)
+        val user = node.optJSONArray("users")?.optJSONObject(0) ?: throw BadServer(Problem.MISSING_USER)
+        val username = user.optString("user")
+        if (username.isEmpty()) throw BadServer(Problem.MISSING_USER)
+        val password = user.optString("pass")
+        if (password.isEmpty()) throw BadServer(Problem.MISSING_PASSWORD)
+        return SocksLink("", username, password, host, node.optInt("port"))
     }
 
     // only server parameters are used, dns, routing and logging pasted by the user are dropped
@@ -903,6 +929,7 @@ object XrayConfig {
                 is VlessLink -> vlessShare(server)
                 is TrojanLink -> trojanShare(server)
                 is ShadowsocksLink -> shadowsocksShare(server)
+                is SocksLink -> socksShare(server)
             }
         return body + fragment
     }
@@ -947,6 +974,11 @@ object XrayConfig {
         return "$SHADOWSOCKS_SCHEME$userinfo@${hostPart(link.host)}:${link.port}"
     }
 
+    private fun socksShare(link: SocksLink): String {
+        val userinfo = base64UrlEncode("${link.username}:${link.password}".toByteArray(Charsets.UTF_8))
+        return "$SOCKS_SCHEME$userinfo@${hostPart(link.host)}:${link.port}"
+    }
+
     private fun query(vararg pairs: Pair<String, String>): String =
         pairs
             .filter { it.second.isNotEmpty() }
@@ -978,6 +1010,7 @@ object XrayConfig {
             is VlessLink -> vlessOutbound(server)
             is TrojanLink -> trojanOutbound(server)
             is ShadowsocksLink -> shadowsocksOutbound(server)
+            is SocksLink -> socksOutbound(server)
         }
 
     private fun vlessOutbound(link: VlessLink): String {
@@ -1028,6 +1061,11 @@ object XrayConfig {
         "{\"tag\": \"proxy\", \"protocol\": \"shadowsocks\", \"settings\": {\"servers\": [{" +
             "\"address\": ${jsonString(link.host)}, \"port\": ${link.port}, " +
             "\"method\": ${jsonString(link.method)}, \"password\": ${jsonString(link.password)}}]}}"
+
+    private fun socksOutbound(link: SocksLink): String =
+        "{\"tag\": \"proxy\", \"protocol\": \"socks\", \"settings\": {\"servers\": [{" +
+            "\"address\": ${jsonString(link.host)}, \"port\": ${link.port}, " +
+            "\"users\": [{\"user\": ${jsonString(link.username)}, \"pass\": ${jsonString(link.password)}}]}]}}"
 
     private fun streamJson(
         network: String,

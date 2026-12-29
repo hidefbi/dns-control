@@ -717,7 +717,7 @@
     <string name="xray_save_failed" translatable="true">Không thể lưu hồ sơ</string>
     <string name="xray_err_empty" translatable="true">Không có gì để dán: bộ nhớ tạm trống</string>
     <string name="xray_err_json" translatable="true">JSON không hợp lệ: kiểm tra dấu ngoặc, dấu phẩy và dấu nháy</string>
-    <string name="xray_err_outbound" translatable="true">Không có outbound dùng được: kiểm tra địa chỉ máy chủ và thông tin đăng nhập của vless, trojan hoặc shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Không có outbound khả dụng: kiểm tra địa chỉ máy chủ và thông tin đăng nhập cho vless, trojan, shadowsocks hoặc socks</string>
     <string name="xray_err_link" translatable="true">Liên kết không hợp lệ: kiểm tra máy chủ, cổng, thông tin đăng nhập và tham số</string>
     <string name="xray_err_security" translatable="true">Bảo mật không được hỗ trợ: vless dùng reality hoặc tls, trojan chỉ dùng tls</string>
     <string name="xray_err_sni" translatable="true">TLS cần tên máy chủ: thêm tham số sni</string>
@@ -732,6 +732,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Tên người dùng</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

@@ -58,7 +58,7 @@
     <string name="xray_save_failed" translatable="true">Imeshindwa kuhifadhi wasifu</string>
     <string name="xray_err_empty" translatable="true">Hakuna cha kubandika: ubao wa kunakili ni tupu</string>
     <string name="xray_err_json" translatable="true">JSON si sahihi: angalia mabano, koma na alama za nukuu</string>
-    <string name="xray_err_outbound" translatable="true">Hakuna outbound inayoweza kutumika: angalia anwani ya seva na vitambulisho vya vless, trojan au shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Hakuna outbound inayoweza kutumika: angalia anwani ya seva na vitambulisho vya vless, trojan, shadowsocks au socks</string>
     <string name="xray_err_link" translatable="true">Kiungo si sahihi: angalia host, port, vitambulisho na vigezo</string>
     <string name="xray_err_security" translatable="true">Usalama hauungwi mkono: reality au tls kwa vless, tls pekee kwa trojan</string>
     <string name="xray_err_sni" translatable="true">TLS inahitaji jina la seva: ongeza kigezo cha sni</string>
@@ -73,6 +73,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Jina la mtumiaji</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

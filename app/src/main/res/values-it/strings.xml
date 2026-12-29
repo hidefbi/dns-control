@@ -769,7 +769,7 @@
     <string name="xray_save_failed" translatable="true">Impossibile salvare il profilo</string>
     <string name="xray_err_empty" translatable="true">Niente da incollare: gli appunti sono vuoti</string>
     <string name="xray_err_json" translatable="true">JSON non valido: controlla parentesi, virgole e virgolette</string>
-    <string name="xray_err_outbound" translatable="true">Nessun outbound utilizzabile: controlla indirizzo del server e credenziali per vless, trojan o shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Nessun outbound utilizzabile: controlla l\'indirizzo del server e le credenziali per vless, trojan, shadowsocks o socks</string>
     <string name="xray_err_link" translatable="true">Link non valido: controlla host, porta, credenziali e parametri</string>
     <string name="xray_err_security" translatable="true">Sicurezza non supportata: reality o tls per vless, solo tls per trojan</string>
     <string name="xray_err_sni" translatable="true">TLS richiede un nome server: aggiungi il parametro sni</string>
@@ -784,6 +784,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Nome utente</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

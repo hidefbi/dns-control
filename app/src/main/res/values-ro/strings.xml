@@ -894,7 +894,7 @@
     <string name="xray_save_failed" translatable="true">Profilul nu a putut fi salvat</string>
     <string name="xray_err_empty" translatable="true">Nimic de lipit: clipboard-ul este gol</string>
     <string name="xray_err_json" translatable="true">JSON invalid: verificați parantezele, virgulele și ghilimelele</string>
-    <string name="xray_err_outbound" translatable="true">Nu există o ieșire utilizabilă: verificați adresa serverului și datele de autentificare pentru vless, trojan sau shadowsocks</string>
+    <string name="xray_err_outbound" translatable="true">Nicio ieșire utilizabilă: verificați adresa serverului și datele de autentificare pentru vless, trojan, shadowsocks sau socks</string>
     <string name="xray_err_link" translatable="true">Link nevalid: verificați gazda, portul, datele de autentificare și parametrii</string>
     <string name="xray_err_security" translatable="true">Securitate nesuportată: reality sau tls pentru vless, doar tls pentru trojan</string>
     <string name="xray_err_sni" translatable="true">TLS necesită un nume de server: adăugați parametrul sni</string>
@@ -909,6 +909,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Nume de utilizator</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

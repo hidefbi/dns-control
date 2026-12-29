@@ -919,7 +919,7 @@
     <string name="xray_save_failed" translatable="true">Profil kaydedilemedi</string>
     <string name="xray_err_empty" translatable="true">Yapıştırılacak bir şey yok: pano boş</string>
     <string name="xray_err_json" translatable="true">Geçersiz JSON: parantez, virgül ve tırnakları kontrol edin</string>
-    <string name="xray_err_outbound" translatable="true">Kullanılabilir çıkış yok: vless, trojan veya shadowsocks için sunucu adresini ve kimlik bilgilerini kontrol edin</string>
+    <string name="xray_err_outbound" translatable="true">Kullanılabilir çıkış yok: vless, trojan, shadowsocks veya socks için sunucu adresini ve kimlik bilgilerini kontrol edin</string>
     <string name="xray_err_link" translatable="true">Geçersiz bağlantı: sunucu, port, kimlik bilgileri ve parametreleri kontrol edin</string>
     <string name="xray_err_security" translatable="true">Desteklenmeyen güvenlik: vless için reality veya tls, trojan için yalnızca tls</string>
     <string name="xray_err_sni" translatable="true">TLS için sunucu adı gerekli: sni parametresini ekleyin</string>
@@ -934,6 +934,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Kullanıcı adı</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>

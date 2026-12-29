@@ -81,7 +81,7 @@
     <string name="xray_save_failed" translatable="true">Profilni saqlab bo‘lmadi</string>
     <string name="xray_err_empty" translatable="true">Joylash uchun hech narsa yo‘q: buferi bo‘sh</string>
     <string name="xray_err_json" translatable="true">Noto‘g‘ri JSON: qavslar, vergullar va qo‘shtirnoqlarni tekshiring</string>
-    <string name="xray_err_outbound" translatable="true">Foydalanish mumkin bo\'lgan chiqish yo\'q: vless, trojan yoki shadowsocks uchun server manzili va ma\'lumotlarini tekshiring</string>
+    <string name="xray_err_outbound" translatable="true">Foydalanish mumkin bo\'lgan chiqish yo\'q: vless, trojan, shadowsocks yoki socks uchun server manzili va ma\'lumotlarini tekshiring</string>
     <string name="xray_err_link" translatable="true">Havola noto\'g\'ri: host, port, ma\'lumotlar va parametrlarni tekshiring</string>
     <string name="xray_err_security" translatable="true">Qo\'llab-quvvatlanmaydigan xavfsizlik: vless uchun reality yoki tls, trojan uchun faqat tls</string>
     <string name="xray_err_sni" translatable="true">TLS uchun server nomi kerak: sni parametrini qo\'shing</string>
@@ -96,6 +96,7 @@
     <string name="xray_progress_left" translatable="true">%1$d left</string>
     <string name="xray_field_server" translatable="true">Server address</string>
     <string name="xray_field_uuid" translatable="true">UUID</string>
+    <string name="xray_field_username" translatable="true">Foydalanuvchi nomi</string>
     <string name="xray_field_sni" translatable="true">Server name (SNI)</string>
     <string name="xray_field_pubkey" translatable="true">Public key</string>
     <string name="xray_field_shortid" translatable="true">ShortID</string>
