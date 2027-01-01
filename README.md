@@ -16,7 +16,7 @@ pick, and you decide which apps can get online.
 - Proxies: SOCKS5, HTTP, Orbot, WireGuard and built-in Tor
 - Built-in Tor works with vanilla, obfs4 and webtunnel bridges
 - Built-in Tor needs DNS + firewall mode and the VPN on. It can't be turned on under lockdown.
-- Xray: VLESS, Trojan, Shadowsocks 2022 and SOCKS5 outbound profiles
+- Xray profiles: VLESS, Trojan, Shadowsocks 2022, and SOCKS5 (JSON)
 - Lockdown: DNS only goes through a proxy you pick, and is blocked if there's none
 - Four themes: Blue, Sand, Olive and Pure Black
 

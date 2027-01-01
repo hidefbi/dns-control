@@ -1,4 +1,4 @@
-Proxies: Custom SOCKS5 and HTTP proxies, Orbot (Tor) integration, and Xray-based profiles (VLESS, Trojan, Shadowsocks).
+Proxies: Custom SOCKS5 and HTTP proxies, Orbot (Tor) integration, and Xray-based profiles (VLESS, Trojan, Shadowsocks and SOCKS5).
 
 Built-in Tor works with vanilla, obfs4 and webtunnel bridges.
 

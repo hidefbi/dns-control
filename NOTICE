@@ -23,8 +23,8 @@ Changes in this fork:
   vector drawable.
 - Lockdown DNS: under global lockdown, Default, Bootstrap and System DNS go through
   the lockdown proxy (WireGuard or SOCKS5), and are blocked when there is no proxy.
-- Added Xray profiles (VLESS, Trojan, Shadowsocks 2022). Xray-core runs as a local
-  process and is used as a local SOCKS5 proxy while it is on.
+- Added Xray profiles (VLESS, Trojan, Shadowsocks 2022, and SOCKS5 outbounds). Xray-core
+  runs as a local process and is used as a local SOCKS5 proxy while it is on.
 - Proxy usernames and passwords are encrypted with the Android Keystore. Existing
   rows are encrypted when the database opens.
 - Blocklist downloads have size limits per file and per set.
