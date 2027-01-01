@@ -18,7 +18,10 @@ NDK_HAVE=$(sed -n 's/^Pkg.Revision = //p' "$ANDROID_NDK_HOME/source.properties" 
 export GOTOOLCHAIN=local
 command -v go >/dev/null 2>&1 || { echo "go is not on PATH, need go$GO_VERSION" >&2; exit 1; }
 HAVE=$(cd "$HERE" && go env GOVERSION)
-[ "$HAVE" = "go$GO_VERSION" ] || { echo "need go$GO_VERSION, found $HAVE" >&2; exit 1; }
+case "$HAVE" in
+    "go$GO_VERSION"|go1.27.[5-9]) ;;
+    *) echo "need go$GO_VERSION or a later 1.27 patch release, found $HAVE" >&2; exit 1 ;;
+esac
 
 sha256_of() {
     if command -v sha256sum >/dev/null 2>&1; then
